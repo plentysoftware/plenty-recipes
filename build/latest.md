@@ -1,30 +1,38 @@
 # build: failure
 
-- commit: 8fd7fe2de9818690a877e02444133b262991cb05
+- commit: c9c6431dbb9bad0689db1f7bc4b52fdf47aa8aa3
 - ref: dev
-- run: https://github.com/d-plenty/plenty-recipes/actions/runs/47111135324
-- time: 2026-12-03T13:03:36Z
+- run: https://github.com/d-plenty/plenty-recipes/actions/runs/47111822145
+- time: 2026-12-03T13:10:25Z
 
 ## Errors
 ```
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/CookActivity.kt:157:144 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/CookActivity.kt:164:140 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/CookActivity.kt:173:83 Argument type mismatch: actual type is 'LinearLayout', but 'Context' was expected.
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/CookActivity.kt:247:144 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/RecipeActivity.kt:163:175 Argument type mismatch: actual type is 'FrameLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/RecipeActivity.kt:163:194 Argument type mismatch: actual type is 'FrameLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/RecipeActivity.kt:187:118 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/RecipeActivity.kt:224:160 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/ScanActivity.kt:254:87 Argument type mismatch: actual type is 'LinearLayout', but 'Context' was expected.
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/ScanActivity.kt:272:87 Argument type mismatch: actual type is 'LinearLayout', but 'Context' was expected.
+
+> Task :app:compileFossDebugKotlin FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796303112562.json
+
+--
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':app:checkFossDebugDuplicateClasses' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing com.android.build.gradle.internal.tasks.CheckDuplicatesRunnable
-   > Duplicate class android.support.v4.app.INotificationSideChannel found in modules core-1.18.0.aar -> core-1.18.0-runtime (androidx.core:core:1.18.0) and support-compat-25.3.0.aar -> support-compat-25.3.0-runtime (com.android.support:support-compat:25.3.0)
-     Duplicate class android.support.v4.app.INotificationSideChannel$Stub found in modules core-1.18.0.aar -> core-1.18.0-runtime (androidx.core:core:1.18.0) and support-compat-25.3.0.aar -> support-compat-25.3.0-runtime (com.android.support:support-compat:25.3.0)
-     Duplicate class android.support.v4.app.INotificationSideChannel$Stub$Proxy found in modules core-1.18.0.aar -> core-1.18.0-runtime (androidx.core:core:1.18.0) and support-compat-25.3.0.aar -> support-compat-25.3.0-runtime (com.android.support:support-compat:25.3.0)
+Execution failed for task ':app:compileFossDebugKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: ARGUMENT_TYPE_MISMATCH
+       Kotlin compiler error
+         Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/extensions/String.kt:123:37 'enum entry WEBP: Bitmap.CompressFormat' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/extensions/String.kt:336:55 Redundant call of conversion method.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/extensions/TabLayout.kt:8:5 'fun setOnTabSelectedListener(p0: TabLayout.OnTabSelectedListener?): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/extensions/View.kt:55:29 'static field FLAG_IGNORE_GLOBAL_SETTING: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/extensions/View.kt:68:19 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/extensions/View.kt:70:19 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/Constants.kt:665:48 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/Constants.kt:699:62 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/Constants.kt:699:65 'static field PROTOCOL_SKYPE: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:407:29 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -102,27 +110,34 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/sr
 > Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796302855426.json
+> Task :app:mergeLibDexFossDebug
+
+> Task :app:compileFossDebugKotlin
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/CookActivity.kt:157:144 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/CookActivity.kt:164:140 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/CookActivity.kt:173:83 Argument type mismatch: actual type is 'LinearLayout', but 'Context' was expected.
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/CookActivity.kt:247:144 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/RecipeActivity.kt:163:175 Argument type mismatch: actual type is 'FrameLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/RecipeActivity.kt:163:194 Argument type mismatch: actual type is 'FrameLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/RecipeActivity.kt:187:118 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/RecipeActivity.kt:224:160 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/ScanActivity.kt:254:87 Argument type mismatch: actual type is 'LinearLayout', but 'Context' was expected.
+e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/ScanActivity.kt:272:87 Argument type mismatch: actual type is 'LinearLayout', but 'Context' was expected.
+
+> Task :app:compileFossDebugKotlin FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796303112562.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':app:checkFossDebugDuplicateClasses' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing com.android.build.gradle.internal.tasks.CheckDuplicatesRunnable
-   > Duplicate class android.support.v4.app.INotificationSideChannel found in modules core-1.18.0.aar -> core-1.18.0-runtime (androidx.core:core:1.18.0) and support-compat-25.3.0.aar -> support-compat-25.3.0-runtime (com.android.support:support-compat:25.3.0)
-     Duplicate class android.support.v4.app.INotificationSideChannel$Stub found in modules core-1.18.0.aar -> core-1.18.0-runtime (androidx.core:core:1.18.0) and support-compat-25.3.0.aar -> support-compat-25.3.0-runtime (com.android.support:support-compat:25.3.0)
-     Duplicate class android.support.v4.app.INotificationSideChannel$Stub$Proxy found in modules core-1.18.0.aar -> core-1.18.0-runtime (androidx.core:core:1.18.0) and support-compat-25.3.0.aar -> support-compat-25.3.0-runtime (com.android.support:support-compat:25.3.0)
-     Duplicate class android.support.v4.os.IResultReceiver found in modules core-1.18.0.aar -> core-1.18.0-runtime (androidx.core:core:1.18.0) and support-compat-25.3.0.aar -> support-compat-25.3.0-runtime (com.android.support:support-compat:25.3.0)
-     Duplicate class android.support.v4.os.IResultReceiver$Stub found in modules core-1.18.0.aar -> core-1.18.0-runtime (androidx.core:core:1.18.0) and support-compat-25.3.0.aar -> support-compat-25.3.0-runtime (com.android.support:support-compat:25.3.0)
-     Duplicate class android.support.v4.os.IResultReceiver$Stub$Proxy found in modules core-1.18.0.aar -> core-1.18.0-runtime (androidx.core:core:1.18.0) and support-compat-25.3.0.aar -> support-compat-25.3.0-runtime (com.android.support:support-compat:25.3.0)
-     Duplicate class android.support.v4.os.ResultReceiver found in modules core-1.18.0.aar -> core-1.18.0-runtime (androidx.core:core:1.18.0) and support-compat-25.3.0.aar -> support-compat-25.3.0-runtime (com.android.support:support-compat:25.3.0)
-     Duplicate class android.support.v4.os.ResultReceiver$1 found in modules core-1.18.0.aar -> core-1.18.0-runtime (androidx.core:core:1.18.0) and support-compat-25.3.0.aar -> support-compat-25.3.0-runtime (com.android.support:support-compat:25.3.0)
-     Duplicate class android.support.v4.os.ResultReceiver$MyResultReceiver found in modules core-1.18.0.aar -> core-1.18.0-runtime (androidx.core:core:1.18.0) and support-compat-25.3.0.aar -> support-compat-25.3.0-runtime (com.android.support:support-compat:25.3.0)
-     Duplicate class android.support.v4.os.ResultReceiver$MyRunnable found in modules core-1.18.0.aar -> core-1.18.0-runtime (androidx.core:core:1.18.0) and support-compat-25.3.0.aar -> support-compat-25.3.0-runtime (com.android.support:support-compat:25.3.0)
-     
-     Learn how to fix dependency resolution errors at https://d.android.com/r/tools/classpath-sync-errors
+Execution failed for task ':app:compileFossDebugKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: ARGUMENT_TYPE_MISMATCH
+       Kotlin compiler error
+         Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+         Location: /home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/CookActivity.kt:157
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
@@ -136,6 +151,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 2m 47s
-37 actionable tasks: 37 executed
+BUILD FAILED in 5m 21s
+57 actionable tasks: 57 executed
 ```

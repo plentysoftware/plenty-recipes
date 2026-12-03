@@ -1,4 +1,4 @@
-package family.plenty.recipes
+package org.plentysoftware.recipes
 
 import android.app.Activity
 import android.content.Context
@@ -12,8 +12,8 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.ViewCompat
-import family.plenty.theme.PlentyTheme
-import family.plenty.ui.PlentyUi
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyUi
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
@@ -23,14 +23,14 @@ import org.fossify.commons.helpers.ensureBackgroundThread
 class RecipesApp : org.fossify.commons.FossifyApp() {
     override fun onCreate() {
         super.onCreate()
-        family.plenty.bin.PlentyBin.opener = { a -> a.startActivity(Intent(a, BinActivity::class.java)) }
-        family.plenty.bin.PlentyBin.emptier = { c -> RecipeStore.get(c).emptyBin() }
+        org.plentysoftware.bin.PlentyBin.opener = { a -> a.startActivity(Intent(a, BinActivity::class.java)) }
+        org.plentysoftware.bin.PlentyBin.emptier = { c -> RecipeStore.get(c).emptyBin() }
         // Settings > Your data
-        family.plenty.share.PlentyData.app = RecipesData
+        org.plentysoftware.share.PlentyData.app = RecipesData
         // Plenty Connect: background sync at the phone's interval (the same for every Plenty app), soon after changes
-        family.plenty.connect.ConnectSync.register(this) { c, force, done -> RecipesSync.maybeSync(c, force, done) }
-        family.plenty.connect.Connect.onLeft = { c -> RecipesSync.forget(c) }
-        family.plenty.welcome.PlentyWelcome.connectKinds = listOf(
+        org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> RecipesSync.maybeSync(c, force, done) }
+        org.plentysoftware.connect.Connect.onLeft = { c -> RecipesSync.forget(c) }
+        org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf(
             RecipesSync.RECIPES to getString(R.string.rc_sync_recipes),
             RecipesSync.PLAN to getString(R.string.rc_sync_plan),
         )
@@ -192,7 +192,7 @@ object Bits {
         !r.isMine -> c.getString(R.string.rc_whose, r.owner) + if (r.viewOnly) " · " + c.getString(R.string.rc_view_only) else ""
         r.place == Recipe.PLACE_DEVICE -> c.getString(R.string.rc_phone_only)
         r.place == Recipe.PLACE_FAMILY -> c.getString(R.string.rc_family)
-        family.plenty.share.Sharing.isShared(r.share) -> c.getString(R.string.rc_shared)
+        org.plentysoftware.share.Sharing.isShared(r.share) -> c.getString(R.string.rc_shared)
         else -> null
     }
 

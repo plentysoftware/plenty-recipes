@@ -1,4 +1,4 @@
-package family.plenty.recipes
+package org.plentysoftware.recipes
 
 import android.app.AlarmManager
 import android.app.KeyguardManager
@@ -34,8 +34,8 @@ import android.widget.TextView
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
-import family.plenty.theme.PlentyTheme
-import family.plenty.ui.PlentyUi
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyUi
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
@@ -46,7 +46,7 @@ import java.util.UUID
  * They're kept on this phone only.
  */
 object CookTimers {
-    const val ACTION_DONE = "family.plenty.recipes.TIMER_DONE"
+    const val ACTION_DONE = "org.plentysoftware.recipes.TIMER_DONE"
     const val EXTRA_ID = "timer_id"
     const val CHANNEL = "timers"
     private const val NOTE_ID = 8101
@@ -233,8 +233,8 @@ class TimerPrefs(context: Context) {
 object Ringing {
     const val CHANNEL = "ringing"
     const val NOTE_ID = 8102
-    const val ACTION_STOP = "family.plenty.recipes.STOP"
-    const val ACTION_MINUTE = "family.plenty.recipes.MINUTE"
+    const val ACTION_STOP = "org.plentysoftware.recipes.STOP"
+    const val ACTION_MINUTE = "org.plentysoftware.recipes.MINUTE"
 
     @Volatile var now: String? = null
 

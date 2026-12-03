@@ -1,9 +1,9 @@
-package family.plenty.recipes
+package org.plentysoftware.recipes
 
 import android.content.Context
 import android.util.Base64
-import family.plenty.share.PlentyDataSource
-import family.plenty.share.PlentyExport
+import org.plentysoftware.share.PlentyDataSource
+import org.plentysoftware.share.PlentyExport
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayInputStream

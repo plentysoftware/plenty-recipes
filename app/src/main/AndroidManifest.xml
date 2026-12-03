@@ -35,7 +35,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
-        <activity
+        <activity android:label="@string/app_home_name"
             android:name=".RecipesActivity"
             android:exported="true"
             android:launchMode="singleTask">

@@ -1,4 +1,4 @@
-package family.plenty.recipes
+package org.plentysoftware.recipes
 
 import android.app.NotificationManager
 import android.content.Intent
@@ -11,15 +11,15 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ScrollView
-import family.plenty.settings.ConnectPage
-import family.plenty.settings.PlentySettingsScreen
-import family.plenty.settings.SettingsPage
-import family.plenty.settings.SettingsRow
-import family.plenty.settings.SettingsSection
-import family.plenty.settings.SharedPages
-import family.plenty.theme.PlentyTheme
-import family.plenty.ui.PlentyTopBar
-import family.plenty.ui.PlentyUi
+import org.plentysoftware.settings.ConnectPage
+import org.plentysoftware.settings.PlentySettingsScreen
+import org.plentysoftware.settings.SettingsPage
+import org.plentysoftware.settings.SettingsRow
+import org.plentysoftware.settings.SettingsSection
+import org.plentysoftware.settings.SharedPages
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyTopBar
+import org.plentysoftware.ui.PlentyUi
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.setNavigationBarAppearance
@@ -199,7 +199,7 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
         const val RECIPES = "recipes"
         const val TIMERS = "timers"
         const val ABOUT = "about"
-        const val REPO = "https://github.com/d-plenty/plenty-recipes"
+        const val REPO = "https://github.com/plentysoftware/plenty-recipes"
     }
 }
 

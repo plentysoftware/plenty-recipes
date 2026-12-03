@@ -14,7 +14,7 @@ base {
 }
 
 android {
-    namespace = "family.plenty.recipes"
+    namespace = "org.plentysoftware.recipes"
     compileSdk = libs.versions.app.build.compileSDKVersion.get().toInt()
 
     defaultConfig {

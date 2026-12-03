@@ -1,4 +1,4 @@
-package family.plenty.recipes
+package org.plentysoftware.recipes
 
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -22,10 +22,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.FileProvider
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import family.plenty.share.ShareSheet
-import family.plenty.theme.PlentyTheme
-import family.plenty.ui.PlentyUi
-import family.plenty.ui.showPlenty
+import org.plentysoftware.share.ShareSheet
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyUi
+import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
@@ -365,7 +365,7 @@ class RecipeActivity : RecipesBaseActivity() {
         if (r.isMine || !r.viewOnly) menu.menu.add(0, 4, 4, R.string.rc_delete)
         menu.setOnMenuItemClickListener {
             when (it.itemId) {
-                1 -> family.plenty.share.SendOnce(this, r.name, RecipeText.toText(r))
+                1 -> org.plentysoftware.share.SendOnce(this, r.name, RecipeText.toText(r))
                 2 -> try {
                     startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, r.name).putExtra(Intent.EXTRA_TEXT, RecipeText.toText(r)), r.name))
                 } catch (_: Exception) {

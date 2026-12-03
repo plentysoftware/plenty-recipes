@@ -1,4 +1,4 @@
-package family.plenty.recipes
+package org.plentysoftware.recipes
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

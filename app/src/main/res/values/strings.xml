@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Plenty Recipes</string>
     <string name="app_launcher_name">Plenty Recipes</string>
+    <string name="app_home_name">Recipes</string>
     <string name="rc_tab_recipes">Recipes</string>
     <string name="rc_tab_find">Find</string>
     <string name="rc_tab_plan">Plan</string>

@@ -1,4 +1,4 @@
-package family.plenty.recipes
+package org.plentysoftware.recipes
 
 import android.app.Activity
 import android.app.DatePickerDialog
@@ -8,8 +8,8 @@ import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
-import family.plenty.ui.PlentyUi
-import family.plenty.ui.showPlenty
+import org.plentysoftware.ui.PlentyUi
+import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.extensions.getProperTextColor
 import java.util.Calendar
 import java.util.Locale

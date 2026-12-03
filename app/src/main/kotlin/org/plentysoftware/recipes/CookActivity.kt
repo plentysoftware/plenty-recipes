@@ -1,4 +1,4 @@
-package family.plenty.recipes
+package org.plentysoftware.recipes
 
 import android.os.Bundle
 import android.os.Handler
@@ -16,9 +16,9 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import family.plenty.theme.PlentyTheme
-import family.plenty.ui.PlentyUi
-import family.plenty.ui.showPlenty
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyUi
+import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.setNavigationBarAppearance
@@ -105,7 +105,7 @@ class CookActivity : RecipesBaseActivity() {
             if (TimerPrefs(context).keepScreenOn) addView(PlentyUi.text(context, getString(R.string.rc_screen_stays_on), 0.78f, color = on).apply { alpha = 0.8f })
         }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         titleRow.addView(PlentyUi.iconButton(this, org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(R.string.rc_timer_settings), on) {
-            family.plenty.settings.PlentySettingsScreen.open(this, RecipesSettingsActivity::class.java, RecipesSettingsActivity.TIMERS)
+            org.plentysoftware.settings.PlentySettingsScreen.open(this, RecipesSettingsActivity::class.java, RecipesSettingsActivity.TIMERS)
         })
         head.addView(titleRow)
         timersBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }

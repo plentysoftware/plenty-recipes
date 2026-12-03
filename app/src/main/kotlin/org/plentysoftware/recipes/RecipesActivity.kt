@@ -1,4 +1,4 @@
-package family.plenty.recipes
+package org.plentysoftware.recipes
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -13,11 +13,11 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import family.plenty.theme.PlentyTheme
-import family.plenty.ui.PlentyBottomBar
-import family.plenty.ui.PlentyTopBar
-import family.plenty.ui.PlentyUi
-import family.plenty.ui.showPlenty
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyBottomBar
+import org.plentysoftware.ui.PlentyTopBar
+import org.plentysoftware.ui.PlentyUi
+import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.setNavigationBarAppearance
@@ -63,7 +63,7 @@ class RecipesActivity : RecipesBaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // first open: welcome, privacy, bring in a backup, join the household server
-        family.plenty.welcome.PlentyWelcome.maybeShow(this)
+        org.plentysoftware.welcome.PlentyWelcome.maybeShow(this)
         val root = FrameLayout(this)
         val column = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         top = PlentyTopBar(this)
@@ -222,7 +222,7 @@ class RecipesActivity : RecipesBaseActivity() {
         val shown = sorted(recipes.filter {
             when {
                 filter == MINE -> it.isMine && it.place != Recipe.PLACE_FAMILY
-                filter == FAMILY -> !it.isMine || it.place == Recipe.PLACE_FAMILY || family.plenty.share.Sharing.isShared(it.share)
+                filter == FAMILY -> !it.isMine || it.place == Recipe.PLACE_FAMILY || org.plentysoftware.share.Sharing.isShared(it.share)
                 filter == FAVOURITES -> it.favourite
                 filter.startsWith(BOOK) -> filter.removePrefix(BOOK) in it.books
                 else -> true

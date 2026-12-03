@@ -1,4 +1,4 @@
-package family.plenty.recipes
+package org.plentysoftware.recipes
 
 import org.json.JSONArray
 import org.json.JSONObject

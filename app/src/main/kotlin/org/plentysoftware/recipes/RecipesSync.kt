@@ -1,11 +1,11 @@
-package family.plenty.recipes
+package org.plentysoftware.recipes
 
 import android.content.Context
-import family.plenty.connect.Connect
-import family.plenty.connect.ConnectProtocol
-import family.plenty.connect.ConnectPull
-import family.plenty.connect.ConnectPush
-import family.plenty.share.Sharing
+import org.plentysoftware.connect.Connect
+import org.plentysoftware.connect.ConnectProtocol
+import org.plentysoftware.connect.ConnectPull
+import org.plentysoftware.connect.ConnectPush
+import org.plentysoftware.share.Sharing
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive

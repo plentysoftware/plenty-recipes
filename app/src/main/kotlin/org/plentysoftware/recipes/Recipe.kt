@@ -1,4 +1,4 @@
-package family.plenty.recipes
+package org.plentysoftware.recipes
 
 import org.json.JSONArray
 import org.json.JSONObject
@@ -53,7 +53,7 @@ data class Recipe(
     val favourite: Boolean = false,
     val created: Long = System.currentTimeMillis(),
     val modified: Long = System.currentTimeMillis(),
-    /** Plenty Connect: how it's shared (see family.plenty.share.Sharing), and where it's kept. */
+    /** Plenty Connect: how it's shared (see org.plentysoftware.share.Sharing), and where it's kept. */
     val share: String = "private",
     val place: String = PLACE_ACCOUNT,
     /** Someone else's, shared with you: their name; "" when it's yours. */

@@ -203,14 +203,14 @@ class CookActivity : RecipesBaseActivity() {
         // update the numbers in place when nothing else changed (no flicker, no lost focus for TalkBack)
         if (timersBox.tag == list.map { it.id to it.running to it.rang }.toString()) {
             list.forEachIndexed { i, t ->
-                (timersBox.getChildAt(i)?.findViewWithTag<android.widget.TextView>("left"))?.text = Durations.clock(CookTimers.leftNow(t))
+                (timersBox.getChildAt(i)?.findViewWithTag<android.widget.TextView>("left"))?.text = Durations.clock(CookTimers.leftNow(this@CookActivity, t))
             }
             return
         }
         timersBox.tag = list.map { it.id to it.running to it.rang }.toString()
         timersBox.removeAllViews()
         for (t in list) {
-            val done = t.rang || (CookTimers.leftNow(t) == 0L && !t.running)
+            val done = t.rang || (CookTimers.leftNow(this@CookActivity, t) == 0L && !t.running)
             val bg = if (done) accent else PlentyTheme.mix(bar, on, 0.14f)
             val fg = PlentyTheme.onColor(bg)
             timersBox.addView(LinearLayout(this).apply {
@@ -221,7 +221,7 @@ class CookActivity : RecipesBaseActivity() {
                 addView(LinearLayout(context).apply {
                     orientation = LinearLayout.VERTICAL
                     addView(PlentyUi.text(context, t.label.substringAfter(" · ", t.label).ifEmpty { getString(R.string.rc_timer) }, 0.8f, color = fg, bold = true))
-                    addView(PlentyUi.text(context, if (done) getString(R.string.rc_times_up) else Durations.clock(CookTimers.leftNow(t)), 1.5f, color = fg, bold = true).apply {
+                    addView(PlentyUi.text(context, if (done) getString(R.string.rc_times_up) else Durations.clock(CookTimers.leftNow(this@CookActivity, t)), 1.5f, color = fg, bold = true).apply {
                         tag = if (done) null else "left"
                         typeface = android.graphics.Typeface.create(typeface, android.graphics.Typeface.BOLD)
                         fontFeatureSettings = "tnum"
@@ -243,7 +243,7 @@ class CookActivity : RecipesBaseActivity() {
                         CookTimers.remove(this@CookActivity, t.id)
                     })
                 }
-                contentDescription = t.label + ", " + if (done) getString(R.string.rc_times_up) else Durations.clock(CookTimers.leftNow(t))
+                contentDescription = t.label + ", " + if (done) getString(R.string.rc_times_up) else Durations.clock(CookTimers.leftNow(this@CookActivity, t))
             }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this@CookActivity, 8) })
         }
     }

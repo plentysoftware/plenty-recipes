@@ -5,6 +5,7 @@ import org.plentysoftware.connect.Connect
 import org.plentysoftware.connect.ConnectProtocol
 import org.plentysoftware.connect.ConnectPull
 import org.plentysoftware.connect.ConnectPush
+import org.plentysoftware.connect.ConnectRestore
 import org.plentysoftware.share.Sharing
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -36,29 +37,45 @@ object RecipesSync {
     const val RECIPES = "recipes"
     const val PLAN = "mealplan"
     private const val EVERY = 10 * 60 * 1000L
+    /** Where each pull got to (recipes kept the name it had when it also carried the plan). */
     private const val PULL = "recipes-v1"
+    private const val PULL_PLAN = "mealplan-v1"
     private val running = AtomicBoolean(false)
+    /** Asked for while a sync was running (a delete, a change): one more straight after, so it isn't left waiting. */
+    private val again = AtomicBoolean(false)
 
     fun maybeSync(context: Context, force: Boolean = false, done: ((String?) -> Unit)? = null) {
         val app = context.applicationContext
         val client = Connect.client(app)
-        if (!client.isJoined || (!force && System.currentTimeMillis() - Connect.lastSync(app) < EVERY) || !running.compareAndSet(false, true)) {
+        if (!client.isJoined || (!force && System.currentTimeMillis() - Connect.lastSync(app) < EVERY)) {
+            done?.invoke(null)
+            return
+        }
+        if (!running.compareAndSet(false, true)) {
+            if (force) again.set(true)
             done?.invoke(null)
             return
         }
         ensureBackgroundThread {
             val problem = try {
                 val store = RecipeStore.get(app)
-                if (Connect.sends(app, RECIPES)) {
-                    pull(app, store)
+                val recipesOn = Connect.sends(app, RECIPES)
+                val planOn = Connect.sends(app, PLAN)
+                // your own things from an old install (a reinstall, the old app ID) or an old phone come back first
+                val kinds = listOfNotNull(RECIPES.takeIf { recipesOn }, PLAN.takeIf { planOn })
+                if (kinds.isNotEmpty()) ConnectRestore.run(app, client, Restore(app, store, kinds))
+                // recipes before the plan, so a meal finds its recipe
+                if (recipesOn) pull(app, store, RECIPES, PULL)
+                if (planOn) pull(app, store, PLAN, PULL_PLAN)
+                if (recipesOn) {
                     pushEdits(app, store)
                     pushOwn(app, store)
-                    pushDeletes(app)
                 }
-                if (Connect.sends(app, PLAN)) {
+                if (planOn) {
+                    pushPlanEdits(app, store)
                     pushPlan(app, store)
-                    if (!Connect.sends(app, RECIPES)) pushDeletes(app)
                 }
+                if (kinds.isNotEmpty()) pushDeletes(app)
                 Connect.setLastSync(app, System.currentTimeMillis())
                 null
             } catch (e: Exception) {
@@ -68,16 +85,27 @@ object RecipesSync {
             }
             Connect.setLastProblem(app, problem)
             done?.invoke(problem)
+            if (again.getAndSet(false) && problem == null) maybeSync(app, force = true)
         }
     }
 
-    /** After leaving a server: what came from it goes, what's yours stays. */
+    /** After leaving a server: what came from it goes, what's yours stays (your other phones' things become this phone's). */
     fun forget(context: Context) {
         val store = RecipeStore.get(context)
         store.all().filter { it.remote.isNotEmpty() && !it.isMine }.forEach { store.forget(it.id) }
         store.saveAll(store.all().filter { it.remote.isNotEmpty() }.map { it.copy(remote = "", rev = 0, dirty = false) })
+        // the meal plan: the household's meals go, yours from your other phones stay as this phone's
+        store.savePlan(store.plan().mapNotNull { e ->
+            when {
+                e.remote.isEmpty() -> e
+                e.from == "me" -> e.copy(from = "", remote = "", rev = 0, dirty = false)
+                else -> null
+            }
+        })
         photoHashes(context).delete()
+        synchronized(this) { pendingFile(context).delete() }
         ConnectPull(context, Connect.client(context), PULL).reset()
+        ConnectPull(context, Connect.client(context), PULL_PLAN).reset()
     }
 
     // -------------------------------------------------------------------------------------------- photos
@@ -186,21 +214,49 @@ object RecipesSync {
         saveHashes(context, hashes)
     }
 
+    /** Meals that came from the server (your other phone's, the household's) and were moved to another day here. */
+    private fun pushPlanEdits(context: Context, store: RecipeStore) {
+        val client = Connect.client(context)
+        val recipes = store.all().associateBy { it.id }
+        for (e in store.plan().filter { it.remote.isNotEmpty() && it.dirty }) {
+            val r = recipes[e.recipeId]
+            val change = buildJsonObject {
+                put("c", PLAN)
+                put("id", e.remote)
+                put("base", e.rev)
+                put("deleted", false)
+                put("data", planData(context, e, r))
+            }
+            val answer = client.call("POST", "/api/v1/sync", buildJsonObject {
+                put("lastWins", true)
+                put("changes", buildJsonArray { add(change) })
+            }).jsonObject
+            val result = (answer["results"] as? JsonArray)?.firstOrNull()?.jsonObject
+            val rev = result?.get("rev")?.jsonPrimitive?.longOrNull
+            if (result?.get("ok")?.jsonPrimitive?.booleanOrNull == true && rev != null) {
+                store.savePlan(store.plan().map { if (it.id == e.id && it.day == e.day) it.copy(rev = rev, dirty = false) else it })
+            }
+        }
+    }
+
+    /** What the server keeps of a meal on the plan. */
+    private fun planData(context: Context, e: PlanEntry, r: Recipe?): JsonObject = buildJsonObject {
+        put("day", e.day)
+        put("slot", e.slot)
+        put("text", e.text.ifEmpty { r?.name.orEmpty() })
+        // a recipe kept on this phone only isn't on the server: the meal goes up by its name alone
+        if (r != null && (r.remote.isNotEmpty() || r.place != Recipe.PLACE_DEVICE)) put("recipe", r.remote.ifEmpty { (Connect.client(context).prefix ?: "") + r.id })
+        if (e.serves > 0) put("serves", e.serves)
+        // how the server's web page lists it
+        put("name", e.day + " · " + PlanDialogs.slotName(context, e.slot) + ": " + e.text.ifEmpty { r?.name.orEmpty() })
+    }
+
     private fun pushPlan(context: Context, store: RecipeStore) {
         val shared = RecipesPrefs(context).familyPlan
         val records = LinkedHashMap<String, JsonObject>()
         val recipes = store.all().associateBy { it.id }
         for (e in store.plan().filter { it.from.isEmpty() }) {
-            val r = recipes[e.recipeId]
-            records[e.id] = buildJsonObject {
-                put("day", e.day)
-                put("slot", e.slot)
-                put("text", e.text.ifEmpty { r?.name.orEmpty() })
-                if (r != null) put("recipe", r.remote.ifEmpty { (Connect.client(context).deviceId ?: "").take(12) + "." + r.id })
-                if (e.serves > 0) put("serves", e.serves)
-                // how the server's web page lists it
-                put("name", e.day + " · " + PlanDialogs.slotName(context, e.slot) + ": " + e.text.ifEmpty { r?.name.orEmpty() })
-            }
+            records[e.id] = planData(context, e, recipes[e.recipeId])
         }
         ConnectPush(context, Connect.client(context)).push(PLAN, records, if (shared) "household" else Sharing.PRIVATE)
     }
@@ -209,13 +265,14 @@ object RecipesSync {
 
     private fun localId(serverId: String) = "s" + ConnectProtocol.b64u(ConnectProtocol.sha256(serverId.toByteArray())).take(22)
 
-    private fun pull(context: Context, store: RecipeStore) {
+    private fun pull(context: Context, store: RecipeStore, kind: String, position: String) {
         val client = Connect.client(context)
         val me = client.personId
         val myPrefix = (client.deviceId ?: return).take(12) + "."
         val names = client.people.toMap()
         val hashes = loadHashes(context)
-        ConnectPull(context, client, PULL).pull(listOf(RECIPES, PLAN)) { changes ->
+        // each kind keeps its own place: one that's turned off catches up when it's turned on again
+        ConnectPull(context, client, position).pull(listOf(kind)) { changes ->
             for (ch in changes) {
                 if (ch.id.startsWith(myPrefix)) continue // this phone's own
                 when (ch.collection) {
@@ -229,7 +286,8 @@ object RecipesSync {
 
     private fun recipeDown(context: Context, store: RecipeStore, ch: ConnectPull.Change, me: String?, names: Map<String, String>, hashes: MutableMap<String, String>) {
         val id = localId(ch.id)
-        val known = store.get(id)
+        // only the copy that came from this record (one taken back as yours by ConnectRestore isn't it any more)
+        val known = store.get(id)?.takeIf { it.remote == ch.id }
         if (ch.deleted || ch.data == null) {
             if (known != null) store.forget(id)
             return
@@ -264,6 +322,8 @@ object RecipesSync {
             if (known != null) store.savePlan(plan.filter { it.remote != ch.id })
             return
         }
+        // moved here and not sent yet: yours goes up next, and wins
+        if (known != null && known.dirty) return
         val d = ch.data!!
         val recipeRef = d["recipe"]?.jsonPrimitive?.contentOrNull.orEmpty()
         val recipeId = when {
@@ -280,9 +340,120 @@ object RecipesSync {
             serves = d["serves"]?.jsonPrimitive?.contentOrNull?.toIntOrNull() ?: 0,
             from = if (ch.owner == me) "me" else names[ch.owner] ?: "household",
             remote = ch.id,
+            rev = ch.rev,
         )
         if (entry.day.isEmpty()) return
         store.savePlan(plan.filter { it.remote != ch.id } + entry)
+    }
+
+    // -------------------------------------------------------------------------------------------- taking your things back
+
+    /**
+     * Your recipes and meals from an old install (a reinstall, the old family.plenty app) or an old phone, made again
+     * here so they're this phone's own (see ConnectRestore). Never a second copy: a recipe already here with the same
+     * name and ingredients (an import, or the copy an older version pulled down from the old install) becomes the
+     * restored one. Nothing here is deleted or written over.
+     */
+    internal class Restore(private val context: Context, private val store: RecipeStore, kinds: List<String>) : ConnectRestore.App {
+        override val collections = listOf(RECIPES, PLAN).filter { it in kinds }
+        private val client = Connect.client(context)
+        private val hashes = loadHashes(context)
+        /** What restore made new (taken back again if the move is refused), and copies it took over (put back). */
+        private val made = HashSet<String>()
+        private val tookRecipe = HashMap<String, Recipe>()
+        private val tookMeal = HashMap<String, PlanEntry>()
+
+        override fun isHere(change: ConnectPull.Change, localId: String) = when (change.collection) {
+            RECIPES -> store.get(localId) != null || store.binned().any { it.first.id == localId }
+            else -> store.plan().any { it.id == localId }
+        }
+
+        override fun restore(change: ConnectPull.Change): String? = try {
+            when (change.collection) {
+                RECIPES -> recipe(change)
+                PLAN -> meal(change)
+                else -> null
+            }
+        } finally {
+            saveHashes(context, hashes)
+        }
+
+        private fun recipe(change: ConnectPull.Change): String? {
+            val data = change.data ?: return null
+            val theirs = Recipe.fromJson(JSONObject(data.toString()))
+            if (theirs.name.isBlank() && theirs.ingredients.isEmpty()) return null
+            // the copy an older version pulled down from this very record, or the same recipe already here
+            val same = store.all().firstOrNull { it.remote == change.id }
+                ?: store.all().firstOrNull { it.isMine && it.remote.isEmpty() && sameRecipe(it, theirs) }
+            if (same != null) {
+                if (same.remote.isNotEmpty()) {
+                    tookRecipe[same.id] = same
+                    store.save(same.copy(remote = "", rev = 0, dirty = false, owner = "", viewOnly = false), touch = false)
+                }
+                return same.id
+            }
+            val photo = data["photoFile"]?.jsonPrimitive?.contentOrNull?.let { download(context, store, it, hashes) }.orEmpty()
+            val r = theirs.copy(
+                id = java.util.UUID.randomUUID().toString(), photo = photo, pages = emptyList(), remote = "", rev = 0, dirty = false,
+                owner = "", viewOnly = false, favourite = false, share = change.share,
+                place = if (change.share.startsWith("household")) Recipe.PLACE_FAMILY else Recipe.PLACE_ACCOUNT,
+            )
+            store.save(r, touch = false)
+            made.add(r.id)
+            return r.id
+        }
+
+        private fun meal(change: ConnectPull.Change): String? {
+            val d = change.data ?: return null
+            val day = d["day"]?.jsonPrimitive?.contentOrNull.orEmpty()
+            if (day.isEmpty()) return null
+            val slot = d["slot"]?.jsonPrimitive?.contentOrNull ?: PlanEntry.DINNER
+            val text = d["text"]?.jsonPrimitive?.contentOrNull.orEmpty()
+            val ref = d["recipe"]?.jsonPrimitive?.contentOrNull.orEmpty()
+            val recipeId = when {
+                ref.isEmpty() -> ""
+                else -> ConnectRestore.localIdOf(client, ref) ?: store.all().firstOrNull { it.remote == ref }?.id ?: localId(ref)
+            }.takeIf { it.isNotEmpty() && store.get(it) != null }.orEmpty()
+            val plan = store.plan()
+            val same = plan.firstOrNull { it.remote == change.id }
+                ?: plan.firstOrNull { it.from.isEmpty() && it.day == day && it.slot == slot && (if (recipeId.isNotEmpty()) it.recipeId == recipeId else it.recipeId.isEmpty() && it.text == text) }
+            if (same != null) {
+                if (same.remote.isNotEmpty()) {
+                    tookMeal[same.id] = same
+                    store.savePlan(plan.map { if (it.id == same.id) it.copy(from = "", remote = "", rev = 0, dirty = false, recipeId = recipeId.ifEmpty { it.recipeId }) else it })
+                }
+                return same.id
+            }
+            // with its recipe, the recipe's name shows; without, the words that went up
+            val e = PlanEntry(day = day, slot = slot, recipeId = recipeId, text = if (recipeId.isEmpty()) text else "",
+                serves = d["serves"]?.jsonPrimitive?.contentOrNull?.toIntOrNull() ?: 0)
+            store.addToPlan(e)
+            made.add(e.id)
+            return e.id
+        }
+
+        override fun discard(change: ConnectPull.Change, localId: String) {
+            when (change.collection) {
+                RECIPES -> when {
+                    localId in made -> store.forget(localId)
+                    localId in tookRecipe -> store.save(tookRecipe.getValue(localId), touch = false)
+                }
+                PLAN -> when {
+                    localId in made -> store.savePlan(store.plan().filter { it.id != localId })
+                    localId in tookMeal -> store.savePlan(store.plan().map { if (it.id == localId) tookMeal.getValue(localId) else it })
+                }
+            }
+        }
+
+        companion object {
+            /** The same recipe: the same name, and the same ingredients or the same web page. */
+            fun sameRecipe(a: Recipe, b: Recipe): Boolean {
+                if (!a.name.trim().equals(b.name.trim(), ignoreCase = true)) return false
+                if (a.sourceUrl.isNotEmpty() && a.sourceUrl == b.sourceUrl) return true
+                fun lines(r: Recipe) = r.ingredients.map { it.text.trim().lowercase() }.filter { it.isNotEmpty() }
+                return lines(a) == lines(b)
+            }
+        }
     }
 
     // -------------------------------------------------------------------------------------------- deletes

@@ -51,11 +51,31 @@ object CookTimers {
     const val CHANNEL = "timers"
     private const val NOTE_ID = 8101
 
-    /** [endsAt]: wall-clock ms it ends while running; [left]: ms left while paused; [recipeId]: the recipe it's for. */
+    /**
+     * [endsAt]: wall-clock ms it ends while running; [left]: ms left while paused; [recipeId]: the recipe it's for.
+     * [endsElapsed] and [boot]: the same end on the phone's own running clock, which doesn't move when the time is
+     * set or the network corrects it (a timer is minutes from when it started, not a time of day).
+     */
     data class Timer(
         val id: String = UUID.randomUUID().toString(), val label: String, val total: Long, val endsAt: Long, val left: Long,
         val running: Boolean, val recipeId: String = "", val step: Int = -1, val rang: Boolean = false,
+        val endsElapsed: Long = 0, val boot: Int = -1,
     )
+
+    private fun boot(c: Context) = try {
+        android.provider.Settings.Global.getInt(c.contentResolver, android.provider.Settings.Global.BOOT_COUNT)
+    } catch (_: Exception) {
+        -1
+    }
+
+    /** A running timer's end on the wall clock now (from the running clock when the phone hasn't restarted since). */
+    fun endOf(c: Context, t: Timer): Long =
+        if (t.endsElapsed > 0 && t.boot >= 0 && t.boot == boot(c)) System.currentTimeMillis() + (t.endsElapsed - android.os.SystemClock.elapsedRealtime())
+        else t.endsAt
+
+    /** Ending at [wallEnd]: both clocks set. */
+    private fun ending(c: Context, t: Timer, wallEnd: Long) =
+        t.copy(endsAt = wallEnd, endsElapsed = android.os.SystemClock.elapsedRealtime() + (wallEnd - System.currentTimeMillis()), boot = boot(c))
 
     private fun prefs(c: Context) = c.getSharedPreferences("plenty_recipes_timers", Context.MODE_PRIVATE)
     private val listeners = ArrayList<() -> Unit>()
@@ -68,7 +88,7 @@ object CookTimers {
         (0 until a.length()).map { i ->
             val o = a.getJSONObject(i)
             Timer(o.getString("id"), o.optString("label"), o.getLong("total"), o.optLong("endsAt"), o.optLong("left"), o.optBoolean("running"),
-                o.optString("recipe"), o.optInt("step", -1), o.optBoolean("rang"))
+                o.optString("recipe"), o.optInt("step", -1), o.optBoolean("rang"), o.optLong("endsElapsed"), o.optInt("boot", -1))
         }
     } catch (_: Exception) {
         emptyList()
@@ -80,24 +100,25 @@ object CookTimers {
         prefs(c).edit().putString("list", JSONArray(list.map {
             JSONObject().put("id", it.id).put("label", it.label).put("total", it.total).put("endsAt", it.endsAt).put("left", it.left)
                 .put("running", it.running).put("recipe", it.recipeId).put("step", it.step).put("rang", it.rang)
+                .put("endsElapsed", it.endsElapsed).put("boot", it.boot)
         }).toString()).apply()
         reschedule(c)
         changed()
     }
 
-    fun leftNow(t: Timer, now: Long = System.currentTimeMillis()) = if (t.running) (t.endsAt - now).coerceAtLeast(0) else t.left
+    fun leftNow(c: Context, t: Timer, now: Long = System.currentTimeMillis()) = if (t.running) (endOf(c, t) - now).coerceAtLeast(0) else t.left
 
     fun start(c: Context, seconds: Int, label: String, recipeId: String = "", step: Int = -1): Timer {
         val ms = seconds * 1000L
-        val t = Timer(label = label, total = ms, endsAt = System.currentTimeMillis() + ms, left = ms, running = true, recipeId = recipeId, step = step)
+        val t = ending(c, Timer(label = label, total = ms, endsAt = 0, left = ms, running = true, recipeId = recipeId, step = step), System.currentTimeMillis() + ms)
         save(c, all(c) + t)
         return t
     }
 
-    fun pause(c: Context, id: String) = change(c, id) { it.copy(running = false, left = leftNow(it)) }
-    fun resume(c: Context, id: String) = change(c, id) { it.copy(running = true, rang = false, endsAt = System.currentTimeMillis() + it.left) }
+    fun pause(c: Context, id: String) = change(c, id) { it.copy(running = false, left = leftNow(c, it)) }
+    fun resume(c: Context, id: String) = change(c, id) { ending(c, it.copy(running = true, rang = false), System.currentTimeMillis() + it.left) }
     fun addMinute(c: Context, id: String) = change(c, id) {
-        if (it.running) it.copy(endsAt = maxOf(it.endsAt, System.currentTimeMillis()) + 60_000, total = it.total + 60_000)
+        if (it.running) ending(c, it.copy(total = it.total + 60_000), maxOf(endOf(c, it), System.currentTimeMillis()) + 60_000)
         else it.copy(left = it.left + 60_000, total = it.total + 60_000, rang = false)
     }
 
@@ -108,6 +129,13 @@ object CookTimers {
 
     private fun change(c: Context, id: String, f: (Timer) -> Timer) = save(c, all(c).map { if (it.id == id) f(it) else it })
 
+    /** After the time is set: each running timer's wall-clock end from its running-clock end (same restart only). */
+    fun keepTime(c: Context) {
+        val list = all(c)
+        if (list.none { it.running }) return
+        save(c, list.map { if (it.running) it.copy(endsAt = endOf(c, it)) else it })
+    }
+
     /** Rang: stays on the list at 0, marked "Time's up", until it's stopped or given another minute. */
     fun finished(c: Context, id: String) = change(c, id) { it.copy(running = false, left = 0, rang = true) }
 
@@ -115,19 +143,24 @@ object CookTimers {
         val am = c.getSystemService(AlarmManager::class.java)
         val now = System.currentTimeMillis()
         val list = all(c)
+        val elapsedNow = android.os.SystemClock.elapsedRealtime()
         list.forEach { t ->
-            if (t.running && t.endsAt > now) {
+            val end = endOf(c, t)
+            if (t.running && end > now) {
+                // on the running clock, so setting the phone's time doesn't make it ring early or late
+                val type = AlarmManager.ELAPSED_REALTIME_WAKEUP
+                val at = elapsedNow + (end - now)
                 try {
-                    if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.endsAt, pending(c, t.id))
-                    else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.endsAt, pending(c, t.id))
+                    if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setExactAndAllowWhileIdle(type, at, pending(c, t.id))
+                    else am.setAndAllowWhileIdle(type, at, pending(c, t.id))
                 } catch (_: SecurityException) {
-                    am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.endsAt, pending(c, t.id))
+                    am.setAndAllowWhileIdle(type, at, pending(c, t.id))
                 }
             } else {
                 am.cancel(pending(c, t.id))
             }
         }
-        notifyRunning(c, list.filter { it.running && it.endsAt > now })
+        notifyRunning(c, list.filter { it.running && endOf(c, it) > now })
     }
 
     private fun pending(c: Context, id: String): PendingIntent = PendingIntent.getBroadcast(
@@ -153,7 +186,7 @@ object CookTimers {
             return
         }
         channels(c)
-        val first = running.minBy { it.endsAt }
+        val first = running.minBy { endOf(c, it) }
         val open = PendingIntent.getActivity(
             c, 1, Intent(c, CookActivity::class.java).putExtra(CookActivity.EXTRA_ID, first.recipeId).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
@@ -165,7 +198,7 @@ object CookTimers {
             .setContentText(if (running.size > 1) title else c.getString(R.string.rc_timer_running))
             .setUsesChronometer(true)
             .setChronometerCountDown(true)
-            .setWhen(first.endsAt)
+            .setWhen(endOf(c, first))
             .setShowWhen(true)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -192,9 +225,11 @@ class TimerReceiver : BroadcastReceiver() {
                 Ringing.start(context, id)
             }
             Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED, "android.intent.action.TIME_SET" -> {
-                // any that ended while the phone was off ring now
+                // the time was set: each running timer's end on the wall clock moves with it (it's still the same
+                // number of minutes away); then any that ended while the phone was off ring now
+                CookTimers.keepTime(context)
                 val now = System.currentTimeMillis()
-                CookTimers.all(context).filter { it.running && it.endsAt <= now }.forEach {
+                CookTimers.all(context).filter { it.running && CookTimers.endOf(context, it) <= now }.forEach {
                     CookTimers.finished(context, it.id)
                     Ringing.start(context, it.id)
                 }

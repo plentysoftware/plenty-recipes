@@ -100,7 +100,20 @@ class RecipesActivity : RecipesBaseActivity() {
         bottom.onReselect = { list.smoothScrollToPosition(0) }
         PlentyUi.placeFab(fab, bottom)
         RecipeStore.onChange(changed)
-        handle(intent)
+        if (savedInstanceState == null) handle(intent)
+        else {
+            // turned sideways (or brought back): the same tab and week, and a shared link isn't opened a second time
+            filter = savedInstanceState.getString(STATE_FILTER) ?: filter
+            savedInstanceState.getLong(STATE_WEEK, 0L).takeIf { it > 0 }?.let { weekStart = Calendar.getInstance().apply { timeInMillis = it } }
+            savedInstanceState.getString(STATE_TAB)?.let { switchTo(it) }
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(STATE_TAB, tab)
+        outState.putLong(STATE_WEEK, weekStart.timeInMillis)
+        outState.putString(STATE_FILTER, filter)
     }
 
     override fun onDestroy() {
@@ -474,7 +487,11 @@ class RecipesActivity : RecipesBaseActivity() {
         menu.setOnMenuItemClickListener {
             when (it.itemId) {
                 1 -> r?.let { x -> open(x) }
-                2 -> PlanDialogs.pickDay(this, e.day) { day -> store.savePlan(store.plan().map { p -> if (p.id == e.id) p.copy(day = day) else p }) }
+                2 -> PlanDialogs.pickDay(this, e.day) { day ->
+                    // one that came from the server (your other phone's, or the household's) goes back changed
+                    store.savePlan(store.plan().map { p -> if (p.id == e.id) p.copy(day = day, dirty = p.remote.isNotEmpty()) else p })
+                    RecipesSync.maybeSync(this, force = true)
+                }
                 3 -> {
                     store.savePlan(store.plan().filter { p -> p.id != e.id })
                     if (e.remote.isNotEmpty()) RecipesSync.deleteRemote(this, RecipesSync.PLAN, e.remote)
@@ -615,6 +632,9 @@ class RecipesActivity : RecipesBaseActivity() {
         private const val MINE = "\u0000mine"
         private const val FAMILY = "\u0000family"
         private const val FAVOURITES = "\u0000fav"
+        private const val STATE_TAB = "tab"
+        private const val STATE_WEEK = "week"
+        private const val STATE_FILTER = "filter"
         private const val BOOK = "\u0000book:"
         val DAY = SimpleDateFormat("yyyy-MM-dd", Locale.US)
 

@@ -90,7 +90,13 @@ object RecipesData : PlentyDataSource {
         }
         store.saveAll(added)
         got.books.forEach { store.addBook(it) }
-        if (got.plan.isNotEmpty()) store.savePlan(store.plan() + got.plan.map { e -> e.copy(id = java.util.UUID.randomUUID().toString(), recipeId = ids[e.recipeId].orEmpty(), from = "", remote = "") })
+        // meals keep their recipe; one whose recipe wasn't in the file keeps its words, or is left out when it has none
+        val meals = got.plan.mapNotNull { e ->
+            val rid = ids[e.recipeId].orEmpty()
+            if (rid.isEmpty() && e.text.isBlank()) null
+            else e.copy(id = java.util.UUID.randomUUID().toString(), recipeId = rid, from = "", remote = "", rev = 0, dirty = false)
+        }
+        if (meals.isNotEmpty()) store.savePlan(store.plan() + meals)
         RecipesSync.maybeSync(context, force = true)
         return context.resources.getQuantityString(R.plurals.rc_imported, added.size, added.size)
     }
@@ -107,53 +113,74 @@ object RecipesData : PlentyDataSource {
 object Importers {
     class Got(val recipes: List<Recipe>, val books: List<Book> = emptyList(), val plan: List<PlanEntry> = emptyList())
 
-    private const val MAX = 400L * 1024 * 1024
+    /** The most a file can unpack to, all of it together (a zip or gzip bomb stops here instead of filling the phone). */
+    private const val MAX = 256L * 1024 * 1024
+
+    /** How much has been unpacked so far in one import (the inner zips of a Tandoor export count too). */
+    private class Budget(var left: Long = MAX)
+
+    /** Too big to bring in: stops the whole import (a single bad recipe inside is only skipped). */
+    class TooBig(message: String) : IllegalArgumentException(message)
+
+    private fun readCapped(input: java.io.InputStream, budget: Budget): ByteArray {
+        val out = ByteArrayOutputStream()
+        val buf = ByteArray(64 * 1024)
+        while (true) {
+            val n = input.read(buf)
+            if (n < 0) break
+            budget.left -= n
+            if (budget.left < 0) throw TooBig("That file is too big to bring in.")
+            out.write(buf, 0, n)
+        }
+        return out.toByteArray()
+    }
 
     private fun isZip(b: ByteArray) = b.size > 4 && b[0] == 0x50.toByte() && b[1] == 0x4B.toByte()
     private fun isGzip(b: ByteArray) = b.size > 2 && b[0] == 0x1f.toByte() && b[1] == 0x8b.toByte()
 
-    private fun unzip(bytes: ByteArray): Map<String, ByteArray> {
+    private fun unzip(bytes: ByteArray, budget: Budget): Map<String, ByteArray> {
         val files = LinkedHashMap<String, ByteArray>()
-        var total = 0L
         ZipInputStream(ByteArrayInputStream(bytes)).use { zip ->
             while (true) {
                 val e = zip.nextEntry ?: break
                 val path = e.name.replace('\\', '/').trimStart('/')
                 if (e.isDirectory || path.split('/').any { it == ".." }) continue
-                val b = zip.readBytes()
-                total += b.size
-                if (total > MAX) throw IllegalArgumentException("That file is too big to bring in.")
-                files[path] = b
+                if (files.size >= 50_000) throw TooBig("That file has too many things in it to bring in.")
+                files[path] = readCapped(zip, budget)
             }
         }
         return files
     }
 
-    private fun gunzip(b: ByteArray) = GZIPInputStream(ByteArrayInputStream(b)).use { it.readBytes() }
+    private fun gunzip(b: ByteArray, budget: Budget) = GZIPInputStream(ByteArrayInputStream(b)).use { readCapped(it, budget) }
 
-    fun read(context: Context, bytes: ByteArray, name: String?): Got {
+    fun read(context: Context, bytes: ByteArray, name: String?): Got = read(context, bytes, name, Budget())
+
+    private fun read(context: Context, bytes: ByteArray, name: String?, budget: Budget): Got {
         val store = RecipeStore.get(context)
-        if (isGzip(bytes)) return read(context, gunzip(bytes), name?.removeSuffix(".gz"))
+        if (isGzip(bytes)) return read(context, gunzip(bytes, budget), name?.removeSuffix(".gz"), budget)
         if (!isZip(bytes)) {
             val text = String(bytes, Charsets.UTF_8).trim()
             if (text.startsWith("{") || text.startsWith("[")) return Got(jsonRecipes(text))
             if (text.contains("<html", true) || text.contains("application/ld+json")) return Got(SchemaRecipe.fromHtml(text))
             return Got(listOfNotNull(RecipeText.parse(text, name?.substringBeforeLast('.'))))
         }
-        val files = unzip(bytes)
+        val files = unzip(bytes, budget)
         // Plenty Recipes' own
         files["plenty-recipes.json"]?.let { own -> return ownExport(store, String(own), files) }
         // Paprika: .paprikarecipe entries, each gzipped JSON
         if (files.keys.any { it.endsWith(".paprikarecipe", true) }) {
-            return Got(files.filterKeys { it.endsWith(".paprikarecipe", true) }.values.mapNotNull { paprika(store, it) })
+            return Got(files.filterKeys { it.endsWith(".paprikarecipe", true) }.values.mapNotNull { paprika(store, it, budget) })
         }
         // Tandoor: a zip of zips, each with recipe.json (and image.*)
         if (files.keys.any { it.endsWith(".zip", true) }) {
             return Got(files.filterKeys { it.endsWith(".zip", true) }.values.flatMap { inner ->
                 try {
-                    val f = unzip(inner)
+                    val f = unzip(inner, budget)
                     val json = f.entries.firstOrNull { it.key.endsWith("recipe.json", true) }?.value ?: return@flatMap emptyList()
                     listOfNotNull(tandoor(store, JSONObject(String(json)), f.entries.firstOrNull { it.key.substringAfterLast('/').startsWith("image") }?.value))
+                } catch (e: TooBig) {
+                    throw e
                 } catch (_: Exception) {
                     emptyList()
                 }
@@ -263,8 +290,8 @@ object Importers {
     }
 
     /** One Paprika recipe: gzipped JSON with the photo inside it. */
-    private fun paprika(store: RecipeStore, gz: ByteArray): Recipe? = try {
-        val o = JSONObject(String(gunzip(gz), Charsets.UTF_8))
+    private fun paprika(store: RecipeStore, gz: ByteArray, budget: Budget): Recipe? = try {
+        val o = JSONObject(String(gunzip(gz, budget), Charsets.UTF_8))
         val photo = o.optString("photo_data").takeIf { it.isNotEmpty() }?.let { store.savePhoto(Base64.decode(it, Base64.DEFAULT)) }
         val ingredients = o.optString("ingredients").lines().map { it.trim() }.filter { it.isNotEmpty() }
             .map { if (it.endsWith(":") && IngredientParser.parse(it).amount == null) Ingredient(it.removeSuffix(":"), heading = true) else Ingredient(it) }
@@ -284,6 +311,8 @@ object Importers {
             photo = photo.orEmpty(),
             favourite = o.optBoolean("on_favorites"),
         )
+    } catch (e: TooBig) {
+        throw e
     } catch (_: Exception) {
         null
     }

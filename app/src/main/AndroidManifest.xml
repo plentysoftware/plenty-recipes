@@ -6,7 +6,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- cooking timers: ring at the right time, over the lock screen, through Do Not Disturb (alarms) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- a kitchen timer is a timer: allowed exact alarms without asking (Android 13+), like Plenty Clock -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />

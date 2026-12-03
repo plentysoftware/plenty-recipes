@@ -327,8 +327,9 @@ class RecipeActivity : RecipesBaseActivity() {
         val times = Durations.find(text)
         if (times.isNotEmpty()) col.addView(Bits.flow(context, times.map { t ->
             Bits.chip(context, getString(R.string.rc_start_timer_x, t.words), false) {
-                CookTimers.start(this@RecipeActivity, t.seconds, r.name + " · " + getString(R.string.rc_step_n, i + 1), r.id, i)
-                toast(getString(R.string.rc_timer_started, t.words))
+                startTimer(t.seconds, r.name + " · " + getString(R.string.rc_step_n, i + 1), r.id, i) {
+                    toast(getString(R.string.rc_timer_started, t.words))
+                }
             }.apply { contentDescription = getString(R.string.rc_start_timer_x, t.words) }
         }).apply { setPadding(0, Bits.dp(context, 8), 0, 0) })
         addView(col, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))

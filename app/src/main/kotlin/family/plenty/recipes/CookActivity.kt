@@ -153,7 +153,7 @@ class CookActivity : RecipesBaseActivity() {
         body.addView(PlentyUi.text(this, span, 1.45f).apply { setLineSpacing(0f, 1.25f); setPadding(0, Bits.dp(context, 8), 0, 0) })
         times.forEachIndexed { n, t ->
             body.addView(Bits.button(this, getString(R.string.rc_start_timer_x, t.words), n == 0, R.drawable.rc_ic_timer) {
-                CookTimers.start(this, t.seconds, r.name + " · " + getString(R.string.rc_step_n, step + 1), r.id, step)
+                startTimer(t.seconds, r.name + " · " + getString(R.string.rc_step_n, step + 1), r.id, step)
             }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this@CookActivity, if (n == 0) 18 else 8) })
         }
         body.addView(LinearLayout(this).apply {
@@ -269,8 +269,9 @@ class CookActivity : RecipesBaseActivity() {
                 val mins = field.text.toString().replace(',', '.').toDoubleOrNull() ?: return@setPositiveButton
                 val secs = max(1, (mins * 60).toInt())
                 val label = if (r != null && r.steps.isNotEmpty()) r.name + " · " + getString(R.string.rc_step_n, step + 1) else getString(R.string.rc_timer)
-                CookTimers.start(this, secs, label, r?.id.orEmpty(), step)
-                toast(getString(R.string.rc_timer_started, Durations.short(max(1, secs / 60))))
+                startTimer(secs, label, r?.id.orEmpty(), step) {
+                    toast(getString(R.string.rc_timer_started, Durations.short(max(1, secs / 60))))
+                }
             }
             .setNegativeButton(org.fossify.commons.R.string.cancel, null)
             .showPlenty(this)

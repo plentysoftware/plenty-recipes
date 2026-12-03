@@ -154,14 +154,14 @@ class CookActivity : RecipesBaseActivity() {
         times.forEachIndexed { n, t ->
             body.addView(Bits.button(this, getString(R.string.rc_start_timer_x, t.words), n == 0, R.drawable.rc_ic_timer) {
                 CookTimers.start(this, t.seconds, r.name + " · " + getString(R.string.rc_step_n, step + 1), r.id, step)
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this, if (n == 0) 18 else 8) })
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this@CookActivity, if (n == 0) 18 else 8) })
         }
         body.addView(LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             addView(Bits.button(context, getString(if (times.isEmpty()) R.string.rc_set_timer else R.string.rc_change_time), false) { askTimer(times.firstOrNull()?.seconds) },
                 LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = Bits.dp(context, 8) })
             addView(Bits.button(context, getString(R.string.rc_extra_timer), false) { askTimer(null) }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this, 8) })
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this@CookActivity, 8) })
 
         // the ingredients this step uses
         val factor = if (r.serves > 0 && serves > 0) serves.toDouble() / r.serves else 1.0
@@ -170,7 +170,7 @@ class CookActivity : RecipesBaseActivity() {
         if (used.isNotEmpty()) body.addView(Bits.card(this, vertical = true) {
             addView(PlentyUi.text(context, getString(R.string.rc_for_this_step), 0.8f, bold = true).apply { alpha = 0.75f })
             used.forEach { addView(PlentyUi.text(context, "• " + IngredientParser.scale(it.text, factor), 1f).apply { setPadding(0, Bits.dp(context, 4), 0, 0) }) }
-        }.apply { (layoutParams as LinearLayout.LayoutParams).topMargin = Bits.dp(this, 18) })
+        }.apply { (layoutParams as LinearLayout.LayoutParams).topMargin = Bits.dp(this@CookActivity, 18) })
 
         val nav = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -244,7 +244,7 @@ class CookActivity : RecipesBaseActivity() {
                     })
                 }
                 contentDescription = t.label + ", " + if (done) getString(R.string.rc_times_up) else Durations.clock(CookTimers.leftNow(t))
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this, 8) })
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this@CookActivity, 8) })
         }
     }
 

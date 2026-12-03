@@ -160,7 +160,7 @@ class RecipeActivity : RecipesBaseActivity() {
         if (!r.viewOnly) hero.addView(Bits.chip(this, getString(R.string.rc_change_photo), false) { photoMenu(it) }.apply {
             background = PlentyUi.rounded(context, 0xEEFFFFFF.toInt(), 18)
             setTextColor(0xFF1E2419.toInt())
-        }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM or Gravity.END).apply { setMargins(0, 0, Bits.dp(this, 14), Bits.dp(this, 14)) })
+        }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM or Gravity.END).apply { setMargins(0, 0, Bits.dp(this@RecipeActivity, 14), Bits.dp(this@RecipeActivity, 14)) })
         col.addView(hero, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, heroH + Bits.dp(this, 24)))
 
         val body = LinearLayout(this).apply {
@@ -184,7 +184,7 @@ class RecipeActivity : RecipesBaseActivity() {
             addView(PlentyUi.text(context, value, 1.05f, bold = true))
             contentDescription = "$label: $value"
         }
-        val lp = { LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f).apply { marginEnd = Bits.dp(this, 8) } }
+        val lp = { LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f).apply { marginEnd = Bits.dp(this@RecipeActivity, 8) } }
         facts.addView(fact(getString(R.string.rc_time), Durations.short(r.minutes).ifEmpty { "–" }), lp())
         facts.addView(fact(getString(R.string.rc_effort), Bits.effortName(this, r.effortOrGuess)), lp())
         val servesBox = LinearLayout(this).apply {
@@ -221,7 +221,7 @@ class RecipeActivity : RecipesBaseActivity() {
                 draw(r)
             }.apply { background = if (showMethod == m) PlentyUi.rounded(context, PlentyTheme.buttonColor(context), 12) else null }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         }
-        body.addView(switcher, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this, 14) })
+        body.addView(switcher, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this@RecipeActivity, 14) })
 
         if (!showMethod) {
             r.ingredients.forEachIndexed { i, ing ->

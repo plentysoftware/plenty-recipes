@@ -251,7 +251,7 @@ class ScanActivity : RecipesBaseActivity() {
                     progress = Session.pages.count { it.text != null }
                 }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(context, 8) })
                 addView(PlentyUi.text(context, getString(R.string.rc_reading_info), 0.82f).apply { alpha = 0.8f; setPadding(0, Bits.dp(context, 8), 0, 0) })
-            }.apply { (layoutParams as LinearLayout.LayoutParams).topMargin = Bits.dp(this, 16) })
+            }.apply { (layoutParams as LinearLayout.LayoutParams).topMargin = Bits.dp(this@ScanActivity, 16) })
             bottom.addView(Bits.button(this, getString(R.string.rc_stop_reading), false) { Session.stop.set(true) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
             return
         }
@@ -269,7 +269,7 @@ class ScanActivity : RecipesBaseActivity() {
             col.addView(Bits.card(this, vertical = true) {
                 addView(PlentyUi.text(context, getString(R.string.rc_scan_how), 1f, bold = true))
                 addView(PlentyUi.text(context, getString(R.string.rc_scan_how_body), 0.88f).apply { setPadding(0, Bits.dp(context, 6), 0, 0) })
-            }.apply { (layoutParams as LinearLayout.LayoutParams).topMargin = Bits.dp(this, 16) })
+            }.apply { (layoutParams as LinearLayout.LayoutParams).topMargin = Bits.dp(this@ScanActivity, 16) })
         }
         if (!Session.isPdf) col.addView(LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL

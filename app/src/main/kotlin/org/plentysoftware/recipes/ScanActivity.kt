@@ -66,6 +66,11 @@ class ScanActivity : RecipesBaseActivity() {
     private var cameraFile: File? = null
     private var editing = -1
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        cameraFile?.let { outState.putString(STATE_CAMERA, it.path) }
+    }
+
     private val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
         val f = cameraFile
         if (ok && f != null && f.exists()) {
@@ -96,6 +101,8 @@ class ScanActivity : RecipesBaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // the camera's file survives the app being closed behind the camera (common on phones short of memory)
+        savedInstanceState?.getString(STATE_CAMERA)?.let { cameraFile = File(it) }
         if (savedInstanceState == null && !Session.reading) {
             Session.clear()
             Session.book = intent.getStringExtra(AddActivity.EXTRA_BOOK).orEmpty()
@@ -439,5 +446,6 @@ class ScanActivity : RecipesBaseActivity() {
     companion object {
         const val EXTRA_PDF = "pdf"
         const val EXTRA_PDF_URI = "pdf_uri"
+        private const val STATE_CAMERA = "camera_file"
     }
 }

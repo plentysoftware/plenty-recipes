@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
     <cache-path name="cache" path="." />
-    <files-path name="recipes" path="Recipes/" />
+    <!-- only the photos (a scanned page opened full size in the photo viewer), never the recipes themselves -->
+    <files-path name="photos" path="Recipes/photos/" />
 </paths>

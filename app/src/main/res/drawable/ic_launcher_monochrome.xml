@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plenty Recipes themed (one-colour) icon. Written by plenty-fdroid/tools/make_icons.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="16.8" android:translateY="16.8" android:scaleX="0.62" android:scaleY="0.62">
+        <group android:scaleX="1.2" android:scaleY="1.2">
+            <path android:pathData="M16 32q17-7 34 2v42q-17-8-34-2zM84 32q-17-7-34 2v42q17-8 34-2z" android:strokeColor="#FFFFFFFF" android:strokeWidth="4" android:strokeLineJoin="round" />
+            <path android:pathData="M61 46c-2.5-2.5 2.5-5 0-8M67 46c-2.5-2.5 2.5-5 0-8M73 46c-2.5-2.5 2.5-5 0-8" android:strokeColor="#FFFFFFFF" android:strokeWidth="2.6" android:strokeLineCap="round" />
+            <path android:pathData="M57.5,51h19a2.5,2.5 0 0 1 2.5,2.5v0a2.5,2.5 0 0 1 -2.5,2.5h-19a2.5,2.5 0 0 1 -2.5,-2.5v-0a2.5,2.5 0 0 1 2.5,-2.5z" android:fillColor="#FFFFFFFF" />
+            <path android:pathData="M57 56.5h20v5a7.5 7.5 0 0 1-7.5 7.5h-5a7.5 7.5 0 0 1-7.5-7.5z" android:fillColor="#FFFFFFFF" />
+        </group>
+    </group>
+</vector>

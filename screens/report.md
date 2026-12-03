@@ -1,4 +1,4 @@
-# Screen check: family.plenty.recipes.debug
+# Screen check: org.plentysoftware.recipes.debug
 
 ## Problems
 

@@ -183,9 +183,15 @@ data class PlanEntry(
     val from: String = "",
     /** The server's id, for entries that came from it. */
     val remote: String = "",
+    /** For entries that came from the server: its version, and whether it was changed here (moved to another day). */
+    val rev: Long = 0,
+    val dirty: Boolean = false,
 ) {
     fun toJson(): JSONObject = JSONObject().put("id", id).put("day", day).put("slot", slot).put("recipe", recipeId).put("text", text).put("serves", serves)
-        .put("from", from).put("remote", remote)
+        .put("from", from).put("remote", remote).apply {
+            if (rev > 0) put("rev", rev)
+            if (dirty) put("dirty", true)
+        }
 
     companion object {
         const val BREAKFAST = "breakfast"
@@ -197,6 +203,7 @@ data class PlanEntry(
         fun fromJson(o: JSONObject) = PlanEntry(
             o.optString("id").ifEmpty { UUID.randomUUID().toString() }, o.optString("day"), o.optString("slot", DINNER),
             o.optString("recipe"), o.optString("text"), o.optInt("serves"), o.optString("from"), o.optString("remote"),
+            o.optLong("rev"), o.optBoolean("dirty"),
         )
     }
 }

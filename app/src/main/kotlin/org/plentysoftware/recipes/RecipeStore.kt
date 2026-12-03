@@ -88,9 +88,24 @@ class RecipeStore private constructor(private val context: Context) {
                 f.delete()
             }
             cache = null
-            removeFromPlan(id)
+            unplan(id)
         }
         changed()
+    }
+
+    /**
+     * A recipe that's gone: your own meals with it come off the plan (they go from the server at the next sync). Meals
+     * that came from the server (your other phone's, the household's) aren't yours to take off: they stay, by name.
+     */
+    private fun unplan(recipeId: String) {
+        val name = get(recipeId)?.name ?: binned().firstOrNull { it.first.id == recipeId }?.first?.name.orEmpty()
+        savePlan(plan().mapNotNull { e ->
+            when {
+                e.recipeId != recipeId -> e
+                e.remote.isEmpty() -> null
+                else -> e.copy(recipeId = "", text = e.text.ifEmpty { name })
+            }
+        })
     }
 
     /** Gone for good (someone else's recipe that's no longer shared with you): no bin. */
@@ -118,7 +133,12 @@ class RecipeStore private constructor(private val context: Context) {
             if (!f.exists()) return
             val o = JSONObject(f.readText())
             o.remove("deleted")
-            write(fileOf(id), o.toString(1))
+            // one that came from the server was deleted there too: it comes back as your own, and goes up again
+            val back = Recipe.fromJson(o).let { r ->
+                if (r.remote.isEmpty()) r else r.copy(remote = "", rev = 0, dirty = false, owner = "", viewOnly = false,
+                    share = if (r.isMine) r.share else "private", place = if (r.isMine) r.place else Recipe.PLACE_ACCOUNT)
+            }
+            write(fileOf(id), back.toJson().toString(1))
             f.delete()
             cache = null
         }
@@ -229,7 +249,6 @@ class RecipeStore private constructor(private val context: Context) {
     }
 
     fun addToPlan(e: PlanEntry) = savePlan(plan() + e)
-    fun removeFromPlan(entryId: String) = savePlan(plan().filter { it.id != entryId && it.recipeId != entryId })
 
     // ---------------------------------------------------------------- pictures
 

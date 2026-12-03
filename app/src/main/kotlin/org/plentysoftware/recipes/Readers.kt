@@ -22,9 +22,26 @@ object LinkReader {
     /** The first web address in some text ("Check this out https://..."), or null. */
     fun findUrl(text: String?): String? = text?.let { Regex("https?://[^\\s<>\"']+").find(it)?.value?.trimEnd('.', ',', ')') }
 
-    fun fetch(url: String, max: Int, accept: String): Pair<ByteArray, String> {
+    /** Whether a web address is out on the internet (not this phone, or a device on your home network). */
+    fun isPublic(url: String): Boolean = try {
+        val host = URL(url).host.trim('[', ']')
+        host.isNotEmpty() && !host.equals("localhost", true) && java.net.InetAddress.getAllByName(host).none { a ->
+            a.isLoopbackAddress || a.isSiteLocalAddress || a.isLinkLocalAddress || a.isAnyLocalAddress || a.isMulticastAddress ||
+                (a is java.net.Inet6Address && (a.address[0].toInt() and 0xfe) == 0xfc) || // fc00::/7, the home network's own
+                (a is java.net.Inet4Address && a.address[0].toInt() and 0xff == 100 && (a.address[1].toInt() and 0xc0) == 64) // 100.64/10
+        }
+    } catch (_: Exception) {
+        false
+    }
+
+    /**
+     * Fetches [url], following up to five redirects. [publicOnly]: never on to this phone or the home network (a
+     * photo a web page names can't reach into your network; a link you give yourself can, for a home Mealie).
+     */
+    fun fetch(url: String, max: Int, accept: String, publicOnly: Boolean = false): Pair<ByteArray, String> {
         var address = url
         repeat(6) {
+            if (publicOnly && !isPublic(address)) throw IOException("That address is on your own network.")
             val c = URL(address).openConnection() as HttpURLConnection
             try {
                 c.instanceFollowRedirects = false
@@ -69,13 +86,14 @@ object LinkReader {
         val found = SchemaRecipe.fromHtml(html, finalUrl).firstOrNull()
             ?: throw NoRecipe(context.getString(R.string.rc_link_no_recipe))
         val imageUrl = found.photo.removePrefix(SchemaRecipe.REMOTE).ifEmpty { SchemaRecipe.ogImage(html)?.let { SchemaRecipe.resolve(finalUrl, it) } ?: "" }
-        val photo = if (imageUrl.startsWith("http")) photo(context, imageUrl) else null
+        // a page out on the internet can't point the photo at something on your home network
+        val photo = if (imageUrl.startsWith("http")) photo(context, imageUrl, publicOnly = isPublic(finalUrl)) else null
         return found.copy(photo = photo.orEmpty(), sourceUrl = finalUrl)
     }
 
     /** Downloads a picture into the photos folder: its file name, or null. */
-    fun photo(context: Context, url: String): String? = try {
-        val (b, _) = fetch(url, MAX_IMAGE, "image/*")
+    fun photo(context: Context, url: String, publicOnly: Boolean = true): String? = try {
+        val (b, _) = fetch(url, MAX_IMAGE, "image/*", publicOnly)
         RecipeStore.get(context).savePhoto(b)
     } catch (_: Exception) {
         null

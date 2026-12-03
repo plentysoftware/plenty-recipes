@@ -78,10 +78,11 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
                 SettingsSection(
                     s(R.string.rs_section_recipes), listOf(
                         SettingsRow.Page(s(R.string.rs_recipes_plan), R.drawable.rc_ic_recipes, RECIPES),
-                        SettingsRow.Page(s(R.string.rs_timers), R.drawable.rc_ic_timer, TIMERS),
                     )
                 ),
             ),
+            // cooking timers ring as notifications (alarms): they're in Notifications, like every Plenty app's
+            notificationRows = listOf(SettingsRow.Page(s(R.string.rs_timers), R.drawable.rc_ic_timer, TIMERS)),
             helpUrl = "$REPO#readme",
             aboutPage = ABOUT,
             openBin = { a -> a.startActivity(Intent(a, BinActivity::class.java)) },

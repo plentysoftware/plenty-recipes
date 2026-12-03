@@ -42,11 +42,31 @@ class AddActivity : RecipesBaseActivity() {
         ensureBackgroundThread {
             val message = try {
                 val name = contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
-                val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: throw IllegalArgumentException(getString(R.string.rc_cant_open_file))
+                // a PDF is read a page at a time on the scan screen, however big it is
+                if (name?.endsWith(".pdf", true) == true || contentResolver.getType(uri) == "application/pdf") return@ensureBackgroundThread runOnUiThread {
+                    busy(false)
+                    startActivity(Intent(this, ScanActivity::class.java).putExtra(ScanActivity.EXTRA_PDF_URI, uri.toString()).putExtra(EXTRA_BOOK, book))
+                }
+                // a size the phone can hold: a bigger file is turned away instead of closing the app
+                val size = contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.SIZE), null, null, null)?.use { c -> if (c.moveToFirst() && !c.isNull(0)) c.getLong(0) else -1L } ?: -1L
+                if (size > MAX_FILE) throw IllegalArgumentException(getString(R.string.rc_file_too_big))
+                val bytes = contentResolver.openInputStream(uri)?.use { input ->
+                    val out = java.io.ByteArrayOutputStream()
+                    val buf = ByteArray(64 * 1024)
+                    while (true) {
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        out.write(buf, 0, n)
+                        if (out.size() > MAX_FILE) throw IllegalArgumentException(getString(R.string.rc_file_too_big))
+                    }
+                    out.toByteArray()
+                } ?: throw IllegalArgumentException(getString(R.string.rc_cant_open_file))
                 if (name?.endsWith(".pdf", true) == true || (bytes.size > 4 && String(bytes, 0, 4) == "%PDF")) null
                 else RecipesData.import(this, bytes, name)
             } catch (e: Exception) {
                 e.message ?: getString(R.string.rc_import_nothing)
+            } catch (_: OutOfMemoryError) {
+                getString(R.string.rc_file_too_big)
             }
             runOnUiThread {
                 busy(false)
@@ -263,5 +283,7 @@ class AddActivity : RecipesBaseActivity() {
 
     companion object {
         const val EXTRA_BOOK = "book"
+        /** The biggest file brought in whole (a backup with its photos, another app's export). */
+        private const val MAX_FILE = 200L * 1024 * 1024
     }
 }

@@ -49,7 +49,10 @@ class RecipeActivity : RecipesBaseActivity() {
     private var cameraFile: File? = null
 
     private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) setPhoto(uri) }
-    private val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok) cameraFile?.let { setPhoto(Uri.fromFile(it)) } }
+    private val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+        // the camera's file is always the same one, so it's found even when the app was closed behind the camera
+        if (ok) (cameraFile ?: File(File(cacheDir, "camera"), "photo.jpg")).takeIf { it.exists() }?.let { setPhoto(Uri.fromFile(it)) }
+    }
 
     private val changed = { runOnUiThread { if (!isDestroyed) load() } }
 

@@ -127,8 +127,7 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
                             listOf("beep" to s(R.string.rs_sound_beep), "alarm" to s(R.string.rs_sound_alarm))
                         }, { timers.sound.takeIf { it == "beep" || it == "alarm" } ?: "beep" }, { timers.sound = it }),
                         SettingsRow.Action(s(R.string.rs_try_sound), s(R.string.rs_try_sound_info)) {
-                            CookTimers.start(this, 1, s(R.string.rs_try_sound))
-                            toast(R.string.rs_try_sound_soon)
+                            startTimer(1, s(R.string.rs_try_sound)) { toast(R.string.rs_try_sound_soon) }
                         },
                         SettingsRow.Toggle(s(R.string.rs_vibrate), null, { timers.vibrate }, { timers.vibrate = it }),
                         SettingsRow.Choice(s(R.string.rs_ring_for), s(R.string.rs_ring_for_info), {

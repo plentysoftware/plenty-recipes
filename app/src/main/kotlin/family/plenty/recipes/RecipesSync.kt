@@ -198,6 +198,8 @@ object RecipesSync {
                 put("text", e.text.ifEmpty { r?.name.orEmpty() })
                 if (r != null) put("recipe", r.remote.ifEmpty { (Connect.client(context).deviceId ?: "").take(12) + "." + r.id })
                 if (e.serves > 0) put("serves", e.serves)
+                // how the server's web page lists it
+                put("name", e.day + " · " + PlanDialogs.slotName(context, e.slot) + ": " + e.text.ifEmpty { r?.name.orEmpty() })
             }
         }
         ConnectPush(context, Connect.client(context)).push(PLAN, records, if (shared) "household" else Sharing.PRIVATE)

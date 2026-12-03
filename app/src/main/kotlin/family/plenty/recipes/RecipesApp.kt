@@ -47,6 +47,14 @@ class RecipesApp : org.fossify.commons.FossifyApp() {
 
 /** Every Plenty Recipes screen: Fossify's base screen with Plenty Recipes' name and icon. */
 abstract class RecipesBaseActivity : BaseSimpleActivity() {
+    /** Starts a cooking timer, asking first (once) to show notifications, which is how a timer rings. */
+    fun startTimer(seconds: Int, label: String, recipeId: String = "", step: Int = -1, then: (() -> Unit)? = null) {
+        handleNotificationPermission { _ ->
+            CookTimers.start(this, seconds, label, recipeId, step)
+            then?.invoke()
+        }
+    }
+
     override fun getAppIconIDs() = arrayListOf(R.mipmap.ic_launcher)
     override fun getAppLauncherName() = getString(R.string.app_launcher_name)
     override fun getRepositoryName() = null

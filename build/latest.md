@@ -1,9 +1,9 @@
 # build: success
 
-- commit: 5a69eaba484465ea5c9384e700b30e4a3193e8ed
+- commit: 6705f3bf7acce2bee15ff200d88960ad76b2dbf6
 - ref: main
-- run: https://github.com/d-plenty/plenty-recipes/actions/runs/47115422203
-- time: 2026-12-03T13:37:09Z
+- run: https://github.com/d-plenty/plenty-recipes/actions/runs/47117415274
+- time: 2026-12-03T13:40:32Z
 
 ## Errors
 ```
@@ -94,7 +94,6 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/sr
 > Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-> Task :app:mergeLibDexFossDebug
 
 > Task :app:compileFossDebugKotlin
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/family/plenty/recipes/RecipeStore.kt:241:126 Elvis operator (?:) is redundant if the right operand is always null.
@@ -106,8 +105,9 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/fa
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
 > Task :app:dexBuilderFossDebug
-> Task :app:bundleFossDebugClassesToCompileJar
 > Task :app:bundleFossDebugClassesToRuntimeJar
+> Task :app:mergeLibDexFossDebug
+> Task :app:bundleFossDebugClassesToCompileJar
 > Task :app:mergeProjectDexFossDebug
 > Task :app:compileFossDebugUnitTestKotlin
 > Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
@@ -117,7 +117,7 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/fa
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796304678781.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796305136153.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 5m 59s
+BUILD SUCCESSFUL in 1m 48s
 70 actionable tasks: 70 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="recipes_icon_background">#FF2E4A2A</color>
+    <color name="plenty_default_bar">#FF2E4A2A</color>
+    <color name="plenty_default_accent">#FFC2401F</color>
+</resources>

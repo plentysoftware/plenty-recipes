@@ -1,27 +1,15 @@
 # household-release: success
 
-- commit: dd8e79b8d5c4b30b49886c23033e75160fa7264b
+- commit: 249817e79fc465ce5f490837e8a59e38041bec87
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47240764994
-- time: 2026-12-04T01:40:13Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47280889739
+- time: 2026-12-04T06:45:04Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/Converters.kt:41:34 Condition is always 'false'.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:21:97 Unchecked cast of 'MutableList<Contact?>' to 'ArrayList<Contact>'.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:78:46 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:150:67 Unchecked cast of 'MutableList<Long?>' to 'ArrayList<Long>'.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:25:26 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:38:71 'field locale: Locale!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:44:16 'field locale: Locale!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:333:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -59,17 +47,19 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-conn
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:402:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:328:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:335:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:357:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:417:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:345:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 
 > Task :plenty-apps:commons:compileReleaseJavaWithJavac
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 > Task :plenty-apps:commons:bundleLibCompileToJarRelease
+> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
 > Task :app:compileFossReleaseKotlin
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:33:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
@@ -80,13 +70,13 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-conn
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:minifyFossReleaseWithR8
-> Task :app:convertShrunkResourcesToBinaryFossRelease
 > Task :app:compileFossReleaseArtProfile
+> Task :app:convertShrunkResourcesToBinaryFossRelease
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796347694939.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796365714249.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -96,9 +86,18 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 43s
+BUILD SUCCESSFUL in 3m 58s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+/home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:478: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  n = find(name, clickable_only=True) or n
+/home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:478: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  n = find(name, clickable_only=True) or n
+/home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:478: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  n = find(name, clickable_only=True) or n
+/home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:478: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  n = find(name, clickable_only=True) or n
+Screen: normal, 1080x2400
 
 ## Plenty Connect app first
 
@@ -108,6 +107,7 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 
 - light: main screen: opened From your old phone (recipe). Easy
 - light: main screen: opened From your other phone (recipe). Easy
+- light: tab Recipes, tab 1 of 4: opened From your old phone (recipe). Easy. Favourite
 - Settings > Recipes and meal plan: opened a new screen or dialog
 - Settings > Make it yours: opened a new screen or dialog
 - Settings > Accessibility: opened a new screen or dialog
@@ -126,8 +126,8 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_g27mGQy4.", "removed", null], ["Work phone", "dev_I_rtIZqn.", "on", null], ["Google sdk_gphone64_x86_64", "dev_JZtcUAQP.", "on", null]], "records": {"recipes": {"dev_I_rtIZqn.": 1, "dev_JZtcUAQP.": 1}, "mealplan": {}}}
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_g27mGQy4.", "removed", null], ["Work phone", "dev_I_rtIZqn.", "on", null], ["Google sdk_gphone64_x86_64", "dev_JZtcUAQP.", "removed", "dev_NLm9Z8LXQ1xa"], ["Google sdk_gphone64_x86_64", "dev_NLm9Z8LX.", "on", null]], "records": {"recipes": {"dev_I_rtIZqn.": 1, "dev_NLm9Z8LX.": 1}, "mealplan": {}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_g27mGQy4.", "removed", null], ["Work phone", "dev_I_rtIZqn.", "on", null], ["Google sdk_gphone64_x86_64", "dev_JZtcUAQP.", "removed", "dev_NLm9Z8LXQ1xa"], ["Google sdk_gphone64_x86_64", "dev_NLm9Z8LX.", "on", null]], "records": {"recipes": {"dev_I_rtIZqn.": 1, "dev_NLm9Z8LX.": 1}, "mealplan": {}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_lUpo7PhQ.", "removed", null], ["Work phone", "dev_0nim5XxR.", "on", null], ["Google sdk_gphone64_x86_64", "dev_puV2ZrF4.", "on", null]], "records": {"recipes": {"dev_0nim5XxR.": 1, "dev_puV2ZrF4.": 1}, "mealplan": {"dev_0nim5XxR.": 1, "dev_puV2ZrF4.": 1}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_lUpo7PhQ.", "removed", null], ["Work phone", "dev_0nim5XxR.", "on", null], ["Google sdk_gphone64_x86_64", "dev_puV2ZrF4.", "removed", "dev_8WezeEB_N5ar"], ["Google sdk_gphone64_x86_64", "dev_8WezeEB_.", "on", null]], "records": {"recipes": {"dev_0nim5XxR.": 1, "dev_8WezeEB_.": 1}, "mealplan": {"dev_0nim5XxR.": 1, "dev_8WezeEB_.": 1}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_lUpo7PhQ.", "removed", null], ["Work phone", "dev_0nim5XxR.", "on", null], ["Google sdk_gphone64_x86_64", "dev_puV2ZrF4.", "removed", "dev_8WezeEB_N5ar"], ["Google sdk_gphone64_x86_64", "dev_8WezeEB_.", "on", null]], "records": {"recipes": {"dev_0nim5XxR.": 1, "dev_8WezeEB_.": 1}, "mealplan": {"dev_0nim5XxR.": 1, "dev_8WezeEB_.": 2}}}
 1 problems
 ```

@@ -213,7 +213,8 @@ class RecipesActivity : RecipesBaseActivity() {
             top.slot.removeAllViews()
         }
         top.colour()
-        fab.visibility = if (tab == FIND) View.GONE else View.VISIBLE
+        // no + on Find, nor over the empty Recipes screen, whose own Add a recipe button it would cover (large text)
+        fab.visibility = if (tab == FIND || (tab == RECIPES && recipes.isEmpty())) View.GONE else View.VISIBLE
         fab.contentDescription = getString(if (tab == PLAN) R.string.rc_add_meal else R.string.rc_add_recipe)
         adapter.submit(when (tab) {
             FIND -> findViews()
@@ -363,7 +364,9 @@ class RecipesActivity : RecipesBaseActivity() {
             if (hits.isEmpty() || (needAll && hits.size < withIngredients.size)) null else r to hits
         }.sortedWith(compareByDescending<Pair<Recipe, List<String>>> { it.second.size }.thenBy { if (it.first.minutes == 0) 9999 else it.first.minutes })
         val nothingPicked = withIngredients.isEmpty() && maxMinutes == 0 && efforts.isEmpty()
-        out.add(Bits.label(this, if (nothingPicked) getString(R.string.rc_pick_something) else resources.getQuantityString(R.plurals.rc_recipes_n, results.size, results.size)))
+        // a hint reads as a sentence; the count is the list's heading
+        if (nothingPicked) out.add(PlentyUi.text(this, getString(R.string.rc_pick_something), 0.95f).apply { alpha = 0.75f; setPadding(Bits.dp(context, 6), Bits.dp(context, 16), Bits.dp(context, 6), Bits.dp(context, 6)) })
+        else out.add(Bits.label(this, resources.getQuantityString(R.plurals.rc_recipes_n, results.size, results.size)))
         if (!nothingPicked) {
             results.forEach { (r, hits) ->
                 val extra = if (hits.isEmpty()) null else getString(R.string.rc_uses_x, words(hits))

@@ -93,7 +93,7 @@ class AddActivity : RecipesBaseActivity() {
             val p = Bits.dp(context, 16)
             setPadding(p, Bits.dp(context, 12), p, Bits.dp(context, 24))
         }
-        scroll.addView(col)
+        scroll.addView(Wide.centred(col, 720))
         root.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
 

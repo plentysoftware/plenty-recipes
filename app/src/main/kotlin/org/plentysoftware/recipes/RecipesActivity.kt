@@ -11,7 +11,6 @@ import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.LinearLayout
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyBottomBar
@@ -68,10 +67,16 @@ class RecipesActivity : RecipesBaseActivity() {
         val column = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         top = PlentyTopBar(this)
         column.addView(top)
+        // a phone: one column; a tablet or a phone turned sideways: recipes, days and books as tiles side by side
+        val columns = Wide.columns(this)
         list = RecyclerView(this).apply {
-            layoutManager = LinearLayoutManager(this@RecipesActivity)
+            layoutManager = androidx.recyclerview.widget.GridLayoutManager(this@RecipesActivity, columns).apply {
+                spanSizeLookup = object : androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup() {
+                    override fun getSpanSize(position: Int) = if (this@RecipesActivity.adapter.isTile(position)) 1 else columns
+                }
+            }
             clipToPadding = false
-            val p = Bits.dp(context, 12)
+            val p = Bits.dp(context, if (columns > 1) 8 else 12)
             setPadding(p, Bits.dp(context, 8), p, Bits.dp(context, 96))
             adapter = this@RecipesActivity.adapter
         }
@@ -243,6 +248,21 @@ class RecipesActivity : RecipesBaseActivity() {
             }
         }.filter { q.isEmpty() || q.split(' ').filter { w -> w.isNotBlank() }.all { w -> it.searchText.contains(w) } })
         if (q.isEmpty() && filter == ALL) {
+            // a scan kept for later (or still reading in the background): one tap back into it
+            ScanSession.load(this)
+            if (!ScanSession.isEmpty) out.add(Bits.card(this) {
+                background = PlentyUi.rounded(context, PlentyTheme.mix(PlentyUi.cardColor(context), PlentyTheme.buttonColor(context), 0.14f), 18)
+                addView(PlentyUi.iconButton(context, R.drawable.rc_ic_books, getString(R.string.rc_scan_waiting), getProperTextColor()) {}.apply { isClickable = false; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
+                val words = if (ScanSession.reading) ScanSession.progress.ifEmpty { getString(R.string.rc_reading) } else ScanActivity.sizeWords(context)
+                addView(LinearLayout(context).apply {
+                    orientation = LinearLayout.VERTICAL
+                    addView(PlentyUi.text(context, getString(R.string.rc_scan_waiting), 0.95f, bold = true))
+                    addView(PlentyUi.text(context, words, 0.8f).apply { alpha = 0.75f })
+                }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+                addView(PlentyUi.text(context, getString(R.string.rc_scan_carry_on), 0.9f, bold = true, color = PlentyTheme.readableAccent(PlentyTheme.buttonColor(context), PlentyUi.cardColor(context), PlentyTheme.highContrast(context))))
+                contentDescription = getString(R.string.rc_scan_waiting) + ", " + words + ". " + getString(R.string.rc_scan_carry_on)
+                Bits.clickable(this) { startActivity(Intent(this@RecipesActivity, ScanActivity::class.java).putExtra(ScanActivity.EXTRA_RESUME, true)) }
+            })
             tonight()?.let { (entry, r) ->
                 out.add(Bits.label(this, getString(R.string.rc_tonight)))
                 out.add(Bits.recipeCard(this, r, slotName(entry.slot) + " · " + getString(R.string.rc_today)) { open(r) })
@@ -270,7 +290,7 @@ class RecipesActivity : RecipesBaseActivity() {
             return out
         }
         out.add(Bits.label(this, if (q.isNotEmpty()) getString(R.string.rc_found_n, shown.size) else resources.getQuantityString(R.plurals.rc_recipes_n, shown.size, shown.size)))
-        shown.forEach { r -> out.add(Bits.recipeCard(this, r) { open(r) }) }
+        shown.forEach { r -> out.add(Wide.tile(Bits.recipeCard(this, r) { open(r) })) }
         if (shown.isEmpty()) out.add(PlentyUi.text(this, getString(R.string.rc_nothing_found), 1f).apply {
             alpha = 0.7f
             gravity = Gravity.CENTER
@@ -370,7 +390,7 @@ class RecipesActivity : RecipesBaseActivity() {
         if (!nothingPicked) {
             results.forEach { (r, hits) ->
                 val extra = if (hits.isEmpty()) null else getString(R.string.rc_uses_x, words(hits))
-                out.add(Bits.recipeCard(this, r, extra) { open(r) })
+                out.add(Wide.tile(Bits.recipeCard(this, r, extra) { open(r) }))
             }
             if (results.isEmpty()) out.add(PlentyUi.text(this, getString(R.string.rc_find_nothing), 0.95f).apply { alpha = 0.7f; setPadding(Bits.dp(context, 6), Bits.dp(context, 12), 0, 0) })
         }
@@ -419,7 +439,7 @@ class RecipesActivity : RecipesBaseActivity() {
             val key = DAY.format(day.time)
             weekDays.add(key)
             val entries = plan.filter { it.day == key }.sortedBy { PlanEntry.SLOTS.indexOf(it.slot) }
-            out.add(dayCard(key, day.clone() as Calendar, entries, key == today))
+            out.add(Wide.tile(dayCard(key, day.clone() as Calendar, entries, key == today)))
             day.add(Calendar.DAY_OF_YEAR, 1)
         }
         val weekRecipes = plan.filter { it.day in weekDays && it.recipeId.isNotEmpty() }.mapNotNull { e -> recipes.firstOrNull { it.id == e.recipeId } }
@@ -534,7 +554,7 @@ class RecipesActivity : RecipesBaseActivity() {
         if (books.isEmpty()) out.add(PlentyUi.text(this, getString(R.string.rc_no_books), 0.95f).apply { alpha = 0.75f; setPadding(Bits.dp(context, 6), Bits.dp(context, 16), Bits.dp(context, 6), 0) })
         for (b in books) {
             val inIt = recipes.count { b.name in it.books }
-            out.add(Bits.card(this) {
+            out.add(Wide.tile(Bits.card(this) {
                 addView(View(context).apply { background = PlentyUi.rounded(context, Bits.tint(context, b.name), 6) }, LinearLayout.LayoutParams(Bits.dp(context, 44), Bits.dp(context, 58)))
                 addView(LinearLayout(context).apply {
                     orientation = LinearLayout.VERTICAL
@@ -556,7 +576,7 @@ class RecipesActivity : RecipesBaseActivity() {
                     bookMenu(b, it)
                     true
                 }
-            })
+            }))
         }
         out.add(Bits.card(this, vertical = true) {
             addView(PlentyUi.text(context, getString(R.string.rc_books_how), 0.95f, bold = true))
@@ -609,6 +629,8 @@ class RecipesActivity : RecipesBaseActivity() {
             notifyDataSetChanged()
         }
 
+        fun isTile(position: Int) = views.getOrNull(position)?.let { Wide.isTile(it) } == true
+
         override fun getItemCount() = views.size
         override fun getItemViewType(position: Int) = position
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
@@ -621,6 +643,9 @@ class RecipesActivity : RecipesBaseActivity() {
             box.removeAllViews()
             val v = views[position]
             (v.parent as? ViewGroup)?.removeView(v)
+            // tiles side by side get a gap between them (one column: none, as before)
+            val gap = if (Wide.isTile(v) && Wide.columns(box.context) > 1) Bits.dp(box.context, 4) else 0
+            box.setPadding(gap, 0, gap, 0)
             box.addView(v)
         }
     }

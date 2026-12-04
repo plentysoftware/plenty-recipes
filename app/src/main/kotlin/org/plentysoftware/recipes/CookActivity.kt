@@ -118,7 +118,8 @@ class CookActivity : RecipesBaseActivity() {
             val p = Bits.dp(context, 20)
             setPadding(p, Bits.dp(context, 16), p, Bits.dp(context, 16))
         }
-        scroll.addView(body)
+        // a step reads best as a column, not a line across a tablet
+        scroll.addView(Wide.centred(body, 840))
         root.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
 
         if (r == null || r.steps.isEmpty()) {
@@ -188,7 +189,7 @@ class CookActivity : RecipesBaseActivity() {
             v.setPadding(v.paddingLeft, v.paddingTop, v.paddingRight, Bits.dp(v.context, 14) + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom)
             insets
         }
-        root.addView(nav)
+        root.addView(Wide.centred(nav, 840))
         setContentView(root)
         drawTimers()
     }

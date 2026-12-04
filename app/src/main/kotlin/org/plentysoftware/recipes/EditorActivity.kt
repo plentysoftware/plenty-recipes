@@ -98,7 +98,7 @@ class EditorActivity : RecipesBaseActivity() {
             val p = Bits.dp(context, 16)
             setPadding(p, Bits.dp(context, 12), p, Bits.dp(context, 24))
         }
-        scroll.addView(content)
+        scroll.addView(Wide.centred(content, 840))
         root.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         root.addView(toolRow())
         setContentView(root)
@@ -307,7 +307,10 @@ class EditorActivity : RecipesBaseActivity() {
                 Bits.clickable(this) {
                     // full size, to zoom into in the phone's photo viewer
                     try {
-                        val uri = androidx.core.content.FileProvider.getUriForFile(this@EditorActivity, "$packageName.provider", f)
+                        // a copy in the cache goes to the viewer: the recipe store itself is never shared out
+                        val copy = java.io.File(java.io.File(cacheDir, "view").apply { mkdirs() }, "page.jpg")
+                        f.copyTo(copy, overwrite = true)
+                        val uri = androidx.core.content.FileProvider.getUriForFile(this@EditorActivity, "$packageName.provider", copy)
                         startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "image/jpeg").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
                     } catch (_: Exception) {
                     }

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- a view that is one column of a grid on a wide screen (Wide.tile) -->
+    <item name="rc_tile" type="id" />
+</resources>

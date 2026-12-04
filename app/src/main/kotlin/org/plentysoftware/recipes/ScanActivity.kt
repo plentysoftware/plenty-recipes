@@ -39,27 +39,6 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 class ScanActivity : RecipesBaseActivity() {
     /** What's been scanned so far: kept while the screen turns, or the phone is busy elsewhere. */
-    private object Session {
-        class Page(val uri: Uri?, val pdf: Uri?, val pdfIndex: Int) {
-            var image: String = ""
-            var text: String? = null
-        }
-        val pages = ArrayList<Page>()
-        val found = ArrayList<Recipe>()
-        var book = ""
-        var isPdf = false
-        var reading = false
-        var progress = ""
-        val stop = AtomicBoolean(false)
-        /** The screen showing the scan now (it changes when the phone turns). */
-        var onUpdate: (() -> Unit)? = null
-        private val main = android.os.Handler(android.os.Looper.getMainLooper())
-        fun update() = main.post { onUpdate?.invoke() }
-        fun clear() {
-            pages.clear(); found.clear(); book = ""; isPdf = false; reading = false; progress = ""
-        }
-    }
-
     private lateinit var top: PlentyTopBar
     private lateinit var col: LinearLayout
     private lateinit var bottom: LinearLayout
@@ -75,25 +54,44 @@ class ScanActivity : RecipesBaseActivity() {
         val f = cameraFile
         if (ok && f != null && f.exists()) {
             // a file of its own per page (the camera overwrites the same one each time)
-            val keep = File(File(cacheDir, "scan").apply { mkdirs() }, "page_${System.currentTimeMillis()}.jpg")
-            f.renameTo(keep)
-            Session.pages.add(Session.Page(Uri.fromFile(keep), null, 0))
+            // kept with the scan (not in the cache, which Android can empty before the page is read)
+            val keep = File(ScanSession.pageFolder(this), "page_${System.currentTimeMillis()}.jpg")
+            if (!f.renameTo(keep)) f.copyTo(keep, overwrite = true).also { f.delete() }
+            ScanSession.pages.add(ScanSession.Page(Uri.fromFile(keep), null, 0))
+            ScanSession.save(this)
             draw()
             // straight on to the next page
             camera()
         } else draw()
     }
     private val pickPhotos = registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(200)) { uris ->
-        uris.forEach { Session.pages.add(Session.Page(it, null, 0)) }
-        draw()
+        if (uris.isEmpty()) return@registerForActivityResult
+        // copied in now: the picker's permission to read them ends when the app is closed, the scan's doesn't
+        val app = applicationContext
+        ensureBackgroundThread {
+            val folder = ScanSession.pageFolder(app)
+            val added = uris.mapIndexedNotNull { i, uri ->
+                try {
+                    val to = File(folder, "picked_${System.currentTimeMillis()}_$i.jpg")
+                    app.contentResolver.openInputStream(uri)?.use { input -> to.outputStream().use { input.copyTo(it) } } ?: return@mapIndexedNotNull null
+                    ScanSession.Page(Uri.fromFile(to), null, 0)
+                } catch (_: Exception) {
+                    null
+                }
+            }
+            ScanSession.pages.addAll(added)
+            ScanSession.save(app)
+            runOnUiThread { if (!isDestroyed) draw() }
+        }
     }
     private val pickPdf = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) addPdf(uri) else if (Session.pages.isEmpty()) finish()
+        if (uri != null) addPdf(uri) else if (ScanSession.pages.isEmpty()) finish()
     }
     private val editDraft = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
         val json = res.data?.getStringExtra(EditorActivity.EXTRA_DRAFT)
-        if (res.resultCode == Activity.RESULT_OK && json != null && editing in Session.found.indices) {
-            Session.found[editing] = Recipe.fromJson(JSONObject(json)).copy(unsure = emptyList())
+        if (res.resultCode == Activity.RESULT_OK && json != null && editing in ScanSession.found.indices) {
+            ScanSession.found[editing] = Recipe.fromJson(JSONObject(json)).copy(unsure = emptyList())
+            ScanSession.save(this)
         }
         editing = -1
         draw()
@@ -103,10 +101,8 @@ class ScanActivity : RecipesBaseActivity() {
         super.onCreate(savedInstanceState)
         // the camera's file survives the app being closed behind the camera (common on phones short of memory)
         savedInstanceState?.getString(STATE_CAMERA)?.let { cameraFile = File(it) }
-        if (savedInstanceState == null && !Session.reading) {
-            Session.clear()
-            Session.book = intent.getStringExtra(AddActivity.EXTRA_BOOK).orEmpty()
-        }
+        // a scan from before Android closed the app comes back
+        ScanSession.load(this)
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         top = PlentyTopBar(this)
         top.showBack { leave() }
@@ -117,38 +113,64 @@ class ScanActivity : RecipesBaseActivity() {
             val p = Bits.dp(context, 16)
             setPadding(p, Bits.dp(context, 12), p, Bits.dp(context, 24))
         }
-        scroll.addView(col)
+        scroll.addView(Wide.centred(col, 840))
         root.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         bottom = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             val p = Bits.dp(context, 16)
             setPadding(p, Bits.dp(context, 10), p, Bits.dp(context, 14))
         }
-        root.addView(bottom)
+        root.addView(Wide.centred(bottom, 720))
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(bottom) { v, insets ->
             v.setPadding(v.paddingLeft, v.paddingTop, v.paddingRight, Bits.dp(v.context, 14) + insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars()).bottom)
             insets
         }
         setContentView(root)
-        if (savedInstanceState == null && !Session.reading) {
-            intent.getStringExtra(EXTRA_PDF_URI)?.let { addPdf(Uri.parse(it)) }
-            if (intent.getBooleanExtra(EXTRA_PDF, false)) try {
-                pickPdf.launch(arrayOf("application/pdf"))
-            } catch (_: Exception) {
-                toast(org.fossify.commons.R.string.system_service_disabled)
-            }
+        if (savedInstanceState == null && !ScanSession.reading) when {
+            ScanSession.isEmpty -> startNew()
+            // from the notification, or Carry on on the main screen
+            intent.getBooleanExtra(EXTRA_RESUME, false) -> {}
+            else -> askCarryOn()
         }
         draw()
     }
 
+    /** A new scan: the book it's for, and the PDF when it's one. */
+    private fun startNew() {
+        ScanSession.clear(this)
+        ScanSession.book = intent.getStringExtra(AddActivity.EXTRA_BOOK).orEmpty()
+        intent.getStringExtra(EXTRA_PDF_URI)?.let { addPdf(Uri.parse(it)) }
+        if (intent.getBooleanExtra(EXTRA_PDF, false)) try {
+            pickPdf.launch(arrayOf("application/pdf"))
+        } catch (_: Exception) {
+            toast(org.fossify.commons.R.string.system_service_disabled)
+        }
+    }
+
+    /** There's a scan not finished: carry on with it, or throw it away for the new one. */
+    private fun askCarryOn() {
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle(R.string.rc_scan_carry_on_title)
+            .setMessage(getString(R.string.rc_scan_carry_on_body, sizeWords(this)))
+            .setPositiveButton(R.string.rc_scan_carry_on) { _, _ -> draw() }
+            .setNegativeButton(R.string.rc_scan_start_new) { _, _ ->
+                startNew()
+                draw()
+            }
+            .setCancelable(false)
+            .showPlenty(this)
+    }
+
     override fun onPause() {
-        Session.onUpdate = null
+        ScanSession.onUpdate = null
+        // the book's name as typed, and anything else changed, written down before Android can close the app
+        ScanSession.save(this)
         super.onPause()
     }
 
     override fun onResume() {
         super.onResume()
-        Session.onUpdate = { if (!isDestroyed) draw() }
+        ScanSession.onUpdate = { if (!isDestroyed) draw() }
         draw()
         top.colour()
         window.decorView.setBackgroundColor(getProperBackgroundColor())
@@ -162,19 +184,23 @@ class ScanActivity : RecipesBaseActivity() {
     }
 
     private fun leave() {
-        if (Session.pages.isEmpty() && Session.found.isEmpty()) {
+        if (ScanSession.pages.isEmpty() && ScanSession.found.isEmpty()) {
             finish()
             return
         }
         androidx.appcompat.app.AlertDialog.Builder(this)
             .setTitle(R.string.rc_leave_scan)
             .setMessage(R.string.rc_leave_scan_body)
-            .setPositiveButton(R.string.rc_leave) { _, _ ->
-                Session.stop.set(true)
-                Session.clear()
+            // kept: it waits on the main screen, and reading carries on in the background if it was going
+            .setPositiveButton(R.string.rc_scan_keep) { _, _ ->
+                ScanSession.save(this)
                 finish()
             }
-            .setNegativeButton(org.fossify.commons.R.string.cancel, null)
+            .setNegativeButton(R.string.rc_scan_throw_away) { _, _ ->
+                ScanSession.clear(this)
+                finish()
+            }
+            .setNeutralButton(org.fossify.commons.R.string.cancel, null)
             .showPlenty(this)
     }
 
@@ -194,13 +220,14 @@ class ScanActivity : RecipesBaseActivity() {
                     toast(R.string.rc_cant_open_file)
                     return@runOnUiThread
                 }
-                Session.isPdf = true
-                if (Session.book.isEmpty()) Session.book = (try {
+                ScanSession.isPdf = true
+                if (ScanSession.book.isEmpty()) ScanSession.book = (try {
                     contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
                 } catch (_: Exception) {
                     null
                 })?.substringBeforeLast('.')?.replace('_', ' ').orEmpty()
-                for (i in 0 until n) Session.pages.add(Session.Page(null, uri, i))
+                for (i in 0 until n) ScanSession.pages.add(ScanSession.Page(null, uri, i))
+                ScanSession.save(this)
                 draw()
             }
         }
@@ -219,11 +246,18 @@ class ScanActivity : RecipesBaseActivity() {
     // -------------------------------------------------------------------------------------------- drawing
 
     private fun draw() {
-        top.setTitle(getString(if (Session.isPdf) R.string.rc_pdf_book else R.string.rc_scan_cookbook))
-        val unread = Session.pages.count { it.text == null }
+        // the screen stays on while reading with the scan in front of you (the notification carries on without it)
+        if (ScanSession.reading) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        ScanSession.lastProblem?.takeIf { !ScanSession.reading }?.let {
+            ScanSession.lastProblem = null
+            toast(it)
+        }
+        top.setTitle(getString(if (ScanSession.isPdf) R.string.rc_pdf_book else R.string.rc_scan_cookbook))
+        val unread = ScanSession.pages.count { it.text == null }
         top.setSubtitle(when {
-            Session.found.isNotEmpty() -> resources.getQuantityString(R.plurals.rc_pages_n, Session.pages.size, Session.pages.size) + " · " + resources.getQuantityString(R.plurals.rc_found_recipes, Session.found.size, Session.found.size)
-            Session.pages.isNotEmpty() -> resources.getQuantityString(R.plurals.rc_pages_n, Session.pages.size, Session.pages.size)
+            ScanSession.found.isNotEmpty() -> resources.getQuantityString(R.plurals.rc_pages_n, ScanSession.pages.size, ScanSession.pages.size) + " · " + resources.getQuantityString(R.plurals.rc_found_recipes, ScanSession.found.size, ScanSession.found.size)
+            ScanSession.pages.isNotEmpty() -> resources.getQuantityString(R.plurals.rc_pages_n, ScanSession.pages.size, ScanSession.pages.size)
             else -> null
         })
         top.colour()
@@ -234,7 +268,7 @@ class ScanActivity : RecipesBaseActivity() {
         col.addView(Bits.label(this, getString(R.string.rc_book)))
         col.addView(EditText(this).apply {
             hint = getString(R.string.rc_book_name_hint)
-            setText(Session.book)
+            setText(ScanSession.book)
             isSingleLine = true
             setTextColor(getProperTextColor())
             background = PlentyUi.rounded(context, PlentyUi.cardColor(context), 14, stroke = PlentyTheme.mix(getProperTextColor(), PlentyUi.cardColor(context), 0.75f))
@@ -245,32 +279,32 @@ class ScanActivity : RecipesBaseActivity() {
                 override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
                 override fun afterTextChanged(s: android.text.Editable?) {
-                    Session.book = s.toString().trim()
+                    ScanSession.book = s.toString().trim()
                 }
             })
         })
 
-        if (Session.reading) {
+        if (ScanSession.reading) {
             col.addView(Bits.card(this, vertical = true) {
-                addView(PlentyUi.text(context, Session.progress.ifEmpty { getString(R.string.rc_reading) }, 1f, bold = true))
+                addView(PlentyUi.text(context, ScanSession.progress.ifEmpty { getString(R.string.rc_reading) }, 1f, bold = true))
                 addView(ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal).apply {
-                    max = Session.pages.size
-                    progress = Session.pages.count { it.text != null }
+                    max = ScanSession.pages.size
+                    progress = ScanSession.pages.count { it.text != null }
                 }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(context, 8) })
                 addView(PlentyUi.text(context, getString(R.string.rc_reading_info), 0.82f).apply { alpha = 0.8f; setPadding(0, Bits.dp(context, 8), 0, 0) })
             }.apply { (layoutParams as LinearLayout.LayoutParams).topMargin = Bits.dp(this@ScanActivity, 16) })
-            bottom.addView(Bits.button(this, getString(R.string.rc_stop_reading), false) { Session.stop.set(true) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+            bottom.addView(Bits.button(this, getString(R.string.rc_stop_reading), false) { ScanSession.stop.set(true) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
             return
         }
 
         // the pages
-        if (Session.pages.isNotEmpty()) {
-            col.addView(Bits.label(this, resources.getQuantityString(R.plurals.rc_pages_n, Session.pages.size, Session.pages.size)))
+        if (ScanSession.pages.isNotEmpty()) {
+            col.addView(Bits.label(this, resources.getQuantityString(R.plurals.rc_pages_n, ScanSession.pages.size, ScanSession.pages.size)))
             val strip = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            Session.pages.take(40).forEachIndexed { i, p ->
+            ScanSession.pages.take(40).forEachIndexed { i, p ->
                 strip.addView(pageThumb(p, i), LinearLayout.LayoutParams(Bits.dp(this, 56), Bits.dp(this, 74)).apply { marginEnd = Bits.dp(this@ScanActivity, 6) })
             }
-            if (Session.pages.size > 40) strip.addView(PlentyUi.text(this, "+" + (Session.pages.size - 40), 1f, bold = true).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(Bits.dp(this, 56), Bits.dp(this, 74)))
+            if (ScanSession.pages.size > 40) strip.addView(PlentyUi.text(this, "+" + (ScanSession.pages.size - 40), 1f, bold = true).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(Bits.dp(this, 56), Bits.dp(this, 74)))
             col.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(strip) })
         } else {
             col.addView(Bits.card(this, vertical = true) {
@@ -278,10 +312,10 @@ class ScanActivity : RecipesBaseActivity() {
                 addView(PlentyUi.text(context, getString(R.string.rc_scan_how_body), 0.88f).apply { setPadding(0, Bits.dp(context, 6), 0, 0) })
             }.apply { (layoutParams as LinearLayout.LayoutParams).topMargin = Bits.dp(this@ScanActivity, 16) })
         }
-        if (!Session.isPdf) col.addView(LinearLayout(this).apply {
+        if (!ScanSession.isPdf) col.addView(LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             setPadding(0, Bits.dp(context, 12), 0, 0)
-            addView(Bits.button(context, getString(R.string.rc_take_photos), Session.pages.isEmpty(), org.fossify.commons.R.drawable.ic_camera_vector) { camera() },
+            addView(Bits.button(context, getString(R.string.rc_take_photos), ScanSession.pages.isEmpty(), org.fossify.commons.R.drawable.ic_camera_vector) { camera() },
                 LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = Bits.dp(context, 8) })
             addView(Bits.button(context, getString(R.string.rc_from_gallery), false) {
                 pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
@@ -289,16 +323,16 @@ class ScanActivity : RecipesBaseActivity() {
         })
 
         // what was found
-        if (Session.found.isNotEmpty()) {
-            val check = Session.found.count { it.unsure.isNotEmpty() || it.ingredients.isEmpty() || it.steps.isEmpty() }
+        if (ScanSession.found.isNotEmpty()) {
+            val check = ScanSession.found.count { it.unsure.isNotEmpty() || it.ingredients.isEmpty() || it.steps.isEmpty() }
             col.addView(LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 setPadding(0, Bits.dp(context, 16), 0, 0)
-                addView(Bits.chip(context, getString(R.string.rc_n_ready, Session.found.size - check), false) {}.apply { background = PlentyUi.rounded(context, 0xFFE4EEDC.toInt(), 14); setTextColor(0xFF1F5A2A.toInt()) })
+                addView(Bits.chip(context, getString(R.string.rc_n_ready, ScanSession.found.size - check), false) {}.apply { background = PlentyUi.rounded(context, 0xFFE4EEDC.toInt(), 14); setTextColor(0xFF1F5A2A.toInt()) })
                 if (check > 0) addView(Bits.chip(context, getString(R.string.rc_n_to_check, check), false) {}.apply { background = PlentyUi.rounded(context, 0xFFFCEFD2.toInt(), 14); setTextColor(0xFF7A4E00.toInt()) },
                     LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = Bits.dp(context, 8) })
             })
-            Session.found.forEachIndexed { i, r ->
+            ScanSession.found.forEachIndexed { i, r ->
                 val needs = r.unsure.isNotEmpty() || r.ingredients.isEmpty() || r.steps.isEmpty()
                 val pagesWords = r.pages.size.let { n -> resources.getQuantityString(R.plurals.rc_pages_n, n, n) }
                 val why = when {
@@ -327,7 +361,8 @@ class ScanActivity : RecipesBaseActivity() {
                         androidx.appcompat.app.AlertDialog.Builder(this@ScanActivity)
                             .setTitle(r.name)
                             .setItems(arrayOf(getString(R.string.rc_leave_out))) { _, _ ->
-                                Session.found.removeAt(i)
+                                ScanSession.found.removeAt(i)
+                                ScanSession.save(this@ScanActivity)
                                 draw()
                             }
                             .showPlenty(this@ScanActivity)
@@ -340,15 +375,15 @@ class ScanActivity : RecipesBaseActivity() {
         // the buttons along the bottom
         when {
             unread > 0 -> bottom.addView(Bits.button(this, resources.getQuantityString(R.plurals.rc_read_pages, unread, unread), true) { read() }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-            Session.found.isNotEmpty() -> {
-                if (!Session.isPdf) bottom.addView(Bits.button(this, getString(R.string.rc_scan_more), false) { camera() }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = Bits.dp(this@ScanActivity, 8) })
-                bottom.addView(Bits.button(this, resources.getQuantityString(R.plurals.rc_save_n, Session.found.size, Session.found.size), true) { saveAll() }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            ScanSession.found.isNotEmpty() -> {
+                if (!ScanSession.isPdf) bottom.addView(Bits.button(this, getString(R.string.rc_scan_more), false) { camera() }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = Bits.dp(this@ScanActivity, 8) })
+                bottom.addView(Bits.button(this, resources.getQuantityString(R.plurals.rc_save_n, ScanSession.found.size, ScanSession.found.size), true) { saveAll() }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             }
-            Session.pages.isNotEmpty() -> col.addView(PlentyUi.text(this, getString(R.string.rc_none_found), 0.95f).apply { setPadding(0, Bits.dp(context, 16), 0, 0) })
+            ScanSession.pages.isNotEmpty() -> col.addView(PlentyUi.text(this, getString(R.string.rc_none_found), 0.95f).apply { setPadding(0, Bits.dp(context, 16), 0, 0) })
         }
     }
 
-    private fun pageThumb(p: Session.Page, i: Int): View {
+    private fun pageThumb(p: ScanSession.Page, i: Int): View {
         val img = ImageView(this).apply {
             scaleType = ImageView.ScaleType.CENTER_CROP
             background = PlentyUi.rounded(context, 0xFFF7F3EA.toInt(), 6)
@@ -372,73 +407,22 @@ class ScanActivity : RecipesBaseActivity() {
 
     // -------------------------------------------------------------------------------------------- reading
 
+    /** Reads the pages in a service of its own, so it carries on when you switch apps (see ScanSession). */
     private fun read() {
-        if (Session.reading) return
-        Session.reading = true
-        Session.stop.set(false)
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        ScanSession.startReading(this)
         draw()
-        val app = applicationContext
-        ensureBackgroundThread {
-            val store = RecipeStore.get(app)
-            val todo = Session.pages.withIndex().filter { it.value.text == null }
-            var problem: String? = null
-            for ((n, item) in todo.withIndex()) {
-                if (Session.stop.get()) break
-                val p = item.value
-                Session.progress = app.getString(R.string.rc_reading_page, n + 1, todo.size)
-                Session.update()
-                try {
-                    val bmp = when {
-                        p.pdf != null -> PageReader.pdfPage(app, p.pdf, p.pdfIndex)
-                        p.uri != null -> app.contentResolver.openInputStream(p.uri)?.use { it.readBytes() }?.let { store.decodeForReading(it) }
-                        else -> null
-                    } ?: continue
-                    p.image = store.savePhoto(scaled(bmp, 1600), 80)
-                    p.text = PageReader.read(app, bmp)
-                } catch (e: Exception) {
-                    p.text = ""
-                    problem = e.message
-                }
-            }
-            // split what's been read into recipes (again, so a recipe running onto a new page is joined up)
-            val read = Session.pages.filter { it.text != null }
-            val split = RecipeText.split(read.map { it.text.orEmpty() })
-            val book = Session.book
-            val made = split.map { (r, pageIdx) ->
-                r.copy(pages = pageIdx.mapNotNull { read.getOrNull(it)?.image?.ifEmpty { null } }, books = listOfNotNull(book.ifEmpty { null }), sourceName = book)
-            }
-            // keep the ones already checked and changed by hand
-            val keep = Session.found.filter { it.unsure.isEmpty() && it.name !in made.map { m -> m.name } }
-            Session.found.clear()
-            Session.found.addAll(made + keep)
-            Session.reading = false
-            Session.progress = ""
-            val said = problem
-            runOnUiThread {
-                window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-                if (said != null) app.toast(said)
-            }
-            Session.update()
-        }
-    }
-
-    private fun scaled(b: Bitmap, max: Int): Bitmap {
-        val side = maxOf(b.width, b.height)
-        if (side <= max) return b
-        val f = max.toFloat() / side
-        return Bitmap.createScaledBitmap(b, (b.width * f).toInt(), (b.height * f).toInt(), true)
     }
 
     private fun saveAll() {
         val store = RecipeStore.get(this)
-        val book = Session.book.trim()
-        if (book.isNotEmpty()) store.addBook(Book(book, if (Session.isPdf) Book.KIND_PDF else Book.KIND_SCANNED, Session.pages.size))
-        val n = Session.found.size
-        store.saveAll(Session.found.map { it.copy(books = listOfNotNull(book.ifEmpty { null }), modified = System.currentTimeMillis()) })
+        val book = ScanSession.book.trim()
+        if (book.isNotEmpty()) store.addBook(Book(book, if (ScanSession.isPdf) Book.KIND_PDF else Book.KIND_SCANNED, ScanSession.pages.size))
+        val n = ScanSession.found.size
+        store.saveAll(ScanSession.found.map { it.copy(books = listOfNotNull(book.ifEmpty { null }), modified = System.currentTimeMillis()) })
         RecipesSync.maybeSync(this, force = true)
         toast(resources.getQuantityString(R.plurals.rc_imported, n, n))
-        Session.clear()
+        // the saved recipes keep their pages' photos; the rest of the scan's photos go
+        ScanSession.clear(this, kept = ScanSession.found.flatMap { listOf(it.photo) + it.pages }.toSet())
         startActivity(Intent(this, RecipesActivity::class.java).putExtra(RecipesActivity.EXTRA_TAB, RecipesActivity.BOOKS).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
         finish()
     }
@@ -446,6 +430,15 @@ class ScanActivity : RecipesBaseActivity() {
     companion object {
         const val EXTRA_PDF = "pdf"
         const val EXTRA_PDF_URI = "pdf_uri"
+        /** Open the scan that's going (from its notification, or the main screen's Carry on). */
+        const val EXTRA_RESUME = "resume"
+
+        /** "12 pages · 3 recipes found". */
+        fun sizeWords(c: android.content.Context): String {
+            val r = c.resources
+            val pages = r.getQuantityString(R.plurals.rc_pages_n, ScanSession.pages.size, ScanSession.pages.size)
+            return if (ScanSession.found.isEmpty()) pages else pages + " · " + r.getQuantityString(R.plurals.rc_found_recipes, ScanSession.found.size, ScanSession.found.size)
+        }
         private const val STATE_CAMERA = "camera_file"
     }
 }

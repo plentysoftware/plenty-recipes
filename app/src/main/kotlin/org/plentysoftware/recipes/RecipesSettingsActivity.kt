@@ -222,7 +222,7 @@ class BinActivity : RecipesBaseActivity() {
             val p = Bits.dp(context, 12)
             setPadding(p, Bits.dp(context, 8), p, Bits.dp(context, 24))
         }
-        root.addView(ScrollView(this).apply { addView(col) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        root.addView(ScrollView(this).apply { addView(Wide.centred(col, 720)) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
     }
 

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
+    <!-- the cache only (the camera's photo, a page copied out for the photo viewer); never the recipes or their photos -->
     <cache-path name="cache" path="." />
-    <!-- only the photos (a scanned page opened full size in the photo viewer), never the recipes themselves -->
-    <files-path name="photos" path="Recipes/photos/" />
 </paths>

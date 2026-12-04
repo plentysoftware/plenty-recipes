@@ -108,7 +108,9 @@ class RecipeActivity : RecipesBaseActivity() {
 
         // the photo, with the buttons over it
         val hero = FrameLayout(this)
-        val heroH = Bits.dp(this, 230)
+        // side by side on a tablet (or a phone turned sideways): the ingredients next to the method
+        val twoPanes = Wide.twoPanes(this)
+        val heroH = Bits.dp(this, if (twoPanes) 300 else 230)
         hero.background = PlentyUi.rounded(this, Bits.tint(this, r.name), 28, top = false)
         hero.clipToOutline = true
         val img = ImageView(this).apply {
@@ -171,7 +173,7 @@ class RecipeActivity : RecipesBaseActivity() {
             val p = Bits.dp(context, 20)
             setPadding(p, Bits.dp(context, 16), p, 0)
         }
-        col.addView(body)
+        col.addView(Wide.centred(body, 1100))
         body.addView(PlentyUi.text(this, r.name, 1.5f, bold = true).apply { ViewCompat.setAccessibilityHeading(this, true) })
         val sub = listOfNotNull(Bits.whose(this, r), r.sourceName.ifEmpty { null }).joinToString(" · ")
         if (sub.isNotEmpty()) body.addView(PlentyUi.text(this, sub, 0.85f).apply { alpha = 0.8f; setPadding(0, Bits.dp(context, 4), 0, 0) })
@@ -211,54 +213,44 @@ class RecipeActivity : RecipesBaseActivity() {
         facts.addView(servesBox, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1.25f))
         body.addView(facts)
 
-        // Ingredients | Method
-        val switcher = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            background = PlentyUi.rounded(context, PlentyUi.cardColor(context), 14)
-            setPadding(Bits.dp(context, 3), Bits.dp(context, 3), Bits.dp(context, 3), Bits.dp(context, 3))
-        }
+        // Ingredients | Method: one at a time on a phone, side by side when there's room
         val nIng = r.ingredients.count { !it.heading }
-        listOf(false to getString(R.string.rc_ingredients_n, nIng), true to getString(R.string.rc_method_n, r.steps.size)).forEach { (m, label) ->
-            switcher.addView(Bits.chip(this, label, showMethod == m) {
-                showMethod = m
-                draw(r)
-            }.apply { background = if (showMethod == m) PlentyUi.rounded(context, PlentyTheme.buttonColor(context), 12) else null }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        }
-        body.addView(switcher, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this@RecipeActivity, 14) })
-
-        if (!showMethod) {
-            r.ingredients.forEachIndexed { i, ing ->
-                if (ing.heading) {
-                    body.addView(Bits.label(this, ing.text))
-                    return@forEachIndexed
-                }
-                val line = IngredientParser.scale(ing.text, factor)
-                body.addView(CheckBox(this).apply {
-                    text = bolded(line)
-                    textSize = 16f
-                    setTextColor(ink)
-                    buttonTintList = ColorStateList.valueOf(PlentyTheme.buttonColor(context))
-                    minHeight = Bits.dp(context, 48)
-                    isChecked = i in ticked
-                    alpha = if (isChecked) 0.55f else 1f
-                    setOnCheckedChangeListener { v, on ->
-                        if (on) ticked.add(i) else ticked.remove(i)
-                        v.alpha = if (on) 0.55f else 1f
-                    }
-                })
-            }
-            if (r.ingredients.isEmpty()) body.addView(PlentyUi.text(this, getString(R.string.rc_no_ingredients), 0.95f).apply { alpha = 0.7f; setPadding(0, Bits.dp(context, 12), 0, 0) })
+        val extrasTo: LinearLayout
+        if (twoPanes) {
+            val panes = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, Bits.dp(context, 8), 0, 0) }
+            val left = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+            val right = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+            left.addView(Bits.label(this, getString(R.string.rc_ingredients_n, nIng)))
+            ingredients(r, left, ink)
+            right.addView(Bits.label(this, getString(R.string.rc_method_n, r.steps.size)))
+            steps(r, right)
+            panes.addView(left, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.42f).apply { marginEnd = Bits.dp(this@RecipeActivity, 28) })
+            panes.addView(right, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.58f))
+            body.addView(panes)
+            extrasTo = right
         } else {
-            r.steps.forEachIndexed { i, s -> body.addView(stepView(r, i, s)) }
-            if (r.steps.isEmpty()) body.addView(PlentyUi.text(this, getString(R.string.rc_no_steps), 0.95f).apply { alpha = 0.7f; setPadding(0, Bits.dp(context, 12), 0, 0) })
+            val switcher = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                background = PlentyUi.rounded(context, PlentyUi.cardColor(context), 14)
+                setPadding(Bits.dp(context, 3), Bits.dp(context, 3), Bits.dp(context, 3), Bits.dp(context, 3))
+            }
+            listOf(false to getString(R.string.rc_ingredients_n, nIng), true to getString(R.string.rc_method_n, r.steps.size)).forEach { (m, label) ->
+                switcher.addView(Bits.chip(this, label, showMethod == m) {
+                    showMethod = m
+                    draw(r)
+                }.apply { background = if (showMethod == m) PlentyUi.rounded(context, PlentyTheme.buttonColor(context), 12) else null }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            }
+            body.addView(switcher, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this@RecipeActivity, 14) })
+            if (!showMethod) ingredients(r, body, ink) else steps(r, body)
+            extrasTo = body
         }
         if (r.notes.isNotEmpty()) {
-            body.addView(Bits.label(this, getString(R.string.rc_notes)))
-            body.addView(PlentyUi.text(this, r.notes, 0.95f))
+            extrasTo.addView(Bits.label(this, getString(R.string.rc_notes)))
+            extrasTo.addView(PlentyUi.text(this, r.notes, 0.95f))
         }
         if (r.sourceUrl.isNotEmpty()) {
-            body.addView(Bits.label(this, getString(R.string.rc_source)))
-            body.addView(PlentyUi.text(this, r.sourceUrl, 0.9f, color = PlentyTheme.readableAccent(PlentyTheme.buttonColor(this), page, PlentyTheme.highContrast(this))).apply {
+            extrasTo.addView(Bits.label(this, getString(R.string.rc_source)))
+            extrasTo.addView(PlentyUi.text(this, r.sourceUrl, 0.9f, color = PlentyTheme.readableAccent(PlentyTheme.buttonColor(this), page, PlentyTheme.highContrast(this))).apply {
                 Bits.clickable(this) {
                     try {
                         startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(r.sourceUrl)))
@@ -268,8 +260,8 @@ class RecipeActivity : RecipesBaseActivity() {
             })
         }
         if (r.tags.isNotEmpty() || r.books.isNotEmpty()) {
-            body.addView(Bits.label(this, getString(R.string.rc_tags_books)))
-            body.addView(Bits.flow(this, r.books.map { b -> Bits.chip(this, b, false) { startActivity(Intent(this, RecipesActivity::class.java).putExtra(RecipesActivity.EXTRA_TAB, RecipesActivity.BOOKS)) } } +
+            extrasTo.addView(Bits.label(this, getString(R.string.rc_tags_books)))
+            extrasTo.addView(Bits.flow(this, r.books.map { b -> Bits.chip(this, b, false) { startActivity(Intent(this, RecipesActivity::class.java).putExtra(RecipesActivity.EXTRA_TAB, RecipesActivity.BOOKS)) } } +
                 r.tags.map { t -> Bits.chip(this, "#$t", false) { } }))
         }
 
@@ -296,11 +288,45 @@ class RecipeActivity : RecipesBaseActivity() {
             v.setPadding(v.paddingLeft, v.paddingTop, v.paddingRight, Bits.dp(v.context, 14) + b)
             insets
         }
-        root.addView(bar, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM))
+        // the bar's background goes edge to edge; its buttons stay a comfortable width on a tablet
+        val barBox = FrameLayout(this).apply { setBackgroundColor(page) }
+        barBox.addView(Wide.centred(bar, 720), FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        root.addView(barBox, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM))
         val keepScroll = (window.decorView.findViewWithTag<ScrollView>("scroll"))?.scrollY ?: 0
         scroll.tag = "scroll"
         setContentView(root)
         scroll.post { scroll.scrollTo(0, keepScroll) }
+    }
+
+    /** The ingredients, ticked off as you go, scaled to the serves picked. */
+    private fun ingredients(r: Recipe, to: LinearLayout, ink: Int) {
+        r.ingredients.forEachIndexed { i, ing ->
+            if (ing.heading) {
+                to.addView(Bits.label(this, ing.text))
+                return@forEachIndexed
+            }
+            val line = IngredientParser.scale(ing.text, factor)
+            to.addView(CheckBox(this).apply {
+                text = bolded(line)
+                textSize = 16f
+                setTextColor(ink)
+                buttonTintList = ColorStateList.valueOf(PlentyTheme.buttonColor(context))
+                minHeight = Bits.dp(context, 48)
+                isChecked = i in ticked
+                alpha = if (isChecked) 0.55f else 1f
+                setOnCheckedChangeListener { v, on ->
+                    if (on) ticked.add(i) else ticked.remove(i)
+                    v.alpha = if (on) 0.55f else 1f
+                }
+            })
+        }
+        if (r.ingredients.isEmpty()) to.addView(PlentyUi.text(this, getString(R.string.rc_no_ingredients), 0.95f).apply { alpha = 0.7f; setPadding(0, Bits.dp(context, 12), 0, 0) })
+    }
+
+    /** The method, a step at a time. */
+    private fun steps(r: Recipe, to: LinearLayout) {
+        r.steps.forEachIndexed { i, s -> to.addView(stepView(r, i, s)) }
+        if (r.steps.isEmpty()) to.addView(PlentyUi.text(this, getString(R.string.rc_no_steps), 0.95f).apply { alpha = 0.7f; setPadding(0, Bits.dp(context, 12), 0, 0) })
     }
 
     /** The amount in bold: "**2 cups** plain flour". */

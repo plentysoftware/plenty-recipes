@@ -164,6 +164,8 @@ class RecipeStore private constructor(private val context: Context) {
     private fun dropUnusedPhotos() {
         val used = HashSet<String>()
         (all() + binned().map { it.first }).forEach { r -> used.add(r.photo); used.addAll(r.pages) }
+        // a scan not finished yet (it can wait days now it's kept) keeps its pages
+        used.addAll(ScanSession.photosInUse(context))
         photos.listFiles().orEmpty().forEach { f -> if (f.name !in used && System.currentTimeMillis() - f.lastModified() > 86_400_000L) f.delete() }
     }
 

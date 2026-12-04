@@ -145,6 +145,15 @@
     <string name="rc_how_long">How long?</string>
     <string name="rc_start">Start</string>
     <string name="rc_channel_timers">Running timers</string>
+    <string name="rc_channel_scan">Reading scanned pages</string>
+    <string name="rc_scan_reading_title">Reading your scanned pages</string>
+    <string name="rc_scan_done_title">Scan read: check your recipes</string>
+    <string name="rc_scan_paused_title">Reading paused: open the scan to carry on</string>
+    <string name="rc_scan_carry_on_title">Carry on with your scan?</string>
+    <string name="rc_scan_carry_on_body">There\'s a scan you haven\'t finished (%s). Carry on with it, or throw it away and start a new one?</string>
+    <string name="rc_scan_carry_on">Carry on</string>
+    <string name="rc_scan_start_new">Start a new one</string>
+    <string name="rc_scan_waiting">A scan you haven\'t finished</string>
     <string name="rc_channel_ringing">Timers going off</string>
     <string name="rc_timers_running">%1$d timers running</string>
     <string name="rc_timer_running">Running</string>
@@ -218,7 +227,7 @@
     <string name="rc_book_name_hint">Which book? Like Nan\'s recipe folder</string>
     <string name="rc_reading">Reading…</string>
     <string name="rc_reading_page">Reading page %1$d of %2$d</string>
-    <string name="rc_reading_info">Reading happens on your phone and takes a few seconds a page. Keep the app open.</string>
+    <string name="rc_reading_info">Reading happens on your phone and takes a few seconds a page. You can use other apps meanwhile: a notification shows how far it\'s got.</string>
     <string name="rc_stop_reading">Stop reading</string>
     <string name="rc_scan_how">How it works</string>
     <string name="rc_scan_how_body">Take a photo of each page (or pick photos or a PDF). Lay the book flat, in good light, with the whole page in the picture. The app reads the pages, splits out each recipe, and you check them before saving.</string>
@@ -235,7 +244,9 @@
     <string name="rc_none_found">No recipes found in those pages yet. Try clearer photos, or more pages.</string>
     <string name="rc_page_n">Page %1$d</string>
     <string name="rc_leave_scan">Leave the scan?</string>
-    <string name="rc_leave_scan_body">The pages you\'ve scanned and the recipes found that aren\'t saved yet will be lost.</string>
+    <string name="rc_leave_scan_body">Keep the scan to come back to later (it waits on the main screen), or throw away its pages and the recipes found that aren\'t saved yet?</string>
+    <string name="rc_scan_keep">Keep for later</string>
+    <string name="rc_scan_throw_away">Throw away</string>
     <string name="rc_leave">Leave</string>
     <string name="rc_sync_recipes">Recipes</string>
     <string name="rc_sync_plan">Meal plan</string>

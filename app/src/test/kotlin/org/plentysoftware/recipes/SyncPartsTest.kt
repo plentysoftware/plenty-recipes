@@ -28,10 +28,14 @@ class SyncPartsTest {
         val e = PlanEntry(day = "2026-12-05", slot = PlanEntry.DINNER, text = "Leftovers", from = "me", remote = "dev_abcdefgh.1", rev = 42, dirty = true)
         val back = PlanEntry.fromJson(e.toJson())
         assertEquals(e, back)
+        // kept from another phone when leaving: remembers its record
+        val kept = PlanEntry(day = "2026-12-06", slot = PlanEntry.LUNCH, text = "Soup", was = "dev_abcdefgh.2")
+        assertEquals(kept, PlanEntry.fromJson(kept.toJson()))
         // files from before 0.3.0 have neither
         val old = PlanEntry.fromJson(org.json.JSONObject("{\"id\":\"x\",\"day\":\"2026-12-05\",\"slot\":\"lunch\",\"recipe\":\"\",\"text\":\"Soup\",\"serves\":0,\"from\":\"\",\"remote\":\"\"}"))
         assertEquals(0L, old.rev)
         assertFalse(old.dirty)
+        assertEquals("", old.was)
     }
 
     @Test

@@ -1,9 +1,9 @@
 # screens: success
 
-- commit: 324f5a2544143a07700bf319abcaa3423908a8b7
+- commit: dd8e79b8d5c4b30b49886c23033e75160fa7264b
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47230828585
-- time: 2026-12-04T00:54:07Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47240764541
+- time: 2026-12-04T02:05:18Z
 
 ## Errors
 ```
@@ -55,9 +55,9 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/sr
 > Task :plenty-apps:commons:compileReleaseJavaWithJavac
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
+> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 > Task :plenty-apps:commons:compressReleaseJavaRes
 > Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
-> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 
 > Task :app:compileFossReleaseKotlin
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/org/plentysoftware/recipes/RecipeStore.kt:260:126 Elvis operator (?:) is redundant if the right operand is always null.
@@ -71,13 +71,13 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/or
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:minifyFossReleaseWithR8
-> Task :app:compileFossReleaseArtProfile
 > Task :app:convertShrunkResourcesToBinaryFossRelease
+> Task :app:compileFossReleaseArtProfile
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796344938076.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796348597807.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/build/reports/problems/problems-report.html
 
@@ -87,7 +87,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 59s
+BUILD SUCCESSFUL in 2m 34s
 70 actionable tasks: 70 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 
@@ -107,7 +107,7 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 - Settings > Privacy and security: opened a new screen or dialog
 - Settings > Advanced: opened a new screen or dialog
 - Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > About: opened a new screen or dialog
 
 ## dark
 
@@ -124,10 +124,10 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 - Settings > About Recycle bin: opened a new screen or dialog
 - Settings > Privacy and security: opened a new screen or dialog
 - Settings > Advanced: opened a new screen or dialog
-- Settings > Help: opened another app (com.android.chrome)
+- Settings > Help: **nothing happened**
 - Settings > About: opened a new screen or dialog
 
 ## The icon on the home screen
 
-0 problems
+1 problems
 ```

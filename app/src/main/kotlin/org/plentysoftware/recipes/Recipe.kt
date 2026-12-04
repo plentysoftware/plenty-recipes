@@ -186,11 +186,17 @@ data class PlanEntry(
     /** For entries that came from the server: its version, and whether it was changed here (moved to another day). */
     val rev: Long = 0,
     val dirty: Boolean = false,
+    /**
+     * Yours from another phone, kept as this phone's when you left the server: the record it was. Joining again finds
+     * that record and this becomes its copy again, instead of going up as a second one.
+     */
+    val was: String = "",
 ) {
     fun toJson(): JSONObject = JSONObject().put("id", id).put("day", day).put("slot", slot).put("recipe", recipeId).put("text", text).put("serves", serves)
         .put("from", from).put("remote", remote).apply {
             if (rev > 0) put("rev", rev)
             if (dirty) put("dirty", true)
+            if (was.isNotEmpty()) put("was", was)
         }
 
     companion object {
@@ -203,7 +209,7 @@ data class PlanEntry(
         fun fromJson(o: JSONObject) = PlanEntry(
             o.optString("id").ifEmpty { UUID.randomUUID().toString() }, o.optString("day"), o.optString("slot", DINNER),
             o.optString("recipe"), o.optString("text"), o.optInt("serves"), o.optString("from"), o.optString("remote"),
-            o.optLong("rev"), o.optBoolean("dirty"),
+            o.optLong("rev"), o.optBoolean("dirty"), o.optString("was"),
         )
     }
 }

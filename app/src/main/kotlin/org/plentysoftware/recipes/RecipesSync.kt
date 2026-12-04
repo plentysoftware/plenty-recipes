@@ -66,7 +66,11 @@ object RecipesSync {
                 if (kinds.isNotEmpty()) ConnectRestore.run(app, client, Restore(app, store, kinds))
                 // recipes before the plan, so a meal finds its recipe
                 if (recipesOn) pull(app, store, RECIPES, PULL)
-                if (planOn) pull(app, store, PLAN, PULL_PLAN)
+                if (planOn) {
+                    pull(app, store, PLAN, PULL_PLAN)
+                    // kept from your other phones when you left, and not on the server any more: this phone's own now
+                    if (store.plan().any { it.was.isNotEmpty() }) store.savePlan(store.plan().map { if (it.was.isNotEmpty()) it.copy(was = "") else it })
+                }
                 if (recipesOn) {
                     pushEdits(app, store)
                     pushOwn(app, store)
@@ -98,7 +102,7 @@ object RecipesSync {
         store.savePlan(store.plan().mapNotNull { e ->
             when {
                 e.remote.isEmpty() -> e
-                e.from == "me" -> e.copy(from = "", remote = "", rev = 0, dirty = false)
+                e.from == "me" -> e.copy(from = "", remote = "", rev = 0, dirty = false, was = e.remote)
                 else -> null
             }
         })
@@ -317,9 +321,10 @@ object RecipesSync {
 
     private fun planDown(store: RecipeStore, ch: ConnectPull.Change, me: String?, names: Map<String, String>, myPrefix: String) {
         val plan = store.plan()
-        val known = plan.firstOrNull { it.remote == ch.id }
+        // its copy here, or the one kept as this phone's when you left (joined again: it's that record's copy again)
+        val known = plan.firstOrNull { it.remote == ch.id } ?: plan.firstOrNull { it.was == ch.id }
         if (ch.deleted || ch.data == null) {
-            if (known != null) store.savePlan(plan.filter { it.remote != ch.id })
+            if (known != null) store.savePlan(plan.filter { it.id != known.id })
             return
         }
         // moved here and not sent yet: yours goes up next, and wins
@@ -343,7 +348,7 @@ object RecipesSync {
             rev = ch.rev,
         )
         if (entry.day.isEmpty()) return
-        store.savePlan(plan.filter { it.remote != ch.id } + entry)
+        store.savePlan(plan.filter { it.id != entry.id && it.remote != ch.id } + entry)
     }
 
     // -------------------------------------------------------------------------------------------- taking your things back

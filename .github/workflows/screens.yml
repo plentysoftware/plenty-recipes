@@ -35,7 +35,7 @@ jobs:
             setup: 'true'
           - name: screens-sideways
             profile: pixel_6
-            setup: 'settings put system accelerometer_rotation 0; settings put system user_rotation 1'
+            setup: 'settings put system accelerometer_rotation 0; cmd window user-rotation lock 1'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:

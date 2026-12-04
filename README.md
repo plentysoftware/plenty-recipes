@@ -32,6 +32,13 @@
 </p>
 
 
+<p align="center">
+  <img src="https://apps.plentysoftware.org/recipes/shots/1.webp" width="200" alt="Plenty Recipes: main screen">
+  <img src="https://apps.plentysoftware.org/recipes/shots/2.webp" width="200" alt="Plenty Recipes: Find, tab 2 of 4">
+  <img src="https://apps.plentysoftware.org/recipes/shots/3.webp" width="200" alt="Plenty Recipes: Plan, tab 3 of 4">
+  <img src="https://apps.plentysoftware.org/recipes/shots/4.webp" width="200" alt="Plenty Recipes: Books, tab 4 of 4">
+</p>
+
 Plenty Recipes keeps the family's recipes in one place: saved from a link, scanned from a cookbook, pasted from a message or written yourself. Find something by what's in the fridge, the time you have or how much effort you feel like, plan the week's meals, and cook with timers that ring like an alarm. It can share everything with your household through your own Plenty Connect server.
 
 > **Testing.** Plenty Recipes is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
@@ -39,11 +46,12 @@ Plenty Recipes keeps the family's recipes in one place: saved from a link, scann
 ## What it does
 
 - **From a link**: Share a recipe page from your browser (or paste the link) and it's saved with its photo, ingredients and steps.
-- **Scan a cookbook**: Photograph page after page, or bring in a PDF: every recipe is read on the phone and split out on its own, with its page kept beside it.
+- **Scan a cookbook**: Photograph page after page, or bring in a PDF: every recipe is read on the phone and split out on its own, with its page kept beside it. A long scan carries on in the background and can be kept for later.
 - **A real editor**: Tidy boxes or one page of plain text, highlighted lines the scan wasn't sure of, fractions, °F to °C and cups to grams.
 - **Find**: By ingredients (tomato finds tomato pasta, bruschetta and shakshuka), by the time you have, and by effort.
 - **Cook**: Step by step, big and clear, with a timer button on every step that has a time in it. Timers ring through silent and Do Not Disturb.
 - **Meal plan**: The week at a glance, shared with the household, and the week's shopping list added up.
+- **Tablets and sideways**: Recipes, plan days and books as tiles, and a recipe's ingredients beside its method.
 - **Books**: Scanned cookbooks, PDF books and your own collections, with Mealie, Nextcloud Cookbook, Paprika and Tandoor imports.
 - **Household sharing**: Recipes and the plan on your household server: private, the whole household, or just some people, each able to edit or only view.
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
@@ -81,6 +89,13 @@ cd plenty-recipes
 ## Credits
 
 Built on [Tesseract OCR](https://github.com/tesseract-ocr/tesseract), [Tesseract4Android](https://github.com/adaptech-cz/Tesseract4Android), [Fossify Commons](https://github.com/FossifyOrg/Commons) and [Fossify Clock (its timers)](https://github.com/FossifyOrg/Clock). Thank you to everyone who made them.
+
+| Also uses | Licence |
+|---|---|
+| [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) | Apache-2.0 |
+| [Tesseract4Android](https://github.com/adaptech-cz/Tesseract4Android) | Apache-2.0 |
+
+And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://apps.plentysoftware.org/credits/).
 
 ## Privacy
 

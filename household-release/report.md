@@ -2,7 +2,7 @@
 
 ## Problems
 
-- Leave and join again: Declan's things went from {'recipes': 2, 'mealplan': 2} to {'recipes': 2, 'mealplan': 3} (lost or doubled)
+None found.
 Screen: normal, 1080x2400
 
 
@@ -157,7 +157,7 @@ Settings > About
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_lUpo7PhQ.", "removed", null], ["Work phone", "dev_0nim5XxR.", "on", null], ["Google sdk_gphone64_x86_64", "dev_puV2ZrF4.", "on", null]], "records": {"recipes": {"dev_0nim5XxR.": 1, "dev_puV2ZrF4.": 1}, "mealplan": {"dev_0nim5XxR.": 1, "dev_puV2ZrF4.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_m9i-OqxK.", "removed", null], ["Work phone", "dev_Zkt3VxE-.", "on", null], ["Google sdk_gphone64_x86_64", "dev_G-UwHxOp.", "on", null]], "records": {"recipes": {"dev_G-UwHxOp.": 1, "dev_Zkt3VxE-.": 1}, "mealplan": {"dev_G-UwHxOp.": 1, "dev_Zkt3VxE-.": 1}}}
 
 ![reinstalled: first open 1](shots/035-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -171,7 +171,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/038-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_lUpo7PhQ.", "removed", null], ["Work phone", "dev_0nim5XxR.", "on", null], ["Google sdk_gphone64_x86_64", "dev_puV2ZrF4.", "removed", "dev_8WezeEB_N5ar"], ["Google sdk_gphone64_x86_64", "dev_8WezeEB_.", "on", null]], "records": {"recipes": {"dev_0nim5XxR.": 1, "dev_8WezeEB_.": 1}, "mealplan": {"dev_0nim5XxR.": 1, "dev_8WezeEB_.": 1}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_m9i-OqxK.", "removed", null], ["Work phone", "dev_Zkt3VxE-.", "on", null], ["Google sdk_gphone64_x86_64", "dev_G-UwHxOp.", "removed", "dev_4u3J59kp80Zp"], ["Google sdk_gphone64_x86_64", "dev_4u3J59kp.", "on", null]], "records": {"recipes": {"dev_4u3J59kp.": 1, "dev_Zkt3VxE-.": 1}, "mealplan": {"dev_4u3J59kp.": 1, "dev_Zkt3VxE-.": 1}}}
 
 ![reinstalled: main screen](shots/039-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -182,7 +182,7 @@ Plenty Connect page
 ![left Plenty Connect](shots/041-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["Old Pixel", "dev_lUpo7PhQ.", "removed", null], ["Work phone", "dev_0nim5XxR.", "on", null], ["Google sdk_gphone64_x86_64", "dev_puV2ZrF4.", "removed", "dev_8WezeEB_N5ar"], ["Google sdk_gphone64_x86_64", "dev_8WezeEB_.", "on", null]], "records": {"recipes": {"dev_0nim5XxR.": 1, "dev_8WezeEB_.": 1}, "mealplan": {"dev_0nim5XxR.": 1, "dev_8WezeEB_.": 2}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_m9i-OqxK.", "removed", null], ["Work phone", "dev_Zkt3VxE-.", "on", null], ["Google sdk_gphone64_x86_64", "dev_G-UwHxOp.", "removed", "dev_4u3J59kp80Zp"], ["Google sdk_gphone64_x86_64", "dev_4u3J59kp.", "on", null]], "records": {"recipes": {"dev_4u3J59kp.": 1, "dev_Zkt3VxE-.": 1}, "mealplan": {"dev_4u3J59kp.": 1, "dev_Zkt3VxE-.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -199,5 +199,5 @@ left Plenty Connect
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.12.0 on port 8787, data in /tmp/household-mVkysU
+Plenty Connect 0.12.0 on port 8787, data in /tmp/household-ZRzj3Q
 ```

@@ -1,4 +1,4 @@
-# Screen check: org.plentysoftware.recipes.debug
+# Screen check: org.plentysoftware.recipes
 
 ## Problems
 
@@ -48,62 +48,66 @@ Settings > Recipes and meal plan
 
 - Settings > Recipes and meal plan: opened a new screen or dialog
 
-![Settings > Timers](shots/014-settings-timers.png)  
-Settings > Timers
-
-- Settings > Timers: opened a new screen or dialog
-
-![Settings > Make it yours](shots/015-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/014-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen or dialog
 
-![Settings > Accessibility](shots/016-settings-accessibility.png)  
+![Settings > Accessibility](shots/015-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen or dialog
 
-![Settings > Language and region](shots/017-settings-language-and-region.png)  
+![Settings > Language and region](shots/016-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen or dialog
 
-![Settings > Plenty Connect](shots/018-settings-plenty-connect.png)  
+![Settings > Timers](shots/017-settings-timers.png)  
+Settings > Timers
+
+- Settings > Timers: opened a new screen or dialog
+
+- Settings > Notification settings: opened another app (com.android.settings)
+
+![Settings > About Notification settings](shots/018-settings-about-notification-settings.png)  
+Settings > About Notification settings
+
+- Settings > About Notification settings: opened a new screen or dialog
+
+![Settings > Plenty Connect](shots/019-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Your data](shots/019-settings-your-data.png)  
+![Settings > Your data](shots/020-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen or dialog
 
-![Settings > Recycle bin](shots/020-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/021-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen or dialog
 
-![Settings > About Recycle bin](shots/021-settings-about-recycle-bin.png)  
+![Settings > About Recycle bin](shots/022-settings-about-recycle-bin.png)  
 Settings > About Recycle bin
 
 - Settings > About Recycle bin: opened a new screen or dialog
 
-![Settings > Privacy and security](shots/022-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/023-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen or dialog
 
-![Settings > Advanced](shots/023-settings-advanced.png)  
+![Settings > Advanced](shots/024-settings-advanced.png)  
 Settings > Advanced
 
 - Settings > Advanced: opened a new screen or dialog
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/024-settings-about.png)  
-Settings > About
-
-- Settings > About: opened a new screen or dialog
+- Settings > About: opened another app (com.google.android.apps.nexuslauncher)
 
 
 ## dark
@@ -150,59 +154,66 @@ Settings > Recipes and meal plan
 
 - Settings > Recipes and meal plan: opened a new screen or dialog
 
-![Settings > Timers](shots/038-settings-timers.png)  
-Settings > Timers
-
-- Settings > Timers: opened a new screen or dialog
-
-![Settings > Make it yours](shots/039-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/038-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen or dialog
 
-![Settings > Accessibility](shots/040-settings-accessibility.png)  
+![Settings > Accessibility](shots/039-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen or dialog
 
-![Settings > Language and region](shots/041-settings-language-and-region.png)  
+![Settings > Language and region](shots/040-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen or dialog
 
-![Settings > Plenty Connect](shots/042-settings-plenty-connect.png)  
+![Settings > Timers](shots/041-settings-timers.png)  
+Settings > Timers
+
+- Settings > Timers: opened a new screen or dialog
+
+- Settings > Notification settings: opened another app (com.android.settings)
+
+![Settings > About Notification settings](shots/042-settings-about-notification-settings.png)  
+Settings > About Notification settings
+
+- Settings > About Notification settings: opened a new screen or dialog
+
+![Settings > Plenty Connect](shots/043-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Your data](shots/043-settings-your-data.png)  
+![Settings > Your data](shots/044-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen or dialog
 
-![Settings > Recycle bin](shots/044-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/045-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen or dialog
 
-![Settings > About Recycle bin](shots/045-settings-about-recycle-bin.png)  
+![Settings > About Recycle bin](shots/046-settings-about-recycle-bin.png)  
 Settings > About Recycle bin
 
 - Settings > About Recycle bin: opened a new screen or dialog
 
-![Settings > Privacy and security](shots/046-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/047-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen or dialog
 
-![Settings > Advanced](shots/047-settings-advanced.png)  
+![Settings > Advanced](shots/048-settings-advanced.png)  
 Settings > Advanced
 
 - Settings > Advanced: opened a new screen or dialog
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/048-settings-about.png)  
+![Settings > About](shots/049-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen or dialog
@@ -211,5 +222,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/049-app-drawer.png)  
+![app drawer](shots/050-app-drawer.png)  
 app drawer

@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: 324f5a2544143a07700bf319abcaa3423908a8b7
+- commit: dd8e79b8d5c4b30b49886c23033e75160fa7264b
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47230828912
-- time: 2026-12-04T00:17:24Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47240764994
+- time: 2026-12-04T01:40:13Z
 
 ## Errors
 ```
@@ -80,13 +80,13 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-conn
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:minifyFossReleaseWithR8
-> Task :app:compileFossReleaseArtProfile
 > Task :app:convertShrunkResourcesToBinaryFossRelease
+> Task :app:compileFossReleaseArtProfile
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796342616517.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796347694939.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -96,7 +96,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 19s
+BUILD SUCCESSFUL in 2m 43s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 
@@ -126,8 +126,8 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_nDOaqoJz.", "removed", null], ["Work phone", "dev_sVa3_gpc.", "on", null], ["Google sdk_gphone64_x86_64", "dev_j8tqNlVA.", "on", null]], "records": {"recipes": {"dev_j8tqNlVA.": 1, "dev_sVa3_gpc.": 1}, "mealplan": {}}}
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_nDOaqoJz.", "removed", null], ["Work phone", "dev_sVa3_gpc.", "on", null], ["Google sdk_gphone64_x86_64", "dev_j8tqNlVA.", "removed", "dev_9_W3f5SIweu1"], ["Google sdk_gphone64_x86_64", "dev_9_W3f5SI.", "on", null]], "records": {"recipes": {"dev_9_W3f5SI.": 1, "dev_sVa3_gpc.": 1}, "mealplan": {}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_nDOaqoJz.", "removed", null], ["Work phone", "dev_sVa3_gpc.", "on", null], ["Google sdk_gphone64_x86_64", "dev_j8tqNlVA.", "removed", "dev_9_W3f5SIweu1"], ["Google sdk_gphone64_x86_64", "dev_9_W3f5SI.", "on", null]], "records": {"recipes": {"dev_9_W3f5SI.": 1, "dev_sVa3_gpc.": 1}, "mealplan": {}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_g27mGQy4.", "removed", null], ["Work phone", "dev_I_rtIZqn.", "on", null], ["Google sdk_gphone64_x86_64", "dev_JZtcUAQP.", "on", null]], "records": {"recipes": {"dev_I_rtIZqn.": 1, "dev_JZtcUAQP.": 1}, "mealplan": {}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_g27mGQy4.", "removed", null], ["Work phone", "dev_I_rtIZqn.", "on", null], ["Google sdk_gphone64_x86_64", "dev_JZtcUAQP.", "removed", "dev_NLm9Z8LXQ1xa"], ["Google sdk_gphone64_x86_64", "dev_NLm9Z8LX.", "on", null]], "records": {"recipes": {"dev_I_rtIZqn.": 1, "dev_NLm9Z8LX.": 1}, "mealplan": {}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_g27mGQy4.", "removed", null], ["Work phone", "dev_I_rtIZqn.", "on", null], ["Google sdk_gphone64_x86_64", "dev_JZtcUAQP.", "removed", "dev_NLm9Z8LXQ1xa"], ["Google sdk_gphone64_x86_64", "dev_NLm9Z8LX.", "on", null]], "records": {"recipes": {"dev_I_rtIZqn.": 1, "dev_NLm9Z8LX.": 1}, "mealplan": {}}}
 1 problems
 ```

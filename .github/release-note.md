@@ -1,17 +1,12 @@
-**What's new in 0.3.0 (testing)**
+**What's new in 0.3.1 (testing)**
 
-- **Your recipes and meal plan come back.** After a reinstall, the move from the old Plenty Recipes (family.plenty), or on a new phone, joining Plenty Connect brings back your own recipes and meals from before. A recipe already here with the same name and ingredients becomes the restored one, so nothing is doubled.
-- **Use Plenty Connect?** When another Plenty app on the phone is joined, setup asks, and Yes brings everything down.
-- **Settings in the same order as every Plenty app.** Cooking timers are now under Notifications.
-- **"Closed unexpectedly":** after a crash, the next start says so and offers Copy details. Nothing is sent anywhere.
-- A meal from your other phone or the household, moved to another day, now goes back to the server (it used to change on this phone only).
-- Leaving Plenty Connect takes the household's meals off your plan and keeps your own.
-- A synced recipe put back from the recycle bin goes up again as yours.
-- Cooking timers don't ring early or late when the phone's time is changed.
-- Turning the phone sideways keeps the tab, week and filter, and doesn't open a shared link a second time.
-- A photo from the camera isn't lost when Android closes the app behind the camera.
-- Imports are capped at 200 MB unpacked to 256 MB, so a broken or harmful file can't fill the phone. A PDF goes straight to scanning, whatever its size.
-- Small fixes on screen: the + button no longer covers Add a recipe on an empty list (large text and small phones), and Find's hint reads as a sentence.
-- A web page's photo can't point into your home network (a link you give it yourself still can, for a home Mealie).
+- **Tablets, foldables and phones turned sideways:** recipes, the plan's days and books show as tiles, two or three across. A recipe shows its ingredients and method side by side. Cooking, adding, editing and scanning stay a readable width in the middle of the screen. A phone held upright looks just as before.
+- **A scan isn't lost when Android closes the app.** Pages, what's been read and the recipes found are kept as you go. Open the scan again and it carries on where it was.
+- **Reading carries on while you use other apps.** A notification shows how far it's got, with Stop, and says how many recipes it found.
+- **Leaving a scan asks:** keep it for later, or throw it away. A kept scan waits at the top of Recipes ("A scan you haven't finished", Carry on).
+- Photos picked for a scan are copied in straight away, so they're still there after the app closes.
+- **Fixed:** after leaving Plenty Connect (keeping your things) and joining again, a meal from your other phone could go up a second time. It's now matched to its own record.
+- **Fixed:** tidying unused photos could have removed the pages of a scan kept for more than a day.
+- A scanned page opened full size goes to the photo viewer as a copy: the app's own files are never shared out.
 
-**What this does to data already here and on your server:** on the first sync after updating, your own recipes and meals sent by an old install or an old phone are taken back onto this phone and renamed on the server as this phone's. Nothing is deleted or written over, here or on the server. The meal plan is pulled once more from the start, and meals already here are matched, not added again.
+**What this does to data already here and on your server:** nothing is deleted or changed. A meal plan already doubled by 0.3.0 keeps both copies. Delete the extra one on the plan.

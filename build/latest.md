@@ -1,9 +1,9 @@
 # build: success
 
-- commit: 249817e79fc465ce5f490837e8a59e38041bec87
-- ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47280888900
-- time: 2026-12-04T06:28:06Z
+- commit: 3c91d47d0dca0de2df587e769e33d09d56fa488f
+- ref: work
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47284047771
+- time: 2026-12-04T06:53:57Z
 
 ## Errors
 ```
@@ -101,7 +101,6 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/or
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/org/plentysoftware/recipes/SchemaRecipe.kt:37:16 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/org/plentysoftware/recipes/SchemaRecipe.kt:117:22 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
 
-> Task :app:mergeLibDexFossDebug
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
@@ -109,15 +108,16 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/or
 > Task :app:bundleFossDebugClassesToRuntimeJar
 > Task :app:bundleFossDebugClassesToCompileJar
 > Task :app:mergeProjectDexFossDebug
-> Task :app:packageFossDebug
-> Task :app:createFossDebugApkListingFileRedirect
-> Task :app:assembleFossDebug
+> Task :app:mergeLibDexFossDebug
 > Task :app:compileFossDebugUnitTestKotlin
 > Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:compressFossDebugUnitTestJavaRes
 > Task :app:extractFossDebugUnitTestJavaRes
 > Task :app:testFossDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796365574207.json
+> Task :app:packageFossDebug
+> Task :app:createFossDebugApkListingFileRedirect
+> Task :app:assembleFossDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796367086164.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 56s
+BUILD SUCCESSFUL in 2m 30s
 70 actionable tasks: 70 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```

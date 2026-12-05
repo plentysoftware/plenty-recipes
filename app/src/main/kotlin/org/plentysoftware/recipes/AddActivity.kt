@@ -172,7 +172,12 @@ class AddActivity : RecipesBaseActivity() {
             val link = LinkReader.findUrl(shared)
             if (link != null) {
                 url.setText(link)
-                fetch()
+                // a link from another app is fetched straight away only when it's out on the internet; one on your own
+                // network waits for you to tap Get recipe (another app can't make the phone call your router)
+                ensureBackgroundThread {
+                    val public = LinkReader.isPublic(link)
+                    runOnUiThread { if (!isDestroyed) { if (public) fetch() else toast(R.string.rc_link_check_first) } }
+                }
             } else {
                 startActivity(Intent(this, EditorActivity::class.java).putExtra(EditorActivity.EXTRA_TEXT, shared).putExtra(EXTRA_BOOK, book))
                 finish()

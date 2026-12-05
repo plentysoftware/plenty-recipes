@@ -52,9 +52,15 @@ Plenty Recipes keeps the family's recipes in one place: saved from a link, scann
 - **Find**: By ingredients (tomato finds tomato pasta, bruschetta and shakshuka), by the time you have, and by effort.
 - **Cook**: Step by step, big and clear, with a timer button on every step that has a time in it. Timers ring through silent and Do Not Disturb.
 - **Meal plan**: The week at a glance, shared with the household, and the week's shopping list added up.
+- **Shopping list**: Send a recipe's ingredients (or the whole week's) to your shopping list, changing each name first so it matches what you buy. It goes to Home Assistant's shopping list (through your Plenty Connect server, or straight from the app), where Restock picks it up too, or to a list in the app on its own Shop tab.
+- **Cooking history**: "We cooked this" (or finishing a recipe step by step) keeps a log; each recipe shows when it was last made, and you can sort by what you haven't cooked lately.
+- **Nutrition per serve**: Filled in from recipe pages that give it, or typed in yourself.
+- **Print or share**: A clean A4 card of a recipe, the week's plan with its shopping list, or a whole book, as a PDF.
+- **Today widget**: Today's meals on your home screen; tap one to open the recipe.
+- **Amounts your way**: As written, metric (g, ml, °C) or US (cups, oz, °F), without changing the recipe.
 - **Tablets and sideways**: Recipes, plan days and books as tiles, and a recipe's ingredients beside its method.
 - **Books**: Scanned cookbooks, PDF books and your own collections, with Mealie, Nextcloud Cookbook, Paprika and Tandoor imports.
-- **Household sharing**: Recipes and the plan on your household server: private, the whole household, or just some people, each able to edit or only view.
+- **Household sharing**: Recipes, whole books and the plan on your household server: private, the whole household, or just some people, each able to edit or only view. A recipe added to a shared book is shared with it.
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
@@ -112,6 +118,55 @@ Join Plenty Connect. Each recipe can be private, for the whole household, or som
 </details>
 
 <details>
+<summary><b>How do I share a whole book?</b></summary>
+
+On the **Books** tab, tap **⋮** on the book and **Share book**. Pick the household or some people, each able to edit or only view. Every recipe of yours in the book is shared that way too, as well as however it's shared on its own, and so is any recipe you add to the book later. A recipe that was on this phone only moves to your account so it can be shared. Unshare the book and its recipes go back to their own sharing.
+
+</details>
+
+<details>
+<summary><b>How does the shopping list work?</b></summary>
+
+On a recipe, tap **Add to shopping list** under the ingredients (or press and hold one ingredient, or use the week's **List** button on Plan). Each thing shows with its name ready to change: call it what you call it in the shop or in Restock ("Frozen peas and corn", not just "peas and corn"), untick anything you have, and tap **Add to shopping list**.
+
+The first time, it asks where your list lives:
+
+- **Home Assistant**: things go on Home Assistant's Shopping List (or another to-do list you pick). With Plenty Connect and Home Assistant set up on the server, it goes through the server and Plenty To Do shows it too. Without a server, connect Home Assistant in **Settings > Shopping list** with its address and a long-lived access token.
+- **Plenty Recipes' own list**: a Shop tab appears at the bottom. This list stays on this phone: it isn't backed up or synced.
+
+Change it any time in **Settings > Shopping list**, where you can also turn the Shop tab on to see Home Assistant's list in the app.
+
+</details>
+
+<details>
+<summary><b>Does it send the shopping list to Restock?</b></summary>
+
+Yes, through Home Assistant: Restock picks up what's added to Home Assistant's shopping list. Finding recipes from what's in your Restock pantry is planned.
+
+</details>
+
+<details>
+<summary><b>How do I keep track of what we've cooked?</b></summary>
+
+Tap **We cooked this** on a recipe, or tap **Done** at the end of cooking step by step. Each recipe shows when it was last made, **Settings > Cooking history** lists everything (tap ✕ to take one out), and **Sort > Not cooked lately** brings back old favourites. The history is kept with your recipes and in your backups.
+
+</details>
+
+<details>
+<summary><b>How do I print a recipe or the week's plan?</b></summary>
+
+On a recipe, tap **⋮ > Print or share as PDF**. On Plan, tap the PDF button at the top for the week (with its shopping list). On Books, **⋮ > Print or share as PDF** makes the whole book. Choose **Print** (Android's printing can also save a PDF) or **Share**.
+
+</details>
+
+<details>
+<summary><b>How do I add the Today widget?</b></summary>
+
+**Settings > Recipes and meal plan > Add the Today widget**, or press and hold your home screen, tap **Widgets** and find Plenty Recipes. It shows today's meals from your plan; tap one to open its recipe.
+
+</details>
+
+<details>
 <summary><b>Can I bring my recipes from another app?</b></summary>
 
 Yes: Mealie, Nextcloud Cookbook, Paprika and Tandoor exports, a PDF, or a Plenty Recipes backup.
@@ -121,14 +176,14 @@ Yes: Mealie, Nextcloud Cookbook, Paprika and Tandoor exports, a PDF, or a Plenty
 <details>
 <summary><b>Can it convert cups and °F?</b></summary>
 
-Yes: in the editor, turn cups into grams for common ingredients and °F into °C.
+Yes. **Settings > Recipes and meal plan > Amounts** shows every recipe in metric (g, ml, °C) or US (cups, oz, °F) without changing it. In the editor you can also turn cups into grams for common ingredients and °F into °C for good.
 
 </details>
 
 <details>
-<summary><b>Does it send the shopping list to Restock?</b></summary>
+<summary><b>What permissions does it need?</b></summary>
 
-Not yet: for now, share or copy the week's shopping list. Sending it to Restock is planned.
+Only what cooking timers need: notifications, alarms (to ring on time) and, if you like, Do Not Disturb (to ring through it). **Settings > Permissions** shows each one, what it's for, and where to change it. Photos and the camera need no permission: you pick photos one at a time with Android's photo picker.
 
 </details>
 
@@ -354,6 +409,14 @@ And the libraries in every Plenty app (Android Jetpack, Material Components, Gli
 ## Privacy
 
 No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own Plenty Connect server if you join one.
+
+What Plenty Recipes reaches over the network, and nothing else:
+
+- **Recipe links you give it**, and their photos. A page out on the internet can't send the phone on to an address on your home network, and a link another app sends in is only fetched straight away when it's out on the internet.
+- **Your own Plenty Connect server**, if you join one, over its encrypted link.
+- **Home Assistant**, only if you use it for the shopping list: through your Plenty Connect server, or straight from the app with an address and a long-lived access token. That token is sealed with a key in the phone's keystore and is never in backups, exports, settings files or anything sent to the server or another phone. Plain http is only allowed for addresses on your home network (or Tailscale, or .local).
+
+Scans and PDFs are read on the phone. Photos are picked one at a time with Android's photo picker, so the app never sees the rest of your photos. Plenty Recipes' own shopping list stays on the phone (not backed up or synced). Your cooking history goes in your backups with your recipes. Only a PDF card you choose to print or share, the camera's photo and a scanned page opened in the photo viewer can ever be handed to another app.
 
 ## Part of Plenty Apps
 

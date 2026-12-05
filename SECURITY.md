@@ -36,6 +36,39 @@ share to it), and that recipe's photo. Nothing else, and nothing about you is se
 by Tesseract on the phone itself: the pictures never leave it, except to your own Plenty Connect server if you keep
 the recipe there. Cooking timers stay on the phone and never sync.
 
+### Links and your home network
+
+- A recipe page out on the internet can't send the phone on to an address on your home network: a redirect from a
+  public page to a private address (192.168..., 10..., fc00::/7, 100.64/10, the phone itself) is refused, and so is a
+  photo a public page points there.
+- A link another app shares in is fetched straight away only when it's out on the internet. One on your own network
+  waits until you tap Get recipe, so another app can't make the phone call your router or NAS.
+- The clipboard is only read when you tap Paste (so Android's "pasted from" notice only appears when you ask).
+
+### Home Assistant (shopping list)
+
+- With Plenty Connect, the shopping list goes to Home Assistant through your server, as a to-do on the household's
+  Home Assistant list. Nothing about Home Assistant is kept on the phone.
+- Without a server, the app can talk to Home Assistant itself. Its address and a long-lived access token are kept on
+  the phone; the token is sealed (AES-256-GCM) with a key in the phone's hardware keystore and is never in backups,
+  exports, settings files or anything sent to the server or another phone. It's only ever sent to the Home Assistant
+  address it was saved for (a new address needs it pasted again), redirects aren't followed (so it can't be carried
+  somewhere else), and plain http is only allowed for addresses on your home network, Tailscale or .local.
+- Disconnect Home Assistant (Settings, Shopping list) forgets the address and the token.
+
+### What can be handed to another app
+
+Only three folders in the cache, one file at a time and only when you ask: the camera's photo, a scanned page
+opened in the photo viewer, and a PDF card you choose to print or share. Never the recipes, their photos, the
+thumbnails, the cooking history or anything else the app keeps.
+
+### Shared books
+
+A book is shared the same way a recipe is (just you, the household, or chosen people, each able to edit or only
+view), and every recipe of yours in it is shared that way too. Only your own recipes are shared through your books;
+other people's recipes in your books keep their owner's sharing. The server checks every change against who can
+edit what, whatever a phone says.
+
 ## Reporting a problem
 
 Found a way to get at someone's data, or anything else that weakens the promises below? Please tell us privately

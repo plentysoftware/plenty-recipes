@@ -35,12 +35,20 @@ class RecipesApp : org.fossify.commons.FossifyApp() {
             RecipesSync.PLAN to getString(R.string.rc_sync_plan),
         )
         CookTimers.channels(this)
-        // the Today widget follows the plan (and recipe names) as they change
-        RecipeStore.onChange {
-            try {
-                TodayWidget.update(this)
-            } catch (_: Exception) {
+        // the Today widget follows the plan (and recipe names) as they change: once things settle (a sync saves
+        // many recipes in a row), and off the main thread
+        val main = android.os.Handler(android.os.Looper.getMainLooper())
+        val redraw = Runnable {
+            ensureBackgroundThread {
+                try {
+                    TodayWidget.update(this)
+                } catch (_: Exception) {
+                }
             }
+        }
+        RecipeStore.onChange {
+            main.removeCallbacks(redraw)
+            main.postDelayed(redraw, 1500)
         }
         // the recycle bin empties itself after 30 days
         ensureBackgroundThread {

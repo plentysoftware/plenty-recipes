@@ -529,4 +529,5 @@
         <item quantity="one">Connected. Home Assistant has %d to-do list.</item>
         <item quantity="other">Connected. Home Assistant has %d to-do lists.</item>
     </plurals>
+    <string name="rc_link_check_first">That link is on your own network. Check it, then tap Get recipe.</string>
 </resources>

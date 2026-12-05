@@ -1,18 +1,15 @@
 # screens: success
 
 - commit: d9ae05a550188b48d7cbc002a7845efed303260f
-- ref: update-040
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47526623329
-- time: 2026-12-05T14:00:02Z
+- ref: main
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47528449603
+- time: 2026-12-05T15:30:38Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/FingerprintTab.kt:22:35 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:20:37 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:232:23 'val adapterPosition: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/RenamePatternTab.kt:135:24 Java type mismatch: inferred type is 'Date?', but 'Date' was expected.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
@@ -37,6 +34,7 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/sr
 > Task :plenty-apps:commons:compressDebugJavaRes
 > Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
+> Task :app:mergeLibDexFossDebug
 
 > Task :app:compileFossDebugKotlin
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/org/plentysoftware/recipes/RecipeStore.kt:298:126 Elvis operator (?:) is redundant if the right operand is always null.
@@ -44,7 +42,6 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/or
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/org/plentysoftware/recipes/SchemaRecipe.kt:37:16 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/org/plentysoftware/recipes/SchemaRecipe.kt:117:22 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
 
-> Task :app:mergeLibDexFossDebug
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
@@ -53,7 +50,7 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/or
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796478285280.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796479996041.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/build/reports/problems/problems-report.html
 
@@ -63,7 +60,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 5s
+BUILD SUCCESSFUL in 2m 6s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -103,6 +100,9 @@ Screen: normal, 1080x2400
 - Settings > Privacy and security: opened a new screen or dialog
 - Settings > Advanced: opened a new screen or dialog
 - Settings > Email support: opened another app (com.google.android.gm)
+- Settings > About Email support: opened a new screen or dialog
+- Settings > Help: opened another app (com.android.chrome)
+- Settings > About: opened a new screen or dialog
 
 ## dark (true black)
 
@@ -122,12 +122,12 @@ Screen: normal, 1080x2400
 - Settings > About Recycle bin: opened a new screen or dialog
 - Settings > Privacy and security: opened a new screen or dialog
 - Settings > Advanced: opened a new screen or dialog
-- Settings > Email support: opened another app (com.google.android.gm)
+- Settings > Email support: **nothing happened**
 - Settings > About Email support: opened a new screen or dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen or dialog
 
 ## The icon on the home screen
 
-0 problems
+1 problems
 ```

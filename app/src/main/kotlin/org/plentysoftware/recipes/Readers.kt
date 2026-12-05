@@ -40,8 +40,10 @@ object LinkReader {
      */
     fun fetch(url: String, max: Int, accept: String, publicOnly: Boolean = false): Pair<ByteArray, String> {
         var address = url
+        // a page out on the internet can't send the phone on to your home network (a redirect to your router)
+        val stayPublic = publicOnly || isPublic(url)
         repeat(6) {
-            if (publicOnly && !isPublic(address)) throw IOException("That address is on your own network.")
+            if (stayPublic && !isPublic(address)) throw IOException("That address is on your own network.")
             val c = URL(address).openConnection() as HttpURLConnection
             try {
                 c.instanceFollowRedirects = false

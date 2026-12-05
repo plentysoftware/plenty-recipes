@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <!-- the cache only (the camera's photo, a page copied out for the photo viewer); never the recipes or their photos -->
-    <cache-path name="cache" path="." />
+    <!--
+      Only these folders in the cache can be handed to another app, one file at a time: the camera's photo, a scanned
+      page copied out for the photo viewer, and a PDF card made to print or share. Never the recipes, their photos,
+      the thumbnails or anything else the app keeps.
+    -->
+    <cache-path name="camera" path="camera/" />
+    <cache-path name="view" path="view/" />
+    <cache-path name="pdf" path="pdf/" />
 </paths>

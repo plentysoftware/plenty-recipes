@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rc_widget_bg"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <TextView
+        android:id="@+id/rc_widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="32dp"
+        android:gravity="center_vertical"
+        android:textColor="@color/rc_widget_title"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/rc_widget_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="40dp"
+        android:gravity="center_vertical"
+        android:text="@string/rc_widget_empty"
+        android:textColor="@color/rc_widget_ink"
+        android:textSize="14sp" />
+
+    <TextView android:id="@+id/rc_widget_line1" style="@style/RcWidgetLine" />
+    <TextView android:id="@+id/rc_widget_line2" style="@style/RcWidgetLine" />
+    <TextView android:id="@+id/rc_widget_line3" style="@style/RcWidgetLine" />
+    <TextView android:id="@+id/rc_widget_line4" style="@style/RcWidgetLine" />
+</LinearLayout>

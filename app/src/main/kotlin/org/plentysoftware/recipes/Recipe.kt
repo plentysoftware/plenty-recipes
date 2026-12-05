@@ -66,6 +66,8 @@ data class Recipe(
     val rev: Long = 0,
     /** Changed here since it came from the server: the change goes back up at the next sync. */
     val dirty: Boolean = false,
+    /** Nutrition for one serve, as written ("320 kcal", "12 g"), by [Nutrition] key. Empty when not known. */
+    val nutrition: Map<String, String> = emptyMap(),
 ) {
     val minutes: Int get() = when {
         totalMinutes > 0 -> totalMinutes
@@ -112,6 +114,7 @@ data class Recipe(
         if (remote.isNotEmpty()) put("remote", remote)
         if (rev > 0) put("rev", rev)
         if (dirty) put("dirty", true)
+        if (nutrition.isNotEmpty()) put("nutrition", JSONObject(nutrition.filterValues { it.isNotBlank() }))
     }
 
     companion object {
@@ -158,13 +161,40 @@ data class Recipe(
             remote = o.optString("remote"),
             rev = o.optLong("rev"),
             dirty = o.optBoolean("dirty"),
+            nutrition = o.optJSONObject("nutrition")?.let { n -> n.keys().asSequence().filter { it in Nutrition.KEYS }.associateWith { n.optString(it).trim().take(40) }.filterValues { it.isNotEmpty() } }.orEmpty(),
         )
     }
 }
 
-/** A shelf of recipes: a scanned cookbook, an imported PDF, or one the user made. */
-data class Book(val name: String, val kind: String = KIND_MINE, val pages: Int = 0) {
+/** Nutrition for one serve: what's kept, in the order it's shown (the order on an Australian nutrition panel). */
+object Nutrition {
+    const val ENERGY = "calories"
+    val KEYS = listOf(ENERGY, "protein", "fat", "saturatedFat", "carbohydrate", "sugar", "fibre", "sodium")
+    /** The unit each one is usually written in, for the editor's hints and numbers typed alone. */
+    val UNITS = mapOf(ENERGY to "kcal", "protein" to "g", "fat" to "g", "saturatedFat" to "g", "carbohydrate" to "g", "sugar" to "g", "fibre" to "g", "sodium" to "mg")
+    /** schema.org's NutritionInformation names for each. */
+    val SCHEMA = mapOf(ENERGY to "calories", "protein" to "proteinContent", "fat" to "fatContent", "saturatedFat" to "saturatedFatContent",
+        "carbohydrate" to "carbohydrateContent", "sugar" to "sugarContent", "fibre" to "fiberContent", "sodium" to "sodiumContent")
+
+    /** "12" -> "12 g" (a number on its own gets its usual unit); anything else stays as written. */
+    fun tidy(key: String, raw: String): String {
+        val t = raw.trim().replace(Regex("\\s+"), " ").take(40)
+        if (t.isEmpty()) return ""
+        return if (Regex("^\\d+(?:[.,]\\d+)?$").matches(t)) t + " " + UNITS[key].orEmpty() else t.replace(Regex("(?i)\\bcalories\\b"), "kcal")
+    }
+}
+
+/**
+ * A shelf of recipes: a scanned cookbook, an imported PDF, or one the user made. [share]: who it's shared with on
+ * Plenty Connect (as org.plentysoftware.share.Sharing writes it). Every recipe of yours in a shared book is shared
+ * that way too, on top of how the recipe itself is shared, including recipes added to the book later.
+ */
+data class Book(val name: String, val kind: String = KIND_MINE, val pages: Int = 0, val share: String = "private") {
+    fun toJson(): JSONObject = JSONObject().put("name", name).put("kind", kind).put("pages", pages).apply { if (share != "private") put("share", share) }
+
     companion object {
+        fun fromJson(o: JSONObject) = Book(o.optString("name"), o.optString("kind", KIND_MINE), o.optInt("pages"), o.optString("share", "private").ifEmpty { "private" })
+
         const val KIND_MINE = "mine"
         const val KIND_SCANNED = "scanned"
         const val KIND_PDF = "pdf"

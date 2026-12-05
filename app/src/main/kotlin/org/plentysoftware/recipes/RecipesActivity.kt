@@ -95,12 +95,7 @@ class RecipesActivity : RecipesBaseActivity() {
             query = it
             if (it.isNotEmpty() && tab != RECIPES) switchTo(RECIPES) else draw()
         }
-        bottom.setTabs(listOf(
-            PlentyBottomBar.Tab(RECIPES, R.drawable.rc_ic_recipes, getString(R.string.rc_tab_recipes)),
-            PlentyBottomBar.Tab(FIND, org.fossify.commons.R.drawable.ic_search_vector, getString(R.string.rc_tab_find)),
-            PlentyBottomBar.Tab(PLAN, R.drawable.rc_ic_plan, getString(R.string.rc_tab_plan)),
-            PlentyBottomBar.Tab(BOOKS, R.drawable.rc_ic_books, getString(R.string.rc_tab_books)),
-        ), RECIPES)
+        setTabs()
         bottom.onSelect = { switchTo(it) }
         bottom.onReselect = { list.smoothScrollToPosition(0) }
         PlentyUi.placeFab(fab, bottom)
@@ -112,6 +107,23 @@ class RecipesActivity : RecipesBaseActivity() {
             savedInstanceState.getLong(STATE_WEEK, 0L).takeIf { it > 0 }?.let { weekStart = Calendar.getInstance().apply { timeInMillis = it } }
             savedInstanceState.getString(STATE_TAB)?.let { switchTo(it) }
         }
+    }
+
+    /** Recipes, Find, Plan and Books, and Shop when the shopping list is kept here (Settings > Shopping list). */
+    private var shopTab: Boolean? = null
+
+    private fun setTabs() {
+        val shop = ShopPrefs(this).showsTab()
+        if (shop == shopTab) return
+        shopTab = shop
+        bottom.setTabs(listOfNotNull(
+            PlentyBottomBar.Tab(RECIPES, R.drawable.rc_ic_recipes, getString(R.string.rc_tab_recipes)),
+            PlentyBottomBar.Tab(FIND, org.fossify.commons.R.drawable.ic_search_vector, getString(R.string.rc_tab_find)),
+            PlentyBottomBar.Tab(PLAN, R.drawable.rc_ic_plan, getString(R.string.rc_tab_plan)),
+            PlentyBottomBar.Tab(BOOKS, R.drawable.rc_ic_books, getString(R.string.rc_tab_books)),
+            if (shop) PlentyBottomBar.Tab(SHOP, R.drawable.rc_ic_basket, getString(R.string.rc_tab_shop)) else null,
+        ), if (tab == SHOP && !shop) RECIPES else tab)
+        if (tab == SHOP && !shop) tab = RECIPES
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -150,6 +162,9 @@ class RecipesActivity : RecipesBaseActivity() {
         window.setNavigationBarAppearance(bar)
         fab.backgroundTintList = ColorStateList.valueOf(PlentyTheme.buttonColor(this))
         fab.imageTintList = ColorStateList.valueOf(PlentyTheme.onColor(PlentyTheme.buttonColor(this)))
+        // the Shop tab comes and goes with the shopping list's settings
+        setTabs()
+        shopLoaded = false
         load()
         RecipesSync.maybeSync(this) { runOnUiThread { if (!isDestroyed) load() } }
     }
@@ -201,9 +216,11 @@ class RecipesActivity : RecipesBaseActivity() {
             FIND -> R.string.rc_tab_find
             PLAN -> R.string.rc_tab_plan
             BOOKS -> R.string.rc_tab_books
+            SHOP -> R.string.rc_shop_title
             else -> R.string.rc_tab_recipes
         }))
         if (tab == RECIPES) top.addAction(org.fossify.commons.R.drawable.ic_sort_vector, getString(R.string.rc_sort)) { sortMenu(it) }
+        if (tab == PLAN) top.addAction(R.drawable.rc_ic_pdf, getString(R.string.rc_pdf_week)) { RecipePdf.week(this, weekStart.clone() as Calendar) }
         top.addAction(org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(R.string.rc_settings)) {
             startActivity(Intent(this, RecipesSettingsActivity::class.java))
         }
@@ -219,12 +236,13 @@ class RecipesActivity : RecipesBaseActivity() {
         }
         top.colour()
         // no + on Find, nor over the empty Recipes screen, whose own Add a recipe button it would cover (large text)
-        fab.visibility = if (tab == FIND || (tab == RECIPES && recipes.isEmpty())) View.GONE else View.VISIBLE
+        fab.visibility = if (tab == FIND || tab == SHOP || (tab == RECIPES && recipes.isEmpty())) View.GONE else View.VISIBLE
         fab.contentDescription = getString(if (tab == PLAN) R.string.rc_add_meal else R.string.rc_add_recipe)
         adapter.submit(when (tab) {
             FIND -> findViews()
             PLAN -> planViews()
             BOOKS -> bookViews()
+            SHOP -> shopViews()
             else -> recipeViews()
         })
     }
@@ -232,6 +250,8 @@ class RecipesActivity : RecipesBaseActivity() {
     private fun sorted(list: List<Recipe>): List<Recipe> = when (prefs.sort) {
         "az" -> list.sortedBy { it.name.lowercase() }
         "quick" -> list.sortedWith(compareBy<Recipe> { if (it.minutes == 0) Int.MAX_VALUE else it.minutes }.thenBy { it.name.lowercase() })
+        // the ones not made for longest first (never made at the very top), to remember old favourites
+        "cooked" -> CookingHistory.summary(this).let { h -> list.sortedWith(compareBy<Recipe> { h[it.id]?.first ?: 0L }.thenBy { it.name.lowercase() }) }
         else -> list.sortedByDescending { it.created }
     }
 
@@ -318,11 +338,13 @@ class RecipesActivity : RecipesBaseActivity() {
         menu.menu.add(0, 1, 0, R.string.rc_sort_recent).isChecked = prefs.sort == "recent"
         menu.menu.add(0, 2, 1, R.string.rc_sort_az).isChecked = prefs.sort == "az"
         menu.menu.add(0, 3, 2, R.string.rc_sort_quick).isChecked = prefs.sort == "quick"
+        menu.menu.add(0, 4, 3, R.string.rc_sort_cooked).isChecked = prefs.sort == "cooked"
         menu.menu.setGroupCheckable(0, true, true)
         menu.setOnMenuItemClickListener {
             prefs.sort = when (it.itemId) {
                 2 -> "az"
                 3 -> "quick"
+                4 -> "cooked"
                 else -> "recent"
             }
             draw()
@@ -336,15 +358,8 @@ class RecipesActivity : RecipesBaseActivity() {
     private fun findViews(): List<View> {
         val out = ArrayList<View>()
         out.add(Bits.label(this, getString(R.string.rc_cook_with)))
-        val field = EditText(this).apply {
-            hint = getString(R.string.rc_add_ingredient)
-            isSingleLine = true
+        val field = Bits.field(this, getString(R.string.rc_add_ingredient)).apply {
             imeOptions = EditorInfo.IME_ACTION_DONE
-            setTextColor(getProperTextColor())
-            setHintTextColor(PlentyTheme.mix(getProperTextColor(), getProperBackgroundColor(), 0.45f))
-            background = null
-            minHeight = Bits.dp(context, 44)
-            setPadding(Bits.dp(context, 6), 0, Bits.dp(context, 6), 0)
             setOnEditorActionListener { v, _, _ ->
                 v.text.toString().split(',').map { it.trim().lowercase() }.filter { it.isNotEmpty() }.forEach { if (it !in withIngredients) withIngredients.add(it) }
                 v.text = ""
@@ -451,7 +466,7 @@ class RecipesActivity : RecipesBaseActivity() {
                 addView(PlentyUi.text(context, resources.getQuantityString(R.plurals.rc_week_ingredients, count, count), 1f, bold = true))
                 addView(PlentyUi.text(context, getString(R.string.rc_week_list_info), 0.8f).apply { alpha = 0.8f })
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-            addView(Bits.button(context, getString(R.string.rc_list), true) { shoppingList(weekRecipes) })
+            addView(Bits.button(context, getString(R.string.rc_list), true) { weekMenu(it, weekRecipes) })
         })
         return out
     }
@@ -528,6 +543,23 @@ class RecipesActivity : RecipesBaseActivity() {
 
     private fun addMeal(day: String) = PlanDialogs.addMeal(this, day, recipes) { RecipesSync.maybeSync(this, force = true) }
 
+    /** The week's ingredients: onto the shopping list (names ready to change), as text to send, or a printable week. */
+    private fun weekMenu(anchor: View, list: List<Recipe>) {
+        val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
+        menu.menu.add(0, 1, 0, R.string.rc_shop_add_title)
+        menu.menu.add(0, 2, 1, R.string.rc_week_send_text)
+        menu.menu.add(0, 3, 2, R.string.rc_pdf_week)
+        menu.setOnMenuItemClickListener {
+            when (it.itemId) {
+                1 -> ShopSheet.show(this, Shop.names(list.flatMap { r -> r.ingredients }), getString(R.string.rc_shop_week_title))
+                2 -> shoppingList(list)
+                3 -> RecipePdf.week(this, weekStart.clone() as Calendar)
+            }
+            true
+        }
+        menu.show()
+    }
+
     private fun shoppingList(list: List<Recipe>) {
         val text = ShoppingList.text(this, list)
         val chooser = Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text).putExtra(Intent.EXTRA_SUBJECT, getString(R.string.rc_week_list_title)), getString(R.string.rc_week_list_title))
@@ -536,6 +568,151 @@ class RecipesActivity : RecipesBaseActivity() {
         } catch (_: Exception) {
             toast(org.fossify.commons.R.string.no_app_found)
         }
+    }
+
+    // ------------------------------------------------------------------------------------------------ Shop
+
+    /** The Shop tab's list: this app's own, or Home Assistant's (read fresh each time the tab opens). */
+    private var shopItems = listOf<ShopItem>()
+    private var shopLoaded = false
+    private var shopProblem: String? = null
+    private var shopLoading = false
+
+    private fun shopFromHa() = ShopPrefs(this).let { it.mode == ShopPrefs.HA && it.tabShows == ShopPrefs.MIRROR }
+
+    private fun loadShop() {
+        if (!shopFromHa()) {
+            shopItems = LocalShop.items(this)
+            shopLoaded = true
+            shopProblem = null
+            return
+        }
+        if (shopLoading) return
+        shopLoading = true
+        ensureBackgroundThread {
+            val r = try {
+                val (via, lists) = Shop.haLists(this) ?: throw java.io.IOException(getString(R.string.rc_shop_no_ha))
+                val (entity, _) = Shop.pickList(this, lists) ?: throw java.io.IOException(getString(R.string.rc_shop_no_lists))
+                Result.success(if (via == Shop.Via.SERVER) ServerHomeAssistant.items(this, entity) else HomeAssistant.items(this, entity))
+            } catch (e: Exception) {
+                Result.failure(e)
+            }
+            runOnUiThread {
+                shopLoading = false
+                if (isDestroyed) return@runOnUiThread
+                shopLoaded = true
+                shopItems = r.getOrDefault(emptyList())
+                shopProblem = r.exceptionOrNull()?.message
+                if (tab == SHOP) draw()
+            }
+        }
+    }
+
+    private fun shopChanged(change: () -> Unit) {
+        ensureBackgroundThread {
+            val problem = try {
+                change()
+                null
+            } catch (e: Exception) {
+                e.message ?: getString(R.string.rc_shop_no_ha)
+            }
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                if (problem != null) toast(problem)
+                shopLoaded = false
+                draw()
+            }
+        }
+    }
+
+    /** Which Home Assistant list, and how to reach it (for ticking things off on the Shop tab). */
+    private fun haTarget(): Pair<Shop.Via, String> {
+        val (via, lists) = Shop.haLists(this) ?: throw java.io.IOException(getString(R.string.rc_shop_no_ha))
+        return via to (Shop.pickList(this, lists)?.first ?: throw java.io.IOException(getString(R.string.rc_shop_no_lists)))
+    }
+
+    private fun shopViews(): List<View> {
+        val out = ArrayList<View>()
+        val fromHa = shopFromHa()
+        if (!shopLoaded) {
+            loadShop()
+            if (!shopLoaded) {
+                out.add(PlentyUi.text(this, getString(R.string.rc_shop_loading), 0.95f).apply { alpha = 0.7f; gravity = Gravity.CENTER; setPadding(0, Bits.dp(context, 32), 0, 0) })
+                return out
+            }
+        }
+        out.add(PlentyUi.text(this, getString(if (fromHa) R.string.rc_shop_tab_ha else R.string.rc_shop_tab_here, ShopPrefs(this).haListName.ifEmpty { getString(R.string.rc_shop_ha_shopping) }), 0.85f).apply {
+            alpha = 0.8f
+            setPadding(Bits.dp(context, 6), Bits.dp(context, 8), Bits.dp(context, 6), Bits.dp(context, 8))
+        })
+        // add something by hand
+        val field = Bits.field(this, getString(R.string.rc_shop_add_hint)).apply { imeOptions = EditorInfo.IME_ACTION_DONE }
+        fun addTyped() {
+            val n = field.text.toString().trim()
+            if (n.isEmpty()) return
+            field.setText("")
+            if (fromHa) shopChanged {
+                val (via, entity) = haTarget()
+                if (via == Shop.Via.SERVER) ServerHomeAssistant.add(this, entity, ShopPrefs(this).haListName.ifEmpty { getString(R.string.rc_shop_ha_shopping) }, listOf(n))
+                else HomeAssistant.add(this, entity, listOf(n))
+            } else shopChanged { LocalShop.add(this, listOf(n)) }
+        }
+        field.setOnEditorActionListener { _, _, _ -> addTyped(); true }
+        out.add(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            addView(field, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = Bits.dp(context, 8) })
+            addView(Bits.button(context, getString(R.string.rc_shop_add), true, org.fossify.commons.R.drawable.ic_plus_vector) { addTyped() })
+        })
+        shopProblem?.let { p -> out.add(Bits.card(this) { addView(PlentyUi.text(context, p, 0.9f)) }) }
+        val (toBuy, got) = shopItems.partition { !it.done }
+        if (shopItems.isEmpty() && shopProblem == null) out.add(PlentyUi.text(this, getString(R.string.rc_shop_empty), 0.95f).apply { alpha = 0.7f; gravity = Gravity.CENTER; setPadding(Bits.dp(context, 12), Bits.dp(context, 32), Bits.dp(context, 12), 0) })
+        fun row(item: ShopItem): View = Bits.card(this) {
+            addView(android.widget.CheckBox(context).apply {
+                isChecked = item.done
+                text = item.name
+                textSize = 16f
+                setTextColor(getProperTextColor())
+                alpha = if (item.done) 0.55f else 1f
+                buttonTintList = ColorStateList.valueOf(PlentyTheme.buttonColor(context))
+                minHeight = Bits.dp(context, 44)
+                setOnCheckedChangeListener { _, on ->
+                    if (fromHa) shopChanged {
+                        val (via, entity) = haTarget()
+                        if (via == Shop.Via.SERVER) ServerHomeAssistant.setDone(this@RecipesActivity, entity, listOf(item), on) else HomeAssistant.setDone(this@RecipesActivity, entity, item, on)
+                    } else shopChanged { LocalShop.save(this@RecipesActivity, LocalShop.items(this@RecipesActivity).map { if (it.id == item.id) it.copy(done = on) else it }) }
+                }
+            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            if (!fromHa) addView(PlentyUi.iconButton(context, org.fossify.commons.R.drawable.ic_cross_vector, getString(R.string.rc_remove_x, item.name), getProperTextColor()) {
+                shopChanged { LocalShop.save(this@RecipesActivity, LocalShop.items(this@RecipesActivity).filter { it.id != item.id }) }
+            })
+        }
+        if (toBuy.isNotEmpty()) out.add(Bits.label(this, resources.getQuantityString(R.plurals.rc_shop_to_buy, toBuy.size, toBuy.size)))
+        toBuy.forEach { out.add(Wide.tile(row(it))) }
+        if (got.isNotEmpty()) {
+            out.add(LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                addView(Bits.label(this@RecipesActivity, resources.getQuantityString(R.plurals.rc_shop_got, got.size, got.size)), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+                addView(Bits.chip(context, getString(R.string.rc_shop_clear_ticked), false) {
+                    if (fromHa) shopChanged {
+                        val (via, entity) = haTarget()
+                        if (via == Shop.Via.SERVER) ServerHomeAssistant.clearDone(this@RecipesActivity, entity) else HomeAssistant.clearDone(this@RecipesActivity, entity)
+                    } else shopChanged { LocalShop.save(this@RecipesActivity, LocalShop.items(this@RecipesActivity).filter { !it.done }) }
+                })
+            })
+            got.forEach { out.add(Wide.tile(row(it))) }
+        }
+        if (!fromHa && shopItems.isNotEmpty()) out.add(Bits.button(this, getString(R.string.rc_shop_send_text), false, org.fossify.commons.R.drawable.ic_share_vector) {
+            val text = getString(R.string.rc_shop_title) + "\n\n" + toBuy.joinToString("\n") { "- [ ] " + it.name }
+            try {
+                startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), getString(R.string.rc_shop_title)))
+            } catch (_: Exception) {
+                toast(org.fossify.commons.R.string.no_app_found)
+            }
+        }.apply { layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this@RecipesActivity, 16) } })
+        out.add(PlentyUi.text(this, getString(if (fromHa) R.string.rc_shop_tab_ha_note else R.string.rc_shop_tab_here_note), 0.8f).apply { alpha = 0.7f; setPadding(Bits.dp(context, 6), Bits.dp(context, 16), Bits.dp(context, 6), 0) })
+        return out
     }
 
     // ------------------------------------------------------------------------------------------------ Books
@@ -566,8 +743,13 @@ class RecipesActivity : RecipesBaseActivity() {
                         else -> R.string.rc_book_mine
                     })
                     addView(PlentyUi.text(context, kind + " · " + resources.getQuantityString(R.plurals.rc_recipes_n, inIt, inIt), 0.82f).apply { alpha = 0.75f })
+                    BookShares.label(context, b)?.let { who ->
+                        addView(PlentyUi.text(context, getString(R.string.rc_book_shared_x, who), 0.8f, color = PlentyTheme.readableAccent(PlentyTheme.buttonColor(context), PlentyUi.cardColor(context), PlentyTheme.highContrast(context)), bold = true))
+                    }
                 }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-                contentDescription = b.name + ", " + resources.getQuantityString(R.plurals.rc_recipes_n, inIt, inIt)
+                // the book's menu where it can be seen (a long press does the same)
+                addView(PlentyUi.iconButton(context, org.fossify.commons.R.drawable.ic_three_dots_vector, getString(R.string.rc_book_options_x, b.name), getProperTextColor()) { bookMenu(b, it) })
+                contentDescription = b.name + ", " + resources.getQuantityString(R.plurals.rc_recipes_n, inIt, inIt) + (BookShares.label(context, b)?.let { ", " + getString(R.string.rc_book_shared_x, it) } ?: "")
                 Bits.clickable(this) {
                     filter = BOOK + b.name
                     switchTo(RECIPES)
@@ -592,10 +774,19 @@ class RecipesActivity : RecipesBaseActivity() {
 
     private fun bookMenu(b: Book, anchor: View) {
         val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
-        menu.menu.add(0, 1, 0, R.string.rc_rename)
-        menu.menu.add(0, 2, 1, R.string.rc_delete_book)
+        menu.menu.add(0, 4, 0, R.string.rc_open)
+        menu.menu.add(0, 3, 1, R.string.rc_share_book)
+        menu.menu.add(0, 5, 2, R.string.rc_book_pdf_card)
+        menu.menu.add(0, 1, 3, R.string.rc_rename)
+        menu.menu.add(0, 2, 4, R.string.rc_delete_book)
         menu.setOnMenuItemClickListener {
             when (it.itemId) {
+                4 -> {
+                    filter = BOOK + b.name
+                    switchTo(RECIPES)
+                }
+                3 -> shareBook(b)
+                5 -> RecipePdf.book(this, b.name, recipes.filter { r -> b.name in r.books })
                 1 -> PlanDialogs.askName(this, getString(R.string.rc_rename), b.name) { n -> ensureBackgroundThread { store.renameBook(b.name, n) } }
                 2 -> androidx.appcompat.app.AlertDialog.Builder(this)
                     .setTitle(R.string.rc_delete_book)
@@ -607,6 +798,28 @@ class RecipesActivity : RecipesBaseActivity() {
             true
         }
         menu.show()
+    }
+
+    /** Shares a book: every recipe of yours in it goes with it, now and when added later. */
+    private fun shareBook(b: Book) {
+        if (!org.plentysoftware.connect.Connect.client(this).isJoined) {
+            toast(R.string.rc_book_share_needs_connect)
+            return
+        }
+        val now = if (org.plentysoftware.share.Sharing.isShared(b.share)) org.plentysoftware.share.ShareSheet.Place.FAMILY else org.plentysoftware.share.ShareSheet.Place.ACCOUNT
+        org.plentysoftware.share.ShareSheet.show(this, getString(R.string.rc_share_book_x, b.name), b.share, now, allowDevice = false) { sh, _ ->
+            ensureBackgroundThread {
+                val moved = store.shareBook(b.name, sh)
+                RecipesSync.maybeSync(this, force = true)
+                runOnUiThread {
+                    toast(when {
+                        !org.plentysoftware.share.Sharing.isShared(sh) -> getString(R.string.rc_book_unshared)
+                        moved > 0 -> resources.getQuantityString(R.plurals.rc_book_shared_moved, moved, moved)
+                        else -> getString(R.string.rc_book_shared_done)
+                    })
+                }
+            }
+        }
     }
 
     // ------------------------------------------------------------------------------------------------ actions
@@ -656,6 +869,7 @@ class RecipesActivity : RecipesBaseActivity() {
         const val FIND = "find"
         const val PLAN = "plan"
         const val BOOKS = "books"
+        const val SHOP = "shop"
         private const val ALL = "\u0000all"
         private const val MINE = "\u0000mine"
         private const val FAMILY = "\u0000family"

@@ -154,9 +154,16 @@ object RecipesSync {
     // -------------------------------------------------------------------------------------------- up
 
     /** What the server keeps of a recipe: everything but how it's kept on this phone. */
-    private fun data(context: Context, store: RecipeStore, r: Recipe, hashes: MutableMap<String, String>): JsonObject {
+    private fun data(context: Context, store: RecipeStore, r: Recipe, hashes: MutableMap<String, String>, shelf: Map<String, Book> = emptyMap()): JsonObject {
         val o = r.toJson()
         for (k in listOf("share", "place", "owner", "viewOnly", "remote", "rev", "dirty", "pages", "photo", "favourite", "unsure")) o.remove(k)
+        if (r.isMine) {
+            // for your other phones: the recipe's own sharing (the server's is widened by its shared books), and how
+            // its books are shared, so a book shared on one phone is shared on all of them
+            o.put("ownShare", r.share.ifEmpty { Sharing.PRIVATE })
+            val books = r.books.mapNotNull { shelf[it] }
+            if (books.isNotEmpty()) o.put("bookShares", JSONObject(books.associate { it.name to it.share }))
+        }
         val photo = try {
             upload(context, store, r.photo, hashes)
         } catch (_: Exception) {
@@ -177,19 +184,26 @@ object RecipesSync {
         else -> JsonPrimitive(v.toString())
     }
 
-    private fun shareOf(r: Recipe): String = when (r.place) {
-        Recipe.PLACE_FAMILY -> if (Sharing.isShared(r.share)) r.share else "household"
-        else -> r.share.ifEmpty { Sharing.PRIVATE }
+    /** How a recipe of yours is shared on the server: as you picked, widened by any shared book it's in. */
+    private fun shareOf(r: Recipe, shelf: Map<String, Book>): String {
+        val own = when (r.place) {
+            Recipe.PLACE_FAMILY -> if (Sharing.isShared(r.share)) r.share else "household"
+            else -> r.share.ifEmpty { Sharing.PRIVATE }
+        }
+        return BookShares.effective(own, r.books, shelf)
     }
+
+    private fun shelf(store: RecipeStore) = store.books().associateBy { it.name }
 
     private fun pushOwn(context: Context, store: RecipeStore) {
         val hashes = loadHashes(context)
+        val shelf = shelf(store)
         val mine = store.all().filter { it.remote.isEmpty() && it.place != Recipe.PLACE_DEVICE }
         val records = LinkedHashMap<String, JsonObject>()
         val shares = HashMap<String, String>()
         for (r in mine) {
-            records[r.id] = data(context, store, r, hashes)
-            shares[r.id] = shareOf(r)
+            records[r.id] = data(context, store, r, hashes, shelf)
+            shares[r.id] = shareOf(r, shelf)
         }
         ConnectPush(context, Connect.client(context)).push(RECIPES, records) { shares[it] ?: Sharing.PRIVATE }
         saveHashes(context, hashes)
@@ -199,13 +213,16 @@ object RecipesSync {
     private fun pushEdits(context: Context, store: RecipeStore) {
         val client = Connect.client(context)
         val hashes = loadHashes(context)
+        val shelf = shelf(store)
         for (r in store.all().filter { it.remote.isNotEmpty() && it.dirty && !it.viewOnly }) {
             val change = buildJsonObject {
                 put("c", RECIPES)
                 put("id", r.remote)
                 put("base", r.rev)
                 put("deleted", false)
-                put("data", data(context, store, r, hashes))
+                // yours from another phone: who it's shared with goes too (only the owner can change that)
+                if (r.isMine) put("share", shareOf(r, shelf))
+                put("data", data(context, store, r, hashes, shelf))
             }
             val answer = client.call("POST", "/api/v1/sync", buildJsonObject {
                 put("lastWins", true)
@@ -302,6 +319,9 @@ object RecipesSync {
         val o = JSONObject(data.toString())
         val photo = data["photoFile"]?.jsonPrimitive?.contentOrNull?.let { download(context, store, it, hashes) } ?: known?.photo.orEmpty()
         val theirs = Recipe.fromJson(o)
+        // yours from another phone: its own sharing (the server's is widened by its books), and its books' sharing
+        val yours = ch.owner == me
+        if (yours) o.optJSONObject("bookShares")?.let { b -> store.learnBookShares(b.keys().asSequence().associateWith { b.optString(it, Sharing.PRIVATE) }) }
         val owner = when {
             ch.owner == me -> ""
             ch.owner == "household" -> context.getString(R.string.rc_household)
@@ -310,10 +330,13 @@ object RecipesSync {
         store.save(
             theirs.copy(
                 id = id, photo = photo, remote = ch.id, rev = ch.rev, dirty = false,
-                owner = owner, share = ch.share, place = if (ch.share.startsWith("household")) Recipe.PLACE_FAMILY else Recipe.PLACE_ACCOUNT,
+                owner = owner, share = if (yours && o.has("ownShare")) o.optString("ownShare", Sharing.PRIVATE) else ch.share,
+                place = if ((if (yours && o.has("ownShare")) o.optString("ownShare") else ch.share).startsWith("household")) Recipe.PLACE_FAMILY else Recipe.PLACE_ACCOUNT,
                 viewOnly = ch.owner != me && !Sharing.canEdit(ch.share, ch.owner, me),
                 favourite = known?.favourite ?: false,
-                books = (theirs.books + (known?.books ?: emptyList())).distinct(),
+                // yours: its books as your other phone has them (so taking it out of a book there takes it out here);
+                // someone else's: theirs, plus the books you put it in here
+                books = if (yours) theirs.books else (theirs.books + (known?.books ?: emptyList())).distinct(),
             ),
             touch = false,
         )
@@ -398,11 +421,13 @@ object RecipesSync {
                 return same.id
             }
             val photo = data["photoFile"]?.jsonPrimitive?.contentOrNull?.let { download(context, store, it, hashes) }.orEmpty()
+            val own = data["ownShare"]?.jsonPrimitive?.contentOrNull ?: change.share
             val r = theirs.copy(
                 id = java.util.UUID.randomUUID().toString(), photo = photo, pages = emptyList(), remote = "", rev = 0, dirty = false,
-                owner = "", viewOnly = false, favourite = false, share = change.share,
-                place = if (change.share.startsWith("household")) Recipe.PLACE_FAMILY else Recipe.PLACE_ACCOUNT,
+                owner = "", viewOnly = false, favourite = false, share = own,
+                place = if (own.startsWith("household")) Recipe.PLACE_FAMILY else Recipe.PLACE_ACCOUNT,
             )
+            JSONObject(data.toString()).optJSONObject("bookShares")?.let { b -> store.learnBookShares(b.keys().asSequence().associateWith { b.optString(it, Sharing.PRIVATE) }) }
             store.save(r, touch = false)
             made.add(r.id)
             return r.id

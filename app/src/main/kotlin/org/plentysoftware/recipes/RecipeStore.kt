@@ -60,10 +60,17 @@ class RecipeStore private constructor(private val context: Context) {
 
     fun get(id: String): Recipe? = all().firstOrNull { it.id == id }
 
+    /** Shared books this recipe is in (only yours share through a book). */
+    fun sharedBooks(r: Recipe): List<Book> = if (!r.isMine || r.books.isEmpty()) emptyList()
+        else books().filter { it.name in r.books && org.plentysoftware.share.Sharing.isShared(it.share) }
+
+    /** A recipe of yours kept on this phone only that's put in a shared book goes to your account, to be shared with it. */
+    private fun keptRight(r: Recipe): Recipe = if (r.place == Recipe.PLACE_DEVICE && sharedBooks(r).isNotEmpty()) r.copy(place = Recipe.PLACE_ACCOUNT) else r
+
     /** Saves a recipe (new or changed). [touch]: mark it changed now. */
     fun save(r: Recipe, touch: Boolean = true) {
         synchronized(lock) {
-            val out = if (touch) r.copy(modified = System.currentTimeMillis()) else r
+            val out = keptRight(if (touch) r.copy(modified = System.currentTimeMillis()) else r)
             write(fileOf(r.id), out.toJson().toString(1))
             cache = null
         }
@@ -204,7 +211,7 @@ class RecipeStore private constructor(private val context: Context) {
     fun books(): List<Book> {
         val saved = try {
             if (!booksFile.exists()) emptyList() else JSONArray(booksFile.readText()).let { a ->
-                (0 until a.length()).map { a.getJSONObject(it) }.map { Book(it.optString("name"), it.optString("kind", Book.KIND_MINE), it.optInt("pages")) }
+                (0 until a.length()).map { Book.fromJson(a.getJSONObject(it)) }
             }
         } catch (_: Exception) {
             emptyList()
@@ -216,7 +223,7 @@ class RecipeStore private constructor(private val context: Context) {
 
     fun saveBooks(list: List<Book>) {
         synchronized(lock) {
-            write(booksFile, JSONArray(list.distinctBy { it.name }.map { JSONObject().put("name", it.name).put("kind", it.kind).put("pages", it.pages) }).toString(1))
+            write(booksFile, JSONArray(list.distinctBy { it.name }.map { it.toJson() }).toString(1))
         }
         changed()
     }
@@ -226,15 +233,44 @@ class RecipeStore private constructor(private val context: Context) {
         saveBooks(books() + b)
     }
 
+    fun book(name: String): Book? = books().firstOrNull { it.name == name }
+
+    /** Recipes that came from the server and were changed here go back up (dirty); yours only here just change. */
+    private fun changedHere(r: Recipe) = r.copy(dirty = r.remote.isNotEmpty() && !r.viewOnly)
+
     fun renameBook(from: String, to: String) {
         saveBooks(books().map { if (it.name == from) it.copy(name = to) else it })
-        saveAll(all().filter { from in it.books }.map { r -> r.copy(books = r.books.map { if (it == from) to else it }) })
+        saveAll(all().filter { from in it.books }.map { r -> changedHere(r.copy(books = r.books.map { if (it == from) to else it })) })
     }
 
-    /** The book goes; its recipes stay (in no book, or their other books). */
+    /** The book goes; its recipes stay (in no book, or their other books), and stop being shared through it. */
     fun deleteBook(name: String) {
         saveBooks(books().filter { it.name != name })
-        saveAll(all().filter { name in it.books }.map { r -> r.copy(books = r.books - name) })
+        saveAll(all().filter { name in it.books }.map { r -> changedHere(r.copy(books = r.books - name)) })
+    }
+
+    /**
+     * Shares a book: every recipe of yours in it is shared that way too (now, and any added later). Recipes in it
+     * kept on this phone only move to your account, as a shared book can't hold them back. Returns how many moved.
+     */
+    fun shareBook(name: String, share: String): Int {
+        val b = book(name) ?: Book(name)
+        saveBooks(books().filter { it.name != name } + b.copy(share = share))
+        val shared = org.plentysoftware.share.Sharing.isShared(share)
+        val mine = all().filter { name in it.books && it.isMine }
+        val moved = if (shared) mine.count { it.place == Recipe.PLACE_DEVICE } else 0
+        // yours from your other phones go back up with their new sharing; ones only here are sent as they are
+        saveAll(mine.map { r -> (if (shared && r.place == Recipe.PLACE_DEVICE) r.copy(place = Recipe.PLACE_ACCOUNT) else r).let { x -> x.copy(dirty = x.remote.isNotEmpty()) } })
+        return moved
+    }
+
+    /** Book sharing heard from your other phones (it travels with your recipes): kept, without changing anything else. */
+    fun learnBookShares(shares: Map<String, String>) {
+        if (shares.isEmpty()) return
+        val now = books()
+        val changed = shares.filter { (n, sh) -> now.firstOrNull { it.name == n }?.share != sh }
+        if (changed.isEmpty()) return
+        saveBooks(now.map { b -> changed[b.name]?.let { b.copy(share = it) } ?: b } + changed.filterKeys { n -> now.none { it.name == n } }.map { (n, sh) -> Book(n, share = sh) })
     }
 
     // ---------------------------------------------------------------- the meal plan

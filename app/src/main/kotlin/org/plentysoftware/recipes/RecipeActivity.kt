@@ -177,6 +177,10 @@ class RecipeActivity : RecipesBaseActivity() {
         body.addView(PlentyUi.text(this, r.name, 1.5f, bold = true).apply { ViewCompat.setAccessibilityHeading(this, true) })
         val sub = listOfNotNull(Bits.whose(this, r), r.sourceName.ifEmpty { null }).joinToString(" · ")
         if (sub.isNotEmpty()) body.addView(PlentyUi.text(this, sub, 0.85f).apply { alpha = 0.8f; setPadding(0, Bits.dp(context, 4), 0, 0) })
+        // shared through a book as well as (or instead of) on its own
+        val viaBooks = store.sharedBooks(r)
+        if (viaBooks.isNotEmpty()) body.addView(PlentyUi.text(this, getString(R.string.rc_shared_through_books, viaBooks.joinToString(", ") { it.name }), 0.85f,
+            color = PlentyTheme.readableAccent(PlentyTheme.buttonColor(this), page, PlentyTheme.highContrast(this)), bold = true).apply { setPadding(0, Bits.dp(context, 4), 0, 0) })
         if (r.description.isNotEmpty()) body.addView(PlentyUi.text(this, r.description, 0.92f).apply { setPadding(0, Bits.dp(context, 8), 0, 0) })
 
         // time, effort, serves
@@ -213,6 +217,18 @@ class RecipeActivity : RecipesBaseActivity() {
         facts.addView(servesBox, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1.25f))
         body.addView(facts)
 
+        // when it was last made, and "We cooked this"
+        body.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, Bits.dp(context, 10), 0, 0)
+            addView(PlentyUi.text(context, CookingHistory.words(context, r.id) ?: getString(R.string.rc_never_cooked), 0.88f).apply { alpha = 0.8f },
+                LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            addView(Bits.chip(context, getString(R.string.rc_we_cooked_this), false) { cooked(r) }.apply {
+                contentDescription = getString(R.string.rc_we_cooked_this_desc)
+            })
+        })
+
         // Ingredients | Method: one at a time on a phone, side by side when there's room
         val nIng = r.ingredients.count { !it.heading }
         val extrasTo: LinearLayout
@@ -222,6 +238,7 @@ class RecipeActivity : RecipesBaseActivity() {
             val right = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
             left.addView(Bits.label(this, getString(R.string.rc_ingredients_n, nIng)))
             ingredients(r, left, ink)
+            shopButton(r, left)
             right.addView(Bits.label(this, getString(R.string.rc_method_n, r.steps.size)))
             steps(r, right)
             panes.addView(left, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.42f).apply { marginEnd = Bits.dp(this@RecipeActivity, 28) })
@@ -241,13 +258,17 @@ class RecipeActivity : RecipesBaseActivity() {
                 }.apply { background = if (showMethod == m) PlentyUi.rounded(context, PlentyTheme.buttonColor(context), 12) else null }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             }
             body.addView(switcher, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this@RecipeActivity, 14) })
-            if (!showMethod) ingredients(r, body, ink) else steps(r, body)
+            if (!showMethod) {
+                ingredients(r, body, ink)
+                shopButton(r, body)
+            } else steps(r, body)
             extrasTo = body
         }
         if (r.notes.isNotEmpty()) {
             extrasTo.addView(Bits.label(this, getString(R.string.rc_notes)))
             extrasTo.addView(PlentyUi.text(this, r.notes, 0.95f))
         }
+        if (r.nutrition.isNotEmpty() && RecipesPrefs(this).showNutrition) nutrition(r, extrasTo)
         if (r.sourceUrl.isNotEmpty()) {
             extrasTo.addView(Bits.label(this, getString(R.string.rc_source)))
             extrasTo.addView(PlentyUi.text(this, r.sourceUrl, 0.9f, color = PlentyTheme.readableAccent(PlentyTheme.buttonColor(this), page, PlentyTheme.highContrast(this))).apply {
@@ -305,9 +326,14 @@ class RecipeActivity : RecipesBaseActivity() {
                 to.addView(Bits.label(this, ing.text))
                 return@forEachIndexed
             }
-            val line = IngredientParser.scale(ing.text, factor)
+            val line = Amounts.show(this, IngredientParser.scale(ing.text, factor))
             to.addView(CheckBox(this).apply {
                 text = bolded(line)
+                // a long press puts just this one on the shopping list
+                setOnLongClickListener {
+                    ShopSheet.show(this@RecipeActivity, listOfNotNull(Shop.name(ing.text).ifEmpty { null }), getString(R.string.rc_shop_add_one))
+                    true
+                }
                 textSize = 16f
                 setTextColor(ink)
                 buttonTintList = ColorStateList.valueOf(PlentyTheme.buttonColor(context))
@@ -352,7 +378,7 @@ class RecipeActivity : RecipesBaseActivity() {
             background = PlentyUi.rounded(context, accent, 14)
         }, LinearLayout.LayoutParams(Bits.dp(context, 28), Bits.dp(context, 28)).apply { marginEnd = Bits.dp(context, 12) })
         val col = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
-        col.addView(PlentyUi.text(context, text, 1f))
+        col.addView(PlentyUi.text(context, Amounts.step(context, text), 1f))
         val times = Durations.find(text)
         if (times.isNotEmpty()) col.addView(Bits.flow(context, times.map { t ->
             Bits.chip(context, getString(R.string.rc_start_timer_x, t.words), false) {
@@ -374,7 +400,8 @@ class RecipeActivity : RecipesBaseActivity() {
             Recipe.PLACE_DEVICE -> ShareSheet.Place.DEVICE
             else -> ShareSheet.Place.ACCOUNT
         }
-        ShareSheet.show(this, r.name, r.share, place) { share, p ->
+        // a recipe in a shared book is shared with it, so it can't be kept on this phone only
+        ShareSheet.show(this, r.name, r.share, place, allowDevice = store.sharedBooks(r).isEmpty()) { share, p ->
             val newPlace = when (p) {
                 ShareSheet.Place.FAMILY -> Recipe.PLACE_FAMILY
                 ShareSheet.Place.DEVICE -> Recipe.PLACE_DEVICE
@@ -387,13 +414,19 @@ class RecipeActivity : RecipesBaseActivity() {
 
     private fun more(r: Recipe, anchor: View) {
         val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
-        menu.menu.add(0, 1, 0, R.string.rc_send_once)
-        menu.menu.add(0, 2, 1, R.string.rc_share_as_text)
-        menu.menu.add(0, 3, 2, R.string.rc_add_to_book)
-        if (!r.viewOnly) menu.menu.add(0, 5, 3, R.string.rc_make_copy)
-        if (r.isMine || !r.viewOnly) menu.menu.add(0, 4, 4, R.string.rc_delete)
+        menu.menu.add(0, 6, 0, R.string.rc_shop_add_title)
+        menu.menu.add(0, 7, 1, R.string.rc_we_cooked_this)
+        menu.menu.add(0, 8, 2, R.string.rc_pdf_card)
+        menu.menu.add(0, 1, 3, R.string.rc_send_once)
+        menu.menu.add(0, 2, 4, R.string.rc_share_as_text)
+        menu.menu.add(0, 3, 5, R.string.rc_add_to_book)
+        if (!r.viewOnly) menu.menu.add(0, 5, 6, R.string.rc_make_copy)
+        if (r.isMine || !r.viewOnly) menu.menu.add(0, 4, 7, R.string.rc_delete)
         menu.setOnMenuItemClickListener {
             when (it.itemId) {
+                6 -> ShopSheet.show(this, Shop.names(r.ingredients))
+                7 -> cooked(r)
+                8 -> RecipePdf.recipe(this, r, serves)
                 1 -> org.plentysoftware.share.SendOnce(this, r.name, RecipeText.toText(r))
                 2 -> try {
                     startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, r.name).putExtra(Intent.EXTRA_TEXT, RecipeText.toText(r)), r.name))
@@ -415,6 +448,43 @@ class RecipeActivity : RecipesBaseActivity() {
             true
         }
         menu.show()
+    }
+
+    /** "Add to shopping list": every ingredient, each name ready to change before it's added. */
+    private fun shopButton(r: Recipe, to: LinearLayout) {
+        if (r.ingredients.none { !it.heading }) return
+        to.addView(Bits.button(this, getString(R.string.rc_shop_add_title), false, R.drawable.rc_ic_basket) { ShopSheet.show(this, Shop.names(r.ingredients)) },
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this@RecipeActivity, 10) })
+        to.addView(PlentyUi.text(this, getString(R.string.rc_shop_long_press_tip), 0.78f).apply { alpha = 0.7f; setPadding(Bits.dp(context, 4), Bits.dp(context, 6), 0, 0) })
+    }
+
+    /** Nutrition for one serve, as a small panel. */
+    private fun nutrition(r: Recipe, to: LinearLayout) {
+        to.addView(Bits.label(this, getString(R.string.rc_nutrition_per_serve)))
+        to.addView(Bits.card(this, vertical = true) {
+            Nutrition.KEYS.forEach { k ->
+                val v = r.nutrition[k] ?: return@forEach
+                addView(LinearLayout(context).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    setPadding(0, Bits.dp(context, 4), 0, Bits.dp(context, 4))
+                    addView(PlentyUi.text(context, NutritionNames.name(context, k), 0.92f), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+                    addView(PlentyUi.text(context, v, 0.92f, bold = true))
+                    contentDescription = NutritionNames.name(context, k) + ": " + v
+                })
+            }
+        })
+        to.addView(PlentyUi.text(this, getString(R.string.rc_nutrition_note), 0.75f).apply { alpha = 0.7f; setPadding(Bits.dp(context, 4), Bits.dp(context, 4), 0, 0) })
+    }
+
+    /** "We cooked this": today goes in the cooking history (once a day). */
+    private fun cooked(r: Recipe) {
+        ensureBackgroundThread {
+            val added = CookingHistory.add(this, r, serves)
+            runOnUiThread {
+                toast(if (added) R.string.rc_cooked_added else R.string.rc_cooked_already)
+                if (!isDestroyed) recipe?.let { draw(it) }
+            }
+        }
     }
 
     private fun addToBook(r: Recipe) {

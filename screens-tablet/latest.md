@@ -1,25 +1,15 @@
 # screens-tablet: success
 
-- commit: 5f29e1731c63a9d164a068b74a97475d3c6995a1
-- ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47495660940
-- time: 2026-12-05T08:52:45Z
+- commit: d9ae05a550188b48d7cbc002a7845efed303260f
+- ref: update-040
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47526623329
+- time: 2026-12-05T13:59:18Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:171:66 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:40 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:64 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:68:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:88:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:242:34 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:261:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/FingerprintTab.kt:22:35 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:20:37 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:232:23 'val adapterPosition: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/RenamePatternTab.kt:135:24 Java type mismatch: inferred type is 'Date?', but 'Date' was expected.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
@@ -46,21 +36,21 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/sr
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
 
 > Task :app:compileFossDebugKotlin
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/org/plentysoftware/recipes/RecipeStore.kt:262:126 Elvis operator (?:) is redundant if the right operand is always null.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/org/plentysoftware/recipes/RecipeStore.kt:298:126 Elvis operator (?:) is redundant if the right operand is always null.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/org/plentysoftware/recipes/RecipeText.kt:146:52 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/org/plentysoftware/recipes/SchemaRecipe.kt:37:16 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/org/plentysoftware/recipes/SchemaRecipe.kt:117:22 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
 
+> Task :app:mergeLibDexFossDebug
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
 > Task :app:dexBuilderFossDebug
 > Task :app:mergeProjectDexFossDebug
-> Task :app:mergeLibDexFossDebug
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796458366286.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796478285280.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/build/reports/problems/problems-report.html
 
@@ -70,7 +60,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 29s
+BUILD SUCCESSFUL in 2m 5s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -94,10 +84,13 @@ Screen: tablet, 1600x2560
 ## light
 
 - Settings > Recipes and meal plan: opened a new screen or dialog
+- Settings > Shopping list, Not set up yet: opened a new screen or dialog
+- Settings > Cooking history: opened a new screen or dialog
 - Settings > Make it yours: opened a new screen or dialog
 - Settings > Accessibility: opened a new screen or dialog
 - Settings > Language and region: opened a new screen or dialog
 - Settings > Timers: opened a new screen or dialog
+- Settings > Permissions: opened a new screen or dialog
 - Settings > Notification settings: opened another app (com.android.settings)
 - Settings > About Notification settings: opened a new screen or dialog
 - Settings > Plenty Connect: opened a new screen or dialog
@@ -106,16 +99,21 @@ Screen: tablet, 1600x2560
 - Settings > About Recycle bin: opened a new screen or dialog
 - Settings > Privacy and security: opened a new screen or dialog
 - Settings > Advanced: opened a new screen or dialog
+- Settings > Email support: opened another app (com.google.android.gm)
+- Settings > About Email support: opened a new screen or dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen or dialog
 
 ## dark (true black)
 
 - Settings > Recipes and meal plan: opened a new screen or dialog
+- Settings > Shopping list, Not set up yet: opened a new screen or dialog
+- Settings > Cooking history: opened a new screen or dialog
 - Settings > Make it yours: opened a new screen or dialog
 - Settings > Accessibility: opened a new screen or dialog
 - Settings > Language and region: opened a new screen or dialog
 - Settings > Timers: opened a new screen or dialog
+- Settings > Permissions: opened a new screen or dialog
 - Settings > Notification settings: opened another app (com.android.settings)
 - Settings > About Notification settings: opened a new screen or dialog
 - Settings > Plenty Connect: opened a new screen or dialog
@@ -124,6 +122,8 @@ Screen: tablet, 1600x2560
 - Settings > About Recycle bin: opened a new screen or dialog
 - Settings > Privacy and security: opened a new screen or dialog
 - Settings > Advanced: opened a new screen or dialog
+- Settings > Email support: opened another app (com.google.android.gm)
+- Settings > About Email support: opened a new screen or dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen or dialog
 

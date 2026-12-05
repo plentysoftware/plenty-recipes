@@ -163,36 +163,48 @@ Settings > Advanced
 
 - Settings > Email support: opened another app (com.google.android.gm)
 
+![Settings > About Email support](shots/037-settings-about-email-support.png)  
+Settings > About Email support
+
+- Settings > About Email support: opened a new screen or dialog
+
+- Settings > Help: opened another app (com.android.chrome)
+
+![Settings > About](shots/038-settings-about.png)  
+Settings > About
+
+- Settings > About: opened a new screen or dialog
+
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_0T-eTJ-I.", "removed", null], ["Work phone", "dev_v143FgFG.", "on", null], ["Google sdk_gphone64_x86_64", "dev_j5TiCSV8.", "on", null]], "records": {"recipes": {"dev_j5TiCSV8.": 1, "dev_v143FgFG.": 1}, "mealplan": {"dev_j5TiCSV8.": 1, "dev_v143FgFG.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_Z4aAWtRc.", "removed", null], ["Work phone", "dev_V5Ow3USA.", "on", null], ["Google sdk_gphone64_x86_64", "dev_V-u1cpHV.", "on", null]], "records": {"recipes": {"dev_V-u1cpHV.": 1, "dev_V5Ow3USA.": 1}, "mealplan": {"dev_V-u1cpHV.": 1, "dev_V5Ow3USA.": 1}}}
 
-![reinstalled: first open 1](shots/037-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/039-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/038-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/040-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/039-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/041-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/040-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/042-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_0T-eTJ-I.", "removed", null], ["Work phone", "dev_v143FgFG.", "on", null], ["Google sdk_gphone64_x86_64", "dev_j5TiCSV8.", "removed", "dev_foYI77TDp33-"], ["Google sdk_gphone64_x86_64", "dev_foYI77TD.", "on", null]], "records": {"recipes": {"dev_foYI77TD.": 1, "dev_v143FgFG.": 1}, "mealplan": {"dev_foYI77TD.": 1, "dev_v143FgFG.": 1}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_Z4aAWtRc.", "removed", null], ["Work phone", "dev_V5Ow3USA.", "on", null], ["Google sdk_gphone64_x86_64", "dev_V-u1cpHV.", "removed", "dev_84mmmnJWbg8r"], ["Google sdk_gphone64_x86_64", "dev_84mmmnJW.", "on", null]], "records": {"recipes": {"dev_84mmmnJW.": 1, "dev_V5Ow3USA.": 1}, "mealplan": {"dev_84mmmnJW.": 1, "dev_V5Ow3USA.": 1}}}
 
-![reinstalled: main screen](shots/041-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/043-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/042-plenty-connect-page.png)  
+![Plenty Connect page](shots/044-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/043-left-plenty-connect.png)  
+![left Plenty Connect](shots/045-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["Old Pixel", "dev_0T-eTJ-I.", "removed", null], ["Work phone", "dev_v143FgFG.", "on", null], ["Google sdk_gphone64_x86_64", "dev_j5TiCSV8.", "removed", "dev_foYI77TDp33-"], ["Google sdk_gphone64_x86_64", "dev_foYI77TD.", "on", null]], "records": {"recipes": {"dev_foYI77TD.": 1, "dev_v143FgFG.": 1}, "mealplan": {"dev_foYI77TD.": 1, "dev_v143FgFG.": 1}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_Z4aAWtRc.", "removed", null], ["Work phone", "dev_V5Ow3USA.", "on", null], ["Google sdk_gphone64_x86_64", "dev_V-u1cpHV.", "removed", "dev_84mmmnJWbg8r"], ["Google sdk_gphone64_x86_64", "dev_84mmmnJW.", "on", null]], "records": {"recipes": {"dev_84mmmnJW.": 1, "dev_V5Ow3USA.": 1}, "mealplan": {"dev_84mmmnJW.": 1, "dev_V5Ow3USA.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -209,5 +221,5 @@ left Plenty Connect
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.16.0 on port 8787, data in /tmp/household-aRAVHU
+Plenty Connect 0.16.0 on port 8787, data in /tmp/household-LYQ8aS
 ```

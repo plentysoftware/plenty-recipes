@@ -1,18 +1,15 @@
 # household: success
 
 - commit: d9ae05a550188b48d7cbc002a7845efed303260f
-- ref: update-040
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47526625524
-- time: 2026-12-05T14:02:58Z
+- ref: main
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47528449720
+- time: 2026-12-05T15:05:02Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -74,7 +71,7 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-conn
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796478451012.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796482092810.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -123,11 +120,14 @@ Screen: normal, 1080x2400
 - Settings > Privacy and security: opened a new screen or dialog
 - Settings > Advanced: opened a new screen or dialog
 - Settings > Email support: opened another app (com.google.android.gm)
+- Settings > About Email support: opened a new screen or dialog
+- Settings > Help: opened another app (com.android.chrome)
+- Settings > About: opened a new screen or dialog
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_0T-eTJ-I.", "removed", null], ["Work phone", "dev_v143FgFG.", "on", null], ["Google sdk_gphone64_x86_64", "dev_j5TiCSV8.", "on", null]], "records": {"recipes": {"dev_j5TiCSV8.": 1, "dev_v143FgFG.": 1}, "mealplan": {"dev_j5TiCSV8.": 1, "dev_v143FgFG.": 1}}}
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_0T-eTJ-I.", "removed", null], ["Work phone", "dev_v143FgFG.", "on", null], ["Google sdk_gphone64_x86_64", "dev_j5TiCSV8.", "removed", "dev_foYI77TDp33-"], ["Google sdk_gphone64_x86_64", "dev_foYI77TD.", "on", null]], "records": {"recipes": {"dev_foYI77TD.": 1, "dev_v143FgFG.": 1}, "mealplan": {"dev_foYI77TD.": 1, "dev_v143FgFG.": 1}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_0T-eTJ-I.", "removed", null], ["Work phone", "dev_v143FgFG.", "on", null], ["Google sdk_gphone64_x86_64", "dev_j5TiCSV8.", "removed", "dev_foYI77TDp33-"], ["Google sdk_gphone64_x86_64", "dev_foYI77TD.", "on", null]], "records": {"recipes": {"dev_foYI77TD.": 1, "dev_v143FgFG.": 1}, "mealplan": {"dev_foYI77TD.": 1, "dev_v143FgFG.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_Z4aAWtRc.", "removed", null], ["Work phone", "dev_V5Ow3USA.", "on", null], ["Google sdk_gphone64_x86_64", "dev_V-u1cpHV.", "on", null]], "records": {"recipes": {"dev_V-u1cpHV.": 1, "dev_V5Ow3USA.": 1}, "mealplan": {"dev_V-u1cpHV.": 1, "dev_V5Ow3USA.": 1}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_Z4aAWtRc.", "removed", null], ["Work phone", "dev_V5Ow3USA.", "on", null], ["Google sdk_gphone64_x86_64", "dev_V-u1cpHV.", "removed", "dev_84mmmnJWbg8r"], ["Google sdk_gphone64_x86_64", "dev_84mmmnJW.", "on", null]], "records": {"recipes": {"dev_84mmmnJW.": 1, "dev_V5Ow3USA.": 1}, "mealplan": {"dev_84mmmnJW.": 1, "dev_V5Ow3USA.": 1}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_Z4aAWtRc.", "removed", null], ["Work phone", "dev_V5Ow3USA.", "on", null], ["Google sdk_gphone64_x86_64", "dev_V-u1cpHV.", "removed", "dev_84mmmnJWbg8r"], ["Google sdk_gphone64_x86_64", "dev_84mmmnJW.", "on", null]], "records": {"recipes": {"dev_84mmmnJW.": 1, "dev_V5Ow3USA.": 1}, "mealplan": {"dev_84mmmnJW.": 1, "dev_V5Ow3USA.": 1}}}
 0 problems
 ```

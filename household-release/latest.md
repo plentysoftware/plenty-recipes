@@ -1,18 +1,15 @@
 # household-release: success
 
 - commit: d9ae05a550188b48d7cbc002a7845efed303260f
-- ref: update-040
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47526625524
-- time: 2026-12-05T14:04:03Z
+- ref: main
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47528449720
+- time: 2026-12-05T14:57:50Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:28 'static field PROTOCOL_SKYPE: Int' is deprecated. Deprecated in Java.
@@ -74,7 +71,7 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-conn
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796478491491.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796481628625.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -84,7 +81,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 4s
+BUILD SUCCESSFUL in 3m 55s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -123,11 +120,14 @@ Screen: normal, 1080x2400
 - Settings > Privacy and security: opened a new screen or dialog
 - Settings > Advanced: opened a new screen or dialog
 - Settings > Email support: opened another app (com.google.android.gm)
+- Settings > About Email support: opened a new screen or dialog
+- Settings > Help: opened another app (com.android.chrome)
+- Settings > About: opened a new screen or dialog
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_2UZ-ju8j.", "removed", null], ["Work phone", "dev_KtbmFQ3n.", "on", null], ["Google sdk_gphone64_x86_64", "dev_YNwoIBMJ.", "on", null]], "records": {"recipes": {"dev_KtbmFQ3n.": 1, "dev_YNwoIBMJ.": 1}, "mealplan": {"dev_KtbmFQ3n.": 1, "dev_YNwoIBMJ.": 1}}}
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_2UZ-ju8j.", "removed", null], ["Work phone", "dev_KtbmFQ3n.", "on", null], ["Google sdk_gphone64_x86_64", "dev_YNwoIBMJ.", "removed", "dev_6UR5V-XQAZGe"], ["Google sdk_gphone64_x86_64", "dev_6UR5V-XQ.", "on", null]], "records": {"recipes": {"dev_6UR5V-XQ.": 1, "dev_KtbmFQ3n.": 1}, "mealplan": {"dev_6UR5V-XQ.": 1, "dev_KtbmFQ3n.": 1}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_2UZ-ju8j.", "removed", null], ["Work phone", "dev_KtbmFQ3n.", "on", null], ["Google sdk_gphone64_x86_64", "dev_YNwoIBMJ.", "removed", "dev_6UR5V-XQAZGe"], ["Google sdk_gphone64_x86_64", "dev_6UR5V-XQ.", "on", null]], "records": {"recipes": {"dev_6UR5V-XQ.": 1, "dev_KtbmFQ3n.": 1}, "mealplan": {"dev_6UR5V-XQ.": 1, "dev_KtbmFQ3n.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_SAFhCnfP.", "removed", null], ["Work phone", "dev_b8dhdY_5.", "on", null], ["Google sdk_gphone64_x86_64", "dev_4cjc_1s8.", "on", null]], "records": {"recipes": {"dev_4cjc_1s8.": 1, "dev_b8dhdY_5.": 1}, "mealplan": {"dev_4cjc_1s8.": 1, "dev_b8dhdY_5.": 1}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_SAFhCnfP.", "removed", null], ["Work phone", "dev_b8dhdY_5.", "on", null], ["Google sdk_gphone64_x86_64", "dev_4cjc_1s8.", "removed", "dev_hOUR5YeWTTLs"], ["Google sdk_gphone64_x86_64", "dev_hOUR5YeW.", "on", null]], "records": {"recipes": {"dev_b8dhdY_5.": 1, "dev_hOUR5YeW.": 1}, "mealplan": {"dev_b8dhdY_5.": 1, "dev_hOUR5YeW.": 1}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_SAFhCnfP.", "removed", null], ["Work phone", "dev_b8dhdY_5.", "on", null], ["Google sdk_gphone64_x86_64", "dev_4cjc_1s8.", "removed", "dev_hOUR5YeWTTLs"], ["Google sdk_gphone64_x86_64", "dev_hOUR5YeW.", "on", null]], "records": {"recipes": {"dev_b8dhdY_5.": 1, "dev_hOUR5YeW.": 1}, "mealplan": {"dev_b8dhdY_5.": 1, "dev_hOUR5YeW.": 1}}}
 0 problems
 ```

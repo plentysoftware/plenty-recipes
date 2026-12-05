@@ -99,33 +99,21 @@ class AddActivity : RecipesBaseActivity() {
 
         // from a website
         col.addView(Bits.label(this, getString(R.string.rc_from_website)))
-        url = EditText(this).apply {
-            hint = getString(R.string.rc_paste_link)
+        // the link box on a line of its own (long links stay readable), Paste and Get recipe under it
+        url = Bits.field(this, getString(R.string.rc_paste_link)).apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
-            isSingleLine = true
             imeOptions = EditorInfo.IME_ACTION_GO
-            setTextColor(getProperTextColor())
-            background = PlentyUi.rounded(context, PlentyUi.cardColor(context), 14, stroke = PlentyTheme.mix(getProperTextColor(), PlentyUi.cardColor(context), 0.75f))
-            val p = Bits.dp(context, 14)
-            setPadding(p, p, p, p)
-            minHeight = Bits.dp(context, 52)
-            contentDescription = getString(R.string.rc_paste_link)
             setOnEditorActionListener { _, _, _ -> fetch(); true }
         }
+        col.addView(url, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        col.addView(PlentyUi.text(this, getString(R.string.rc_paste_link_info), 0.82f).apply { alpha = 0.8f; setPadding(Bits.dp(context, 4), Bits.dp(context, 6), Bits.dp(context, 4), Bits.dp(context, 8)) })
         col.addView(LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            addView(url, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = Bits.dp(context, 8) })
-            addView(Bits.button(context, getString(R.string.rc_get_it), true) { fetch() })
-        })
-        val clip = clipboardLink()
-        if (clip != null) col.addView(Bits.card(this) {
-            addView(PlentyUi.text(context, getString(R.string.rc_link_copied, clip.removePrefix("https://").removePrefix("www.").take(60)), 0.88f), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-            addView(PlentyUi.text(context, getString(R.string.rc_use), 0.95f, color = PlentyTheme.readableAccent(PlentyTheme.buttonColor(context), PlentyUi.cardColor(context), PlentyTheme.highContrast(context)), bold = true))
-            Bits.clickable(this) {
-                url.setText(clip)
-                fetch()
-            }
+            // the clipboard is only read when Paste is tapped (Android says so each time it's read)
+            if (clipboardHasText()) addView(Bits.button(context, getString(R.string.rc_paste), false, R.drawable.rc_ic_paste) { pasteLink() },
+                LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = Bits.dp(context, 8) })
+            addView(Bits.button(context, getString(R.string.rc_get_it), true, R.drawable.rc_ic_link) { fetch() }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         })
         busy = ProgressBar(this).apply { visibility = View.GONE; isIndeterminate = true }
         col.addView(busy)
@@ -200,13 +188,29 @@ class AddActivity : RecipesBaseActivity() {
         window.setNavigationBarAppearance(getProperBackgroundColor())
     }
 
-    private fun clipboardLink(): String? = try {
-        val cm = getSystemService(ClipboardManager::class.java)
-        val desc = cm.primaryClipDescription
-        // only peek when it's plain text (Android shows "pasted from" either way, so only when it's likely a link)
-        if (desc != null && (desc.hasMimeType("text/plain") || desc.hasMimeType("text/uri-list"))) LinkReader.findUrl(cm.primaryClip?.getItemAt(0)?.coerceToText(this)?.toString()) else null
+    /** Whether there's text on the clipboard: only its description is looked at, which Android doesn't announce. */
+    private fun clipboardHasText(): Boolean = try {
+        val desc = getSystemService(ClipboardManager::class.java).primaryClipDescription
+        desc != null && (desc.hasMimeType("text/plain") || desc.hasMimeType("text/uri-list") || desc.hasMimeType("text/html"))
     } catch (_: Exception) {
-        null
+        false
+    }
+
+    /** Paste: the link on the clipboard (only now is it read), straight into getting the recipe. */
+    private fun pasteLink() {
+        val text = try {
+            getSystemService(ClipboardManager::class.java).primaryClip?.getItemAt(0)?.coerceToText(this)?.toString()
+        } catch (_: Exception) {
+            null
+        }
+        val link = LinkReader.findUrl(text)
+        if (link == null) {
+            if (!text.isNullOrBlank()) url.setText(text.trim().take(2000))
+            toast(R.string.rc_paste_no_link)
+            return
+        }
+        url.setText(link)
+        fetch()
     }
 
     private fun busy(on: Boolean) {
@@ -250,27 +254,18 @@ class AddActivity : RecipesBaseActivity() {
     }
 
     private fun pasteText() {
-        val field = EditText(this).apply {
-            hint = getString(R.string.rc_paste_here)
-            minLines = 8
-            gravity = Gravity.TOP or Gravity.START
-            setTextColor(getProperTextColor())
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
-            try {
-                val cm = getSystemService(ClipboardManager::class.java)
-                cm.primaryClip?.getItemAt(0)?.coerceToText(context)?.toString()?.takeIf { it.length > 40 }?.let { setText(it) }
-            } catch (_: Exception) {
-            }
-        }
+        // the clipboard isn't read until asked: long-press the box and Paste, or the Paste button
+        val field = Bits.field(this, getString(R.string.rc_paste_here), multi = true).apply { minLines = 8 }
         val box = android.widget.FrameLayout(this).apply {
             val p = Bits.dp(context, 20)
             setPadding(p, Bits.dp(context, 8), p, 0)
             addView(field)
         }
-        androidx.appcompat.app.AlertDialog.Builder(this)
+        val d = androidx.appcompat.app.AlertDialog.Builder(this)
             .setTitle(R.string.rc_paste_text)
             .setMessage(R.string.rc_paste_text_body)
             .setView(box)
+            .setNeutralButton(R.string.rc_paste) { _, _ -> }
             .setPositiveButton(R.string.rc_sort_it_out) { _, _ ->
                 val text = field.text.toString()
                 if (text.isBlank()) return@setPositiveButton
@@ -279,6 +274,15 @@ class AddActivity : RecipesBaseActivity() {
             }
             .setNegativeButton(org.fossify.commons.R.string.cancel, null)
             .showPlenty(this)
+        // Paste fills the box (and keeps the dialog open); only now is the clipboard read
+        d.getButton(androidx.appcompat.app.AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            try {
+                getSystemService(ClipboardManager::class.java).primaryClip?.getItemAt(0)?.coerceToText(this)?.toString()?.let { t ->
+                    field.text.insert(field.selectionStart.coerceAtLeast(0), t)
+                }
+            } catch (_: Exception) {
+            }
+        }
     }
 
     companion object {

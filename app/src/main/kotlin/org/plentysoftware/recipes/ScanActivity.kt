@@ -266,14 +266,8 @@ class ScanActivity : RecipesBaseActivity() {
 
         // the book they go in
         col.addView(Bits.label(this, getString(R.string.rc_book)))
-        col.addView(EditText(this).apply {
-            hint = getString(R.string.rc_book_name_hint)
+        col.addView(Bits.field(this, getString(R.string.rc_book_name_hint)).apply {
             setText(ScanSession.book)
-            isSingleLine = true
-            setTextColor(getProperTextColor())
-            background = PlentyUi.rounded(context, PlentyUi.cardColor(context), 14, stroke = PlentyTheme.mix(getProperTextColor(), PlentyUi.cardColor(context), 0.75f))
-            val p = Bits.dp(context, 14)
-            setPadding(p, p, p, p)
             contentDescription = getString(R.string.rc_book)
             addTextChangedListener(object : android.text.TextWatcher {
                 override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}

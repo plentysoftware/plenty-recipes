@@ -38,7 +38,11 @@ class RecipesPrefs(context: Context) {
     var units: String
         get() = p.getString("units", "as_written") ?: "as_written"
         set(v) = p.edit().putString("units", v).apply()
-    /** How the recipe list is sorted: "recent", "az" or "quick". */
+    /** Nutrition per serve shown on a recipe (when it has it). */
+    var showNutrition: Boolean
+        get() = p.getBoolean("show_nutrition", true)
+        set(v) = p.edit().putBoolean("show_nutrition", v).apply()
+    /** How the recipe list is sorted: "recent", "az", "quick" or "cooked" (not cooked lately first). */
     var sort: String
         get() = p.getString("sort", "recent") ?: "recent"
         set(v) = p.edit().putString("sort", v).apply()
@@ -66,8 +70,10 @@ object RecipesData : PlentyDataSource {
             put("plenty-recipes.json", JSONObject()
                 .put("app", "Plenty Recipes").put("version", 1)
                 .put("recipes", JSONArray(recipes.map { it.toJson() }))
-                .put("books", JSONArray(store.books().map { JSONObject().put("name", it.name).put("kind", it.kind).put("pages", it.pages) }))
+                .put("books", JSONArray(store.books().map { it.toJson() }))
                 .put("plan", JSONArray(store.plan().filter { it.from.isEmpty() }.map { it.toJson() }))
+                // only your own recipes' cooking history goes (what you cooked of someone else's stays here)
+                .put("history", JSONArray(CookingHistory.all(context).filter { h -> recipes.any { it.id == h.recipeId } }.map { it.toJson() }))
                 .toString(1).toByteArray())
             val names = recipes.flatMap { listOf(it.photo) + it.pages }.filter { it.isNotEmpty() }.distinct()
             for (n in names) store.photoFile(n)?.let { put("photos/$n", it.readBytes()) }
@@ -89,7 +95,9 @@ object RecipesData : PlentyDataSource {
             r.copy(id = fresh, remote = "", rev = 0, dirty = false, owner = "", viewOnly = false, share = "private", place = Recipe.PLACE_ACCOUNT)
         }
         store.saveAll(added)
-        got.books.forEach { store.addBook(it) }
+        // a book's sharing names people on one server: brought in, it's just yours (share it again if you like)
+        got.books.forEach { store.addBook(it.copy(share = "private")) }
+        if (got.history.isNotEmpty()) CookingHistory.merge(context, got.history.mapNotNull { h -> ids[h.recipeId]?.let { h.copy(id = java.util.UUID.randomUUID().toString(), recipeId = it) } })
         // meals keep their recipe; one whose recipe wasn't in the file keeps its words, or is left out when it has none
         val meals = got.plan.mapNotNull { e ->
             val rid = ids[e.recipeId].orEmpty()
@@ -111,7 +119,7 @@ object RecipesData : PlentyDataSource {
 
 /** Reads recipe files from Plenty Recipes and other recipe apps. */
 object Importers {
-    class Got(val recipes: List<Recipe>, val books: List<Book> = emptyList(), val plan: List<PlanEntry> = emptyList())
+    class Got(val recipes: List<Recipe>, val books: List<Book> = emptyList(), val plan: List<PlanEntry> = emptyList(), val history: List<Cooked> = emptyList())
 
     /** The most a file can unpack to, all of it together (a zip or gzip bomb stops here instead of filling the phone). */
     private const val MAX = 256L * 1024 * 1024
@@ -219,9 +227,10 @@ object Importers {
         }
         val recipes = o.optJSONArray("recipes")?.let { a -> (0 until a.length()).map { Recipe.fromJson(a.getJSONObject(it)) } }.orEmpty()
             .map { r -> r.copy(photo = photo(r.photo), pages = r.pages.map { photo(it) }.filter { it.isNotEmpty() }) }
-        val books = o.optJSONArray("books")?.let { a -> (0 until a.length()).map { a.getJSONObject(it) }.map { Book(it.optString("name"), it.optString("kind", Book.KIND_MINE), it.optInt("pages")) } }.orEmpty()
+        val books = o.optJSONArray("books")?.let { a -> (0 until a.length()).map { Book.fromJson(a.getJSONObject(it)) } }.orEmpty()
         val plan = o.optJSONArray("plan")?.let { a -> (0 until a.length()).map { PlanEntry.fromJson(a.getJSONObject(it)) } }.orEmpty()
-        return Got(recipes, books, plan)
+        val history = o.optJSONArray("history")?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it)?.let { h -> Cooked.fromJson(h) } } }.orEmpty()
+        return Got(recipes, books, plan, history)
     }
 
     /** schema.org JSON (one recipe, a list, or a @graph), or Mealie's own JSON. */

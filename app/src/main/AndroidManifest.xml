@@ -84,6 +84,11 @@
             android:exported="false" />
 
         <activity
+            android:name=".HistoryActivity"
+            android:exported="false"
+            android:parentActivityName=".RecipesSettingsActivity" />
+
+        <activity
             android:name=".RingActivity"
             android:exported="false"
             android:excludeFromRecents="true"
@@ -125,6 +130,19 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
                 <action android:name="android.intent.action.TIME_SET" />
             </intent-filter>
+        </receiver>
+
+        <!-- the Today widget: today's meals from the plan (names only), tap one to open its recipe -->
+        <receiver
+            android:name=".TodayWidget"
+            android:exported="true"
+            android:label="@string/rc_widget_description">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/rc_widget_today_info" />
         </receiver>
 
         <provider

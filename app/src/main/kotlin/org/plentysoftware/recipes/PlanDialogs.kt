@@ -17,10 +17,7 @@ import java.util.Locale
 /** The small questions: which meal, which recipe, which day, what name. */
 object PlanDialogs {
     fun askName(a: Activity, title: String, start: String, done: (String) -> Unit) {
-        val field = EditText(a).apply {
-            hint = a.getString(R.string.rc_name)
-            isSingleLine = true
-            setTextColor(a.getProperTextColor())
+        val field = Bits.field(a, a.getString(R.string.rc_name)).apply {
             setText(start)
             setSelection(start.length)
         }
@@ -84,11 +81,7 @@ object PlanDialogs {
             val p = PlentyUi.dp(a, 16)
             setPadding(p, PlentyUi.dp(a, 4), p, 0)
         }
-        val search = EditText(a).apply {
-            hint = a.getString(R.string.rc_search_or_write)
-            isSingleLine = true
-            setTextColor(a.getProperTextColor())
-        }
+        val search = Bits.field(a, a.getString(R.string.rc_search_or_write))
         box.addView(search)
         val listBox = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL }
         val scroll = ScrollView(a).apply { addView(listBox) }

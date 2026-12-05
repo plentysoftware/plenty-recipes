@@ -35,6 +35,13 @@ class RecipesApp : org.fossify.commons.FossifyApp() {
             RecipesSync.PLAN to getString(R.string.rc_sync_plan),
         )
         CookTimers.channels(this)
+        // the Today widget follows the plan (and recipe names) as they change
+        RecipeStore.onChange {
+            try {
+                TodayWidget.update(this)
+            } catch (_: Exception) {
+            }
+        }
         // the recycle bin empties itself after 30 days
         ensureBackgroundThread {
             try {
@@ -113,6 +120,32 @@ object Bits {
             }
             clickable(this, onClick)
         }
+    }
+
+    /**
+     * A text box, the same everywhere in the app: its own card colour with a clear edge, text at a readable size, and
+     * the hint (what to type) dark enough to read at a glance but still plainly a hint, in light, dark and high contrast.
+     */
+    fun field(c: Context, hint: String, multi: Boolean = false): android.widget.EditText = android.widget.EditText(c).apply {
+        val card = PlentyUi.cardColor(c)
+        val ink = c.getProperTextColor()
+        this.hint = hint
+        textSize = 16f
+        setTextColor(ink)
+        setHintTextColor(PlentyTheme.mix(ink, card, if (PlentyTheme.highContrast(c)) 0.25f else 0.38f))
+        background = PlentyUi.rounded(c, card, 14, stroke = PlentyTheme.mix(ink, card, 0.6f))
+        val p = dp(c, 14)
+        setPadding(p, dp(c, 12), p, dp(c, 12))
+        minHeight = dp(c, if (PlentyTheme.bigTouch(c)) 56 else 50)
+        if (multi) {
+            isSingleLine = false
+            gravity = Gravity.TOP or Gravity.START
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE or android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        } else {
+            isSingleLine = true
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        }
+        contentDescription = hint
     }
 
     /** A chip: picked ones are filled with the accent. */

@@ -130,7 +130,7 @@ class CookActivity : RecipesBaseActivity() {
             return
         }
         step = step.coerceIn(0, r.steps.size - 1)
-        val text = r.steps[step]
+        val text = Amounts.step(this, r.steps[step])
         // progress along the top
         body.addView(LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -170,7 +170,7 @@ class CookActivity : RecipesBaseActivity() {
         val used = r.ingredients.filter { !it.heading && it.parsed.item.isNotEmpty() && IngredientParser.keyWords(it.parsed.item).any { w -> w.length > 2 && lower.contains(w.removeSuffix("es").removeSuffix("s")) } }
         if (used.isNotEmpty()) body.addView(Bits.card(this, vertical = true) {
             addView(PlentyUi.text(context, getString(R.string.rc_for_this_step), 0.8f, bold = true).apply { alpha = 0.75f })
-            used.forEach { addView(PlentyUi.text(context, "• " + IngredientParser.scale(it.text, factor), 1f).apply { setPadding(0, Bits.dp(context, 4), 0, 0) }) }
+            used.forEach { addView(PlentyUi.text(context, "• " + Amounts.show(context, IngredientParser.scale(it.text, factor)), 1f).apply { setPadding(0, Bits.dp(context, 4), 0, 0) }) }
         }.apply { (layoutParams as LinearLayout.LayoutParams).topMargin = Bits.dp(this@CookActivity, 18) })
 
         val nav = LinearLayout(this).apply {
@@ -182,7 +182,14 @@ class CookActivity : RecipesBaseActivity() {
             }.apply { isEnabled = step > 0; alpha = if (step > 0) 1f else 0.45f }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = Bits.dp(context, 8) })
             val last = step == r.steps.size - 1
             addView(Bits.button(context, getString(if (last) R.string.rc_done_cooking else R.string.rc_next_step), true) {
-                if (last) finish() else { step++; draw() }
+                if (last) {
+                    // done: it goes in the cooking history (once a day; Settings > Cooking history to take it out)
+                    val rr = recipe
+                    if (rr != null) org.fossify.commons.helpers.ensureBackgroundThread {
+                        if (CookingHistory.add(applicationContext, rr, serves)) runOnUiThread { applicationContext.toast(R.string.rc_cooked_added) }
+                    }
+                    finish()
+                } else { step++; draw() }
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.4f))
         }
         ViewCompat.setOnApplyWindowInsetsListener(nav) { v, insets ->
@@ -252,10 +259,8 @@ class CookActivity : RecipesBaseActivity() {
     /** A timer for any time: minutes (and seconds) typed in. */
     private fun askTimer(seconds: Int?) {
         val r = recipe
-        val field = EditText(this).apply {
-            hint = getString(R.string.rc_minutes)
+        val field = Bits.field(this, getString(R.string.rc_minutes)).apply {
             inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
-            setTextColor(getProperTextColor())
             if (seconds != null) setText(IngredientParser.format(seconds / 60.0))
         }
         val box = android.widget.FrameLayout(this).apply {

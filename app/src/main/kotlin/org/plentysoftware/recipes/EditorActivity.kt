@@ -64,6 +64,8 @@ class EditorActivity : RecipesBaseActivity() {
     private var effort: Effort? = null
     private var books = listOf<String>()
     private lateinit var plain: EditText
+    /** Nutrition for one serve, by [Nutrition] key. */
+    private val nutritionFields = LinkedHashMap<String, EditText>()
     private var focused: EditText? = null
     private var unsure = listOf<Int>()
 
@@ -132,7 +134,8 @@ class EditorActivity : RecipesBaseActivity() {
         val now = current()
         val before = original
         val changed = before == null && (now.name.isNotBlank() || now.ingredients.isNotEmpty() || now.steps.isNotEmpty()) ||
-            before != null && (now.name != before.name || now.ingredients != before.ingredients || now.steps != before.steps || now.notes != before.notes || now.description != before.description)
+            before != null && (now.name != before.name || now.ingredients != before.ingredients || now.steps != before.steps || now.notes != before.notes || now.description != before.description ||
+                now.nutrition != before.nutrition || now.sourceUrl != before.sourceUrl || now.tags != before.tags || now.serves != before.serves || now.books != before.books)
         if (!changed) {
             finish()
             return
@@ -152,7 +155,7 @@ class EditorActivity : RecipesBaseActivity() {
         this.hint = hint
         setText(value)
         setTextColor(getProperTextColor())
-        setHintTextColor(PlentyTheme.mix(getProperTextColor(), getProperBackgroundColor(), 0.5f))
+        setHintTextColor(PlentyTheme.mix(getProperTextColor(), PlentyUi.cardColor(context), if (PlentyTheme.highContrast(context)) 0.25f else 0.38f))
         textSize = if (big) 20f else 16f
         if (big) setTypeface(typeface, android.graphics.Typeface.BOLD)
         inputType = when {
@@ -183,6 +186,11 @@ class EditorActivity : RecipesBaseActivity() {
         notes = field(getString(R.string.rc_notes), true, r.notes).apply { minLines = 2 }
         tags = field(getString(R.string.rc_tags_hint), false, r.tags.joinToString(", "))
         source = field(getString(R.string.rc_source_hint), false, r.sourceUrl).apply { inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI }
+        Nutrition.KEYS.forEach { k ->
+            nutritionFields[k] = field(NutritionNames.name(this, k) + " (" + Nutrition.UNITS[k] + ")", false, r.nutrition[k].orEmpty()).apply {
+                inputType = InputType.TYPE_CLASS_TEXT
+            }
+        }
         plain = field(getString(R.string.rc_plain_hint), true, RecipeText.toText(r)).apply {
             minLines = 18
             typeface = android.graphics.Typeface.MONOSPACE
@@ -238,7 +246,7 @@ class EditorActivity : RecipesBaseActivity() {
     }
 
     private fun show() {
-        listOf(name, description, prep, cook, servesField, ingredients, steps, notes, tags, source, plain).forEach { (it.parent as? ViewGroup)?.removeView(it) }
+        (listOf(name, description, prep, cook, servesField, ingredients, steps, notes, tags, source, plain) + nutritionFields.values).forEach { (it.parent as? ViewGroup)?.removeView(it) }
         content.removeAllViews()
         if (mode == SCAN) scanPages()
         if (mode == PLAIN) {
@@ -286,6 +294,16 @@ class EditorActivity : RecipesBaseActivity() {
         }).apply { setPadding(0, Bits.dp(context, 8), 0, 0) })
         content.addView(Bits.label(this, getString(R.string.rc_source)))
         content.addView(source, full())
+        // nutrition for one serve: filled in from the web page when it gives it, or typed here (optional)
+        content.addView(Bits.label(this, getString(R.string.rc_nutrition_per_serve)))
+        content.addView(PlentyUi.text(this, getString(R.string.rc_nutrition_info), 0.8f).apply { alpha = 0.75f; setPadding(Bits.dp(context, 4), 0, 0, Bits.dp(context, 6)) })
+        nutritionFields.values.chunked(2).forEach { pair ->
+            content.addView(LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                pair.forEachIndexed { i, f -> addView(f, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { if (i == 0) marginEnd = Bits.dp(context, 8) }) }
+                if (pair.size == 1) addView(android.view.View(this@EditorActivity), LinearLayout.LayoutParams(0, 1, 1f))
+            }, full(0, 8))
+        }
     }
 
     private fun full(top: Int = 0, bottom: Int = 0) = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
@@ -410,6 +428,7 @@ class EditorActivity : RecipesBaseActivity() {
             books = books,
             sourceUrl = source.text.toString().trim(),
             unsure = unsure,
+            nutrition = nutritionFields.mapValues { (k, f) -> Nutrition.tidy(k, f.text.toString()) }.filterValues { it.isNotEmpty() },
         )
     }
 

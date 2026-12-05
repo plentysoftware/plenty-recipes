@@ -103,14 +103,36 @@ object IngredientParser {
         return Parsed(amount, to, unit, rest.lowercase(Locale.ROOT).trim(), note, range)
     }
 
-    /** The line with its amount multiplied ("2 cups" × 1.5 = "3 cups"). Lines without a number stay as they are. */
+    /** Units of size, not amount ("a 20 cm tin"): never scaled. */
+    private val SIZES = setOf("cm", "mm")
+
+    /** An amount with a unit anywhere in a line ("Butter, 125 g", "(185 g)", "salt, ½ tsp"). */
+    private val MEASURE: Regex by lazy {
+        val units = UNITS.filter { it !in SIZES }.joinToString("|") { Regex.escape(it) }
+        Regex("(?<![\\p{L}\\d.,/])($NUMBER)(?:\\s*(?:-|–|to)\\s*($NUMBER))?(?=\\s*(?:$units)(?![\\p{L}]))")
+    }
+
+    /**
+     * The line with its amounts multiplied ("2 cups (500 ml) milk" × 1.5 = "3 cups (750 ml) milk"): the amount at the
+     * start, and every other amount with a unit, wherever it is ("Butter, 125 g"). Sizes ("a 20 cm tin") and lines
+     * without a number stay as they are.
+     */
     fun scale(line: String, factor: Double): String {
         if (abs(factor - 1.0) < 1e-6) return line
         val p = parse(line)
-        val r = p.amountRange ?: return line
-        val a = p.amount ?: return line
-        val shown = format(a * factor) + (p.amountTo?.let { "–" + format(it * factor) } ?: "")
-        return line.replaceRange(r, shown)
+        val spots = ArrayList<Triple<IntRange, Double, Double?>>()
+        val lead = p.amountRange
+        if (lead != null && p.amount != null && p.unit !in SIZES) spots.add(Triple(lead, p.amount, p.amountTo))
+        for (m in MEASURE.findAll(line)) {
+            if (lead != null && m.range.first <= lead.last) continue
+            val a = number(m.groupValues[1]) ?: continue
+            spots.add(Triple(m.range, a, m.groupValues[2].takeIf { it.isNotEmpty() }?.let { number(it) }))
+        }
+        var out = line
+        for ((r, a, to) in spots.sortedByDescending { it.first.first }) {
+            out = out.replaceRange(r, format(a * factor) + (to?.let { "–" + format(it * factor) } ?: ""))
+        }
+        return out
     }
 
     /** 1.5 -> "1½", 0.333 -> "⅓", 250.0 -> "250", 2.25 -> "2¼", 1.7 -> "1.7". */

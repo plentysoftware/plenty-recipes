@@ -138,7 +138,22 @@ object SchemaRecipe {
             sourceUrl = pageUrl.ifEmpty { o.optString("url") },
             sourceName = listOf(site, plain(author)).filter { it.isNotEmpty() }.joinToString(" · "),
             photo = img?.let { REMOTE + resolve(pageUrl, it) }.orEmpty(),
+            nutrition = nutrition(o.opt("nutrition")),
         )
+    }
+
+    /** schema.org NutritionInformation (per serve, as most sites give it): what's there, tidied ("320 calories" -> "320 kcal"). */
+    fun nutrition(v: Any?): Map<String, String> {
+        val n = when (v) {
+            is JSONObject -> v
+            is JSONArray -> v.optJSONObject(0)
+            else -> null
+        } ?: return emptyMap()
+        return Nutrition.SCHEMA.mapNotNull { (key, field) ->
+            // short values ("410 calories", "22 g"): any markup is just dropped
+            val raw = n.optString(field).replace(Regex("<[^>]*>"), " ").replace("&nbsp;", " ").trim().takeIf { it.isNotBlank() && it != "null" } ?: return@mapNotNull null
+            key to Nutrition.tidy(key, raw)
+        }.filter { it.second.isNotEmpty() }.toMap()
     }
 
     fun resolve(base: String, href: String): String = try {
@@ -174,5 +189,9 @@ object SchemaRecipe {
         if (r.serves > 0) put("recipeYield", r.serves.toString())
         if (r.tags.isNotEmpty()) put("keywords", r.tags.joinToString(","))
         if (r.sourceUrl.isNotEmpty()) put("url", r.sourceUrl)
+        if (r.nutrition.isNotEmpty()) put("nutrition", JSONObject().apply {
+            put("@type", "NutritionInformation")
+            r.nutrition.forEach { (k, v) -> Nutrition.SCHEMA[k]?.let { put(it, v) } }
+        })
     }
 }

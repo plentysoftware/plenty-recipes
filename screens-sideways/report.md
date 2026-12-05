@@ -2,7 +2,7 @@
 
 ## Problems
 
-None found.
+- Nothing happened after tapping **Settings > Email support**
 Screen: sideways, 2400x1080
 
 
@@ -38,66 +38,88 @@ Settings > Recipes and meal plan
 
 - Settings > Recipes and meal plan: opened a new screen or dialog
 
-![Settings > Make it yours](shots/010-settings-make-it-yours.png)  
+![Settings > Shopping list, Not set up yet](shots/010-settings-shopping-list-not-set-up-yet.png)  
+Settings > Shopping list, Not set up yet
+
+- Settings > Shopping list, Not set up yet: opened a new screen or dialog
+
+![Settings > Cooking history](shots/011-settings-cooking-history.png)  
+Settings > Cooking history
+
+- Settings > Cooking history: opened a new screen or dialog
+
+![Settings > Make it yours](shots/012-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen or dialog
 
-![Settings > Accessibility](shots/011-settings-accessibility.png)  
+![Settings > Accessibility](shots/013-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen or dialog
 
-![Settings > Language and region](shots/012-settings-language-and-region.png)  
+![Settings > Language and region](shots/014-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen or dialog
 
-![Settings > Timers](shots/013-settings-timers.png)  
+![Settings > Timers](shots/015-settings-timers.png)  
 Settings > Timers
 
 - Settings > Timers: opened a new screen or dialog
 
+![Settings > Permissions](shots/016-settings-permissions.png)  
+Settings > Permissions
+
+- Settings > Permissions: opened a new screen or dialog
+
 - Settings > Notification settings: opened another app (com.android.settings)
 
-![Settings > About Notification settings](shots/014-settings-about-notification-settings.png)  
+![Settings > About Notification settings](shots/017-settings-about-notification-settings.png)  
 Settings > About Notification settings
 
 - Settings > About Notification settings: opened a new screen or dialog
 
-![Settings > Plenty Connect](shots/015-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/018-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Your data](shots/016-settings-your-data.png)  
+![Settings > Your data](shots/019-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen or dialog
 
-![Settings > Recycle bin](shots/017-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/020-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen or dialog
 
-![Settings > About Recycle bin](shots/018-settings-about-recycle-bin.png)  
+![Settings > About Recycle bin](shots/021-settings-about-recycle-bin.png)  
 Settings > About Recycle bin
 
 - Settings > About Recycle bin: opened a new screen or dialog
 
-![Settings > Privacy and security](shots/019-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/022-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen or dialog
 
-![Settings > Advanced](shots/020-settings-advanced.png)  
+![Settings > Advanced](shots/023-settings-advanced.png)  
 Settings > Advanced
 
 - Settings > Advanced: opened a new screen or dialog
 
+- Settings > Email support: opened another app (com.google.android.gm)
+
+![Settings > About Email support](shots/024-settings-about-email-support.png)  
+Settings > About Email support
+
+- Settings > About Email support: opened a new screen or dialog
+
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/021-settings-about.png)  
+![Settings > About](shots/025-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen or dialog
@@ -105,18 +127,6 @@ Settings > About
 
 ## dark (true black)
 
-
-![dark (true black): first open 1](shots/022-dark-true-black-first-open-1.png)  
-dark (true black): first open 1
-
-![dark (true black): first open 2](shots/023-dark-true-black-first-open-2.png)  
-dark (true black): first open 2
-
-![dark (true black): first open 3](shots/024-dark-true-black-first-open-3.png)  
-dark (true black): first open 3
-
-![dark (true black): first open 4](shots/025-dark-true-black-first-open-4.png)  
-dark (true black): first open 4
 
 ![dark (true black): main screen](shots/026-dark-true-black-main-screen.png)  
 dark (true black): main screen
@@ -135,66 +145,88 @@ Settings > Recipes and meal plan
 
 - Settings > Recipes and meal plan: opened a new screen or dialog
 
-![Settings > Make it yours](shots/031-settings-make-it-yours.png)  
+![Settings > Shopping list, Not set up yet](shots/031-settings-shopping-list-not-set-up-yet.png)  
+Settings > Shopping list, Not set up yet
+
+- Settings > Shopping list, Not set up yet: opened a new screen or dialog
+
+![Settings > Cooking history](shots/032-settings-cooking-history.png)  
+Settings > Cooking history
+
+- Settings > Cooking history: opened a new screen or dialog
+
+![Settings > Make it yours](shots/033-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen or dialog
 
-![Settings > Accessibility](shots/032-settings-accessibility.png)  
+![Settings > Accessibility](shots/034-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen or dialog
 
-![Settings > Language and region](shots/033-settings-language-and-region.png)  
+![Settings > Language and region](shots/035-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen or dialog
 
-![Settings > Timers](shots/034-settings-timers.png)  
+![Settings > Timers](shots/036-settings-timers.png)  
 Settings > Timers
 
 - Settings > Timers: opened a new screen or dialog
 
+![Settings > Permissions](shots/037-settings-permissions.png)  
+Settings > Permissions
+
+- Settings > Permissions: opened a new screen or dialog
+
 - Settings > Notification settings: opened another app (com.android.settings)
 
-![Settings > About Notification settings](shots/035-settings-about-notification-settings.png)  
+![Settings > About Notification settings](shots/038-settings-about-notification-settings.png)  
 Settings > About Notification settings
 
 - Settings > About Notification settings: opened a new screen or dialog
 
-![Settings > Plenty Connect](shots/036-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/039-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Your data](shots/037-settings-your-data.png)  
+![Settings > Your data](shots/040-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen or dialog
 
-![Settings > Recycle bin](shots/038-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/041-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen or dialog
 
-![Settings > About Recycle bin](shots/039-settings-about-recycle-bin.png)  
+![Settings > About Recycle bin](shots/042-settings-about-recycle-bin.png)  
 Settings > About Recycle bin
 
 - Settings > About Recycle bin: opened a new screen or dialog
 
-![Settings > Privacy and security](shots/040-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/043-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen or dialog
 
-![Settings > Advanced](shots/041-settings-advanced.png)  
+![Settings > Advanced](shots/044-settings-advanced.png)  
 Settings > Advanced
 
 - Settings > Advanced: opened a new screen or dialog
 
+- Settings > Email support: **nothing happened**
+
+![Settings > About Email support](shots/045-settings-about-email-support.png)  
+Settings > About Email support
+
+- Settings > About Email support: opened a new screen or dialog
+
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/042-settings-about.png)  
+![Settings > About](shots/046-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen or dialog
@@ -203,5 +235,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/043-app-drawer.png)  
+![app drawer](shots/047-app-drawer.png)  
 app drawer

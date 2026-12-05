@@ -50,66 +50,88 @@ Settings > Recipes and meal plan
 
 - Settings > Recipes and meal plan: opened a new screen or dialog
 
-![Settings > Make it yours](shots/014-settings-make-it-yours.png)  
+![Settings > Shopping list, Not set up yet](shots/014-settings-shopping-list-not-set-up-yet.png)  
+Settings > Shopping list, Not set up yet
+
+- Settings > Shopping list, Not set up yet: opened a new screen or dialog
+
+![Settings > Cooking history](shots/015-settings-cooking-history.png)  
+Settings > Cooking history
+
+- Settings > Cooking history: opened a new screen or dialog
+
+![Settings > Make it yours](shots/016-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen or dialog
 
-![Settings > Accessibility](shots/015-settings-accessibility.png)  
+![Settings > Accessibility](shots/017-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen or dialog
 
-![Settings > Language and region](shots/016-settings-language-and-region.png)  
+![Settings > Language and region](shots/018-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen or dialog
 
-![Settings > Timers](shots/017-settings-timers.png)  
+![Settings > Timers](shots/019-settings-timers.png)  
 Settings > Timers
 
 - Settings > Timers: opened a new screen or dialog
 
+![Settings > Permissions](shots/020-settings-permissions.png)  
+Settings > Permissions
+
+- Settings > Permissions: opened a new screen or dialog
+
 - Settings > Notification settings: opened another app (com.android.settings)
 
-![Settings > About Notification settings](shots/018-settings-about-notification-settings.png)  
+![Settings > About Notification settings](shots/021-settings-about-notification-settings.png)  
 Settings > About Notification settings
 
 - Settings > About Notification settings: opened a new screen or dialog
 
-![Settings > Plenty Connect](shots/019-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/022-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Your data](shots/020-settings-your-data.png)  
+![Settings > Your data](shots/023-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen or dialog
 
-![Settings > Recycle bin](shots/021-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/024-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen or dialog
 
-![Settings > About Recycle bin](shots/022-settings-about-recycle-bin.png)  
+![Settings > About Recycle bin](shots/025-settings-about-recycle-bin.png)  
 Settings > About Recycle bin
 
 - Settings > About Recycle bin: opened a new screen or dialog
 
-![Settings > Privacy and security](shots/023-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/026-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen or dialog
 
-![Settings > Advanced](shots/024-settings-advanced.png)  
+![Settings > Advanced](shots/027-settings-advanced.png)  
 Settings > Advanced
 
 - Settings > Advanced: opened a new screen or dialog
 
+- Settings > Email support: opened another app (com.google.android.gm)
+
+![Settings > About Email support](shots/028-settings-about-email-support.png)  
+Settings > About Email support
+
+- Settings > About Email support: opened a new screen or dialog
+
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/025-settings-about.png)  
+![Settings > About](shots/029-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen or dialog
@@ -118,5 +140,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/026-app-drawer.png)  
+![app drawer](shots/030-app-drawer.png)  
 app drawer

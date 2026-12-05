@@ -1,17 +1,15 @@
 # household: success
 
-- commit: 5f29e1731c63a9d164a068b74a97475d3c6995a1
-- ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47495660878
-- time: 2026-12-05T08:10:17Z
+- commit: d9ae05a550188b48d7cbc002a7845efed303260f
+- ref: update-040
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47526625524
+- time: 2026-12-05T14:02:58Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:44:16 'field locale: Locale!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:333:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
@@ -76,7 +74,7 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-conn
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796457365126.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796478451012.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -86,7 +84,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 42s
+BUILD SUCCESSFUL in 2m 17s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -109,10 +107,13 @@ Screen: normal, 1080x2400
 - light: main screen: opened From your other phone (recipe). Easy
 - light: tab Recipes, tab 1 of 4: opened From your old phone (recipe). Easy. Favourite
 - Settings > Recipes and meal plan: opened a new screen or dialog
+- Settings > Shopping list, Not set up yet: opened a new screen or dialog
+- Settings > Cooking history: opened a new screen or dialog
 - Settings > Make it yours: opened a new screen or dialog
 - Settings > Accessibility: opened a new screen or dialog
 - Settings > Language and region: opened a new screen or dialog
 - Settings > Timers: opened a new screen or dialog
+- Settings > Permissions: opened a new screen or dialog
 - Settings > Notification settings: opened another app (com.android.settings)
 - Settings > About Notification settings: opened a new screen or dialog
 - Settings > Plenty Connect: opened a new screen or dialog
@@ -121,13 +122,12 @@ Screen: normal, 1080x2400
 - Settings > About Recycle bin: opened a new screen or dialog
 - Settings > Privacy and security: opened a new screen or dialog
 - Settings > Advanced: opened a new screen or dialog
-- Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen or dialog
+- Settings > Email support: opened another app (com.google.android.gm)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_PuK7spyq.", "removed", null], ["Work phone", "dev_Nyd4hqvm.", "on", null], ["Google sdk_gphone64_x86_64", "dev_CM1IeoHR.", "on", null]], "records": {"recipes": {"dev_CM1IeoHR.": 1, "dev_Nyd4hqvm.": 1}, "mealplan": {"dev_CM1IeoHR.": 1, "dev_Nyd4hqvm.": 1}}}
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_PuK7spyq.", "removed", null], ["Work phone", "dev_Nyd4hqvm.", "on", null], ["Google sdk_gphone64_x86_64", "dev_CM1IeoHR.", "removed", "dev_23u4b8tV9He-"], ["Google sdk_gphone64_x86_64", "dev_23u4b8tV.", "on", null]], "records": {"recipes": {"dev_23u4b8tV.": 1, "dev_Nyd4hqvm.": 1}, "mealplan": {"dev_23u4b8tV.": 1, "dev_Nyd4hqvm.": 1}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_PuK7spyq.", "removed", null], ["Work phone", "dev_Nyd4hqvm.", "on", null], ["Google sdk_gphone64_x86_64", "dev_CM1IeoHR.", "removed", "dev_23u4b8tV9He-"], ["Google sdk_gphone64_x86_64", "dev_23u4b8tV.", "on", null]], "records": {"recipes": {"dev_23u4b8tV.": 1, "dev_Nyd4hqvm.": 1}, "mealplan": {"dev_23u4b8tV.": 1, "dev_Nyd4hqvm.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_0T-eTJ-I.", "removed", null], ["Work phone", "dev_v143FgFG.", "on", null], ["Google sdk_gphone64_x86_64", "dev_j5TiCSV8.", "on", null]], "records": {"recipes": {"dev_j5TiCSV8.": 1, "dev_v143FgFG.": 1}, "mealplan": {"dev_j5TiCSV8.": 1, "dev_v143FgFG.": 1}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_0T-eTJ-I.", "removed", null], ["Work phone", "dev_v143FgFG.", "on", null], ["Google sdk_gphone64_x86_64", "dev_j5TiCSV8.", "removed", "dev_foYI77TDp33-"], ["Google sdk_gphone64_x86_64", "dev_foYI77TD.", "on", null]], "records": {"recipes": {"dev_foYI77TD.": 1, "dev_v143FgFG.": 1}, "mealplan": {"dev_foYI77TD.": 1, "dev_v143FgFG.": 1}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_0T-eTJ-I.", "removed", null], ["Work phone", "dev_v143FgFG.", "on", null], ["Google sdk_gphone64_x86_64", "dev_j5TiCSV8.", "removed", "dev_foYI77TDp33-"], ["Google sdk_gphone64_x86_64", "dev_foYI77TD.", "on", null]], "records": {"recipes": {"dev_foYI77TD.": 1, "dev_v143FgFG.": 1}, "mealplan": {"dev_foYI77TD.": 1, "dev_v143FgFG.": 1}}}
 0 problems
 ```

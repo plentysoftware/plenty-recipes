@@ -513,6 +513,8 @@
     <string name="rc_sync_refused">Your Plenty Connect server didn\'t take it. It tries again next time.</string>
     <!-- one recipe or meal the server didn't keep: its name, then why (in plain words) -->
     <string name="rc_sync_named">“%1$s”: %2$s</string>
+    <!-- the same, for one with no name (%1$s is empty, %2$s is why) -->
+    <string name="rc_sync_unnamed">A recipe or meal wasn\'t kept%1$s: %2$s</string>
     <plurals name="rc_sync_more">
         <item quantity="one">(%1$d more change wasn\'t kept either.)</item>
         <item quantity="other">(%1$d more changes weren\'t kept either.)</item>

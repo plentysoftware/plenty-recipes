@@ -109,7 +109,8 @@ abstract class RecipesBaseActivity : BaseSimpleActivity() {
     fun sendOnce(recipes: List<Recipe>, title: String) {
         toast(R.string.rc_preparing)
         ensureBackgroundThread {
-            val text = try { RecipesData.sendText(this, recipes) } catch (_: Exception) { null }
+            // as plain text if the photos can't be packed (or the phone runs short of memory doing it)
+            val text = try { RecipesData.sendText(this, recipes) } catch (_: Exception) { null } catch (_: OutOfMemoryError) { null }
             val plain = recipes.joinToString("\n\n") { RecipeText.toText(it) }
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread

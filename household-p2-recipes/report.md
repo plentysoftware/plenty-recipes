@@ -149,34 +149,31 @@ Settings > Plenty Connect > Settings > Permissions
 
 - Settings > Plenty Connect > Settings > Permissions: opened a new screen or dialog
 
-![Settings > Plenty Connect > Settings > Make it yours](shots/035-settings-plenty-connect-settings-make-it-yours.png)  
-Settings > Plenty Connect > Settings > Make it yours
+- Settings > Plenty Connect > Settings > Make it yours: opened another app (com.google.android.apps.nexuslauncher)
 
-- Settings > Plenty Connect > Settings > Make it yours: opened a new screen or dialog
-
-![Settings > Plenty Connect > Settings > Accessibility](shots/036-settings-plenty-connect-settings-accessibility.png)  
+![Settings > Plenty Connect > Settings > Accessibility](shots/035-settings-plenty-connect-settings-accessibility.png)  
 Settings > Plenty Connect > Settings > Accessibility
 
 - Settings > Plenty Connect > Settings > Accessibility: opened a new screen or dialog
 
-![Settings > Plenty Connect > Settings > Language and region](shots/037-settings-plenty-connect-settings-language-and-region.png)  
+![Settings > Plenty Connect > Settings > Language and region](shots/036-settings-plenty-connect-settings-language-and-region.png)  
 Settings > Plenty Connect > Settings > Language and region
 
 - Settings > Plenty Connect > Settings > Language and region: opened a new screen or dialog
 
-![Settings > Plenty Connect > Settings > Format](shots/038-settings-plenty-connect-settings-format.png)  
+![Settings > Plenty Connect > Settings > Format](shots/037-settings-plenty-connect-settings-format.png)  
 Settings > Plenty Connect > Settings > Format
 
 - Settings > Plenty Connect > Settings > Format: opened a new screen or dialog
 
-![Settings > Plenty Connect > Settings > Privacy and security](shots/039-settings-plenty-connect-settings-privacy-and-security.png)  
+![Settings > Plenty Connect > Settings > Privacy and security](shots/038-settings-plenty-connect-settings-privacy-and-security.png)  
 Settings > Plenty Connect > Settings > Privacy and security
 
 - Settings > Plenty Connect > Settings > Privacy and security: opened a new screen or dialog
 
 - Settings > Plenty Connect > Settings > Help: opened another app (com.android.chrome)
 
-![Settings > Plenty Connect > Settings > About](shots/040-settings-plenty-connect-settings-about.png)  
+![Settings > Plenty Connect > Settings > About](shots/039-settings-plenty-connect-settings-about.png)  
 Settings > Plenty Connect > Settings > About
 
 - Settings > Plenty Connect > Settings > About: opened a new screen or dialog
@@ -185,59 +182,59 @@ Settings > Plenty Connect > Settings > About
 
 - Settings > Plenty Connect > Add a recipe: changed something on the page
 
-![Settings > Plenty Connect > Add a recipe (changed)](shots/041-settings-plenty-connect-add-a-recipe-changed.png)  
+![Settings > Plenty Connect > Add a recipe (changed)](shots/040-settings-plenty-connect-add-a-recipe-changed.png)  
 Settings > Plenty Connect > Add a recipe (changed)
 
 - Settings > Plenty Connect > Recipes, tab 1 of 4: changed something on the page
 
-![Settings > Plenty Connect > Recipes, tab 1 of 4 (changed)](shots/042-settings-plenty-connect-recipes-tab-1-of-4-changed.png)  
+![Settings > Plenty Connect > Recipes, tab 1 of 4 (changed)](shots/041-settings-plenty-connect-recipes-tab-1-of-4-changed.png)  
 Settings > Plenty Connect > Recipes, tab 1 of 4 (changed)
 
 - Settings > Plenty Connect > Find, tab 2 of 4: changed something on the page
 
-![Settings > Plenty Connect > Find, tab 2 of 4 (changed)](shots/043-settings-plenty-connect-find-tab-2-of-4-changed.png)  
+![Settings > Plenty Connect > Find, tab 2 of 4 (changed)](shots/042-settings-plenty-connect-find-tab-2-of-4-changed.png)  
 Settings > Plenty Connect > Find, tab 2 of 4 (changed)
 
 - Settings > Plenty Connect > Plan, tab 3 of 4: changed something on the page
 
-![Settings > Plenty Connect > Plan, tab 3 of 4 (changed)](shots/044-settings-plenty-connect-plan-tab-3-of-4-changed.png)  
+![Settings > Plenty Connect > Plan, tab 3 of 4 (changed)](shots/043-settings-plenty-connect-plan-tab-3-of-4-changed.png)  
 Settings > Plenty Connect > Plan, tab 3 of 4 (changed)
 
 - Settings > Plenty Connect > Books, tab 4 of 4: changed something on the page
 
-![Settings > Plenty Connect > Books, tab 4 of 4 (changed)](shots/045-settings-plenty-connect-books-tab-4-of-4-changed.png)  
+![Settings > Plenty Connect > Books, tab 4 of 4 (changed)](shots/044-settings-plenty-connect-books-tab-4-of-4-changed.png)  
 Settings > Plenty Connect > Books, tab 4 of 4 (changed)
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:9hk8cs2Vo-6ai_rgNdsLOIR--0TW-3gB-_Qc33JzS_W1wQh7-Q", "dev_CKPP0eb7.", "removed", null], ["s1:YrYfl9XO7MBP56yGjIK2nRCaeMSTiY-ypH399Fml8VmCmpygmPk", "dev_-9TDv2va.", "on", null], ["s1:vN0XF-IEoBblxalTRz4EOdzmLqkbg4VqwU_Hj9gQN9FHMVCigumX8dCXjgErHS3D8kTtGGvd", "dev_JhuYjs9W.", "on", null]], "records": {"recipes": {"dev_-9TDv2va.": 1, "dev_JhuYjs9W.": 1}, "mealplan": {"dev_-9TDv2va.": 1, "dev_JhuYjs9W.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:3BK44kmzFZOSyiyYDrCLqqXQ7UvTg5ia5e2vblYPwngse7x97w", "dev_FNVoNzmu.", "removed", null], ["s1:81YLL-bthOnOjdyz_zmM-nT8Bdwm-kg1CC1H_j1JhLdwmMQKnIE", "dev_UDOPtnoN.", "on", null], ["s1:6CpmWIZVMJH5aEP5CwEnLTDf_E67yTc-eHlk0XLmv2scwhALFq-eOHeMbcOpC1kgJ1DE8b-o", "dev_PyFDUNvm.", "on", null]], "records": {"recipes": {"dev_PyFDUNvm.": 1, "dev_UDOPtnoN.": 1}, "mealplan": {"dev_PyFDUNvm.": 1, "dev_UDOPtnoN.": 1}}}
 
-![reinstalled: first open 1](shots/046-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/045-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/047-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/046-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/048-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/047-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/049-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/048-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:9hk8cs2Vo-6ai_rgNdsLOIR--0TW-3gB-_Qc33JzS_W1wQh7-Q", "dev_CKPP0eb7.", "removed", null], ["s1:YrYfl9XO7MBP56yGjIK2nRCaeMSTiY-ypH399Fml8VmCmpygmPk", "dev_-9TDv2va.", "on", null], ["s1:vN0XF-IEoBblxalTRz4EOdzmLqkbg4VqwU_Hj9gQN9FHMVCigumX8dCXjgErHS3D8kTtGGvd", "dev_JhuYjs9W.", "removed", "dev_ynKIUAV2yy5p"], ["s1:vN0XF-IEoBblxalTRz4EOdzmLqkbg4VqwU_Hj9gQN9FHMVCigumX8dCXjgErHS3D8kTtGGvd", "dev_ynKIUAV2.", "on", null]], "records": {"recipes": {"dev_-9TDv2va.": 1, "dev_ynKIUAV2.": 1}, "mealplan": {"dev_-9TDv2va.": 1, "dev_ynKIUAV2.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:3BK44kmzFZOSyiyYDrCLqqXQ7UvTg5ia5e2vblYPwngse7x97w", "dev_FNVoNzmu.", "removed", null], ["s1:81YLL-bthOnOjdyz_zmM-nT8Bdwm-kg1CC1H_j1JhLdwmMQKnIE", "dev_UDOPtnoN.", "on", null], ["s1:6CpmWIZVMJH5aEP5CwEnLTDf_E67yTc-eHlk0XLmv2scwhALFq-eOHeMbcOpC1kgJ1DE8b-o", "dev_PyFDUNvm.", "removed", "dev_Xqzh4AYBwAzq"], ["s1:6CpmWIZVMJH5aEP5CwEnLTDf_E67yTc-eHlk0XLmv2scwhALFq-eOHeMbcOpC1kgJ1DE8b-o", "dev_Xqzh4AYB.", "on", null]], "records": {"recipes": {"dev_UDOPtnoN.": 1, "dev_Xqzh4AYB.": 1}, "mealplan": {"dev_UDOPtnoN.": 1, "dev_Xqzh4AYB.": 1}}}
 
-![reinstalled: main screen](shots/050-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/049-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/051-plenty-connect-page.png)  
+![Plenty Connect page](shots/050-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/052-left-plenty-connect.png)  
+![left Plenty Connect](shots/051-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["s1:9hk8cs2Vo-6ai_rgNdsLOIR--0TW-3gB-_Qc33JzS_W1wQh7-Q", "dev_CKPP0eb7.", "removed", null], ["s1:YrYfl9XO7MBP56yGjIK2nRCaeMSTiY-ypH399Fml8VmCmpygmPk", "dev_-9TDv2va.", "on", null], ["s1:vN0XF-IEoBblxalTRz4EOdzmLqkbg4VqwU_Hj9gQN9FHMVCigumX8dCXjgErHS3D8kTtGGvd", "dev_JhuYjs9W.", "removed", "dev_ynKIUAV2yy5p"], ["s1:vN0XF-IEoBblxalTRz4EOdzmLqkbg4VqwU_Hj9gQN9FHMVCigumX8dCXjgErHS3D8kTtGGvd", "dev_ynKIUAV2.", "on", null]], "records": {"recipes": {"dev_-9TDv2va.": 1, "dev_ynKIUAV2.": 1}, "mealplan": {"dev_-9TDv2va.": 1, "dev_ynKIUAV2.": 1}}}
+- left and joined again: {"devices": [["s1:3BK44kmzFZOSyiyYDrCLqqXQ7UvTg5ia5e2vblYPwngse7x97w", "dev_FNVoNzmu.", "removed", null], ["s1:81YLL-bthOnOjdyz_zmM-nT8Bdwm-kg1CC1H_j1JhLdwmMQKnIE", "dev_UDOPtnoN.", "on", null], ["s1:6CpmWIZVMJH5aEP5CwEnLTDf_E67yTc-eHlk0XLmv2scwhALFq-eOHeMbcOpC1kgJ1DE8b-o", "dev_PyFDUNvm.", "removed", "dev_Xqzh4AYBwAzq"], ["s1:6CpmWIZVMJH5aEP5CwEnLTDf_E67yTc-eHlk0XLmv2scwhALFq-eOHeMbcOpC1kgJ1DE8b-o", "dev_Xqzh4AYB.", "on", null]], "records": {"recipes": {"dev_UDOPtnoN.": 1, "dev_Xqzh4AYB.": 1}, "mealplan": {"dev_UDOPtnoN.": 1, "dev_Xqzh4AYB.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -255,5 +252,5 @@ left Plenty Connect
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.0 on port 8787, data in /tmp/household-hrXQXR
+Plenty Connect 0.20.0 on port 8787, data in /tmp/household-Ewnwdg
 ```

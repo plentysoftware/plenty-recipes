@@ -1,15 +1,16 @@
 # build-p2-recipes: success
 
-- commit: d750d2e6f861d839f867219612cc36cfcdec00ff
+- commit: 358a742f5a6796211f2475230ba941369661b0f7
 - ref: p2-recipes
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47607328873
-- time: 2026-12-06T04:21:56Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47610561974
+- time: 2026-12-06T05:05:00Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1040:84 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1040:87 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1049:62 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1049:65 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
@@ -90,15 +91,13 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/sr
 
 > Task :plenty-apps:commons:compileDebugJavaWithJavac
 > Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
+> Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-> Task :app:mergeLibDexFossDebug
 
 > Task :app:compileFossDebugKotlin
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/org/plentysoftware/recipes/RecipeStore.kt:321:126 Elvis operator (?:) is redundant if the right operand is always null.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/org/plentysoftware/recipes/RecipeText.kt:146:52 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/org/plentysoftware/recipes/RecipesSettingsActivity.kt:390:60 Unnecessary safe call on a non-null receiver of type 'AlertDialog'.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/org/plentysoftware/recipes/SchemaRecipe.kt:37:16 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/org/plentysoftware/recipes/SchemaRecipe.kt:117:22 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
 
@@ -109,15 +108,16 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/or
 > Task :app:bundleFossDebugClassesToRuntimeJar
 > Task :app:bundleFossDebugClassesToCompileJar
 > Task :app:mergeProjectDexFossDebug
+> Task :app:mergeLibDexFossDebug
 > Task :app:compileFossDebugUnitTestKotlin
-> Task :app:packageFossDebug
-> Task :app:createFossDebugApkListingFileRedirect
-> Task :app:assembleFossDebug
 > Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:compressFossDebugUnitTestJavaRes
 > Task :app:extractFossDebugUnitTestJavaRes
 > Task :app:testFossDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796530786524.json
+> Task :app:packageFossDebug
+> Task :app:createFossDebugApkListingFileRedirect
+> Task :app:assembleFossDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796533327381.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 5s
+BUILD SUCCESSFUL in 2m 49s
 70 actionable tasks: 70 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```

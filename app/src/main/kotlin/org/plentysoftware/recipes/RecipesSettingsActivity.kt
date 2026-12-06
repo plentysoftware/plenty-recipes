@@ -374,7 +374,10 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
         val words = if (timers.sound == "alarm") s(R.string.rs_sound_alarm) else s(R.string.rs_sound_beep)
         val main = android.os.Handler(android.os.Looper.getMainLooper())
         var d: androidx.appcompat.app.AlertDialog? = null
+        var stopped = false
         val stop = Runnable {
+            if (stopped) return@Runnable
+            stopped = true
             try {
                 player?.stop()
                 player?.release()
@@ -382,12 +385,13 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
             }
         }
         d = PlentyDialogs.show(this, s(R.string.rs_try_sound), if (player == null) s(R.string.rs_try_sound_failed) else getString(R.string.rs_try_sound_playing, words),
-            s(R.string.rc_stop), {})
+            s(org.fossify.commons.R.string.ok), {})
         d?.setOnDismissListener {
             main.removeCallbacksAndMessages(null)
             stop.run()
         }
-        if (d == null) stop.run() else main.postDelayed({ d?.dismiss() }, 4000)
+        // the sound stops by itself after a few seconds; the box stays until it's closed (so Back still closes it)
+        if (d == null) stop.run() else main.postDelayed(stop, 4000)
     }
 
     companion object {

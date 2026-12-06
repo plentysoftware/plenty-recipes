@@ -102,10 +102,10 @@ class UpdateTest {
 
     @Test
     fun homeAssistantAddresses() {
-        assertTrue(HomeAssistant.homeNetwork("homeassistant.local"))
-        assertTrue(HomeAssistant.homeNetwork("192.168.1.20"))
-        assertTrue(HomeAssistant.homeNetwork("10.0.0.5"))
-        assertTrue(HomeAssistant.homeNetwork("100.101.102.103"))
+        assertTrue(org.plentysoftware.PlentyNet.isLocal("homeassistant.local"))
+        assertTrue(org.plentysoftware.PlentyNet.isLocal("192.168.1.20"))
+        assertTrue(org.plentysoftware.PlentyNet.isLocal("10.0.0.5"))
+        assertTrue(org.plentysoftware.PlentyNet.isLocal("100.101.102.103"))
         assertEquals("http://homeassistant.local:8123", HomeAssistant.tidyUrl("homeassistant.local:8123/"))
         assertEquals("https://ha.example.com", HomeAssistant.tidyUrl("https://ha.example.com"))
         // out on the internet, plain http would show the token to anyone on the way

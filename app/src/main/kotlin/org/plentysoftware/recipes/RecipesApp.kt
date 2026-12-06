@@ -17,6 +17,7 @@ import org.plentysoftware.ui.PlentyUi
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
+import org.fossify.commons.extensions.toast
 import org.fossify.commons.helpers.ensureBackgroundThread
 
 /** Plenty Recipes' application (Fossify's, which sets up the shared code). */
@@ -43,8 +44,10 @@ class RecipesApp : org.fossify.commons.FossifyApp() {
         ))
         org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_recipes_shop", mapOf(
             "mode" to "", "tab" to true, "tab_shows" to ShopPrefs.MIRROR, "tab_for_ha" to false,
-            "ha_list" to "", "ha_list_name" to "", "told_restock" to false,
+            "ha_list" to "", "ha_list_name" to "",
         ))
+        // the Home Assistant address and the one-time Restock note are this phone's own
+        org.plentysoftware.settings.PlentySettingsFile.phoneOnly("plenty_recipes_shop", "ha_url", "told_restock")
         org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_recipes_timer_settings", mapOf(
             "sound" to "beep", "vibrate" to true, "ring_for" to 0, "screen_on" to true, "lock_screen" to true,
         ))
@@ -96,6 +99,22 @@ abstract class RecipesBaseActivity : BaseSimpleActivity() {
         handleNotificationPermission { _ ->
             CookTimers.start(this, seconds, label, recipeId, step)
             then?.invoke()
+        }
+    }
+
+    /**
+     * Send once: [recipes] with their photos to someone nearby (a QR code their Plenty Recipes scans, fetched over
+     * Wi-Fi when it's big), or as plain text through another app ("Send another way").
+     */
+    fun sendOnce(recipes: List<Recipe>, title: String) {
+        toast(R.string.rc_preparing)
+        ensureBackgroundThread {
+            val text = try { RecipesData.sendText(this, recipes) } catch (_: Exception) { null }
+            val plain = recipes.joinToString("\n\n") { RecipeText.toText(it) }
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                org.plentysoftware.share.SendOnce(this, title, text ?: plain, shareText = plain)
+            }
         }
     }
 

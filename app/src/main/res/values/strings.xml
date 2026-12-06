@@ -221,6 +221,7 @@
     <string name="rc_file_too_big">That file is too big to bring in (200 MB at most).</string>
     <string name="rc_import_nothing">No recipes found in that file.</string>
     <string name="rc_imported_one">Added %1$s</string>
+    <string name="rc_preparing">Getting it ready…</string>
     <string name="rc_reader_failed">The text reader couldn\'t start.</string>
     <string name="rc_pdf_book">PDF cookbook</string>
     <string name="rc_book">Book</string>
@@ -505,11 +506,17 @@
     <string name="rs_notifications_desc">How cooking timers ring, and Android\'s notification settings for Plenty Recipes.</string>
     <string name="rs_timers_note">Timers ring like an alarm, so you hear them with the phone on silent. What they need to ring on time, over the lock screen and through Do Not Disturb is on Settings &gt; Permissions.</string>
     <string name="rc_send_book_once">Share with someone, once</string>
-    <string name="rc_sync_too_big">A recipe is too big for your Plenty Connect server, so it stays on this phone.</string>
-    <string name="rc_sync_full">Your Plenty Connect server is full, so some changes are waiting on this phone. Ask whoever looks after the server.</string>
+    <string name="rc_sync_too_big">It\'s too big for your Plenty Connect server, so it stays on this phone.</string>
+    <string name="rc_sync_full">Your space on your Plenty Connect server is full, so it\'s waiting on this phone. Ask whoever looks after the server.</string>
     <string name="rc_sync_private_only">Your Plenty Connect server keeps that private, so it wasn\'t shared.</string>
     <string name="rc_sync_taken">Something with that name is already on your Plenty Connect server.</string>
-    <string name="rc_sync_refused">Your Plenty Connect server didn\'t take a change. It tries again next time.</string>
+    <string name="rc_sync_refused">Your Plenty Connect server didn\'t take it. It tries again next time.</string>
+    <!-- one recipe or meal the server didn't keep: its name, then why (in plain words) -->
+    <string name="rc_sync_named">“%1$s”: %2$s</string>
+    <plurals name="rc_sync_more">
+        <item quantity="one">(%1$d more change wasn\'t kept either.)</item>
+        <item quantity="other">(%1$d more changes weren\'t kept either.)</item>
+    </plurals>
     <string name="rs_ha_how">Connect Home Assistant on this page, or ask whoever looks after your Plenty Connect server to set it up there.</string>
     <string name="rs_try_sound_playing">Playing: %1$s</string>
     <string name="rs_try_sound_failed">The sound couldn\'t be played on this phone.</string>

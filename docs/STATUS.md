@@ -13,7 +13,6 @@ Recipes from web pages, scans, photos and other apps (Paprika, Mealie, Tandoor);
 - Send once sends recipes and books with their photos (`RecipesData.sendText`, prefix `PLENTYRECIPES1:`); plain text still accepted from older phones.
 - The Plenty Connect page names a recipe or meal the server didn't keep and says why, plus how many more.
 - `ha_url` and `told_restock` are `phoneOnly`.
-- Move to a new phone over Wi-Fi works (network config allows plain http, checked to your own network only).
 - Shared code 807f0c0; Screens and Household run on p3-* branches.
 
 ## Held (waiting for Declan's go)

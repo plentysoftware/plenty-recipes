@@ -35,11 +35,20 @@ class RecipesApp : org.fossify.commons.FossifyApp() {
             RecipesSync.PLAN to getString(R.string.rc_sync_plan),
         )
         // Recipes' own settings files go in settings files, Move and Export everything (never the Home Assistant
-        // token or address: the shared rules leave anything secret out)
-        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_recipes")
-        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_recipes_shop")
-        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_recipes_timer_settings")
-        org.plentysoftware.settings.PlentySettingsRules.appTextRules = mapOf(
+        // token or address: the shared rules leave anything secret out). Every setting a person can change is listed
+        // with its default, so the settings reach a fresh phone too.
+        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_recipes", mapOf(
+            "family_plan" to true, "plan_breakfast" to false, "plan_lunch" to true, "default_serves" to 4,
+            "show_nutrition" to true, "sort" to "recent", "convert" to false,
+        ))
+        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_recipes_shop", mapOf(
+            "mode" to "", "tab" to true, "tab_shows" to ShopPrefs.MIRROR, "tab_for_ha" to false,
+            "ha_list" to "", "ha_list_name" to "", "told_restock" to false,
+        ))
+        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_recipes_timer_settings", mapOf(
+            "sound" to "beep", "vibrate" to true, "ring_for" to 0, "screen_on" to true, "lock_screen" to true,
+        ))
+        org.plentysoftware.settings.PlentySettingsRules.appTextRules += mapOf(
             "sort" to { v -> v in setOf("recent", "az", "quick", "cooked") },
             "mode" to { v -> v in setOf("", ShopPrefs.HA, ShopPrefs.HERE) },
             "tab_shows" to { v -> v in setOf(ShopPrefs.MIRROR, ShopPrefs.HERE) },

@@ -762,10 +762,8 @@ class RecipesActivity : RecipesBaseActivity() {
                 switchTo(RECIPES)
             },
             PlentyListItem(getString(R.string.rc_share_book), icon = org.fossify.commons.R.drawable.ic_share_vector) { shareBook(b) },
-            // once, to someone nearby (QR code over Wi-Fi) or through another app: every recipe in it as text
-            PlentyListItem(getString(R.string.rc_send_book_once), enabled = inIt.isNotEmpty()) {
-                org.plentysoftware.share.SendOnce(this, b.name, inIt.joinToString("\n\n") { RecipeText.toText(it) })
-            },
+            // once, to someone nearby (QR code over Wi-Fi) with every recipe's photos, or through another app as text
+            PlentyListItem(getString(R.string.rc_send_book_once), enabled = inIt.isNotEmpty()) { sendOnce(inIt, b.name) },
             PlentyListItem(getString(R.string.rc_book_pdf_card), icon = R.drawable.rc_ic_pdf) { RecipePdf.book(this, b.name, inIt) },
             PlentyListItem(getString(R.string.rc_rename), icon = org.fossify.commons.R.drawable.ic_edit_vector) {
                 PlanDialogs.askName(this, getString(R.string.rc_rename), b.name) { n -> ensureBackgroundThread { store.renameBook(b.name, n) } }

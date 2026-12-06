@@ -137,8 +137,58 @@ object RecipesData : PlentyDataSource {
         return context.resources.getQuantityString(R.plurals.rc_imported, added.size, added.size)
     }
 
-    /** A recipe that arrived as text (Send once from another phone): "# Name" first, as [RecipeText.toText] writes. */
+    /** What starts a Send once code with recipes and their photos (0.20.1); older phones send plain text. */
+    const val SEND_PREFIX = "PLENTYRECIPES1:"
+
+    /**
+     * Send once: [recipes] with their photos and page scans, as Plenty Recipes' own file in a line of text. Small
+     * enough, it goes in the QR code; bigger, the other phone fetches it over Wi-Fi, encrypted (see SendOnce). Only
+     * the recipes go (not the plan, history or who they're shared with). Call off the main thread.
+     */
+    fun sendText(context: Context, recipes: List<Recipe>): String {
+        val store = RecipeStore.get(context)
+        val out = ByteArrayOutputStream()
+        ZipOutputStream(out).use { zip ->
+            fun put(name: String, bytes: ByteArray) {
+                zip.putNextEntry(ZipEntry(name))
+                zip.write(bytes)
+                zip.closeEntry()
+            }
+            put("plenty-recipes.json", JSONObject()
+                .put("app", "Plenty Recipes").put("version", 1)
+                .put("recipes", JSONArray(recipes.map { it.toJson() }))
+                .toString().toByteArray())
+            val names = recipes.flatMap { listOf(it.photo) + it.pages }.filter { it.isNotEmpty() }.distinct()
+            for (n in names) store.photoFile(n)?.let { put("photos/$n", it.readBytes()) }
+        }
+        return SEND_PREFIX + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+    }
+
+    /**
+     * Recipes that arrived from another phone's Send once: with their photos ([SEND_PREFIX], 0.20.1 and newer), or a
+     * recipe as plain text ("# Name" first, as [RecipeText.toText] writes) from an older phone or another app.
+     */
     override fun importText(context: Context, text: String): String? {
+        val t = text.trim()
+        if (t.startsWith(SEND_PREFIX)) {
+            val bytes = try {
+                Base64.decode(t.removePrefix(SEND_PREFIX), Base64.NO_WRAP)
+            } catch (_: Exception) {
+                return null
+            }
+            if (bytes.size > org.plentysoftware.share.PlentyFiles.MAX_BYTES) return null
+            val got = try { Importers.read(context, bytes, "recipes.zip") } catch (_: Exception) { return null }
+            if (got.recipes.isEmpty()) return null
+            // yours now: a fresh id each, private, on your account (share it again if you like)
+            val added = got.recipes.map { r ->
+                r.copy(id = java.util.UUID.randomUUID().toString(), remote = "", rev = 0, dirty = false, owner = "", viewOnly = false,
+                    share = "private", place = Recipe.PLACE_ACCOUNT)
+            }
+            RecipeStore.get(context).saveAll(added)
+            RecipesSync.maybeSync(context, force = true)
+            return if (added.size == 1) context.getString(R.string.rc_imported_one, added[0].name)
+            else context.resources.getQuantityString(R.plurals.rc_imported, added.size, added.size)
+        }
         val r = RecipeText.parse(text) ?: return null
         RecipeStore.get(context).save(r)
         return context.getString(R.string.rc_imported_one, r.name)

@@ -422,7 +422,7 @@ class RecipeActivity : RecipesBaseActivity() {
             PlentyListItem(getString(R.string.rc_we_cooked_this), icon = R.drawable.rc_ic_cooked) { cooked(r) },
             PlentyListItem(getString(R.string.rc_pdf_card), icon = R.drawable.rc_ic_pdf) { RecipePdf.recipe(this, r, serves) },
             // Share with someone, once: to a phone nearby (QR code over Wi-Fi) or through another app
-            PlentyListItem(getString(R.string.rc_send_once), icon = org.fossify.commons.R.drawable.ic_share_vector) { org.plentysoftware.share.SendOnce(this, r.name, RecipeText.toText(r)) },
+            PlentyListItem(getString(R.string.rc_send_once), icon = org.fossify.commons.R.drawable.ic_share_vector) { sendOnce(listOf(r), r.name) },
             PlentyListItem(getString(R.string.rc_share_as_text), icon = R.drawable.rc_ic_text) {
                 try {
                     startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, r.name).putExtra(Intent.EXTRA_TEXT, RecipeText.toText(r)), r.name))

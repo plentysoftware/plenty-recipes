@@ -381,7 +381,7 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
             } catch (_: Exception) {
             }
         }
-        d = PlentyDialogs.show(this, s(R.string.rs_try_sound), if (player == null) s(R.string.rs_try_sound_failed) else s(R.string.rs_try_sound_playing, words),
+        d = PlentyDialogs.show(this, s(R.string.rs_try_sound), if (player == null) s(R.string.rs_try_sound_failed) else getString(R.string.rs_try_sound_playing, words),
             s(R.string.rc_stop), {})
         d?.setOnDismissListener {
             main.removeCallbacksAndMessages(null)

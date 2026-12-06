@@ -202,10 +202,11 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
             }
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
-                r.onFailure { toast(it.message ?: s(R.string.rc_shop_no_ha)) }
+                // said in a box, with what to do next (a toast is easy to miss)
+                r.onFailure { PlentyDialogs.show(this, s(R.string.rs_shop_which_list), (it.message ?: s(R.string.rc_shop_no_ha)) + "\n\n" + s(R.string.rs_ha_how), s(org.fossify.commons.R.string.ok), {}) }
                 r.onSuccess { (_, lists) ->
                     if (lists.isEmpty()) {
-                        toast(R.string.rc_shop_no_lists)
+                        PlentyDialogs.show(this, s(R.string.rs_shop_which_list), s(R.string.rc_shop_no_lists), s(org.fossify.commons.R.string.ok), {})
                         return@onSuccess
                     }
                     val now = Shop.pickList(this, lists)?.first
@@ -333,9 +334,7 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
                     SettingsRow.Choice(s(R.string.rs_sound), null, {
                         listOf("beep" to s(R.string.rs_sound_beep), "alarm" to s(R.string.rs_sound_alarm))
                     }, { timers.sound.takeIf { it == "beep" || it == "alarm" } ?: "beep" }, { timers.sound = it }),
-                    SettingsRow.Action(s(R.string.rs_try_sound), s(R.string.rs_try_sound_info)) {
-                        startTimer(1, s(R.string.rs_try_sound)) { toast(R.string.rs_try_sound_soon) }
-                    },
+                    SettingsRow.Action(s(R.string.rs_try_sound), s(R.string.rs_try_sound_info)) { hearIt() },
                     SettingsRow.Toggle(s(R.string.rs_vibrate), null, { timers.vibrate }, { timers.vibrate = it }),
                     SettingsRow.Choice(s(R.string.rs_ring_for), s(R.string.rs_ring_for_info), {
                         listOf(0 to s(R.string.rs_until_stopped), 1 to s(R.string.rs_one_minute), 5 to s(R.string.rs_five_minutes), 10 to s(R.string.rs_ten_minutes))
@@ -347,6 +346,49 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
             ),
         ),
     )
+
+    /**
+     * Hear it: the timer sound, on the alarm volume, for a few seconds, with a box that says what's playing and stops
+     * it (no timer, so nothing is left ringing).
+     */
+    private fun hearIt() {
+        val attrs = android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_ALARM)
+            .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
+        val beep = android.net.Uri.parse("android.resource://$packageName/${R.raw.rc_beep}")
+        val uri = when (timers.sound) {
+            "alarm" -> android.media.RingtoneManager.getActualDefaultRingtoneUri(this, android.media.RingtoneManager.TYPE_ALARM) ?: beep
+            else -> beep
+        }
+        fun play(u: android.net.Uri) = try {
+            android.media.MediaPlayer().apply {
+                setAudioAttributes(attrs)
+                setDataSource(this@RecipesSettingsActivity, u)
+                isLooping = true
+                prepare()
+                start()
+            }
+        } catch (_: Exception) {
+            null
+        }
+        val player = play(uri) ?: play(beep)
+        val words = if (timers.sound == "alarm") s(R.string.rs_sound_alarm) else s(R.string.rs_sound_beep)
+        val main = android.os.Handler(android.os.Looper.getMainLooper())
+        var d: androidx.appcompat.app.AlertDialog? = null
+        val stop = Runnable {
+            try {
+                player?.stop()
+                player?.release()
+            } catch (_: Exception) {
+            }
+        }
+        d = PlentyDialogs.show(this, s(R.string.rs_try_sound), if (player == null) s(R.string.rs_try_sound_failed) else s(R.string.rs_try_sound_playing, words),
+            s(R.string.rc_stop), {})
+        d?.setOnDismissListener {
+            main.removeCallbacksAndMessages(null)
+            stop.run()
+        }
+        if (d == null) stop.run() else main.postDelayed({ d?.dismiss() }, 4000)
+    }
 
     companion object {
         const val RECIPES = "recipes"

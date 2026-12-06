@@ -44,6 +44,8 @@ object LinkReader {
         val stayPublic = publicOnly || isPublic(url)
         repeat(6) {
             if (stayPublic && !isPublic(address)) throw IOException("That address is on your own network.")
+            // plain http only on your own network (a home Mealie): out on the internet the page is fetched over https
+            if (address.startsWith("http://", true) && !org.plentysoftware.PlentyNet.safeToConnect(address)) address = "https://" + address.substring(7)
             val c = URL(address).openConnection() as HttpURLConnection
             try {
                 c.instanceFollowRedirects = false

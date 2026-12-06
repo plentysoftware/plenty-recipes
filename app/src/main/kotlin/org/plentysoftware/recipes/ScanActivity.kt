@@ -1,5 +1,6 @@
 package org.plentysoftware.recipes
 
+import org.plentysoftware.ui.list
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Bitmap
@@ -149,7 +150,7 @@ class ScanActivity : RecipesBaseActivity() {
 
     /** There's a scan not finished: carry on with it, or throw it away for the new one. */
     private fun askCarryOn() {
-        androidx.appcompat.app.AlertDialog.Builder(this)
+        org.plentysoftware.ui.PlentyAlertBuilder(this)
             .setTitle(R.string.rc_scan_carry_on_title)
             .setMessage(getString(R.string.rc_scan_carry_on_body, sizeWords(this)))
             .setPositiveButton(R.string.rc_scan_carry_on) { _, _ -> draw() }
@@ -188,7 +189,7 @@ class ScanActivity : RecipesBaseActivity() {
             finish()
             return
         }
-        androidx.appcompat.app.AlertDialog.Builder(this)
+        org.plentysoftware.ui.PlentyAlertBuilder(this)
             .setTitle(R.string.rc_leave_scan)
             .setMessage(R.string.rc_leave_scan_body)
             // kept: it waits on the main screen, and reading carries on in the background if it was going
@@ -352,14 +353,13 @@ class ScanActivity : RecipesBaseActivity() {
                         editDraft.launch(Intent(this@ScanActivity, EditorActivity::class.java).putExtra(EditorActivity.EXTRA_DRAFT, r.toJson().toString()))
                     }
                     setOnLongClickListener {
-                        androidx.appcompat.app.AlertDialog.Builder(this@ScanActivity)
-                            .setTitle(r.name)
-                            .setItems(arrayOf(getString(R.string.rc_leave_out))) { _, _ ->
+                        org.plentysoftware.ui.PlentyDialogs.list(this@ScanActivity, r.name, null, listOf(
+                            org.plentysoftware.ui.PlentyListItem(getString(R.string.rc_leave_out), danger = true) {
                                 ScanSession.found.removeAt(i)
                                 ScanSession.save(this@ScanActivity)
                                 draw()
-                            }
-                            .showPlenty(this@ScanActivity)
+                            },
+                        ))
                         true
                     }
                 })

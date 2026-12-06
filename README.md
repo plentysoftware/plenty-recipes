@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/plentysoftware/plenty-recipes/releases"><img alt="Testing version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-recipes?include_prereleases&label=testing&color=ffcd00"></a>
+  <a href="https://github.com/plentysoftware/plenty-recipes/releases"><img alt="Beta version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-recipes?include_prereleases&label=beta&color=ffcd00"></a>
   <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-0B6E4F">
   <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A">
   <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">
@@ -42,7 +42,7 @@
 
 Plenty Recipes keeps the family's recipes in one place: saved from a link, scanned from a cookbook, pasted from a message or written yourself. Find something by what's in the fridge, the time you have or how much effort you feel like, plan the week's meals, and cook with timers that ring like an alarm. It can share everything with your household through your own Plenty Connect server.
 
-> **Testing.** Plenty Recipes is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
+> **Beta.** Plenty Recipes is in beta (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(beta)" may not have been tried on a phone yet.
 
 ## What it does
 
@@ -57,15 +57,18 @@ Plenty Recipes keeps the family's recipes in one place: saved from a link, scann
 - **Nutrition per serve**: Filled in from recipe pages that give it, or typed in yourself.
 - **Print or share**: A clean A4 card of a recipe, the week's plan with its shopping list, or a whole book, as a PDF.
 - **Today widget**: Today's meals on your home screen; tap one to open the recipe.
-- **Amounts your way**: As written, metric (g, ml, °C) or US (cups, oz, °F), without changing the recipe.
+- **Amounts your way**: As written, or converted to your units from Settings › Format: metric (g, ml, °C) or US (cups, oz, °F), without changing the recipe.
 - **Tablets and sideways**: Recipes, plan days and books as tiles, and a recipe's ingredients beside its method.
 - **Books**: Scanned cookbooks, PDF books and your own collections, with Mealie, Nextcloud Cookbook, Paprika and Tandoor imports.
 - **Household sharing**: Recipes, whole books and the plan on your household server: private, the whole household, or just some people, each able to edit or only view. A recipe added to a shared book is shared with it.
+- **Share with someone, once**: send a recipe or a whole book to a phone nearby with a QR code (over Wi-Fi), or through another app, no server needed.
+- **Your other phone**: keep your recipes (with their photos), books, meal plan and shopping list in step with your other phone without a server (paired once with a QR code, encrypted, over Wi-Fi), or through a folder you both sync (Settings › Plenty Connect › Other ways to sync).
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
-- **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
+- **Your data**: export and import with tick boxes for exactly what goes in (your settings file too), and moving to a new phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
-- **For tinkerers**: save your settings as a readable JSON file, bring them into another phone, and see exactly what the app stores.
+- **For tinkerers**: save your settings as a readable JSON file (Your data › Choose what to export), bring them into another phone, and see exactly what the app stores (Your data › What's stored).
+- **Send feedback**: email support (no account needed) or open a GitHub issue, whichever suits you.
 
 ## Install
 
@@ -176,14 +179,14 @@ Yes: Mealie, Nextcloud Cookbook, Paprika and Tandoor exports, a PDF, or a Plenty
 <details>
 <summary><b>Can it convert cups and °F?</b></summary>
 
-Yes. **Settings > Recipes and meal plan > Amounts** shows every recipe in metric (g, ml, °C) or US (cups, oz, °F) without changing it. In the editor you can also turn cups into grams for common ingredients and °F into °C for good.
+Yes. Turn on **Settings > Recipes and meal plan > Convert amounts** and every recipe shows in your units from **Settings > Format** (metric: g, ml, °C, or US: cups, oz, °F) without changing it. In the editor you can also turn cups into grams for common ingredients and °F into °C for good.
 
 </details>
 
 <details>
 <summary><b>What permissions does it need?</b></summary>
 
-Only what cooking timers need: notifications, alarms (to ring on time) and, if you like, Do Not Disturb (to ring through it). **Settings > Permissions** shows each one, what it's for, and where to change it. Photos and the camera need no permission: you pick photos one at a time with Android's photo picker.
+What cooking timers need: notifications, alarms (to ring on time), full-screen alerts (Time's up over the lock screen) and, if you like, Do Not Disturb (to ring through it). The camera only when you take a photo. **Settings > Permissions** shows each one, what it's for, and lets you allow it. Photos need no permission: you pick them one at a time with Android's photo picker.
 
 </details>
 
@@ -222,9 +225,9 @@ If you installed from the [Plenty F-Droid repo](https://apps.plentysoftware.org/
 </details>
 
 <details>
-<summary><b>Why is it called "testing"?</b></summary>
+<summary><b>Why is it called "beta"?</b></summary>
 
-Versions starting with 0 (like 0.9.0) are testing releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
+Versions starting with 0 (like 0.20.0) are beta releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
 
 </details>
 
@@ -238,7 +241,7 @@ That's normal for apps not from the Play Store. Allow your app store (or browser
 <details>
 <summary><b>I had the apps before December 2026, and now there are two of each</b></summary>
 
-The apps moved to Plenty Software, so each one has a new app ID (`org.plentysoftware.…`; it was `family.plenty.…`) and Android treats it as a new app. Install the new one, bring your things across (join Plenty Connect again, or **Move your data** in the old app and bring it in on the new one), check everything is there, then uninstall the old one. If you used the F-Droid repo, remove the old repo and add the new one: the fingerprint is the same.
+The apps moved to Plenty Software, so each one has a new app ID (`org.plentysoftware.…`; it was `family.plenty.…`) and Android treats it as a new app. Install the new one, bring your things across (join Plenty Connect again, or **Your data › Move to a new phone** in the old app and bring it in on the new one), check everything is there, then uninstall the old one. If you used the F-Droid repo, remove the old repo and add the new one: the fingerprint is the same.
 
 </details>
 
@@ -254,7 +257,7 @@ On your phone. It only leaves when you send it: to your own Plenty Connect serve
 <details>
 <summary><b>How do I back up?</b></summary>
 
-Open **Settings › Backups and moving**. **Export everything** saves one file with all your data, settings and look, locked with a password if you like: keep it somewhere safe, like a USB stick or a cloud folder. Some apps (Notes, To Do and others) also make automatic backups to a folder you pick. With Plenty Connect, your things are on your server too, and the server backs itself up every night.
+Open **Settings › Your data**. **Choose what to export** saves one file with all your data, settings and look, locked with a password if you like: keep it somewhere safe, like a USB stick or a cloud folder. Some apps (Notes, To Do and others) also make automatic backups to a folder you pick (**Settings › Backups**). With Plenty Connect, your things are on your server too, and the server backs itself up every night.
 
 </details>
 
@@ -263,7 +266,7 @@ Open **Settings › Backups and moving**. **Export everything** saves one file w
 
 **With Plenty Connect:** install the apps on the new phone and join (scan the QR code in the Plenty Connect app and tap **Join all my apps**, or answer **Use Plenty Connect?** when an app starts for the first time). Everything of yours comes straight down.
 
-**Without a server:** on the old phone, open **Settings › Backups and moving › Move your data › Send to a phone nearby**. On the new phone, open the same app, then **Move your data › Scan another phone's code**. Both phones need the same Wi-Fi (or one phone's hotspot). It's encrypted and goes straight from phone to phone. Or save a file on the old phone and bring it in on the new one.
+**Without a server:** on the old phone, open **Settings › Your data › Move to a new phone › Send to a phone nearby**. On the new phone, open the same app, then **Move to a new phone › Scan another phone's code**. Both phones need the same Wi-Fi (or one phone's hotspot). It's encrypted and goes straight from phone to phone. Or save a file on the old phone and bring it in on the new one.
 
 </details>
 
@@ -344,14 +347,14 @@ Open **Settings › Privacy and security › App lock** and choose fingerprint o
 <details>
 <summary><b>Every app's settings are in the same order</b></summary>
 
-On purpose: **Search settings**, then the app's own settings, **Make it yours** (colours, dark mode, text size), **Notifications**, **Plenty Connect**, **Backups and moving**, **Privacy and security**, and **Help and About**.
+On purpose: **Search settings**, then **Plenty Connect** (and Other ways to sync), **Your data**, **Backups** and **Recycle bin**, the app's own settings, **Notifications**, **Permissions**, **Make it yours**, **Accessibility**, **Language and region** and **Format**, **Privacy and security**, then **Help**, **Send feedback** and **About**.
 
 </details>
 
 <details>
 <summary><b>Can I copy my look and settings to another app or phone?</b></summary>
 
-Yes: **Settings › Backups and moving › Save my settings to a file**, then bring the file in on the other phone. It holds settings only (colours, layout, accessibility), never your data or anything secret. **Reset settings** puts every setting back without touching your data or app lock.
+Yes: **Settings › Your data › Choose what to export**, tick **Settings**, then bring the file in on the other phone with **Choose what to import**. It holds settings only (colours, layout, accessibility), never your data or anything secret. **Reset settings** puts every setting back without touching your data or app lock.
 
 </details>
 
@@ -367,7 +370,7 @@ Some phones close apps in the background to save battery. In the app's settings,
 <details>
 <summary><b>The app closed unexpectedly</b></summary>
 
-Sorry about that. The next time you open it, it says so and offers **Copy details**. Those details stay on your phone: nothing is sent anywhere. Paste them into a GitHub issue (or **Settings › Help and About › Send feedback**) and we'll fix it.
+Sorry about that. The next time you open it, it says so and offers **Copy details**. Those details stay on your phone: nothing is sent anywhere. Paste them into an email or a GitHub issue (**Settings › Send feedback**) and we'll fix it.
 
 </details>
 
@@ -414,9 +417,10 @@ What Plenty Recipes reaches over the network, and nothing else:
 
 - **Recipe links you give it**, and their photos. A page out on the internet can't send the phone on to an address on your home network, and a link another app sends in is only fetched straight away when it's out on the internet.
 - **Your own Plenty Connect server**, if you join one, over its encrypted link.
-- **Home Assistant**, only if you use it for the shopping list: through your Plenty Connect server, or straight from the app with an address and a long-lived access token. That token is sealed with a key in the phone's keystore and is never in backups, exports, settings files or anything sent to the server or another phone. Plain http is only allowed for addresses on your home network (or Tailscale, or .local).
+- **Your other phone**, only if you pair it (Other ways to sync): straight to it on your Wi-Fi, encrypted, or through a sync folder you pick (locked with a password).
+- **Home Assistant**, only if you use it for the shopping list: through your Plenty Connect server, or straight from the app with an address and a long-lived access token. That token is sealed with a key in the phone's keystore and is never in backups, exports, settings files or anything sent to the server or another phone. Plain http is only allowed for addresses on your home network (or Tailscale, or .local), and a name is checked to still point there each time. A recipe link given as plain http to a site out on the internet is fetched over https.
 
-Scans and PDFs are read on the phone. Photos are picked one at a time with Android's photo picker, so the app never sees the rest of your photos. Plenty Recipes' own shopping list stays on the phone (not backed up or synced). Your cooking history goes in your backups with your recipes. Only a PDF card you choose to print or share, the camera's photo and a scanned page opened in the photo viewer can ever be handed to another app.
+Scans and PDFs are read on the phone. Photos are picked one at a time with Android's photo picker, so the app never sees the rest of your photos. Plenty Recipes' own shopping list stays on the phone, and your other phone if you pair them (not backed up, and not on Plenty Connect). Your cooking history goes in your backups with your recipes. Only a PDF card you choose to print or share, the camera's photo and a scanned page opened in the photo viewer can ever be handed to another app.
 
 ## Part of Plenty Apps
 

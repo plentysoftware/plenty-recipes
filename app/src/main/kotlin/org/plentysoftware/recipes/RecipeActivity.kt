@@ -24,6 +24,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import org.plentysoftware.share.ShareSheet
 import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyAlertBuilder
+import org.plentysoftware.ui.PlentyListItem
+import org.plentysoftware.ui.PlentyMenu
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.dialogs.ConfirmationDialog
@@ -145,7 +148,7 @@ class RecipeActivity : RecipesBaseActivity() {
         }
         fun round(icon: Int, desc: String, tint: Int = 0xFF1E2419.toInt(), onClick: (View) -> Unit) = PlentyUi.iconButton(this, icon, desc, tint, onClick).apply {
             background = PlentyUi.rounded(context, 0xEEFFFFFF.toInt(), 24)
-            layoutParams = LinearLayout.LayoutParams(Bits.dp(context, 44), Bits.dp(context, 44)).apply { marginStart = Bits.dp(context, 6) }
+            layoutParams = LinearLayout.LayoutParams(Bits.dp(context, 48), Bits.dp(context, 48)).apply { marginStart = Bits.dp(context, 6) }
         }
         buttons.addView(round(org.fossify.commons.R.drawable.ic_arrow_left_vector, getString(R.string.rc_back)) { finish() }.apply { (layoutParams as LinearLayout.LayoutParams).marginStart = 0 })
         buttons.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
@@ -204,14 +207,14 @@ class RecipeActivity : RecipesBaseActivity() {
             val row = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
             row.addView(PlentyUi.iconButton(context, org.fossify.commons.R.drawable.ic_minus_vector, getString(R.string.rc_fewer_serves), ink) {
                 if (serves > 1) { serves--; draw(r) }
-            }.apply { layoutParams = LinearLayout.LayoutParams(Bits.dp(context, 36), Bits.dp(context, 36)) })
+            }.apply { layoutParams = LinearLayout.LayoutParams(Bits.dp(context, 48), Bits.dp(context, 48)) })
             row.addView(PlentyUi.text(context, if (serves > 0) serves.toString() else "–", 1.05f, bold = true).apply { gravity = Gravity.CENTER; contentDescription = getString(R.string.rc_serves_n, serves) },
                 LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             row.addView(PlentyUi.iconButton(context, org.fossify.commons.R.drawable.ic_plus_vector, getString(R.string.rc_more_serves), ink) {
                 serves = if (serves == 0) 1 else serves + 1
                 if (r.serves == 0) toast(R.string.rc_no_serves_set)
                 draw(r)
-            }.apply { layoutParams = LinearLayout.LayoutParams(Bits.dp(context, 36), Bits.dp(context, 36)) })
+            }.apply { layoutParams = LinearLayout.LayoutParams(Bits.dp(context, 48), Bits.dp(context, 48)) })
             addView(row)
         }
         facts.addView(servesBox, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1.25f))
@@ -274,7 +277,8 @@ class RecipeActivity : RecipesBaseActivity() {
             extrasTo.addView(PlentyUi.text(this, r.sourceUrl, 0.9f, color = PlentyTheme.readableAccent(PlentyTheme.buttonColor(this), page, PlentyTheme.highContrast(this))).apply {
                 Bits.clickable(this) {
                     try {
-                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(r.sourceUrl)))
+                        // only web links (a recipe shared with you could name anything)
+                        if (r.sourceUrl.startsWith("https://", true) || r.sourceUrl.startsWith("http://", true)) startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(r.sourceUrl)))
                     } catch (_: Exception) {
                     }
                 }
@@ -413,41 +417,34 @@ class RecipeActivity : RecipesBaseActivity() {
     }
 
     private fun more(r: Recipe, anchor: View) {
-        val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
-        menu.menu.add(0, 6, 0, R.string.rc_shop_add_title)
-        menu.menu.add(0, 7, 1, R.string.rc_we_cooked_this)
-        menu.menu.add(0, 8, 2, R.string.rc_pdf_card)
-        menu.menu.add(0, 1, 3, R.string.rc_send_once)
-        menu.menu.add(0, 2, 4, R.string.rc_share_as_text)
-        menu.menu.add(0, 3, 5, R.string.rc_add_to_book)
-        if (!r.viewOnly) menu.menu.add(0, 5, 6, R.string.rc_make_copy)
-        if (r.isMine || !r.viewOnly) menu.menu.add(0, 4, 7, R.string.rc_delete)
-        menu.setOnMenuItemClickListener {
-            when (it.itemId) {
-                6 -> ShopSheet.show(this, Shop.names(r.ingredients))
-                7 -> cooked(r)
-                8 -> RecipePdf.recipe(this, r, serves)
-                1 -> org.plentysoftware.share.SendOnce(this, r.name, RecipeText.toText(r))
-                2 -> try {
+        PlentyMenu.show(anchor, listOfNotNull(
+            PlentyListItem(getString(R.string.rc_shop_add_title), icon = R.drawable.rc_ic_basket) { ShopSheet.show(this, Shop.names(r.ingredients)) },
+            PlentyListItem(getString(R.string.rc_we_cooked_this), icon = R.drawable.rc_ic_cooked) { cooked(r) },
+            PlentyListItem(getString(R.string.rc_pdf_card), icon = R.drawable.rc_ic_pdf) { RecipePdf.recipe(this, r, serves) },
+            // Share with someone, once: to a phone nearby (QR code over Wi-Fi) or through another app
+            PlentyListItem(getString(R.string.rc_send_once), icon = org.fossify.commons.R.drawable.ic_share_vector) { org.plentysoftware.share.SendOnce(this, r.name, RecipeText.toText(r)) },
+            PlentyListItem(getString(R.string.rc_share_as_text), icon = R.drawable.rc_ic_text) {
+                try {
                     startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, r.name).putExtra(Intent.EXTRA_TEXT, RecipeText.toText(r)), r.name))
                 } catch (_: Exception) {
+                    toast(org.fossify.commons.R.string.no_app_found)
                 }
-                3 -> addToBook(r)
-                5 -> {
-                    val copy = r.copy(id = java.util.UUID.randomUUID().toString(), name = getString(R.string.rc_copy_of, r.name), remote = "", rev = 0, dirty = false, owner = "",
-                        viewOnly = false, share = "private", place = Recipe.PLACE_ACCOUNT, created = System.currentTimeMillis())
-                    store.save(copy)
-                    startActivity(Intent(this, RecipeActivity::class.java).putExtra(EXTRA_ID, copy.id))
-                }
-                4 -> ConfirmationDialog(this, getString(R.string.rc_delete_confirm, r.name, RecipeStore.BIN_DAYS), 0, R.string.rc_delete, org.fossify.commons.R.string.cancel) {
+            },
+            PlentyListItem(getString(R.string.rc_add_to_book), icon = R.drawable.rc_ic_books) { addToBook(r) },
+            if (!r.viewOnly) PlentyListItem(getString(R.string.rc_make_copy)) {
+                val copy = r.copy(id = java.util.UUID.randomUUID().toString(), name = getString(R.string.rc_copy_of, r.name), remote = "", rev = 0, dirty = false, owner = "",
+                    viewOnly = false, share = "private", place = Recipe.PLACE_ACCOUNT, created = System.currentTimeMillis())
+                store.save(copy)
+                startActivity(Intent(this, RecipeActivity::class.java).putExtra(EXTRA_ID, copy.id))
+            } else null,
+            if (r.isMine || !r.viewOnly) PlentyListItem(getString(R.string.rc_delete), icon = org.fossify.commons.R.drawable.ic_delete_vector, danger = true) {
+                ConfirmationDialog(this, getString(R.string.rc_delete_confirm, r.name, RecipeStore.BIN_DAYS), 0, R.string.rc_delete, org.fossify.commons.R.string.cancel) {
                     store.trash(r.id)
                     if (r.remote.isNotEmpty()) RecipesSync.deleteRemote(this, RecipesSync.RECIPES, r.remote) else RecipesSync.maybeSync(this, force = true)
                     finish()
                 }
-            }
-            true
-        }
-        menu.show()
+            } else null,
+        ))
     }
 
     /** "Add to shopping list": every ingredient, each name ready to change before it's added. */
@@ -487,23 +484,33 @@ class RecipeActivity : RecipesBaseActivity() {
         }
     }
 
+    /** Which books it's in: a tick box for each (the same rows as the rest of the app), and New book. */
     private fun addToBook(r: Recipe) {
         val books = store.books().map { it.name }
-        val names = (books + getString(R.string.rc_new_book_dots)).toTypedArray()
-        val checked = BooleanArray(names.size) { it < books.size && books[it] in r.books }
-        androidx.appcompat.app.AlertDialog.Builder(this)
-            .setTitle(R.string.rc_add_to_book)
-            .setMultiChoiceItems(names, checked) { d, which, on ->
-                if (which == books.size) {
-                    d.dismiss()
-                    PlanDialogs.askName(this, getString(R.string.rc_new_book), "") { n ->
-                        store.addBook(Book(n))
-                        store.save(r.copy(books = (r.books + n).distinct(), dirty = r.remote.isNotEmpty()))
-                    }
-                } else checked[which] = on
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(Bits.dp(context, 20), Bits.dp(context, 4), Bits.dp(context, 20), 0) }
+        val ticks = books.map { name ->
+            CheckBox(this).apply {
+                text = name
+                textSize = 16f
+                setTextColor(getProperTextColor())
+                buttonTintList = ColorStateList.valueOf(PlentyTheme.buttonColor(context))
+                minHeight = Bits.dp(context, 48)
+                isChecked = name in r.books
+            }.also { box.addView(it) }
+        }
+        var dialog: androidx.appcompat.app.AlertDialog? = null
+        box.addView(Bits.button(this, getString(R.string.rc_new_book), false, org.fossify.commons.R.drawable.ic_plus_vector) {
+            dialog?.dismiss()
+            PlanDialogs.askName(this, getString(R.string.rc_new_book), "") { n ->
+                store.addBook(Book(n))
+                store.save(r.copy(books = (r.books + n).distinct(), dirty = r.remote.isNotEmpty()))
             }
+        }.apply { layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this@RecipeActivity, 8) } })
+        dialog = PlentyAlertBuilder(this)
+            .setTitle(R.string.rc_add_to_book)
+            .setView(ScrollView(this).apply { addView(box) })
             .setPositiveButton(org.fossify.commons.R.string.ok) { _, _ ->
-                val picked = books.filterIndexed { i, _ -> checked[i] }
+                val picked = books.filterIndexed { i, _ -> ticks[i].isChecked }
                 store.save(r.copy(books = picked, dirty = r.remote.isNotEmpty()))
             }
             .setNegativeButton(org.fossify.commons.R.string.cancel, null)
@@ -512,25 +519,28 @@ class RecipeActivity : RecipesBaseActivity() {
 
     private fun photoMenu(anchor: View) {
         val r = recipe ?: return
-        val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
-        menu.menu.add(0, 1, 0, R.string.rc_take_photo)
-        menu.menu.add(0, 2, 1, R.string.rc_pick_photo)
-        if (r.photo.isNotEmpty()) menu.menu.add(0, 3, 2, R.string.rc_remove_photo)
-        menu.setOnMenuItemClickListener {
-            when (it.itemId) {
-                1 -> try {
-                    val f = File(cacheDir, "camera").apply { mkdirs() }.let { d -> File(d, "photo.jpg") }
-                    cameraFile = f
-                    takePhoto.launch(FileProvider.getUriForFile(this, "$packageName.provider", f))
-                } catch (_: Exception) {
-                    toast(org.fossify.commons.R.string.no_app_found)
+        PlentyMenu.show(anchor, listOfNotNull(
+            PlentyListItem(getString(R.string.rc_take_photo), icon = org.fossify.commons.R.drawable.ic_camera_vector) {
+                // the camera app takes it; Android asks this app to have the camera permission first
+                handlePermission(org.fossify.commons.helpers.PERMISSION_CAMERA) { granted ->
+                    if (!granted) {
+                        toast(R.string.rc_camera_needed)
+                        return@handlePermission
+                    }
+                    try {
+                        val f = File(cacheDir, "camera").apply { mkdirs() }.let { d -> File(d, "photo.jpg") }
+                        cameraFile = f
+                        takePhoto.launch(FileProvider.getUriForFile(this, "$packageName.provider", f))
+                    } catch (_: Exception) {
+                        toast(org.fossify.commons.R.string.no_app_found)
+                    }
                 }
-                2 -> pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                3 -> store.save(r.copy(photo = "", dirty = r.remote.isNotEmpty()))
-            }
-            true
-        }
-        menu.show()
+            },
+            PlentyListItem(getString(R.string.rc_pick_photo), icon = R.drawable.rc_ic_import) { pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+            if (r.photo.isNotEmpty()) PlentyListItem(getString(R.string.rc_remove_photo), icon = org.fossify.commons.R.drawable.ic_delete_vector, danger = true) {
+                store.save(r.copy(photo = "", dirty = r.remote.isNotEmpty()))
+            } else null,
+        ))
     }
 
     private fun setPhoto(uri: Uri) {

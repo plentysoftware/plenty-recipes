@@ -34,6 +34,24 @@ class RecipesApp : org.fossify.commons.FossifyApp() {
             RecipesSync.RECIPES to getString(R.string.rc_sync_recipes),
             RecipesSync.PLAN to getString(R.string.rc_sync_plan),
         )
+        // Recipes' own settings files go in settings files, Move and Export everything (never the Home Assistant
+        // token or address: the shared rules leave anything secret out)
+        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_recipes")
+        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_recipes_shop")
+        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_recipes_timer_settings")
+        org.plentysoftware.settings.PlentySettingsRules.appTextRules = mapOf(
+            "sort" to { v -> v in setOf("recent", "az", "quick", "cooked") },
+            "mode" to { v -> v in setOf("", ShopPrefs.HA, ShopPrefs.HERE) },
+            "tab_shows" to { v -> v in setOf(ShopPrefs.MIRROR, ShopPrefs.HERE) },
+            "ha_list" to { v -> v.isEmpty() || Regex("^todo\\.[a-z0-9_]+$").matches(v) },
+            "sound" to { v -> v in setOf("beep", "alarm") },
+        )
+        // Amounts (as written / metric / US) became Convert amounts, to Settings > Format's units
+        RecipesPrefs(this).moveUnitsToFormat(this)
+        // the Today widget, under Settings > Make it yours
+        org.plentysoftware.settings.SharedPages.makeItYoursExtras = { c -> TodayWidget.settings(c) }
+        // Sync with your other phone, and through a folder (Settings > Plenty Connect > Other ways to sync)
+        org.plentysoftware.sync.PlentySync.register(this, RecipesPhoneSync)
         CookTimers.channels(this)
         // the Today widget follows the plan (and recipe names) as they change: once things settle (a sync saves
         // many recipes in a row), and off the main thread
@@ -49,6 +67,8 @@ class RecipesApp : org.fossify.commons.FossifyApp() {
         RecipeStore.onChange {
             main.removeCallbacks(redraw)
             main.postDelayed(redraw, 1500)
+            // a paired phone hears soon, if it's listening (not for changes that came from it)
+            if (!RecipesPhoneSync.applying) org.plentysoftware.sync.PlentySync.soon(this)
         }
         // the recycle bin empties itself after 30 days
         ensureBackgroundThread {
@@ -140,7 +160,8 @@ object Bits {
         this.hint = hint
         textSize = 16f
         setTextColor(ink)
-        setHintTextColor(PlentyTheme.mix(ink, card, if (PlentyTheme.highContrast(c)) 0.25f else 0.38f))
+        // hint words readable at 4.5:1 on the box (the family's shared rule, WCAG 2.2 AA)
+        PlentyUi.readableHint(this, card)
         background = PlentyUi.rounded(c, card, 14, stroke = PlentyTheme.mix(ink, card, 0.6f))
         val p = dp(c, 14)
         setPadding(p, dp(c, 12), p, dp(c, 12))
@@ -166,12 +187,22 @@ object Bits {
             textSize = 14f
             setTextColor(if (on) PlentyTheme.onColor(accent) else c.getProperTextColor())
             if (on) setTypeface(typeface, android.graphics.Typeface.BOLD)
-            minHeight = dp(c, 40)
+            // 48dp tall at least, so every chip is easy to tap (WCAG 2.2)
+            minHeight = dp(c, 48)
             minWidth = dp(c, 48)
             setPadding(dp(c, 14), dp(c, 6), dp(c, 14), dp(c, 6))
             background = if (on) PlentyUi.rounded(c, accent, 14) else PlentyUi.rounded(c, card, 14, stroke = PlentyTheme.mix(c.getProperTextColor(), card, 0.8f))
-            contentDescription = text + if (on) ", " + c.getString(R.string.rc_selected) else ""
+            contentDescription = text
             clickable(this, onClick)
+            // a button that screen readers say is selected (or not)
+            isSelected = on
+            androidx.core.view.ViewCompat.setAccessibilityDelegate(this, object : androidx.core.view.AccessibilityDelegateCompat() {
+                override fun onInitializeAccessibilityNodeInfo(host: View, info: androidx.core.view.accessibility.AccessibilityNodeInfoCompat) {
+                    super.onInitializeAccessibilityNodeInfo(host, info)
+                    info.className = android.widget.Button::class.java.name
+                    if (on) info.stateDescription = c.getString(R.string.rc_selected)
+                }
+            })
         }
     }
 

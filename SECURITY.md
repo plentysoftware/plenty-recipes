@@ -10,7 +10,8 @@ can check it against the code.
 - **Your data stays on the phone**, in the app's private storage, which other apps can't read.
 - **No accidental cloud copies.** Android's cloud backup and device-to-device copy are switched off for the app
   (`allowBackup="false"` and `dataExtractionRules` excluding everything), so nothing ends up in Google's cloud.
-  You move data yourself with *Move your data*, or through your own Plenty Connect server.
+  You move data yourself with *Your data › Move to a new phone*, through your own Plenty Connect server, or
+  with your own other phone (Other ways to sync: paired by QR code, encrypted end to end, or a password-locked sync folder).
 - **Encrypted when it leaves.** To a Plenty Connect server: every request is signed with a key made in the phone's
   hardware keystore (it can't be copied out), and the content is encrypted (P-256 key agreement, HKDF-SHA256,
   AES-256-GCM) to the server's key, which the phone checks against the fingerprint in the QR code. To another

@@ -14,9 +14,11 @@ import android.widget.LinearLayout
 import androidx.recyclerview.widget.RecyclerView
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyBottomBar
+import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.PlentyListItem
+import org.plentysoftware.ui.PlentyMenu
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
-import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.setNavigationBarAppearance
@@ -55,12 +57,13 @@ class RecipesActivity : RecipesBaseActivity() {
     private val efforts = HashSet<Effort>()
 
     // Plan tab: the Monday (or first day) of the week shown
-    private var weekStart = startOfWeek(Calendar.getInstance())
+    private var weekStart = Calendar.getInstance()
 
     private val changed = { runOnUiThread { if (!isDestroyed) load() } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        weekStart = startOfWeek(this, Calendar.getInstance())
         // first open: welcome, privacy, bring in a backup, join the household server
         org.plentysoftware.welcome.PlentyWelcome.maybeShow(this)
         val root = FrameLayout(this)
@@ -77,7 +80,8 @@ class RecipesActivity : RecipesBaseActivity() {
             }
             clipToPadding = false
             val p = Bits.dp(context, if (columns > 1) 8 else 12)
-            setPadding(p, Bits.dp(context, 8), p, Bits.dp(context, 96))
+            // room for the + button over the end of the list; the bottom bar's height is added below
+            setPadding(p, Bits.dp(context, 8), p, Bits.dp(context, 72))
             adapter = this@RecipesActivity.adapter
         }
         column.addView(list, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
@@ -99,13 +103,14 @@ class RecipesActivity : RecipesBaseActivity() {
         bottom.onSelect = { switchTo(it) }
         bottom.onReselect = { list.smoothScrollToPosition(0) }
         PlentyUi.placeFab(fab, bottom)
+        PlentyUi.padForBottomBar(list, bottom)
         RecipeStore.onChange(changed)
         if (savedInstanceState == null) handle(intent)
         else {
             // turned sideways (or brought back): the same tab and week, and a shared link isn't opened a second time
             filter = savedInstanceState.getString(STATE_FILTER) ?: filter
             savedInstanceState.getLong(STATE_WEEK, 0L).takeIf { it > 0 }?.let { weekStart = Calendar.getInstance().apply { timeInMillis = it } }
-            savedInstanceState.getString(STATE_TAB)?.let { switchTo(it) }
+            savedInstanceState.getString(STATE_TAB)?.takeIf { it in setOf(RECIPES, FIND, PLAN, BOOKS) || (it == SHOP && shopTab == true) }?.let { switchTo(it) }
         }
     }
 
@@ -149,7 +154,8 @@ class RecipesActivity : RecipesBaseActivity() {
             startActivity(Intent(this, AddActivity::class.java).putExtra(Intent.EXTRA_TEXT, i.getStringExtra(Intent.EXTRA_TEXT)).putExtra(Intent.EXTRA_SUBJECT, i.getStringExtra(Intent.EXTRA_SUBJECT)))
             i.action = null
         }
-        i?.getStringExtra(EXTRA_TAB)?.let { switchTo(it) }
+        // only this app's own tabs (another app can start this screen)
+        i?.getStringExtra(EXTRA_TAB)?.takeIf { it in setOf(RECIPES, FIND, PLAN, BOOKS) || (it == SHOP && shopTab == true) }?.let { switchTo(it) }
     }
 
     override fun onResume() {
@@ -334,23 +340,13 @@ class RecipesActivity : RecipesBaseActivity() {
     }
 
     private fun sortMenu(anchor: View) {
-        val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
-        menu.menu.add(0, 1, 0, R.string.rc_sort_recent).isChecked = prefs.sort == "recent"
-        menu.menu.add(0, 2, 1, R.string.rc_sort_az).isChecked = prefs.sort == "az"
-        menu.menu.add(0, 3, 2, R.string.rc_sort_quick).isChecked = prefs.sort == "quick"
-        menu.menu.add(0, 4, 3, R.string.rc_sort_cooked).isChecked = prefs.sort == "cooked"
-        menu.menu.setGroupCheckable(0, true, true)
-        menu.setOnMenuItemClickListener {
-            prefs.sort = when (it.itemId) {
-                2 -> "az"
-                3 -> "quick"
-                4 -> "cooked"
-                else -> "recent"
+        val now = prefs.sort
+        PlentyMenu.show(anchor, listOf("recent" to R.string.rc_sort_recent, "az" to R.string.rc_sort_az, "quick" to R.string.rc_sort_quick, "cooked" to R.string.rc_sort_cooked).map { (key, words) ->
+            PlentyListItem(getString(words), picked = now == key) {
+                prefs.sort = key
+                draw()
             }
-            draw()
-            true
-        }
-        menu.show()
+        })
     }
 
     // ------------------------------------------------------------------------------------------------ Find
@@ -487,7 +483,7 @@ class RecipesActivity : RecipesBaseActivity() {
             val row = LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                minimumHeight = Bits.dp(context, 40)
+                minimumHeight = Bits.dp(context, 48)
                 addView(PlentyUi.text(context, slotName(e.slot), 0.75f, color = PlentyTheme.readableAccent(PlentyTheme.accentColor(context), PlentyUi.cardColor(context), PlentyTheme.highContrast(context)), bold = true), LinearLayout.LayoutParams(Bits.dp(context, 64), ViewGroup.LayoutParams.WRAP_CONTENT))
                 addView(PlentyUi.text(context, name + if (e.from.isNotEmpty() && e.from != "me") " · " + e.from else "", 0.95f), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
                 contentDescription = slotName(e.slot) + ", " + name
@@ -500,7 +496,7 @@ class RecipesActivity : RecipesBaseActivity() {
             meals.addView(row)
         }
         val add = PlentyUi.text(context, "+ " + getString(R.string.rc_add_meal), 0.9f, color = PlentyTheme.readableAccent(PlentyTheme.buttonColor(context), PlentyUi.cardColor(context), PlentyTheme.highContrast(context)), bold = true).apply {
-            minHeight = Bits.dp(context, 40)
+            minHeight = Bits.dp(context, 48)
             gravity = Gravity.CENTER_VERTICAL
             contentDescription = getString(R.string.rc_add_meal_on, SimpleDateFormat("EEEE d MMMM", Locale.getDefault()).format(cal.time))
             Bits.clickable(this) { addMeal(key) }
@@ -517,47 +513,33 @@ class RecipesActivity : RecipesBaseActivity() {
     })
 
     private fun mealMenu(e: PlanEntry, anchor: View) {
-        val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
         val r = recipes.firstOrNull { it.id == e.recipeId }
-        if (r != null) menu.menu.add(0, 1, 0, R.string.rc_open)
-        menu.menu.add(0, 2, 1, R.string.rc_move_day)
-        menu.menu.add(0, 3, 2, R.string.rc_remove_from_plan)
-        menu.setOnMenuItemClickListener {
-            when (it.itemId) {
-                1 -> r?.let { x -> open(x) }
-                2 -> PlanDialogs.pickDay(this, e.day) { day ->
+        PlentyMenu.show(anchor, listOfNotNull(
+            if (r != null) PlentyListItem(getString(R.string.rc_open)) { open(r) } else null,
+            PlentyListItem(getString(R.string.rc_move_day)) {
+                PlanDialogs.pickDay(this, e.day) { day ->
                     // one that came from the server (your other phone's, or the household's) goes back changed
                     store.savePlan(store.plan().map { p -> if (p.id == e.id) p.copy(day = day, dirty = p.remote.isNotEmpty()) else p })
                     RecipesSync.maybeSync(this, force = true)
                 }
-                3 -> {
-                    store.savePlan(store.plan().filter { p -> p.id != e.id })
-                    if (e.remote.isNotEmpty()) RecipesSync.deleteRemote(this, RecipesSync.PLAN, e.remote)
-                    else RecipesSync.maybeSync(this, force = true)
-                }
-            }
-            true
-        }
-        menu.show()
+            },
+            PlentyListItem(getString(R.string.rc_remove_from_plan), danger = true) {
+                store.savePlan(store.plan().filter { p -> p.id != e.id })
+                if (e.remote.isNotEmpty()) RecipesSync.deleteRemote(this, RecipesSync.PLAN, e.remote)
+                else RecipesSync.maybeSync(this, force = true)
+            },
+        ))
     }
 
     private fun addMeal(day: String) = PlanDialogs.addMeal(this, day, recipes) { RecipesSync.maybeSync(this, force = true) }
 
     /** The week's ingredients: onto the shopping list (names ready to change), as text to send, or a printable week. */
     private fun weekMenu(anchor: View, list: List<Recipe>) {
-        val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
-        menu.menu.add(0, 1, 0, R.string.rc_shop_add_title)
-        menu.menu.add(0, 2, 1, R.string.rc_week_send_text)
-        menu.menu.add(0, 3, 2, R.string.rc_pdf_week)
-        menu.setOnMenuItemClickListener {
-            when (it.itemId) {
-                1 -> ShopSheet.show(this, Shop.names(list.flatMap { r -> r.ingredients }), getString(R.string.rc_shop_week_title))
-                2 -> shoppingList(list)
-                3 -> RecipePdf.week(this, weekStart.clone() as Calendar)
-            }
-            true
-        }
-        menu.show()
+        PlentyMenu.show(anchor, listOf(
+            PlentyListItem(getString(R.string.rc_shop_add_title), icon = R.drawable.rc_ic_basket) { ShopSheet.show(this, Shop.names(list.flatMap { r -> r.ingredients }), getString(R.string.rc_shop_week_title)) },
+            PlentyListItem(getString(R.string.rc_week_send_text), icon = org.fossify.commons.R.drawable.ic_share_vector) { shoppingList(list) },
+            PlentyListItem(getString(R.string.rc_pdf_week), icon = R.drawable.rc_ic_pdf) { RecipePdf.week(this, weekStart.clone() as Calendar) },
+        ))
     }
 
     private fun shoppingList(list: List<Recipe>) {
@@ -675,7 +657,7 @@ class RecipesActivity : RecipesBaseActivity() {
                 setTextColor(getProperTextColor())
                 alpha = if (item.done) 0.55f else 1f
                 buttonTintList = ColorStateList.valueOf(PlentyTheme.buttonColor(context))
-                minHeight = Bits.dp(context, 44)
+                minHeight = Bits.dp(context, 48)
                 setOnCheckedChangeListener { _, on ->
                     if (fromHa) shopChanged {
                         val (via, entity) = haTarget()
@@ -773,31 +755,27 @@ class RecipesActivity : RecipesBaseActivity() {
     }
 
     private fun bookMenu(b: Book, anchor: View) {
-        val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
-        menu.menu.add(0, 4, 0, R.string.rc_open)
-        menu.menu.add(0, 3, 1, R.string.rc_share_book)
-        menu.menu.add(0, 5, 2, R.string.rc_book_pdf_card)
-        menu.menu.add(0, 1, 3, R.string.rc_rename)
-        menu.menu.add(0, 2, 4, R.string.rc_delete_book)
-        menu.setOnMenuItemClickListener {
-            when (it.itemId) {
-                4 -> {
-                    filter = BOOK + b.name
-                    switchTo(RECIPES)
-                }
-                3 -> shareBook(b)
-                5 -> RecipePdf.book(this, b.name, recipes.filter { r -> b.name in r.books })
-                1 -> PlanDialogs.askName(this, getString(R.string.rc_rename), b.name) { n -> ensureBackgroundThread { store.renameBook(b.name, n) } }
-                2 -> androidx.appcompat.app.AlertDialog.Builder(this)
-                    .setTitle(R.string.rc_delete_book)
-                    .setMessage(getString(R.string.rc_delete_book_body, b.name))
-                    .setPositiveButton(R.string.rc_delete_book) { _, _ -> ensureBackgroundThread { store.deleteBook(b.name) } }
-                    .setNegativeButton(org.fossify.commons.R.string.cancel, null)
-                    .showPlenty(this)
-            }
-            true
-        }
-        menu.show()
+        val inIt = recipes.filter { r -> b.name in r.books }
+        PlentyMenu.show(anchor, listOf(
+            PlentyListItem(getString(R.string.rc_open)) {
+                filter = BOOK + b.name
+                switchTo(RECIPES)
+            },
+            PlentyListItem(getString(R.string.rc_share_book), icon = org.fossify.commons.R.drawable.ic_share_vector) { shareBook(b) },
+            // once, to someone nearby (QR code over Wi-Fi) or through another app: every recipe in it as text
+            PlentyListItem(getString(R.string.rc_send_book_once), enabled = inIt.isNotEmpty()) {
+                org.plentysoftware.share.SendOnce(this, b.name, inIt.joinToString("\n\n") { RecipeText.toText(it) })
+            },
+            PlentyListItem(getString(R.string.rc_book_pdf_card), icon = R.drawable.rc_ic_pdf) { RecipePdf.book(this, b.name, inIt) },
+            PlentyListItem(getString(R.string.rc_rename), icon = org.fossify.commons.R.drawable.ic_edit_vector) {
+                PlanDialogs.askName(this, getString(R.string.rc_rename), b.name) { n -> ensureBackgroundThread { store.renameBook(b.name, n) } }
+            },
+            PlentyListItem(getString(R.string.rc_delete_book), icon = org.fossify.commons.R.drawable.ic_delete_vector, danger = true) {
+                PlentyDialogs.show(this, getString(R.string.rc_delete_book), getString(R.string.rc_delete_book_body, b.name), getString(R.string.rc_delete_book), {
+                    ensureBackgroundThread { store.deleteBook(b.name) }
+                }, getString(org.fossify.commons.R.string.cancel))
+            },
+        ))
     }
 
     /** Shares a book: every recipe of yours in it goes with it, now and when added later. */
@@ -880,10 +858,11 @@ class RecipesActivity : RecipesBaseActivity() {
         private const val BOOK = "\u0000book:"
         val DAY = SimpleDateFormat("yyyy-MM-dd", Locale.US)
 
-        fun startOfWeek(c: Calendar): Calendar {
+        /** The first day of [c]'s week: the first day of the week set in Settings > Format (or the region's). */
+        fun startOfWeek(context: android.content.Context, c: Calendar): Calendar {
             val x = c.clone() as Calendar
             x.set(Calendar.HOUR_OF_DAY, 12)
-            val first = x.firstDayOfWeek
+            val first = org.plentysoftware.theme.PlentyRegion.firstDayOfWeek(context)
             while (x.get(Calendar.DAY_OF_WEEK) != first) x.add(Calendar.DAY_OF_YEAR, -1)
             return x
         }

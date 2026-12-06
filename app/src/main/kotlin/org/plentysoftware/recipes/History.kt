@@ -118,8 +118,10 @@ class HistoryActivity : RecipesBaseActivity() {
             val p = Bits.dp(context, 12)
             setPadding(p, Bits.dp(context, 8), p, Bits.dp(context, 24))
         }
-        root.addView(ScrollView(this).apply { addView(Wide.centred(col, 720)) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        val scroll = ScrollView(this).apply { addView(Wide.centred(col, 720)) }
+        root.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
+        PlentyUi.padForBottomBar(scroll)
     }
 
     override fun onResume() {
@@ -167,7 +169,7 @@ class HistoryActivity : RecipesBaseActivity() {
 
     private fun clear() {
         if (CookingHistory.all(this).isEmpty()) return
-        androidx.appcompat.app.AlertDialog.Builder(this)
+        org.plentysoftware.ui.PlentyAlertBuilder(this)
             .setTitle(R.string.rc_history_clear)
             .setMessage(R.string.rc_history_clear_body)
             .setPositiveButton(R.string.rc_history_clear) { _, _ ->

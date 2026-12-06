@@ -1,24 +1,24 @@
-**What's new in 0.4.0 (testing)**
+**What's new in 0.20.0 (beta)**
 
-- **Shopping list.** On a recipe, tap **Add to shopping list** (or press and hold one ingredient, or use the week's **List** on Plan). Every name is ready to change before it's added, so "peas and corn" can go on as "Frozen peas and corn", and you can untick what you've already got.
-  - The first time, it asks where your list lives. **Home Assistant**: things go on its Shopping List (or another list you pick), through your Plenty Connect server when Home Assistant is set up there, or straight from the app with its address and a token. Restock picks them up from Home Assistant too (the ⓘ says more). **Plenty Recipes' own list**: a new **Shop** tab, kept on this phone only.
-  - **Settings > Shopping list** changes it any time, turns the Shop tab on or off, and can show Home Assistant's list on the Shop tab (tick things off there and they're ticked off in Home Assistant).
-- **Share whole books.** Books > ⋮ > **Share book**: the household or some people, each able to edit or only view. Every recipe of yours in the book is shared with it, including ones you add later. A recipe shows when it's shared through a book.
-- **Cooking history.** **We cooked this** on a recipe (or **Done** at the end of cooking) keeps a log. Each recipe shows when it was last made, **Settings > Cooking history** lists everything, and **Sort > Not cooked lately** brings back old favourites. It's kept in your backups.
-- **Nutrition per serve**, filled in from recipe pages that give it, or typed in the editor. Shown on the recipe (turn it off in Settings if you like).
-- **Print or share as PDF**: a clean A4 card of a recipe, the week's plan with its shopping list (PDF button on Plan), or a whole book.
-- **Today widget**: today's meals on your home screen. Tap one to open its recipe. Settings > Recipes and meal plan > **Add the Today widget**.
-- **Amounts your way** (Settings > Recipes and meal plan > Amounts): as written, metric (g, ml, °C) or US (cups, oz, °F). The recipe itself doesn't change.
-- **Scaling reaches every amount in a line**: "2 cups (500 ml) milk" and "Butter, 125 g" both change with the serves. A tin's size ("20 cm") doesn't.
-- **Settings > Permissions**: everything the app may do, what each is for, and where to change it.
-- **Help, About and Email support**: Help is up to date; About links the website, what's new, privacy and security notes; **Email support** writes to Plenty Software without a GitHub account.
-- **Easier to read and use**: the link box on Add a recipe has readable hint text on a line of its own, with **Paste** and **Get recipe** under it; every text box in the app now looks the same.
+Plenty Recipes is now a beta, along with every Plenty app and Plenty Connect 0.20.0. For the new server features, update your Plenty Connect server to 0.20.0 too.
+
+- **Sync with your other phone.** Settings › Plenty Connect › **Other ways to sync**: pair your two phones once with a QR code and your recipes (with their photos), books, meal plan and Plenty Recipes' own shopping list stay in step over your Wi-Fi, encrypted, with no server. Or sync through a folder both phones can reach, locked with a password. Recipes kept on this phone only stay here.
+- **Share with someone, once.** On a recipe, ⋮ › **Share with someone, once**, or a whole book from its ⋮ on Books: to a phone nearby with a QR code, or through another app.
+- **Settings in the same order as every Plenty app.** Plenty Connect first, then Your data, Backups and the Recycle bin, then Recipes' own settings, Notifications (how cooking timers ring is here now), Permissions, Make it yours (the Today widget is here now), Accessibility, Language and region, Format, Privacy and security, and Help, Send feedback and About.
+- **Permissions** has its own page: each permission, what it's for, whether it's allowed, and a tap to allow it. Cooking timers still ring through Do Not Disturb: its row is on this page.
+- **Send feedback** now offers to email Plenty Software (no GitHub account needed) or report on GitHub, so the separate Email support row is gone.
+- **Convert amounts** (Settings › Recipes and meal plan) uses your units from Settings › Format: metric or US, °C or °F. If you'd picked the other kind of units before, Format is set to match.
+- **The week on Plan starts on the day set in Settings › Format.**
+- **Taking a photo** now asks for the camera first, so it works on every phone.
+- **The same look everywhere**: menus, pickers and questions look like the rest of the Plenty apps, text box hints are easier to read, and buttons and chips are easier to tap.
+- **Your settings travel with you**: Plenty Recipes' own settings (sort order, shopping list, timers) now go in your settings file and when you move to a new phone. The Home Assistant token never does.
 
 **Privacy and security**
 
-- The clipboard is only read when you tap **Paste** (no more "pasted from" notice when Add opens).
-- A recipe page out on the internet can't send the phone on to an address on your home network, and a link another app shares in is only fetched straight away when it's out on the internet.
-- Only a PDF you choose, the camera's photo and a page opened in the photo viewer can be handed to another app.
-- A Home Assistant token kept in the app is sealed with a key in the phone's keystore, only ever sent to the address it was saved for, and never in backups, exports or settings files.
+- A recipe from someone else can't point its photo at a file outside the app's photos folder, and its "source" link only opens web pages.
+- A plain http recipe link to a site out on the internet is fetched over https. Home Assistant over plain http is checked to still be on your home network every time, before the token is sent.
+- Other apps can only open Settings at its first page.
 
-**What this does to data already here and on your server:** nothing is deleted. Each of your recipes goes up once more after updating (it now carries how its books are shared, for your other phones). Plenty Recipes' own shopping list isn't backed up or synced.
+**With a Plenty Connect 0.20.0 server:** removing a recipe's nutrition now removes it on your other phones too, and shopping items show in the web page's shopping view. A server that's full, or a recipe too big for it, now says so in plain words.
+
+**What this does to data already here and on your server:** nothing is deleted. Each of your recipes goes up to your server once more after updating.

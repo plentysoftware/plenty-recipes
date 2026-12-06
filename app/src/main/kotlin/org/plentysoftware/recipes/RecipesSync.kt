@@ -43,6 +43,23 @@ object RecipesSync {
     private val running = AtomicBoolean(false)
     /** Asked for while a sync was running (a delete, a change): one more straight after, so it isn't left waiting. */
     private val again = AtomicBoolean(false)
+    /** What the server refused in this round's changes, in plain words (shown as the sync's problem). */
+    @Volatile private var refused: String? = null
+
+    /** A server's refusal (0.20.0's codes) in plain words, or null for one that needs no words. */
+    fun refusedWords(context: Context, code: String?): String? = when (code) {
+        null, "" -> null
+        "too-big" -> context.getString(R.string.rc_sync_too_big)
+        "full" -> context.getString(R.string.rc_sync_full)
+        "private-only" -> context.getString(R.string.rc_sync_private_only)
+        "taken", "name-taken" -> context.getString(R.string.rc_sync_taken)
+        else -> context.getString(R.string.rc_sync_refused)
+    }
+
+    private fun noteRefusal(context: Context, result: JsonObject?) {
+        val code = (result?.get("error") as? JsonPrimitive)?.contentOrNull ?: return
+        if (refused == null) refused = refusedWords(context, code)
+    }
 
     fun maybeSync(context: Context, force: Boolean = false, done: ((String?) -> Unit)? = null) {
         val app = context.applicationContext
@@ -57,6 +74,7 @@ object RecipesSync {
             return
         }
         ensureBackgroundThread {
+            refused = null
             val problem = try {
                 val store = RecipeStore.get(app)
                 val recipesOn = Connect.sends(app, RECIPES)
@@ -81,7 +99,7 @@ object RecipesSync {
                 }
                 if (kinds.isNotEmpty()) pushDeletes(app)
                 Connect.setLastSync(app, System.currentTimeMillis())
-                null
+                refused
             } catch (e: Exception) {
                 e.message ?: e.javaClass.simpleName
             } finally {
@@ -172,6 +190,9 @@ object RecipesSync {
         return buildJsonObject {
             o.keys().forEach { k -> put(k, toKx(o.get(k))) }
             if (photo != null) put("photoFile", photo)
+            // a 0.20.0 server keeps these when they're left out (so an older app can't wipe them): null takes them off
+            if (r.nutrition.isEmpty()) put("nutrition", kotlinx.serialization.json.JsonNull)
+            if (r.isMine && !o.has("bookShares")) put("bookShares", kotlinx.serialization.json.JsonNull)
         }
     }
 
@@ -231,6 +252,7 @@ object RecipesSync {
             val result = (answer["results"] as? JsonArray)?.firstOrNull()?.jsonObject
             val rev = result?.get("rev")?.jsonPrimitive?.longOrNull
             if (result?.get("ok")?.jsonPrimitive?.booleanOrNull == true && rev != null) store.save(r.copy(rev = rev, dirty = false), touch = false)
+            else noteRefusal(context, result)
         }
         saveHashes(context, hashes)
     }
@@ -256,7 +278,7 @@ object RecipesSync {
             val rev = result?.get("rev")?.jsonPrimitive?.longOrNull
             if (result?.get("ok")?.jsonPrimitive?.booleanOrNull == true && rev != null) {
                 store.savePlan(store.plan().map { if (it.id == e.id && it.day == e.day) it.copy(rev = rev, dirty = false) else it })
-            }
+            } else noteRefusal(context, result)
         }
     }
 

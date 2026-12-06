@@ -26,7 +26,11 @@ jobs:
         if: always() && github.event_name != 'pull_request'
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: bash plenty-apps/tools/publish_ci_result.sh build "${{ job.status }}" build.log
+        run: |
+          # main's result in "build", a work branch's in "build-<branch>"
+          kind=build
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then kind="build-$(echo "${GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9._\n-' '-')"; fi
+          bash plenty-apps/tools/publish_ci_result.sh "$kind" "${{ job.status }}" build.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: plenty-recipes-debug

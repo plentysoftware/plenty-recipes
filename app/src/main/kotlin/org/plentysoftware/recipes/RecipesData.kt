@@ -34,10 +34,38 @@ class RecipesPrefs(context: Context) {
     var defaultServes: Int
         get() = p.getInt("default_serves", 4)
         set(v) = p.edit().putInt("default_serves", v).apply()
-    /** Show amounts as written, or converted: "metric" or "us" (cups, ounces, °F). */
-    var units: String
+    /** Before 0.20.0: amounts as written, or converted ("metric" or "us"). Now [convert], to Settings > Format's units. */
+    private val units: String
         get() = p.getString("units", "as_written") ?: "as_written"
-        set(v) = p.edit().putString("units", v).apply()
+
+    /** Amounts and oven temperatures shown in the units picked in Settings > Format (the recipe itself isn't changed). */
+    var convert: Boolean
+        get() = if (p.contains("convert")) p.getBoolean("convert", false) else units == "metric" || units == "us"
+        set(v) = p.edit().putBoolean("convert", v).apply()
+
+    /**
+     * Once, from 0.20.0: "Amounts" (as written / metric / US) becomes Convert amounts, to the units in Settings >
+     * Format. Someone who picked the other kind of units from their region's gets them picked in Format too.
+     */
+    fun moveUnitsToFormat(c: Context) {
+        if (p.contains("convert")) return
+        val was = units
+        val on = was == "metric" || was == "us"
+        try {
+            if (on && org.plentysoftware.theme.PlentyRegion.unitsChoice(c).isEmpty()) {
+                val metricNow = org.plentysoftware.theme.PlentyRegion.metric(c)
+                if (was == "us" && metricNow) {
+                    org.plentysoftware.theme.PlentyRegion.setUnitsChoice(c, org.plentysoftware.theme.PlentyRegion.IMPERIAL)
+                    if (org.plentysoftware.theme.PlentyRegion.temperatureChoice(c).isEmpty()) org.plentysoftware.theme.PlentyRegion.setTemperatureChoice(c, org.plentysoftware.theme.PlentyRegion.FAHRENHEIT)
+                } else if (was == "metric" && !metricNow) {
+                    org.plentysoftware.theme.PlentyRegion.setUnitsChoice(c, org.plentysoftware.theme.PlentyRegion.METRIC)
+                    if (org.plentysoftware.theme.PlentyRegion.temperatureChoice(c).isEmpty()) org.plentysoftware.theme.PlentyRegion.setTemperatureChoice(c, org.plentysoftware.theme.PlentyRegion.CELSIUS)
+                }
+            }
+        } catch (_: Exception) {
+        }
+        p.edit().putBoolean("convert", on).remove("units").apply()
+    }
     /** Nutrition per serve shown on a recipe (when it has it). */
     var showNutrition: Boolean
         get() = p.getBoolean("show_nutrition", true)

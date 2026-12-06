@@ -96,6 +96,7 @@ class AddActivity : RecipesBaseActivity() {
         scroll.addView(Wide.centred(col, 720))
         root.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
+        PlentyUi.padForBottomBar(scroll)
 
         // from a website
         col.addView(Bits.label(this, getString(R.string.rc_from_website)))
@@ -247,7 +248,7 @@ class AddActivity : RecipesBaseActivity() {
                     startActivity(Intent(this, RecipeActivity::class.java).putExtra(RecipeActivity.EXTRA_ID, saved.id))
                     finish()
                 }.onFailure { e ->
-                    androidx.appcompat.app.AlertDialog.Builder(this)
+                    org.plentysoftware.ui.PlentyAlertBuilder(this)
                         .setTitle(R.string.rc_link_failed)
                         .setMessage((e.message ?: getString(R.string.rc_link_no_recipe)) + "\n\n" + getString(R.string.rc_link_failed_body))
                         .setPositiveButton(R.string.rc_paste_text) { _, _ -> pasteText() }
@@ -266,7 +267,7 @@ class AddActivity : RecipesBaseActivity() {
             setPadding(p, Bits.dp(context, 8), p, 0)
             addView(field)
         }
-        val d = androidx.appcompat.app.AlertDialog.Builder(this)
+        val d = org.plentysoftware.ui.PlentyAlertBuilder(this)
             .setTitle(R.string.rc_paste_text)
             .setMessage(R.string.rc_paste_text_body)
             .setView(box)

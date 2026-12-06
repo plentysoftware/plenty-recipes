@@ -2,11 +2,13 @@ name: Screens
 # Goes through first open, every tab, and every settings page and button on an Android emulator, on a phone and on
 # every other screen in the shared workflow (large text, small phone, tablet, sideways, dim dark). The workflow is
 # plenty-apps' (shared by every Plenty app). Screenshots and a report for each go to the ci-results branch: "screens"
-# for the phone, "screens-<variant>" for the rest. Runs on every push to main, or start it by hand.
+# for the phone, "screens-<variant>" for the rest ("screens-<branch>" and "screens-<branch>-<variant>" for the round's
+# work branches, p2-..., which check fewer screens to spare the runners). Runs on every push to main and to p2-...
+# branches, or start it by hand.
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'p2-*']
 concurrency:
   group: screens-${{ github.ref }}
   cancel-in-progress: true
@@ -19,4 +21,5 @@ jobs:
       build: ':app:assembleFossDebug'
       apk: 'app/build/outputs/apk/foss/debug'
       dir: '.'
-      variants: '["normal", "large-text", "small-phone", "tablet", "sideways", "dim-dark"]'
+      variants: ${{ github.ref_name == 'main' && '["normal", "large-text", "small-phone", "tablet", "sideways", "dim-dark"]' || '["normal", "large-text"]' }}
+      name: ${{ github.ref_name == 'main' && 'screens' || format('screens-{0}', github.ref_name) }}

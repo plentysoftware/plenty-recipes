@@ -34,7 +34,17 @@ class RecipeStore private constructor(private val context: Context) {
         fun onChange(l: () -> Unit) = synchronized(listeners) { listeners.add(l) }
         fun removeListener(l: () -> Unit) = synchronized(listeners) { listeners.remove(l) }
         private fun changed() = synchronized(listeners) { listeners.toList() }.forEach { it() }
+
+        /**
+         * A photo's file name as this app makes them ("3f9c2a1b7d4e.jpg", "h_<hash>.jpg"): letters, numbers, _ . and -,
+         * never a path. Names in a recipe that came from elsewhere (an import, Plenty Connect, another phone) are only
+         * used when they're one of these, so one can never reach outside the photos folder.
+         */
+        fun isSafeName(name: String): Boolean = name.length in 1..120 && !name.contains("..") && Regex("^[A-Za-z0-9_][A-Za-z0-9_.-]*$").matches(name)
     }
+
+    /** Lists and widgets redraw (a photo arrived from another phone). */
+    fun touched() = changed()
 
     private fun write(file: File, text: String) {
         val tmp = File(file.parentFile, file.name + ".tmp")
@@ -118,8 +128,21 @@ class RecipeStore private constructor(private val context: Context) {
     /** Gone for good (someone else's recipe that's no longer shared with you): no bin. */
     fun forget(id: String) {
         synchronized(lock) {
-            get(id)?.let { r -> (listOf(r.photo) + r.pages).filter { it.isNotEmpty() && !it.startsWith(SchemaRecipe.REMOTE) }.forEach { File(photos, it).delete() } }
+            get(id)?.let { r -> (listOf(r.photo) + r.pages).filter { isSafeName(it) }.forEach { File(photos, it).delete() } }
             fileOf(id).delete()
+            cache = null
+        }
+        changed()
+    }
+
+    /**
+     * A recipe from your other phone (Sync with your other phone): saved as it is, and out of the recycle bin if it
+     * was there (a newer change on the other phone brings it back).
+     */
+    fun fromPhone(r: Recipe) {
+        synchronized(lock) {
+            write(fileOf(r.id), keptRight(r).toJson().toString(1))
+            File(bin, safe(r.id) + ".json").delete()
             cache = null
         }
         changed()
@@ -178,7 +201,7 @@ class RecipeStore private constructor(private val context: Context) {
 
     // ---------------------------------------------------------------- photos
 
-    fun photoFile(name: String): File? = if (name.isEmpty() || name.startsWith(SchemaRecipe.REMOTE)) null else File(photos, name).takeIf { it.exists() }
+    fun photoFile(name: String): File? = if (!isSafeName(name)) null else File(photos, name).takeIf { it.exists() }
 
     /** Saves a picture (from the camera, the gallery or a website) as a JPEG no bigger than [maxSide]: its file name. */
     fun savePhoto(bytes: ByteArray, maxSide: Int = 1600): String? {

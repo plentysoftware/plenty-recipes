@@ -1,37 +1,15 @@
 # screens-p2-recipes-large-text: success
 
-- commit: bc1832db610cd97b5994aab79fb4573bad9c1cb0
+- commit: d750d2e6f861d839f867219612cc36cfcdec00ff
 - ref: p2-recipes
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47602520960
-- time: 2026-12-06T03:59:23Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47607329032
+- time: 2026-12-06T04:51:00Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-Screen: large-text, 1080x2400, text 1.5x
-
-## light
-
-- light: tab Books, tab 4 of 4: opened Import a PDF book
 - Settings > Plenty Connect: opened a new screen or dialog
 - Settings > Plenty Connect > Scan the QR code: opened a new screen or dialog
 - Settings > Plenty Connect > About Scan the QR code: opened a new screen or dialog
@@ -66,7 +44,7 @@ Screen: large-text, 1080x2400, text 1.5x
 - Settings > Shopping list > About Where things go: opened a new screen or dialog
 - Settings > Shopping list > Shop tab: changed something on the page
 - Settings > Shopping list > About Shop tab: opened a new screen or dialog
-- Settings > Shopping list > Home Assistant list: **nothing happened**
+- Settings > Shopping list > Home Assistant list: opened a new screen or dialog
 - Settings > Shopping list > About Home Assistant list: opened a new screen or dialog
 - Settings > Shopping list > Connect Home Assistant here: opened a new screen or dialog
 - Settings > Shopping list > About Connect Home Assistant here: opened a new screen or dialog
@@ -75,37 +53,59 @@ Screen: large-text, 1080x2400, text 1.5x
 - Settings > Cooking history: opened a new screen or dialog
 - Settings > Notifications: opened a new screen or dialog
 - Settings > Notifications > Sound, Kitchen timer beep: opened a new screen or dialog
-- Settings > Notifications > Hear it: **nothing happened**
-- Settings > Notifications > About Hear it: opened a new screen or dialog
-- Settings > Notifications > Vibrate: changed something on the page
-- Settings > Notifications > Keep ringing, Until I stop it: opened a new screen or dialog
-- Settings > Notifications > About Keep ringing: opened a new screen or dialog
-- Settings > Notifications > Show over the lock screen: changed something on the page
-- Settings > Notifications > About Show over the lock screen: opened a new screen or dialog
-- Settings > Notifications > Keep the screen on while cooking: changed something on the page
-- Settings > Notifications > About Keep the screen on while cooking: opened a new screen or dialog
-- Settings > Notifications > Notification settings: opened another app (com.android.settings)
-- Settings > Notifications > About Notification settings: opened a new screen or dialog
-- Settings > Permissions: opened a new screen or dialog
-- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Notifications: opened a new screen or dialog
-- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Camera: opened a new screen or dialog
-- Settings > Permissions > Full-screen alerts, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Full-screen alerts: opened a new screen or dialog
-- Settings > Permissions > Do Not Disturb access, Not allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Do Not Disturb access: opened a new screen or dialog
-- Settings > Permissions > App permissions: opened another app (com.android.settings)
-- Settings > Permissions > About App permissions: opened a new screen or dialog
-- Settings > Make it yours: opened a new screen or dialog
-- Settings > Make it yours > Light or dark, Follow phone: opened a new screen or dialog
-- Settings > Make it yours > About Light or dark: opened a new screen or dialog
-- Settings > Make it yours > Style, Plenty: opened a new screen or dialog
-- Settings > Make it yours > About Style: opened a new screen or dialog
-- Settings > Make it yours > True black in dark mode: changed something on the page
-- Settings > Make it yours > About True black in dark mode: opened a new screen or dialog
-- Settings > Make it yours > Use the Plenty Apps colours: opened a new screen or dialog
-- Settings > Make it yours > Sort: opened a new screen or dialog
+- Settings > Notifications > Hear it: opened a new screen or dialog
+- Settings > Notifications > Sort: opened a new screen or dialog
+- Settings > Notifications > Settings: opened a new screen or dialog
+- Settings > Notifications > see: **nothing happened**
+- Settings > Notifications > Add a recipe: opened a new screen or dialog
+- Settings > Notifications > Recipes, tab 1 of 4: **nothing happened**
+- Settings > Notifications > Find, tab 2 of 4: changed something on the page
+- Settings > Notifications > Plan, tab 3 of 4: changed something on the page
+- Settings > Notifications > Books, tab 4 of 4: changed something on the page
+- Settings > Sort: opened a new screen or dialog
+- Settings > Settings: opened a new screen or dialog
+- Settings > Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Settings > Other ways to sync: opened a new screen or dialog
+- Settings > Settings > Your data: opened a new screen or dialog
+- Settings > Settings > Recycle bin: opened a new screen or dialog
+- Settings > Settings > Recipes and meal plan: opened a new screen or dialog
+- Settings > Settings > Shopping list: opened a new screen or dialog
+- Settings > Settings > Cooking history: opened a new screen or dialog
+- Settings > Settings > Notifications: opened a new screen or dialog
+- Settings > Settings > Permissions: opened a new screen or dialog
+- Settings > Settings > Make it yours: opened a new screen or dialog
+- Settings > Settings > Accessibility: opened a new screen or dialog
+- Settings > Settings > Language and region: opened a new screen or dialog
+- Settings > Settings > Format: opened a new screen or dialog
+- Settings > Settings > Privacy and security: opened a new screen or dialog
+- Settings > Settings > Help: opened another app (com.android.chrome)
+- Settings > Settings > About: opened a new screen or dialog
+- Settings > Search recipes or an ingredient: **nothing happened**
+- Settings > All: **nothing happened**
+- Settings > Mine: opened a new screen or dialog
+- Settings > Family: opened a new screen or dialog
+- Settings > Favourites: opened a new screen or dialog
+- Settings > Under 30 min: opened a new screen or dialog
+- Settings > Easy: opened a new screen or dialog
+- Settings > Cook with…: opened a new screen or dialog
+- Settings > Add a recipe: opened a new screen or dialog
+- Settings > Add a recipe > Paste a recipe link: **nothing happened**
+- Settings > Add a recipe > Get it: **nothing happened**
+- Settings > Add a recipe > Scan a cookbook. Snap page after page. Every recipe found is split out for you.: opened a new screen or dialog
+- Settings > Add a recipe > Paste text. From a message, email or note. It sorts out the ingredients and steps.: opened a new screen or dialog
+- Settings > Add a recipe > Write my own. Start from a blank page.: changed something on the page
+- Settings > Add a recipe > Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.: changed something on the page
+- Settings > Add a recipe > ddjj by: **nothing happened**
+- Settings > Add a recipe > ddjj by by: **nothing happened**
+- Settings > Add a recipe > ddjj by by by: **nothing happened**
+- Settings > Add a recipe > ddjj by by by by: **nothing happened**
+- Settings > Add a recipe > ddjj by by by by by: **nothing happened**
+- Settings > Add a recipe > ddjj by by by by b byy: **nothing happened**
+- Settings > Add a recipe > ddjj by by by by b bybyy: **nothing happened**
+- Settings > Recipes, tab 1 of 4: changed something on the page
+- Settings > Find, tab 2 of 4: opened a new screen or dialog
+- Settings > Plan, tab 3 of 4: opened a new screen or dialog
+- Settings > Books, tab 4 of 4: opened a new screen or dialog
 
 ## dark (true black)
 
@@ -129,5 +129,5 @@ Screen: large-text, 1080x2400, text 1.5x
 
 ## The icon on the home screen
 
-2 problems
+13 problems
 ```

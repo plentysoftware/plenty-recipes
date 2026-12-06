@@ -1,36 +1,31 @@
-# build-p2-recipes: failure
+# build-p2-recipes: success
 
-- commit: a66143487ba9620b5e69ab7d31ee22545c4a5852
+- commit: a0acd080aee7db0cca4f1d9eafe5b5fecd8b87c4
 - ref: p2-recipes
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47598598197
-- time: 2026-12-06T02:34:26Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47599230284
+- time: 2026-12-06T02:40:48Z
 
 ## Errors
 ```
-e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/test/kotlin/org/plentysoftware/recipes/UpdateTest.kt:105:34 Unresolved reference 'homeNetwork'.
-e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/test/kotlin/org/plentysoftware/recipes/UpdateTest.kt:106:34 Unresolved reference 'homeNetwork'.
-e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/test/kotlin/org/plentysoftware/recipes/UpdateTest.kt:107:34 Unresolved reference 'homeNetwork'.
-e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/test/kotlin/org/plentysoftware/recipes/UpdateTest.kt:108:34 Unresolved reference 'homeNetwork'.
-
-> Task :app:packageFossDebug
-> Task :app:createFossDebugApkListingFileRedirect
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796524299525.json
---
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':app:compileFossDebugUnitTestKotlin' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: UNRESOLVED_REFERENCE
-       Kotlin compiler error
-         Unresolved reference 'homeNetwork'.
-         Location: /home/runner/work/plenty-recipes/plenty-recipes/app/src/test/kotlin/org/plentysoftware/recipes/UpdateTest.kt:105
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:419:63 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:419:66 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1040:84 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1040:87 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1049:62 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1049:65 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1050:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1051:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1051:50 'static field PROTOCOL: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1052:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1052:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1182:50 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1342:62 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1342:65 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1343:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:50 'static field PROTOCOL: String' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
@@ -109,39 +104,22 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/or
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
+> Task :app:mergeLibDexFossDebug
 > Task :app:dexBuilderFossDebug
 > Task :app:bundleFossDebugClassesToRuntimeJar
 > Task :app:bundleFossDebugClassesToCompileJar
 > Task :app:mergeProjectDexFossDebug
-> Task :app:mergeLibDexFossDebug
-
-> Task :app:compileFossDebugUnitTestKotlin FAILED
-e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/test/kotlin/org/plentysoftware/recipes/UpdateTest.kt:105:34 Unresolved reference 'homeNetwork'.
-e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/test/kotlin/org/plentysoftware/recipes/UpdateTest.kt:106:34 Unresolved reference 'homeNetwork'.
-e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/test/kotlin/org/plentysoftware/recipes/UpdateTest.kt:107:34 Unresolved reference 'homeNetwork'.
-e: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/test/kotlin/org/plentysoftware/recipes/UpdateTest.kt:108:34 Unresolved reference 'homeNetwork'.
-
+> Task :app:compileFossDebugUnitTestKotlin
+> Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compressFossDebugUnitTestJavaRes
+> Task :app:extractFossDebugUnitTestJavaRes
+> Task :app:testFossDebugUnitTest
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796524299525.json
+> Task :app:assembleFossDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796524723158.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/build/reports/problems/problems-report.html
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':app:compileFossDebugUnitTestKotlin' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: UNRESOLVED_REFERENCE
-       Kotlin compiler error
-         Unresolved reference 'homeNetwork'.
-         Location: /home/runner/work/plenty-recipes/plenty-recipes/app/src/test/kotlin/org/plentysoftware/recipes/UpdateTest.kt:105
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -149,6 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 2m 45s
-67 actionable tasks: 67 executed
+BUILD SUCCESSFUL in 2m 2s
+70 actionable tasks: 70 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```

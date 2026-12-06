@@ -40,7 +40,8 @@
         <activity android:label="@string/app_home_name"
             android:name=".RecipesActivity"
             android:exported="true"
-            android:launchMode="singleTask">
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -77,6 +78,7 @@
         <activity
             android:name=".ScanActivity"
             android:exported="false"
+            android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|screenLayout" />
 
         <activity
@@ -97,16 +99,23 @@
             android:turnScreenOn="true"
             android:taskAffinity="" />
 
+        <!-- not exported: other apps reach Settings only through the alias below, which opens its main page -->
         <activity
             android:name=".RecipesSettingsActivity"
+            android:exported="false"
+            android:label="@string/rc_settings"
+            android:parentActivityName=".RecipesActivity" />
+
+        <activity-alias
+            android:name=".SettingsEntry"
             android:exported="true"
             android:label="@string/rc_settings"
-            android:parentActivityName=".RecipesActivity">
+            android:targetActivity=".RecipesSettingsActivity">
             <intent-filter>
                 <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <service
             android:name=".ScanService"

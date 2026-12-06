@@ -2,7 +2,6 @@ package org.plentysoftware.recipes
 
 import android.app.NotificationManager
 import android.content.Intent
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
@@ -12,14 +11,19 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import org.plentysoftware.settings.ConnectPage
+import org.plentysoftware.settings.PlentyPermissions
 import org.plentysoftware.settings.PlentySettingsScreen
 import org.plentysoftware.settings.SettingsPage
 import org.plentysoftware.settings.SettingsRow
 import org.plentysoftware.settings.SettingsSection
 import org.plentysoftware.settings.SharedPages
 import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyAlertBuilder
+import org.plentysoftware.ui.PlentyChoice
+import org.plentysoftware.ui.PlentyDialogs
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
+import org.plentysoftware.ui.choose
 import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.extensions.getProperBackgroundColor
@@ -28,7 +32,11 @@ import org.fossify.commons.extensions.setStatusBarAppearance
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.helpers.ensureBackgroundThread
 
-/** Plenty Recipes' settings, the same layout, names and behaviour as every Plenty app (Restock style). */
+/**
+ * Plenty Recipes' settings: the family's main page (SharedPages.main, the same order and pages as every Plenty app),
+ * with Recipes' own section third (Recipes and meal plan, Shopping list, Cooking history), the cooking timers on the
+ * Notifications page, and what timers need on the shared Permissions page.
+ */
 class RecipesSettingsActivity : RecipesBaseActivity() {
     private lateinit var screen: PlentySettingsScreen
     private val prefs by lazy { RecipesPrefs(this) }
@@ -50,10 +58,15 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
     private fun page(id: String): SettingsPage? = when (id) {
         PlentySettingsScreen.MAIN -> main()
         RECIPES -> recipesPage()
-        TIMERS -> timersPage()
         SHOPPING -> shoppingPage()
-        PERMISSIONS -> permissionsPage()
-        ABOUT -> about()
+        // the cooking timers are on the Notifications page (0.20.0); the old page names still open it
+        SharedPages.NOTIFICATIONS, TIMERS -> notificationsPage()
+        // before 0.20.0 these were Recipes' own pages: now the shared ones
+        PERMISSIONS -> SharedPages.shared(this, SharedPages.PERMISSIONS) { screen.draw() }
+        ABOUT -> SharedPages.shared(this, SharedPages.ABOUT) { screen.draw() }
+        SharedPages.PRIVACY -> SharedPages.privacy(this, { screen.draw() }, more = listOf(
+            SettingsSection(s(R.string.rs_privacy_leaves), listOf(SettingsRow.Note(s(R.string.rs_privacy)))),
+        ))
         ConnectPage.ID -> ConnectPage.page(
             activity = this,
             kinds = listOf(RecipesSync.RECIPES to s(R.string.rc_sync_recipes), RecipesSync.PLAN to s(R.string.rc_sync_plan)),
@@ -73,6 +86,13 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
 
     private fun main(): SettingsPage {
         SharedPages.issuesUrl = "$REPO/issues"
+        // what each permission is for, in Recipes' words (Settings > Permissions)
+        PlentyPermissions.why = mapOf(
+            PlentyPermissions.NOTIFICATIONS to s(R.string.rs_perm_notifications_info),
+            PlentyPermissions.EXACT_ALARMS to s(R.string.rs_perm_alarms_info),
+            PlentyPermissions.FULL_SCREEN to s(R.string.rs_perm_full_screen_info),
+            PlentyPermissions.CAMERA to s(R.string.rs_perm_camera_info),
+        )
         return SharedPages.main(
             context = this,
             icon = R.drawable.rc_ic_recipes,
@@ -81,25 +101,60 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
                 SettingsSection(
                     s(R.string.rs_section_recipes), listOf(
                         SettingsRow.Page(s(R.string.rs_recipes_plan), R.drawable.rc_ic_recipes, RECIPES),
-                        SettingsRow.Page(s(R.string.rs_shopping), R.drawable.rc_ic_basket, SHOPPING, summary = { shopSummary() }),
-                        SettingsRow.Action(s(R.string.rs_history), icon = R.drawable.rc_ic_history, value = { CookingHistory.all(this).size.takeIf { it > 0 }?.toString() }) { a ->
+                        SettingsRow.Page(s(R.string.rs_shopping), R.drawable.rc_ic_basket, SHOPPING),
+                        SettingsRow.Action(s(R.string.rs_history), icon = R.drawable.rc_ic_history) { a ->
                             a.startActivity(Intent(a, HistoryActivity::class.java))
                         },
                     )
                 ),
             ),
-            // cooking timers ring as notifications (alarms): they're in Notifications, like every Plenty app's; what
-            // the app is allowed to do has its own page right under them
-            notificationRows = listOf(
-                SettingsRow.Page(s(R.string.rs_timers), R.drawable.rc_ic_timer, TIMERS),
-                SettingsRow.Page(s(R.string.rs_permissions), R.drawable.rc_ic_shield, PERMISSIONS, summary = { permissionsSummary() }),
+            // cooking timers ring as notifications: they're on the Notifications page, like every Plenty app's reminders
+            notificationsPage = SharedPages.NOTIFICATIONS,
+            permissions = permissionNeeds(),
+            // what needs no permission at all, under the list (photos through the photo picker, the internet)
+            permissionRows = listOf(
+                SettingsRow.Note(s(R.string.rs_perm_photos_note)),
+                SettingsRow.Note(s(R.string.rs_perm_internet_note)),
             ),
             helpUrl = "$REPO#help",
-            aboutPage = ABOUT,
-            // for anyone without a GitHub account (Send feedback opens GitHub issues)
-            extraHelp = listOf(SettingsRow.Action(s(R.string.rs_feedback_email), s(R.string.rs_feedback_email_info), icon = org.fossify.commons.R.drawable.plenty_ic_send) { a -> emailSupport(a) }),
+            about = SharedPages.AboutInfo(
+                sourceUrl = REPO,
+                extra = listOf(
+                    SettingsRow.Action(s(R.string.rs_privacy_policy), value = { "README" }) { SharedPages.openLink(it, "$REPO#privacy") },
+                    SettingsRow.Action(s(R.string.rs_security), value = { "SECURITY.md" }) { SharedPages.openLink(it, "$REPO/blob/main/SECURITY.md") },
+                ),
+                credits = listOf(
+                    "Tesseract OCR (Apache-2.0)" to "https://github.com/tesseract-ocr/tesseract",
+                    "Tesseract4Android (Apache-2.0)" to "https://github.com/adaptech-cz/Tesseract4Android",
+                    "tessdata_fast, English (Apache-2.0)" to "https://github.com/tesseract-ocr/tessdata_fast",
+                    "schema.org Recipe (CC BY-SA 3.0)" to "https://schema.org/Recipe",
+                    s(R.string.rs_credit_mealie) to "https://mealie.io",
+                    s(R.string.rs_credit_nextcloud) to "https://github.com/nextcloud/cookbook",
+                ),
+            ),
             openBin = { a -> a.startActivity(Intent(a, BinActivity::class.java)) },
         )
+    }
+
+    /**
+     * Everything Plenty Recipes may be allowed, for the shared Permissions page: what the manifest asks for
+     * (notifications, the camera, full-screen alerts), alarms on Android 12 (from 13 a kitchen timer has them without
+     * asking), and Do Not Disturb, which lets a timer ring even when Do Not Disturb holds alarms back.
+     */
+    private fun permissionNeeds(): List<PlentyPermissions.Need> {
+        val declared = PlentyPermissions.declared(this)
+        val alarms = if (Build.VERSION.SDK_INT in 31..32 && declared.none { it.id == PlentyPermissions.EXACT_ALARMS }) listOf(PlentyPermissions.exactAlarms(this)) else emptyList()
+        val dnd = PlentyPermissions.Need(
+            DND, s(R.string.rs_perm_dnd), s(R.string.rs_perm_dnd_info),
+            { c -> c.getSystemService(NotificationManager::class.java)?.isNotificationPolicyAccessGranted == true },
+        ) { a ->
+            try {
+                a.startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS))
+            } catch (_: Exception) {
+                SharedPages.openAppDetails(a)
+            }
+        }
+        return declared + alarms + dnd
     }
 
     private fun recipesPage() = SettingsPage(
@@ -110,9 +165,8 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
                     SettingsRow.Choice(s(R.string.rs_sort), null, {
                         listOf("recent" to s(R.string.rc_sort_recent), "az" to s(R.string.rc_sort_az), "quick" to s(R.string.rc_sort_quick), "cooked" to s(R.string.rc_sort_cooked))
                     }, { prefs.sort }, { prefs.sort = it }),
-                    SettingsRow.Choice(s(R.string.rs_amounts), s(R.string.rs_amounts_info), {
-                        listOf(Amounts.AS_WRITTEN to s(R.string.rs_amounts_written), Amounts.METRIC to s(R.string.rs_amounts_metric), Amounts.US to s(R.string.rs_amounts_us))
-                    }, { prefs.units.takeIf { it == Amounts.METRIC || it == Amounts.US } ?: Amounts.AS_WRITTEN }, { prefs.units = it }),
+                    // which units is Settings > Format's (metric or US, °C or °F): here only whether to change them
+                    SettingsRow.Toggle(s(R.string.rs_convert), s(R.string.rs_convert_info), { prefs.convert }, { prefs.convert = it }),
                     SettingsRow.Toggle(s(R.string.rs_show_nutrition), s(R.string.rs_show_nutrition_info), { prefs.showNutrition }, { prefs.showNutrition = it }),
                 )
             ),
@@ -126,11 +180,6 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
                 )
             ),
             SettingsSection(
-                s(R.string.rs_section_widget), listOf(
-                    SettingsRow.Action(s(R.string.rs_widget_add), s(R.string.rs_widget_add_info)) { a -> addWidget(a) },
-                )
-            ),
-            SettingsSection(
                 s(R.string.rs_section_coming), listOf(
                     SettingsRow.Note(s(R.string.rs_restock_note)),
                 )
@@ -138,30 +187,9 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
         )
     )
 
-    /** Puts the Today widget on the home screen (Android asks first), or says how where that can't be done. */
-    private fun addWidget(a: android.app.Activity) {
-        val m = android.appwidget.AppWidgetManager.getInstance(a)
-        val ok = try {
-            m != null && m.isRequestPinAppWidgetSupported && m.requestPinAppWidget(android.content.ComponentName(a, TodayWidget::class.java), null, null)
-        } catch (_: Exception) {
-            false
-        }
-        if (!ok) androidx.appcompat.app.AlertDialog.Builder(a)
-            .setTitle(R.string.rs_widget_add)
-            .setMessage(R.string.rs_widget_by_hand)
-            .setPositiveButton(org.fossify.commons.R.string.ok, null)
-            .showPlenty(a)
-    }
-
     // ------------------------------------------------------------------------------------------------ Shopping list
 
     private val shop by lazy { ShopPrefs(this) }
-
-    private fun shopSummary(): String = s(when (shop.mode) {
-        ShopPrefs.HA -> R.string.rs_shop_to_ha
-        ShopPrefs.HERE -> R.string.rs_shop_to_here
-        else -> R.string.rs_shop_not_yet
-    })
 
     /** Home Assistant's lists in the background, then a picker. */
     private fun pickHaList() {
@@ -181,16 +209,13 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
                         return@onSuccess
                     }
                     val now = Shop.pickList(this, lists)?.first
-                    androidx.appcompat.app.AlertDialog.Builder(this)
-                        .setTitle(R.string.rs_shop_which_list)
-                        .setSingleChoiceItems(lists.map { it.second }.toTypedArray(), lists.indexOfFirst { it.first == now }) { d, i ->
-                            shop.haList = lists[i].first
-                            shop.haListName = lists[i].second
-                            d.dismiss()
+                    PlentyDialogs.choose(this, s(R.string.rs_shop_which_list), null, lists.map { (entity, name) ->
+                        PlentyChoice(name, null) {
+                            shop.haList = entity
+                            shop.haListName = name
                             screen.draw()
                         }
-                        .setNegativeButton(org.fossify.commons.R.string.cancel, null)
-                        .showPlenty(this)
+                    }, picked = lists.indexOfFirst { it.first == now })
                 }
             }
         }
@@ -202,15 +227,17 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
         val url = Bits.field(this, s(R.string.rs_ha_address_hint)).apply {
             setText(shop.haUrl)
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_NEXT
         }
         val token = Bits.field(this, s(if (HomeAssistant.isSet(this)) R.string.rs_ha_token_keep_hint else R.string.rs_ha_token_hint)).apply {
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
         }
         box.addView(PlentyUi.text(this, s(R.string.rs_ha_connect_body), 0.88f).apply { setPadding(0, 0, 0, Bits.dp(context, 10)) })
         box.addView(url)
         box.addView(token, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this@RecipesSettingsActivity, 8) })
         box.addView(PlentyUi.text(this, s(R.string.rs_ha_token_private), 0.78f).apply { alpha = 0.75f; setPadding(0, Bits.dp(context, 8), 0, 0) })
-        val d = androidx.appcompat.app.AlertDialog.Builder(this)
+        val d = PlentyAlertBuilder(this)
             .setTitle(R.string.rs_ha_connect)
             .setView(ScrollView(this).apply { addView(box) })
             .setPositiveButton(R.string.rs_ha_connect_button, null)
@@ -277,7 +304,7 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
                             toast(R.string.rs_ha_forgotten)
                             screen.draw()
                         },
-                        SettingsRow.Action(s(R.string.rc_shop_restock_title), s(R.string.rc_shop_restock_short), icon = org.fossify.commons.R.drawable.plenty_ic_info) { a -> ShopSheet.restockInfo(a) },
+                        SettingsRow.Action(s(R.string.rc_shop_restock_title), s(R.string.rc_shop_restock_short)) { a -> ShopSheet.restockInfo(a) },
                     )
                 ),
                 SettingsSection(
@@ -296,130 +323,29 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
         )
     }
 
-    private fun timersPage(): SettingsPage {
-        return SettingsPage(
-            TIMERS, s(R.string.rs_timers), R.drawable.rc_ic_timer, s(R.string.rs_timers_desc), listOf(
-                SettingsSection(
-                    null, listOf(
-                        SettingsRow.Choice(s(R.string.rs_sound), null, {
-                            listOf("beep" to s(R.string.rs_sound_beep), "alarm" to s(R.string.rs_sound_alarm))
-                        }, { timers.sound.takeIf { it == "beep" || it == "alarm" } ?: "beep" }, { timers.sound = it }),
-                        SettingsRow.Action(s(R.string.rs_try_sound), s(R.string.rs_try_sound_info)) {
-                            startTimer(1, s(R.string.rs_try_sound)) { toast(R.string.rs_try_sound_soon) }
-                        },
-                        SettingsRow.Toggle(s(R.string.rs_vibrate), null, { timers.vibrate }, { timers.vibrate = it }),
-                        SettingsRow.Choice(s(R.string.rs_ring_for), s(R.string.rs_ring_for_info), {
-                            listOf(0 to s(R.string.rs_until_stopped), 1 to s(R.string.rs_one_minute), 5 to s(R.string.rs_five_minutes), 10 to s(R.string.rs_ten_minutes))
-                        }, { timers.ringFor }, { timers.ringFor = it }),
-                        SettingsRow.Toggle(s(R.string.rs_lock_screen), s(R.string.rs_lock_screen_info), { timers.showOnLockScreen }, { timers.showOnLockScreen = it }),
-                        SettingsRow.Toggle(s(R.string.rs_screen_on), s(R.string.rs_screen_on_info), { timers.keepScreenOn }, { timers.keepScreenOn = it }),
-                    )
-                ),
-                // what a timer needs to ring on time and through Do Not Disturb is on Permissions
-                SettingsSection(null, listOf(SettingsRow.Page(s(R.string.rs_permissions), R.drawable.rc_ic_shield, PERMISSIONS, summary = { permissionsSummary() }))),
-            )
-        )
-    }
+    // ------------------------------------------------------------------------------------------------ Notifications
 
-    // ------------------------------------------------------------------------------------------------ Permissions
-
-    private fun allowed(on: Boolean) = s(if (on) R.string.rs_allowed else R.string.rs_not_allowed)
-
-    private fun permissionsSummary(): String? {
-        val nm = getSystemService(NotificationManager::class.java)
-        return if (!nm.areNotificationsEnabled()) s(R.string.rs_perm_needs_you) else null
-    }
-
-    /** Everything Plenty Recipes may do on the phone, what it's for, and where to change it. */
-    private fun permissionsPage(): SettingsPage {
-        val nm = getSystemService(NotificationManager::class.java)
-        val am = getSystemService(android.app.AlarmManager::class.java)
-        return SettingsPage(
-            PERMISSIONS, s(R.string.rs_permissions), R.drawable.rc_ic_shield, s(R.string.rs_permissions_desc), listOf(
-                SettingsSection(
-                    s(R.string.rs_section_timers_need), listOf(
-                        SettingsRow.Action(s(R.string.rs_perm_notifications), s(R.string.rs_perm_notifications_info), value = { allowed(nm.areNotificationsEnabled()) }) { _ ->
-                            open(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
-                        },
-                        SettingsRow.Action(s(R.string.rs_perm_alarms), s(R.string.rs_perm_alarms_info), value = { allowed(Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) },
-                            visible = { Build.VERSION.SDK_INT >= 31 }) { _ ->
-                            if (Build.VERSION.SDK_INT >= 31) open(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName")))
-                        },
-                        SettingsRow.Action(s(R.string.rs_perm_dnd), s(R.string.rs_perm_dnd_info), value = { allowed(nm.isNotificationPolicyAccessGranted) }) { _ ->
-                            open(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS))
-                        },
-                        SettingsRow.Action(s(R.string.rs_perm_full_screen), s(R.string.rs_perm_full_screen_info),
-                            value = { allowed(Build.VERSION.SDK_INT < 34 || nm.canUseFullScreenIntent()) }, visible = { Build.VERSION.SDK_INT >= 34 }) { _ ->
-                            if (Build.VERSION.SDK_INT >= 34) open(Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:$packageName")))
-                        },
-                    )
-                ),
-                SettingsSection(
-                    s(R.string.rs_section_no_permission), listOf(
-                        SettingsRow.Note(s(R.string.rs_perm_photos_note)),
-                        SettingsRow.Note(s(R.string.rs_perm_internet_note)),
-                    )
-                ),
-                SettingsSection(
-                    null, listOf(
-                        SettingsRow.Action(s(R.string.rs_perm_all), s(R.string.rs_perm_all_info)) { _ ->
-                            open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
-                        },
-                    )
-                ),
-            )
-        )
-    }
-
-    /** An email to Plenty Software support, with the app's version (nothing else about the phone or your recipes). */
-    private fun emailSupport(a: android.app.Activity) {
-        val i = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).putExtra(Intent.EXTRA_EMAIL, arrayOf(SUPPORT))
-            .putExtra(Intent.EXTRA_SUBJECT, "Plenty Recipes " + BuildConfig.VERSION_NAME)
-        try {
-            a.startActivity(i)
-        } catch (_: Exception) {
-            a.toast(org.fossify.commons.R.string.no_app_found)
-        }
-    }
-
-    private fun open(i: Intent) {
-        try {
-            startActivity(i)
-        } catch (_: Exception) {
-            try {
-                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
-            } catch (_: Exception) {
-            }
-        }
-    }
-
-    private fun about() = SettingsPage(
-        ABOUT, s(R.string.rs_about), org.fossify.commons.R.drawable.plenty_ic_about, s(R.string.rs_about_desc), listOf(
+    /** The cooking timers (how they ring), then Android's notification settings for the app, last. */
+    private fun notificationsPage() = SharedPages.notifications(
+        this, SharedPages.NOTIFICATIONS, s(R.string.rs_notifications_desc), listOf(
             SettingsSection(
-                null, listOf(
-                    SettingsRow.Action(s(R.string.rs_version), value = { BuildConfig.VERSION_NAME }) {},
-                    SettingsRow.Action(s(R.string.rs_whats_new), value = { "GitHub" }) { SharedPages.openLink(it, "$REPO/releases") },
-                    SettingsRow.Action(s(R.string.rs_website), value = { WEBSITE.removePrefix("https://") }) { SharedPages.openLink(it, WEBSITE) },
-                    SettingsRow.Action(s(R.string.rs_privacy_policy), value = { "README" }) { SharedPages.openLink(it, "$REPO#privacy") },
-                    SettingsRow.Action(s(R.string.rs_security), value = { "SECURITY.md" }) { SharedPages.openLink(it, "$REPO/blob/main/SECURITY.md") },
-                    SettingsRow.Action(s(R.string.rs_licence), value = { s(R.string.rs_licence_value) }) { SharedPages.openLink(it, "$REPO/blob/main/LICENSE") },
-                    SettingsRow.Action(s(R.string.rs_source), value = { REPO.removePrefix("https://") }) { SharedPages.openLink(it, REPO) },
+                s(R.string.rs_timers), listOf(
+                    SettingsRow.Choice(s(R.string.rs_sound), null, {
+                        listOf("beep" to s(R.string.rs_sound_beep), "alarm" to s(R.string.rs_sound_alarm))
+                    }, { timers.sound.takeIf { it == "beep" || it == "alarm" } ?: "beep" }, { timers.sound = it }),
+                    SettingsRow.Action(s(R.string.rs_try_sound), s(R.string.rs_try_sound_info)) {
+                        startTimer(1, s(R.string.rs_try_sound)) { toast(R.string.rs_try_sound_soon) }
+                    },
+                    SettingsRow.Toggle(s(R.string.rs_vibrate), null, { timers.vibrate }, { timers.vibrate = it }),
+                    SettingsRow.Choice(s(R.string.rs_ring_for), s(R.string.rs_ring_for_info), {
+                        listOf(0 to s(R.string.rs_until_stopped), 1 to s(R.string.rs_one_minute), 5 to s(R.string.rs_five_minutes), 10 to s(R.string.rs_ten_minutes))
+                    }, { timers.ringFor }, { timers.ringFor = it }),
+                    SettingsRow.Toggle(s(R.string.rs_lock_screen), s(R.string.rs_lock_screen_info), { timers.showOnLockScreen }, { timers.showOnLockScreen = it }),
+                    SettingsRow.Toggle(s(R.string.rs_screen_on), s(R.string.rs_screen_on_info), { timers.keepScreenOn }, { timers.keepScreenOn = it }),
+                    SettingsRow.Note(s(R.string.rs_timers_note)),
                 )
             ),
-            SettingsSection(
-                s(R.string.rs_credits), listOf(
-                    SettingsRow.Note(s(R.string.rs_credits_body)),
-                    SettingsRow.Action("Fossify Commons and Fossify Clock", value = { "GPL-3.0" }) { SharedPages.openLink(it, "https://github.com/FossifyOrg") },
-                    SettingsRow.Action("Tesseract OCR", value = { "Apache-2.0" }) { SharedPages.openLink(it, "https://github.com/tesseract-ocr/tesseract") },
-                    SettingsRow.Action("Tesseract4Android", value = { "Apache-2.0" }) { SharedPages.openLink(it, "https://github.com/adaptech-cz/Tesseract4Android") },
-                    SettingsRow.Action("tessdata_fast (English)", value = { "Apache-2.0" }) { SharedPages.openLink(it, "https://github.com/tesseract-ocr/tessdata_fast") },
-                    SettingsRow.Action("Mealie", value = { s(R.string.rs_ideas) }) { SharedPages.openLink(it, "https://mealie.io") },
-                    SettingsRow.Action("Nextcloud Cookbook", value = { s(R.string.rs_ideas) }) { SharedPages.openLink(it, "https://github.com/nextcloud/cookbook") },
-                    SettingsRow.Action("schema.org Recipe", value = { "CC BY-SA 3.0" }) { SharedPages.openLink(it, "https://schema.org/Recipe") },
-                )
-            ),
-            SettingsSection(null, listOf(SettingsRow.Note(s(R.string.rs_privacy)))),
-        )
+        ),
     )
 
     companion object {
@@ -428,9 +354,8 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
         const val SHOPPING = "shopping"
         const val PERMISSIONS = "permissions"
         const val ABOUT = "about"
+        const val DND = "dnd"
         const val REPO = "https://github.com/plentysoftware/plenty-recipes"
-        const val WEBSITE = "https://apps.plentysoftware.org/recipes/"
-        const val SUPPORT = "support@plentysoftware.org"
     }
 }
 
@@ -452,8 +377,11 @@ class BinActivity : RecipesBaseActivity() {
             val p = Bits.dp(context, 12)
             setPadding(p, Bits.dp(context, 8), p, Bits.dp(context, 24))
         }
-        root.addView(ScrollView(this).apply { addView(Wide.centred(col, 720)) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        val scroll = ScrollView(this).apply { addView(Wide.centred(col, 720)) }
+        root.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
+        // the last recipe stays clear of Android's own bars
+        PlentyUi.padForBottomBar(scroll)
     }
 
     override fun onResume() {

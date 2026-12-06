@@ -268,7 +268,7 @@ class CookActivity : RecipesBaseActivity() {
             setPadding(p, Bits.dp(context, 8), p, 0)
             addView(field)
         }
-        androidx.appcompat.app.AlertDialog.Builder(this)
+        org.plentysoftware.ui.PlentyAlertBuilder(this)
             .setTitle(R.string.rc_how_long)
             .setView(box)
             .setPositiveButton(R.string.rc_start) { _, _ ->

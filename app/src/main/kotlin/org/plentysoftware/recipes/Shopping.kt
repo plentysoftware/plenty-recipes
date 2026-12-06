@@ -50,7 +50,8 @@ import javax.crypto.spec.GCMParameterSpec
  *   and Home Assistant set up on the server, it goes through the server (nothing to set up here); without, this app
  *   can talk to Home Assistant itself with an address and a long-lived access token. Restock picks things up from
  *   that list too, so they land in its pantry and shopping list.
- * - **Here**: a plain list in this app, on its own Shop tab. It's kept on this phone only: not backed up, not synced.
+ * - **Here**: a plain list in this app, on its own Shop tab. It's kept on this phone (and your other phone, when they
+ *   sync with each other): not backed up, and not on Plenty Connect.
  *
  * Either way the name of each thing can be changed before it's added ("peas and corn" -> "Frozen peas and corn").
  */
@@ -113,7 +114,10 @@ class ShopPrefs(context: Context) {
 /** One thing on a shopping list: its name, ticked off or not, and (on Home Assistant) its id there. */
 data class ShopItem(val id: String = UUID.randomUUID().toString(), val name: String, val done: Boolean = false, val added: Long = System.currentTimeMillis(), val rev: Long = 0)
 
-/** This app's own shopping list, on this phone only (never in backups, exports or Plenty Connect). */
+/**
+ * This app's own shopping list: on this phone, and your other phone when they sync (Sync with your other phone).
+ * Never in backups, exports or Plenty Connect.
+ */
 object LocalShop {
     private fun file(c: Context) = File(c.filesDir, "shopping_here.json")
     private val lock = Any()
@@ -136,6 +140,8 @@ object LocalShop {
             f.writeText(tmp.readText())
             tmp.delete()
         }
+        // your other phone's copy (Sync with your other phone) hears soon
+        if (!RecipesPhoneSync.applying) org.plentysoftware.sync.PlentySync.soon(c)
     }
 
     /** Adds names not already on the list (and not ticked off); a ticked one with the same name comes back unticked. */
@@ -210,26 +216,14 @@ object HomeAssistant {
             throw Problem("That isn't an address. Use your Home Assistant address, like http://homeassistant.local:8123.")
         }
         if (u.host.isNullOrEmpty()) throw Problem("That isn't an address. Use your Home Assistant address, like http://homeassistant.local:8123.")
-        if (u.protocol == "http" && !homeNetwork(u.host)) throw Problem("Out on the internet, Home Assistant needs an https address, so the token can't be read on the way.")
+        if (u.protocol == "http" && !org.plentysoftware.PlentyNet.safeToUse(t)) throw Problem("Out on the internet, Home Assistant needs an https address, so the token can't be read on the way.")
         return "${u.protocol}://${u.authority}${u.path.trimEnd('/')}"
     }
 
-    /** On the home network, Tailscale or .local: plain http is allowed there (it's how most people reach Home Assistant at home). */
-    fun homeNetwork(host: String): Boolean {
-        val h = host.trim('[', ']').lowercase(Locale.ROOT)
-        if (h.endsWith(".local") || h.endsWith(".lan") || h.endsWith(".home.arpa") || h.endsWith(".ts.net") || !h.contains('.') && !h.contains(':')) return true
-        return try {
-            java.net.InetAddress.getAllByName(h).all { a ->
-                a.isSiteLocalAddress || a.isLinkLocalAddress || a.isLoopbackAddress ||
-                    (a is java.net.Inet6Address && (a.address[0].toInt() and 0xfe) == 0xfc) ||
-                    (a is java.net.Inet4Address && a.address[0].toInt() and 0xff == 100 && (a.address[1].toInt() and 0xc0) == 64)
-            }
-        } catch (_: Exception) {
-            false
-        }
-    }
-
     private fun call(url: String, token: String, method: String, path: String, body: String? = null): String {
+        // plain http only to your own network: a name is looked up each time, and must still point there, before the
+        // token is sent (PlentyNet.safeToConnect)
+        if (!org.plentysoftware.PlentyNet.safeToConnect(url)) throw Problem("Out on the internet, Home Assistant needs an https address, so the token can't be read on the way.")
         val c = URL(url + path).openConnection() as HttpURLConnection
         try {
             c.instanceFollowRedirects = false // a redirect could carry the token somewhere else
@@ -342,7 +336,8 @@ object ServerHomeAssistant {
             put("changes", JsonArray(changes))
         }).jsonObject
         val bad = (answer["results"] as? JsonArray).orEmpty().mapNotNull { it as? JsonObject }.firstOrNull { it["error"] != null }
-        if (bad != null) throw IOException(c.getString(R.string.rc_shop_server_refused))
+        if (bad != null) throw IOException(RecipesSync.refusedWords(c, bad["error"]?.jsonPrimitive?.contentOrNull)?.takeIf { bad["error"]?.jsonPrimitive?.contentOrNull in setOf("too-big", "full") }
+            ?: c.getString(R.string.rc_shop_server_refused))
     }
 
     fun add(c: Context, entity: String, listName: String, names: List<String>) {
@@ -363,6 +358,8 @@ object ServerHomeAssistant {
                     put("title", n)
                     put("done", false)
                     put("order", (now + i).toDouble())
+                    // a shopping item (the web page shows shopping lists in their own view)
+                    put("shopping", true)
                 })
             }
         })
@@ -525,7 +522,7 @@ object ShopSheet {
             tick to field
         }
         if (prefs.mode == ShopPrefs.HA) box.addView(restockTip(a, ink))
-        val d = androidx.appcompat.app.AlertDialog.Builder(a)
+        val d = org.plentysoftware.ui.PlentyAlertBuilder(a)
             .setTitle(title)
             .setView(ScrollView(a).apply { addView(box) })
             .setPositiveButton(R.string.rc_shop_add_button, null)
@@ -564,7 +561,7 @@ object ShopSheet {
                     a.toast(a.resources.getQuantityString(R.plurals.rc_shop_added_ha, names.size, names.size, list))
                 }.onFailure { e ->
                     // Home Assistant couldn't be reached: nothing's lost, it can go on this app's own list instead
-                    androidx.appcompat.app.AlertDialog.Builder(a)
+                    org.plentysoftware.ui.PlentyAlertBuilder(a)
                         .setTitle(R.string.rc_shop_ha_failed)
                         .setMessage((e.message ?: a.getString(R.string.rc_shop_no_ha)) + "\n\n" + a.getString(R.string.rc_shop_ha_failed_body))
                         .setPositiveButton(R.string.rc_shop_keep_here_instead) { _, _ ->
@@ -590,7 +587,7 @@ object ShopSheet {
     }
 
     fun restockInfo(a: Activity) {
-        androidx.appcompat.app.AlertDialog.Builder(a)
+        org.plentysoftware.ui.PlentyAlertBuilder(a)
             .setTitle(R.string.rc_shop_restock_title)
             .setMessage(R.string.rc_shop_restock_body)
             .setPositiveButton(R.string.rc_shop_restock_open) { _, _ ->
@@ -622,7 +619,7 @@ object ShopSheet {
                 if (ha == null) {
                     prefs.mode = ShopPrefs.HERE
                     prefs.tab = true
-                    androidx.appcompat.app.AlertDialog.Builder(a)
+                    org.plentysoftware.ui.PlentyAlertBuilder(a)
                         .setTitle(R.string.rc_shop_first_title)
                         .setMessage(R.string.rc_shop_first_here_body)
                         .setPositiveButton(org.fossify.commons.R.string.ok) { _, _ -> then() }
@@ -630,7 +627,7 @@ object ShopSheet {
                     return@runOnUiThread
                 }
                 val list = Shop.pickList(a, ha.second)?.second ?: a.getString(R.string.rc_shop_ha_shopping)
-                val d = androidx.appcompat.app.AlertDialog.Builder(a)
+                val d = org.plentysoftware.ui.PlentyAlertBuilder(a)
                     .setTitle(R.string.rc_shop_first_title)
                     .setMessage(a.getString(if (ha.first == Shop.Via.SERVER) R.string.rc_shop_first_ha_server else R.string.rc_shop_first_ha_app, list))
                     .setPositiveButton(R.string.rc_shop_use_ha) { _, _ ->

@@ -148,8 +148,9 @@ data class Recipe(
             books = strings(o.optJSONArray("books")),
             sourceUrl = o.optString("sourceUrl"),
             sourceName = o.optString("sourceName"),
-            photo = o.optString("photo"),
-            pages = strings(o.optJSONArray("pages")),
+            // only names this app makes (or a web page's photo still to fetch): never a path
+            photo = o.optString("photo").takeIf { it.startsWith(SchemaRecipe.REMOTE) || RecipeStore.isSafeName(it) }.orEmpty(),
+            pages = strings(o.optJSONArray("pages")).filter { RecipeStore.isSafeName(it) },
             favourite = o.optBoolean("favourite"),
             created = o.optLong("created", System.currentTimeMillis()),
             modified = o.optLong("modified", System.currentTimeMillis()),

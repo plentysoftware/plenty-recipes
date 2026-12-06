@@ -1,5 +1,6 @@
 package org.plentysoftware.recipes
 
+import org.plentysoftware.ui.list
 import android.app.Activity
 import android.content.Intent
 import android.graphics.BitmapFactory
@@ -140,7 +141,7 @@ class EditorActivity : RecipesBaseActivity() {
             finish()
             return
         }
-        androidx.appcompat.app.AlertDialog.Builder(this)
+        org.plentysoftware.ui.PlentyAlertBuilder(this)
             .setTitle(R.string.rc_unsaved)
             .setMessage(R.string.rc_unsaved_body)
             .setPositiveButton(R.string.rc_save) { _, _ -> save() }
@@ -155,7 +156,8 @@ class EditorActivity : RecipesBaseActivity() {
         this.hint = hint
         setText(value)
         setTextColor(getProperTextColor())
-        setHintTextColor(PlentyTheme.mix(getProperTextColor(), PlentyUi.cardColor(context), if (PlentyTheme.highContrast(context)) 0.25f else 0.38f))
+        // hint words readable at 4.5:1 on the box (the family's shared rule)
+        PlentyUi.readableHint(this)
         textSize = if (big) 20f else 16f
         if (big) setTypeface(typeface, android.graphics.Typeface.BOLD)
         inputType = when {
@@ -379,10 +381,9 @@ class EditorActivity : RecipesBaseActivity() {
 
     private fun fractions() {
         val list = arrayOf("½", "⅓", "⅔", "¼", "¾", "⅛")
-        androidx.appcompat.app.AlertDialog.Builder(this)
-            .setTitle(R.string.rc_tool_fraction)
-            .setItems(list) { _, i -> insert(list[i]) }
-            .showPlenty(this)
+        org.plentysoftware.ui.PlentyDialogs.list(this, getString(R.string.rc_tool_fraction), null, list.map { f ->
+            org.plentysoftware.ui.PlentyListItem(f) { insert(f) }
+        })
     }
 
     /** Changes the selected words, or the whole box when nothing's selected. */

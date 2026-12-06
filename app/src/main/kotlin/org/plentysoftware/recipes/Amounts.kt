@@ -5,8 +5,8 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 /**
- * Showing amounts the way you like them (Settings > Recipes and meal plan > Amounts): as the recipe wrote them,
- * metric (grams, millilitres, °C) or US (cups, ounces, °F). The recipe itself never changes; only what's shown.
+ * Showing amounts the way you like them (Settings > Recipes and meal plan > Convert amounts, to the units in
+ * Settings > Format): as the recipe wrote them, metric (grams, millilitres, °C) or US (cups, ounces, °F). The recipe itself never changes; only what's shown.
  * Spoons (tsp, tbsp) and things counted ("2 eggs") stay as they are. Cups are Australian (250 mL) going to metric,
  * and US (about 237 mL) coming from millilitres to US.
  */
@@ -15,7 +15,12 @@ object Amounts {
     const val METRIC = "metric"
     const val US = "us"
 
-    private fun mode(c: Context) = RecipesPrefs(c).units
+    /** As written, or (Convert amounts on) Settings > Format's units: metric, or US cups and ounces. */
+    private fun mode(c: Context): String = when {
+        !RecipesPrefs(c).convert -> AS_WRITTEN
+        org.plentysoftware.theme.PlentyRegion.metric(c) -> METRIC
+        else -> US
+    }
 
     /** An ingredient line, shown in the units picked. */
     fun show(c: Context, line: String): String = when (mode(c)) {
@@ -24,11 +29,11 @@ object Amounts {
         else -> line
     }
 
-    /** A step: oven temperatures in the units picked. */
-    fun step(c: Context, text: String): String = when (mode(c)) {
-        METRIC -> Converter.fahrenheitToCelsius(text)
-        US -> celsiusToFahrenheit(text)
-        else -> text
+    /** A step: oven temperatures in Settings > Format's temperature (when Convert amounts is on). */
+    fun step(c: Context, text: String): String = when {
+        !RecipesPrefs(c).convert -> text
+        org.plentysoftware.theme.PlentyRegion.fahrenheit(c) -> celsiusToFahrenheit(text)
+        else -> Converter.fahrenheitToCelsius(text)
     }
 
     private fun unitOf(u: String) = u.lowercase(Locale.ROOT).let { if (it.length > 3 && it.endsWith("s") && it != "glass") it.dropLast(1) else it }

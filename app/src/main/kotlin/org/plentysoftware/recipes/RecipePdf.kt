@@ -1,5 +1,6 @@
 package org.plentysoftware.recipes
 
+import org.plentysoftware.ui.list
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -269,12 +270,10 @@ object RecipePdf {
 
     /** Print it (Android's printing can also save it as a PDF) or share it. */
     private fun done(a: Activity, f: File) {
-        val names = arrayOf(a.getString(R.string.rc_pdf_print), a.getString(R.string.rc_pdf_share))
-        androidx.appcompat.app.AlertDialog.Builder(a)
-            .setTitle(f.nameWithoutExtension)
-            .setItems(names) { _, i -> if (i == 0) print(a, f) else share(a, f) }
-            .setNegativeButton(org.fossify.commons.R.string.cancel, null)
-            .showPlenty(a)
+        org.plentysoftware.ui.PlentyDialogs.list(a, f.nameWithoutExtension, null, listOf(
+            org.plentysoftware.ui.PlentyListItem(a.getString(R.string.rc_pdf_print), icon = R.drawable.rc_ic_pdf) { print(a, f) },
+            org.plentysoftware.ui.PlentyListItem(a.getString(R.string.rc_pdf_share), icon = org.fossify.commons.R.drawable.ic_share_vector) { share(a, f) },
+        ))
     }
 
     private fun share(a: Activity, f: File) {

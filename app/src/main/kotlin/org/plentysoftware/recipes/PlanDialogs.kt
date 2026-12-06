@@ -8,7 +8,10 @@ import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import org.plentysoftware.ui.PlentyChoice
+import org.plentysoftware.ui.PlentyDialogs
 import org.plentysoftware.ui.PlentyUi
+import org.plentysoftware.ui.choose
 import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.extensions.getProperTextColor
 import java.util.Calendar
@@ -26,7 +29,7 @@ object PlanDialogs {
             setPadding(p, PlentyUi.dp(a, 8), p, 0)
             addView(field)
         }
-        androidx.appcompat.app.AlertDialog.Builder(a)
+        org.plentysoftware.ui.PlentyAlertBuilder(a)
             .setTitle(title)
             .setView(box)
             .setPositiveButton(org.fossify.commons.R.string.ok) { _, _ -> field.text.toString().trim().takeIf { it.isNotEmpty() }?.let(done) }
@@ -44,17 +47,16 @@ object PlanDialogs {
             val x = Calendar.getInstance()
             x.set(y, m, d, 12, 0)
             done(RecipesActivity.DAY.format(x.time))
-        }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show()
+        }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).apply {
+            // the week starts on the day set in Settings > Format
+            datePicker.firstDayOfWeek = org.plentysoftware.theme.PlentyRegion.firstDayOfWeek(a)
+        }.show()
     }
 
     /** Which meal, then which recipe (or just words, like "Leftovers" or "Takeaway"). */
     fun addMeal(a: Activity, day: String, recipes: List<Recipe>, recipeFirst: Recipe? = null, done: () -> Unit) {
-        val slots = PlanEntry.SLOTS
-        val names = slots.map { slotName(a, it) }.toTypedArray()
-        androidx.appcompat.app.AlertDialog.Builder(a)
-            .setTitle(R.string.rc_which_meal)
-            .setItems(names) { _, i ->
-                val slot = slots[i]
+        PlentyDialogs.choose(a, a.getString(R.string.rc_which_meal), null, PlanEntry.SLOTS.map { slot ->
+            PlentyChoice(slotName(a, slot), null) {
                 if (recipeFirst != null) {
                     RecipeStore.get(a).addToPlan(PlanEntry(day = day, slot = slot, recipeId = recipeFirst.id))
                     done()
@@ -63,8 +65,7 @@ object PlanDialogs {
                     done()
                 }
             }
-            .setNegativeButton(org.fossify.commons.R.string.cancel, null)
-            .showPlenty(a)
+        })
     }
 
     fun slotName(c: Context, slot: String) = c.getString(when (slot) {
@@ -81,7 +82,7 @@ object PlanDialogs {
             val p = PlentyUi.dp(a, 16)
             setPadding(p, PlentyUi.dp(a, 4), p, 0)
         }
-        val search = Bits.field(a, a.getString(R.string.rc_search_or_write))
+        val search = Bits.field(a, a.getString(R.string.rc_search_or_write)).apply { imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH }
         box.addView(search)
         val listBox = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL }
         val scroll = ScrollView(a).apply { addView(listBox) }
@@ -115,7 +116,7 @@ object PlanDialogs {
             override fun afterTextChanged(s: android.text.Editable?) {}
         })
         fill()
-        dialog = androidx.appcompat.app.AlertDialog.Builder(a)
+        dialog = org.plentysoftware.ui.PlentyAlertBuilder(a)
             .setTitle(R.string.rc_which_recipe)
             .setView(box)
             .setNegativeButton(org.fossify.commons.R.string.cancel, null)

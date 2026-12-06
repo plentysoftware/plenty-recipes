@@ -2,9 +2,8 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Shopping list > Home Assistant list**
-- Nothing happened after tapping **Settings > Notifications > Hear it**
-- Nothing happened after tapping **Settings > About > Version, 0.20.0 (6)**
+- Nothing happened after tapping **Settings > Notifications > see**
+- Nothing happened after tapping **Settings > Notifications > Recipes, tab 1 of 4**
 Screen: normal, 1080x2400
 
 
@@ -214,600 +213,203 @@ Settings > Shopping list > About Shop tab
 
 - Settings > Shopping list > About Shop tab: opened a new screen or dialog
 
-- Settings > Shopping list > Home Assistant list: **nothing happened**
+![Settings > Shopping list > Home Assistant list](shots/046-settings-shopping-list-home-assistant-list.png)  
+Settings > Shopping list > Home Assistant list
 
-![Settings > Shopping list > About Home Assistant list](shots/046-settings-shopping-list-about-home-assistant-list.png)  
+- Settings > Shopping list > Home Assistant list: opened a new screen or dialog
+
+![Settings > Shopping list > About Home Assistant list](shots/047-settings-shopping-list-about-home-assistant-list.png)  
 Settings > Shopping list > About Home Assistant list
 
 - Settings > Shopping list > About Home Assistant list: opened a new screen or dialog
 
-![Settings > Shopping list > Connect Home Assistant here](shots/047-settings-shopping-list-connect-home-assistant-here.png)  
+![Settings > Shopping list > Connect Home Assistant here](shots/048-settings-shopping-list-connect-home-assistant-here.png)  
 Settings > Shopping list > Connect Home Assistant here
 
 - Settings > Shopping list > Connect Home Assistant here: opened a new screen or dialog
 
-![Settings > Shopping list > About Connect Home Assistant here](shots/048-settings-shopping-list-about-connect-home-assistant-here.png)  
+![Settings > Shopping list > About Connect Home Assistant here](shots/049-settings-shopping-list-about-connect-home-assistant-here.png)  
 Settings > Shopping list > About Connect Home Assistant here
 
 - Settings > Shopping list > About Connect Home Assistant here: opened a new screen or dialog
 
-![Settings > Shopping list > About Restock](shots/049-settings-shopping-list-about-restock.png)  
+![Settings > Shopping list > About Restock](shots/050-settings-shopping-list-about-restock.png)  
 Settings > Shopping list > About Restock
 
 - Settings > Shopping list > About Restock: opened a new screen or dialog
 
-![Settings > Shopping list > About About Restock](shots/050-settings-shopping-list-about-about-restock.png)  
+![Settings > Shopping list > About About Restock](shots/051-settings-shopping-list-about-about-restock.png)  
 Settings > Shopping list > About About Restock
 
 - Settings > Shopping list > About About Restock: opened a new screen or dialog
 
-![Settings > Cooking history](shots/051-settings-cooking-history.png)  
+![Settings > Cooking history](shots/052-settings-cooking-history.png)  
 Settings > Cooking history
 
 - Settings > Cooking history: opened a new screen or dialog
 
-![Settings > Notifications](shots/052-settings-notifications.png)  
+![Settings > Notifications](shots/053-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen or dialog
 
-![Settings > Notifications > Sound, Kitchen timer beep](shots/053-settings-notifications-sound-kitchen-timer-beep.png)  
+![Settings > Notifications > Sound, Kitchen timer beep](shots/054-settings-notifications-sound-kitchen-timer-beep.png)  
 Settings > Notifications > Sound, Kitchen timer beep
 
 - Settings > Notifications > Sound, Kitchen timer beep: opened a new screen or dialog
 
-- Settings > Notifications > Hear it: **nothing happened**
+![Settings > Notifications > Hear it](shots/055-settings-notifications-hear-it.png)  
+Settings > Notifications > Hear it
 
-![Settings > Notifications > About Hear it](shots/054-settings-notifications-about-hear-it.png)  
-Settings > Notifications > About Hear it
+- Settings > Notifications > Hear it: opened a new screen or dialog
 
-- Settings > Notifications > About Hear it: opened a new screen or dialog
+![Settings > Notifications > Sort](shots/056-settings-notifications-sort.png)  
+Settings > Notifications > Sort
 
-- Settings > Notifications > Vibrate: changed something on the page
+- Settings > Notifications > Sort: opened a new screen or dialog
 
-![Settings > Notifications > Vibrate (changed)](shots/055-settings-notifications-vibrate-changed.png)  
-Settings > Notifications > Vibrate (changed)
+![Settings > Notifications > Settings](shots/057-settings-notifications-settings.png)  
+Settings > Notifications > Settings
 
-![Settings > Notifications > Keep ringing, Until I stop it](shots/056-settings-notifications-keep-ringing-until-i-stop-it.png)  
-Settings > Notifications > Keep ringing, Until I stop it
+- Settings > Notifications > Settings: opened a new screen or dialog
 
-- Settings > Notifications > Keep ringing, Until I stop it: opened a new screen or dialog
+- Settings > Notifications > see: **nothing happened**
 
-![Settings > Notifications > About Keep ringing](shots/057-settings-notifications-about-keep-ringing.png)  
-Settings > Notifications > About Keep ringing
+![Settings > Notifications > Add a recipe](shots/058-settings-notifications-add-a-recipe.png)  
+Settings > Notifications > Add a recipe
 
-- Settings > Notifications > About Keep ringing: opened a new screen or dialog
+- Settings > Notifications > Add a recipe: opened a new screen or dialog
 
-- Settings > Notifications > Show over the lock screen: changed something on the page
+- Settings > Notifications > Recipes, tab 1 of 4: **nothing happened**
 
-![Settings > Notifications > Show over the lock screen (changed)](shots/058-settings-notifications-show-over-the-lock-screen-changed.png)  
-Settings > Notifications > Show over the lock screen (changed)
+- Settings > Notifications > Find, tab 2 of 4: changed something on the page
 
-![Settings > Notifications > About Show over the lock screen](shots/059-settings-notifications-about-show-over-the-lock-screen.png)  
-Settings > Notifications > About Show over the lock screen
+![Settings > Notifications > Find, tab 2 of 4 (changed)](shots/059-settings-notifications-find-tab-2-of-4-changed.png)  
+Settings > Notifications > Find, tab 2 of 4 (changed)
 
-- Settings > Notifications > About Show over the lock screen: opened a new screen or dialog
+- Settings > Notifications > Plan, tab 3 of 4: changed something on the page
 
-- Settings > Notifications > Keep the screen on while cooking: changed something on the page
+![Settings > Notifications > Plan, tab 3 of 4 (changed)](shots/060-settings-notifications-plan-tab-3-of-4-changed.png)  
+Settings > Notifications > Plan, tab 3 of 4 (changed)
 
-![Settings > Notifications > Keep the screen on while cooking (changed)](shots/060-settings-notifications-keep-the-screen-on-while-cooking-chan.png)  
-Settings > Notifications > Keep the screen on while cooking (changed)
+- Settings > Notifications > Books, tab 4 of 4: changed something on the page
 
-![Settings > Notifications > About Keep the screen on while cooking](shots/061-settings-notifications-about-keep-the-screen-on-while-cookin.png)  
-Settings > Notifications > About Keep the screen on while cooking
-
-- Settings > Notifications > About Keep the screen on while cooking: opened a new screen or dialog
-
-- Settings > Notifications > Notification settings: opened another app (com.android.settings)
-
-![Settings > Notifications > About Notification settings](shots/062-settings-notifications-about-notification-settings.png)  
-Settings > Notifications > About Notification settings
-
-- Settings > Notifications > About Notification settings: opened a new screen or dialog
-
-![Settings > Permissions](shots/063-settings-permissions.png)  
-Settings > Permissions
-
-- Settings > Permissions: opened a new screen or dialog
-
-- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
-
-![Settings > Permissions > About Notifications](shots/064-settings-permissions-about-notifications.png)  
-Settings > Permissions > About Notifications
-
-- Settings > Permissions > About Notifications: opened a new screen or dialog
-
-- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
-
-![Settings > Permissions > About Camera](shots/065-settings-permissions-about-camera.png)  
-Settings > Permissions > About Camera
-
-- Settings > Permissions > About Camera: opened a new screen or dialog
-
-- Settings > Permissions > Full-screen alerts, Allowed: opened another app (com.android.settings)
-
-![Settings > Permissions > About Full-screen alerts](shots/066-settings-permissions-about-full-screen-alerts.png)  
-Settings > Permissions > About Full-screen alerts
-
-- Settings > Permissions > About Full-screen alerts: opened a new screen or dialog
-
-- Settings > Permissions > Do Not Disturb access, Not allowed: opened another app (com.android.settings)
-
-![Settings > Permissions > About Do Not Disturb access](shots/067-settings-permissions-about-do-not-disturb-access.png)  
-Settings > Permissions > About Do Not Disturb access
-
-- Settings > Permissions > About Do Not Disturb access: opened a new screen or dialog
-
-- Settings > Permissions > App permissions: opened another app (com.android.settings)
-
-![Settings > Permissions > About App permissions](shots/068-settings-permissions-about-app-permissions.png)  
-Settings > Permissions > About App permissions
-
-- Settings > Permissions > About App permissions: opened a new screen or dialog
-
-![Settings > Make it yours](shots/069-settings-make-it-yours.png)  
-Settings > Make it yours
-
-- Settings > Make it yours: opened a new screen or dialog
-
-![Settings > Make it yours > Light or dark, Follow phone](shots/070-settings-make-it-yours-light-or-dark-follow-phone.png)  
-Settings > Make it yours > Light or dark, Follow phone
-
-- Settings > Make it yours > Light or dark, Follow phone: opened a new screen or dialog
-
-![Settings > Make it yours > About Light or dark](shots/071-settings-make-it-yours-about-light-or-dark.png)  
-Settings > Make it yours > About Light or dark
-
-- Settings > Make it yours > About Light or dark: opened a new screen or dialog
-
-![Settings > Make it yours > Style, Plenty](shots/072-settings-make-it-yours-style-plenty.png)  
-Settings > Make it yours > Style, Plenty
-
-- Settings > Make it yours > Style, Plenty: opened a new screen or dialog
-
-![Settings > Make it yours > About Style](shots/073-settings-make-it-yours-about-style.png)  
-Settings > Make it yours > About Style
-
-- Settings > Make it yours > About Style: opened a new screen or dialog
-
-- Settings > Make it yours > True black in dark mode: changed something on the page
-
-![Settings > Make it yours > True black in dark mode (changed)](shots/074-settings-make-it-yours-true-black-in-dark-mode-changed.png)  
-Settings > Make it yours > True black in dark mode (changed)
-
-![Settings > Make it yours > About True black in dark mode](shots/075-settings-make-it-yours-about-true-black-in-dark-mode.png)  
-Settings > Make it yours > About True black in dark mode
-
-- Settings > Make it yours > About True black in dark mode: opened a new screen or dialog
-
-- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
-
-![Settings > Make it yours > Use the Plenty Apps colours (changed)](shots/076-settings-make-it-yours-use-the-plenty-apps-colours-changed.png)  
-Settings > Make it yours > Use the Plenty Apps colours (changed)
-
-![Settings > Make it yours > About Use the Plenty Apps colours](shots/077-settings-make-it-yours-about-use-the-plenty-apps-colours.png)  
-Settings > Make it yours > About Use the Plenty Apps colours
-
-- Settings > Make it yours > About Use the Plenty Apps colours: opened a new screen or dialog
-
-![Settings > Make it yours > Accent colour, Red #C2401F](shots/078-settings-make-it-yours-accent-colour-red-c2401f.png)  
-Settings > Make it yours > Accent colour, Red #C2401F
-
-- Settings > Make it yours > Accent colour, Red #C2401F: opened a new screen or dialog
-
-![Settings > Make it yours > About Accent colour](shots/079-settings-make-it-yours-about-accent-colour.png)  
-Settings > Make it yours > About Accent colour
-
-- Settings > Make it yours > About Accent colour: opened a new screen or dialog
-
-![Settings > Make it yours > Theme colour, Dark green #2E4A2A](shots/080-settings-make-it-yours-theme-colour-dark-green-2e4a2a.png)  
-Settings > Make it yours > Theme colour, Dark green #2E4A2A
-
-- Settings > Make it yours > Theme colour, Dark green #2E4A2A: opened a new screen or dialog
-
-![Settings > Make it yours > About Theme colour](shots/081-settings-make-it-yours-about-theme-colour.png)  
-Settings > Make it yours > About Theme colour
-
-- Settings > Make it yours > About Theme colour: opened a new screen or dialog
-
-![Settings > Make it yours > Corners, Round](shots/082-settings-make-it-yours-corners-round.png)  
-Settings > Make it yours > Corners, Round
-
-- Settings > Make it yours > Corners, Round: opened a new screen or dialog
-
-![Settings > Make it yours > About Corners](shots/083-settings-make-it-yours-about-corners.png)  
-Settings > Make it yours > About Corners
-
-- Settings > Make it yours > About Corners: opened a new screen or dialog
-
-![Settings > Make it yours > Spacing, Normal](shots/084-settings-make-it-yours-spacing-normal.png)  
-Settings > Make it yours > Spacing, Normal
-
-- Settings > Make it yours > Spacing, Normal: opened a new screen or dialog
-
-![Settings > Make it yours > About Spacing](shots/085-settings-make-it-yours-about-spacing.png)  
-Settings > Make it yours > About Spacing
-
-- Settings > Make it yours > About Spacing: opened a new screen or dialog
-
-![Settings > Make it yours > Names under the tabs, Always](shots/086-settings-make-it-yours-names-under-the-tabs-always.png)  
-Settings > Make it yours > Names under the tabs, Always
-
-- Settings > Make it yours > Names under the tabs, Always: opened a new screen or dialog
-
-![Settings > Make it yours > About Names under the tabs](shots/087-settings-make-it-yours-about-names-under-the-tabs.png)  
-Settings > Make it yours > About Names under the tabs
-
-- Settings > Make it yours > About Names under the tabs: opened a new screen or dialog
-
-- Settings > Make it yours > Add the Today widget: opened another app (com.google.android.apps.nexuslauncher)
-
-![Settings > Make it yours > About Add the Today widget](shots/088-settings-make-it-yours-about-add-the-today-widget.png)  
-Settings > Make it yours > About Add the Today widget
-
-- Settings > Make it yours > About Add the Today widget: opened a new screen or dialog
-
-![Settings > Accessibility](shots/089-settings-accessibility.png)  
-Settings > Accessibility
-
-- Settings > Accessibility: opened a new screen or dialog
-
-- Settings > Accessibility > Bold text: changed something on the page
-
-![Settings > Accessibility > Bold text (changed)](shots/090-settings-accessibility-bold-text-changed.png)  
-Settings > Accessibility > Bold text (changed)
-
-![Settings > Accessibility > About Bold text](shots/091-settings-accessibility-about-bold-text.png)  
-Settings > Accessibility > About Bold text
-
-- Settings > Accessibility > About Bold text: opened a new screen or dialog
-
-- Settings > Accessibility > High contrast: changed something on the page
-
-![Settings > Accessibility > High contrast (changed)](shots/092-settings-accessibility-high-contrast-changed.png)  
-Settings > Accessibility > High contrast (changed)
-
-![Settings > Accessibility > About High contrast](shots/093-settings-accessibility-about-high-contrast.png)  
-Settings > Accessibility > About High contrast
-
-- Settings > Accessibility > About High contrast: opened a new screen or dialog
-
-- Settings > Accessibility > Easier reading spacing: changed something on the page
-
-![Settings > Accessibility > Easier reading spacing (changed)](shots/094-settings-accessibility-easier-reading-spacing-changed.png)  
-Settings > Accessibility > Easier reading spacing (changed)
-
-![Settings > Accessibility > About Easier reading spacing](shots/095-settings-accessibility-about-easier-reading-spacing.png)  
-Settings > Accessibility > About Easier reading spacing
-
-- Settings > Accessibility > About Easier reading spacing: opened a new screen or dialog
-
-- Settings > Accessibility > Show ticks on switches: changed something on the page
-
-![Settings > Accessibility > Show ticks on switches (changed)](shots/096-settings-accessibility-show-ticks-on-switches-changed.png)  
-Settings > Accessibility > Show ticks on switches (changed)
-
-![Settings > Accessibility > About Show ticks on switches](shots/097-settings-accessibility-about-show-ticks-on-switches.png)  
-Settings > Accessibility > About Show ticks on switches
-
-- Settings > Accessibility > About Show ticks on switches: opened a new screen or dialog
-
-- Settings > Accessibility > Bigger buttons: changed something on the page
-
-![Settings > Accessibility > Bigger buttons (changed)](shots/098-settings-accessibility-bigger-buttons-changed.png)  
-Settings > Accessibility > Bigger buttons (changed)
-
-![Settings > Accessibility > About Bigger buttons](shots/099-settings-accessibility-about-bigger-buttons.png)  
-Settings > Accessibility > About Bigger buttons
-
-- Settings > Accessibility > About Bigger buttons: opened a new screen or dialog
-
-- Settings > Accessibility > No swiping: changed something on the page
-
-![Settings > Accessibility > No swiping (changed)](shots/100-settings-accessibility-no-swiping-changed.png)  
-Settings > Accessibility > No swiping (changed)
-
-![Settings > Accessibility > About No swiping](shots/101-settings-accessibility-about-no-swiping.png)  
-Settings > Accessibility > About No swiping
-
-- Settings > Accessibility > About No swiping: opened a new screen or dialog
-
-- Settings > Accessibility > Less motion: changed something on the page
-
-![Settings > Accessibility > Less motion (changed)](shots/102-settings-accessibility-less-motion-changed.png)  
-Settings > Accessibility > Less motion (changed)
-
-![Settings > Accessibility > About Less motion](shots/103-settings-accessibility-about-less-motion.png)  
-Settings > Accessibility > About Less motion
-
-- Settings > Accessibility > About Less motion: opened a new screen or dialog
-
-- Settings > Accessibility > Messages stay longer: changed something on the page
-
-![Settings > Accessibility > Messages stay longer (changed)](shots/104-settings-accessibility-messages-stay-longer-changed.png)  
-Settings > Accessibility > Messages stay longer (changed)
-
-![Settings > Accessibility > About Messages stay longer](shots/105-settings-accessibility-about-messages-stay-longer.png)  
-Settings > Accessibility > About Messages stay longer
-
-- Settings > Accessibility > About Messages stay longer: opened a new screen or dialog
-
-- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
-
-![Settings > Language and region](shots/106-settings-language-and-region.png)  
-Settings > Language and region
-
-- Settings > Language and region: opened a new screen or dialog
-
-![Settings > Language and region > Language, English](shots/107-settings-language-and-region-language-english.png)  
-Settings > Language and region > Language, English
-
-- Settings > Language and region > Language, English: opened a new screen or dialog
-
-![Settings > Language and region > About Language](shots/108-settings-language-and-region-about-language.png)  
-Settings > Language and region > About Language
-
-- Settings > Language and region > About Language: opened a new screen or dialog
-
-![Settings > Language and region > Region, As the phone: United States](shots/109-settings-language-and-region-region-as-the-phone-united-stat.png)  
-Settings > Language and region > Region, As the phone: United States
-
-- Settings > Language and region > Region, As the phone: United States: opened a new screen or dialog
-
-![Settings > Language and region > About Region](shots/110-settings-language-and-region-about-region.png)  
-Settings > Language and region > About Region
-
-- Settings > Language and region > About Region: opened a new screen or dialog
-
-![Settings > Language and region > Format](shots/111-settings-language-and-region-format.png)  
-Settings > Language and region > Format
-
-- Settings > Language and region > Format: opened a new screen or dialog
-
-![Settings > Format](shots/112-settings-format.png)  
-Settings > Format
-
-- Settings > Format: opened a new screen or dialog
-
-![Settings > Format > Units, Region default: Imperial](shots/113-settings-format-units-region-default-imperial.png)  
-Settings > Format > Units, Region default: Imperial
-
-- Settings > Format > Units, Region default: Imperial: opened a new screen or dialog
-
-![Settings > Format > About Units](shots/114-settings-format-about-units.png)  
-Settings > Format > About Units
-
-- Settings > Format > About Units: opened a new screen or dialog
-
-![Settings > Format > Temperature, Region default: Fahrenheit (°F)](shots/115-settings-format-temperature-region-default-fahrenheit-f.png)  
-Settings > Format > Temperature, Region default: Fahrenheit (°F)
-
-- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a new screen or dialog
-
-![Settings > Format > About Temperature](shots/116-settings-format-about-temperature.png)  
-Settings > Format > About Temperature
-
-- Settings > Format > About Temperature: opened a new screen or dialog
-
-![Settings > Format > Currency, Region default: US Dollar (USD)](shots/117-settings-format-currency-region-default-us-dollar-usd.png)  
-Settings > Format > Currency, Region default: US Dollar (USD)
-
-- Settings > Format > Currency, Region default: US Dollar (USD): opened a new screen or dialog
-
-![Settings > Format > About Currency](shots/118-settings-format-about-currency.png)  
-Settings > Format > About Currency
-
-- Settings > Format > About Currency: opened a new screen or dialog
-
-![Settings > Format > Date format, Region default: 12/06/2026](shots/119-settings-format-date-format-region-default-12-06-2026.png)  
-Settings > Format > Date format, Region default: 12/06/2026
-
-- Settings > Format > Date format, Region default: 12/06/2026: opened a new screen or dialog
-
-![Settings > Format > About Date format](shots/120-settings-format-about-date-format.png)  
-Settings > Format > About Date format
-
-- Settings > Format > About Date format: opened a new screen or dialog
-
-![Settings > Format > Time format, Region default: 12-hour](shots/121-settings-format-time-format-region-default-12-hour.png)  
-Settings > Format > Time format, Region default: 12-hour
-
-- Settings > Format > Time format, Region default: 12-hour: opened a new screen or dialog
-
-![Settings > Format > About Time format](shots/122-settings-format-about-time-format.png)  
-Settings > Format > About Time format
-
-- Settings > Format > About Time format: opened a new screen or dialog
-
-![Settings > Format > First day of the week, Region default: Sunday](shots/123-settings-format-first-day-of-the-week-region-default-sunday.png)  
-Settings > Format > First day of the week, Region default: Sunday
-
-- Settings > Format > First day of the week, Region default: Sunday: opened a new screen or dialog
-
-![Settings > Format > About First day of the week](shots/124-settings-format-about-first-day-of-the-week.png)  
-Settings > Format > About First day of the week
-
-- Settings > Format > About First day of the week: opened a new screen or dialog
-
-![Settings > Privacy and security](shots/125-settings-privacy-and-security.png)  
-Settings > Privacy and security
-
-- Settings > Privacy and security: opened a new screen or dialog
-
-![Settings > Privacy and security > App lock, Off](shots/126-settings-privacy-and-security-app-lock-off.png)  
-Settings > Privacy and security > App lock, Off
-
-- Settings > Privacy and security > App lock, Off: opened a new screen or dialog
-
-![Settings > Privacy and security > About App lock](shots/127-settings-privacy-and-security-about-app-lock.png)  
-Settings > Privacy and security > About App lock
-
-- Settings > Privacy and security > About App lock: opened a new screen or dialog
-
-- Settings > Privacy and security > Hide from screenshots: changed something on the page
-
-![Settings > Privacy and security > Hide from screenshots (changed)](shots/128-settings-privacy-and-security-hide-from-screenshots-changed.png)  
-Settings > Privacy and security > Hide from screenshots (changed)
-
-![Settings > Privacy and security > About Hide from screenshots](shots/129-settings-privacy-and-security-about-hide-from-screenshots.png)  
-Settings > Privacy and security > About Hide from screenshots
-
-- Settings > Privacy and security > About Hide from screenshots: opened a new screen or dialog
-
-- Settings > Help: opened in the browser (already open)
-
-![Settings > About](shots/130-settings-about.png)  
-Settings > About
-
-- Settings > About: opened a new screen or dialog
-
-- Settings > About > Privacy, README: opened another app (com.android.chrome)
-
-- Settings > About > Security, SECURITY.md: opened another app (com.android.chrome)
-
-- Settings > About > Version, 0.20.0 (6): **nothing happened**
-
-![Settings > About > About Version](shots/131-settings-about-about-version.png)  
-Settings > About > About Version
-
-- Settings > About > About Version: opened a new screen or dialog
-
-- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
-
-- Settings > About > What's new: opened another app (com.android.chrome)
-
-- Settings > About > Fossify: opened another app (com.android.chrome)
-
-![Settings > About > About Fossify](shots/132-settings-about-about-fossify.png)  
-Settings > About > About Fossify
-
-- Settings > About > About Fossify: opened a new screen or dialog
-
-- Settings > About > Tesseract OCR (Apache-2.0): opened another app (com.android.chrome)
-
-- Settings > About > Tesseract4Android (Apache-2.0): opened another app (com.android.chrome)
-
-- Settings > About > tessdata_fast, English (Apache-2.0): opened another app (com.android.chrome)
-
-- Settings > About > schema.org Recipe (CC BY-SA 3.0): opened another app (com.android.chrome)
-
-- Settings > About > Mealie (ideas): opened another app (com.android.chrome)
-
-- Settings > About > Nextcloud Cookbook (ideas): opened another app (com.android.chrome)
+![Settings > Notifications > Books, tab 4 of 4 (changed)](shots/061-settings-notifications-books-tab-4-of-4-changed.png)  
+Settings > Notifications > Books, tab 4 of 4 (changed)
 
 
 ## dark (true black)
 
 
-![dark (true black): first open 1](shots/133-dark-true-black-first-open-1.png)  
+![dark (true black): first open 1](shots/062-dark-true-black-first-open-1.png)  
 dark (true black): first open 1
 
-![dark (true black): first open 2](shots/134-dark-true-black-first-open-2.png)  
+![dark (true black): first open 2](shots/063-dark-true-black-first-open-2.png)  
 dark (true black): first open 2
 
-![dark (true black): first open 3](shots/135-dark-true-black-first-open-3.png)  
+![dark (true black): first open 3](shots/064-dark-true-black-first-open-3.png)  
 dark (true black): first open 3
 
-![dark (true black): first open 4](shots/136-dark-true-black-first-open-4.png)  
+![dark (true black): first open 4](shots/065-dark-true-black-first-open-4.png)  
 dark (true black): first open 4
 
-![dark (true black): main screen](shots/137-dark-true-black-main-screen.png)  
+![dark (true black): main screen](shots/066-dark-true-black-main-screen.png)  
 dark (true black): main screen
 
-![dark (true black): tab Recipes, tab 1 of 4](shots/138-dark-true-black-tab-recipes-tab-1-of-4.png)  
+![dark (true black): tab Recipes, tab 1 of 4](shots/067-dark-true-black-tab-recipes-tab-1-of-4.png)  
 dark (true black): tab Recipes, tab 1 of 4
 
-![dark (true black): tab Find, tab 2 of 4](shots/139-dark-true-black-tab-find-tab-2-of-4.png)  
+![dark (true black): tab Find, tab 2 of 4](shots/068-dark-true-black-tab-find-tab-2-of-4.png)  
 dark (true black): tab Find, tab 2 of 4
 
-![dark (true black): tab Plan, tab 3 of 4](shots/140-dark-true-black-tab-plan-tab-3-of-4.png)  
+![dark (true black): tab Plan, tab 3 of 4](shots/069-dark-true-black-tab-plan-tab-3-of-4.png)  
 dark (true black): tab Plan, tab 3 of 4
 
-![dark (true black): tab Books, tab 4 of 4](shots/141-dark-true-black-tab-books-tab-4-of-4.png)  
+![dark (true black): tab Books, tab 4 of 4](shots/070-dark-true-black-tab-books-tab-4-of-4.png)  
 dark (true black): tab Books, tab 4 of 4
 
-![dark (true black): top bar New book](shots/142-dark-true-black-top-bar-new-book.png)  
+![dark (true black): top bar New book](shots/071-dark-true-black-top-bar-new-book.png)  
 dark (true black): top bar New book
 
-![dark (true black): top bar Import a PDF book](shots/143-dark-true-black-top-bar-import-a-pdf-book.png)  
+![dark (true black): top bar Import a PDF book](shots/072-dark-true-black-top-bar-import-a-pdf-book.png)  
 dark (true black): top bar Import a PDF book
 
-![dark (true black): settings](shots/144-dark-true-black-settings.png)  
+![dark (true black): settings](shots/073-dark-true-black-settings.png)  
 dark (true black): settings
 
-![Settings > Plenty Connect](shots/145-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/074-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Other ways to sync](shots/146-settings-other-ways-to-sync.png)  
+![Settings > Other ways to sync](shots/075-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
 - Settings > Other ways to sync: opened a new screen or dialog
 
-![Settings > Your data](shots/147-settings-your-data.png)  
+![Settings > Your data](shots/076-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen or dialog
 
-![Settings > Recycle bin](shots/148-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/077-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen or dialog
 
-![Settings > Recipes and meal plan](shots/149-settings-recipes-and-meal-plan.png)  
+![Settings > Recipes and meal plan](shots/078-settings-recipes-and-meal-plan.png)  
 Settings > Recipes and meal plan
 
 - Settings > Recipes and meal plan: opened a new screen or dialog
 
-![Settings > Shopping list](shots/150-settings-shopping-list.png)  
+![Settings > Shopping list](shots/079-settings-shopping-list.png)  
 Settings > Shopping list
 
 - Settings > Shopping list: opened a new screen or dialog
 
-![Settings > Cooking history](shots/151-settings-cooking-history.png)  
+![Settings > Cooking history](shots/080-settings-cooking-history.png)  
 Settings > Cooking history
 
 - Settings > Cooking history: opened a new screen or dialog
 
-![Settings > Notifications](shots/152-settings-notifications.png)  
+![Settings > Notifications](shots/081-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen or dialog
 
-![Settings > Permissions](shots/153-settings-permissions.png)  
+![Settings > Permissions](shots/082-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen or dialog
 
-![Settings > Make it yours](shots/154-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/083-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen or dialog
 
-![Settings > Accessibility](shots/155-settings-accessibility.png)  
+![Settings > Accessibility](shots/084-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen or dialog
 
-![Settings > Language and region](shots/156-settings-language-and-region.png)  
+![Settings > Language and region](shots/085-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen or dialog
 
-![Settings > Format](shots/157-settings-format.png)  
+![Settings > Format](shots/086-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen or dialog
 
-![Settings > Privacy and security](shots/158-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/087-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen or dialog
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/159-settings-about.png)  
+![Settings > About](shots/088-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen or dialog
@@ -816,5 +418,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/160-app-drawer.png)  
+![app drawer](shots/089-app-drawer.png)  
 app drawer

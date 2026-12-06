@@ -2,7 +2,7 @@
 
 ## Problems
 
-None found.
+- Nothing happened after tapping **Settings > Plenty Connect > see**
 Screen: normal, 1080x2400
 
 
@@ -84,142 +84,173 @@ light: top bar Import a PDF book
 ![light: settings](shots/021-light-settings.png)  
 light: settings
 
-![Settings > Recipes and meal plan](shots/022-settings-recipes-and-meal-plan.png)  
-Settings > Recipes and meal plan
-
-- Settings > Recipes and meal plan: opened a new screen or dialog
-
-![Settings > Shopping list, Not set up yet](shots/023-settings-shopping-list-not-set-up-yet.png)  
-Settings > Shopping list, Not set up yet
-
-- Settings > Shopping list, Not set up yet: opened a new screen or dialog
-
-![Settings > Cooking history](shots/024-settings-cooking-history.png)  
-Settings > Cooking history
-
-- Settings > Cooking history: opened a new screen or dialog
-
-![Settings > Make it yours](shots/025-settings-make-it-yours.png)  
-Settings > Make it yours
-
-- Settings > Make it yours: opened a new screen or dialog
-
-![Settings > Accessibility](shots/026-settings-accessibility.png)  
-Settings > Accessibility
-
-- Settings > Accessibility: opened a new screen or dialog
-
-![Settings > Language and region](shots/027-settings-language-and-region.png)  
-Settings > Language and region
-
-- Settings > Language and region: opened a new screen or dialog
-
-![Settings > Timers](shots/028-settings-timers.png)  
-Settings > Timers
-
-- Settings > Timers: opened a new screen or dialog
-
-![Settings > Permissions](shots/029-settings-permissions.png)  
-Settings > Permissions
-
-- Settings > Permissions: opened a new screen or dialog
-
-- Settings > Notification settings: opened another app (com.android.settings)
-
-![Settings > About Notification settings](shots/030-settings-about-notification-settings.png)  
-Settings > About Notification settings
-
-- Settings > About Notification settings: opened a new screen or dialog
-
-![Settings > Plenty Connect](shots/031-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/022-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Your data](shots/032-settings-your-data.png)  
-Settings > Your data
+![Settings > Plenty Connect > Sync now](shots/023-settings-plenty-connect-sync-now.png)  
+Settings > Plenty Connect > Sync now
 
-- Settings > Your data: opened a new screen or dialog
+- Settings > Plenty Connect > Sync now: opened a new screen or dialog
 
-![Settings > Recycle bin](shots/033-settings-recycle-bin.png)  
-Settings > Recycle bin
+![Settings > Plenty Connect > Sort](shots/024-settings-plenty-connect-sort.png)  
+Settings > Plenty Connect > Sort
 
-- Settings > Recycle bin: opened a new screen or dialog
+- Settings > Plenty Connect > Sort: opened a new screen or dialog
 
-![Settings > About Recycle bin](shots/034-settings-about-recycle-bin.png)  
-Settings > About Recycle bin
+![Settings > Plenty Connect > Settings](shots/025-settings-plenty-connect-settings.png)  
+Settings > Plenty Connect > Settings
 
-- Settings > About Recycle bin: opened a new screen or dialog
+- Settings > Plenty Connect > Settings: opened a new screen or dialog
 
-![Settings > Privacy and security](shots/035-settings-privacy-and-security.png)  
-Settings > Privacy and security
+![Settings > Plenty Connect > Settings > Plenty Connect](shots/026-settings-plenty-connect-settings-plenty-connect.png)  
+Settings > Plenty Connect > Settings > Plenty Connect
 
-- Settings > Privacy and security: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Advanced](shots/036-settings-advanced.png)  
-Settings > Advanced
+![Settings > Plenty Connect > Settings > Other ways to sync](shots/027-settings-plenty-connect-settings-other-ways-to-sync.png)  
+Settings > Plenty Connect > Settings > Other ways to sync
 
-- Settings > Advanced: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Other ways to sync: opened a new screen or dialog
 
-- Settings > Email support: opened another app (com.google.android.gm)
+![Settings > Plenty Connect > Settings > Your data](shots/028-settings-plenty-connect-settings-your-data.png)  
+Settings > Plenty Connect > Settings > Your data
 
-![Settings > About Email support](shots/037-settings-about-email-support.png)  
-Settings > About Email support
+- Settings > Plenty Connect > Settings > Your data: opened a new screen or dialog
 
-- Settings > About Email support: opened a new screen or dialog
+![Settings > Plenty Connect > Settings > Recycle bin](shots/029-settings-plenty-connect-settings-recycle-bin.png)  
+Settings > Plenty Connect > Settings > Recycle bin
 
-- Settings > Help: opened another app (com.android.chrome)
+- Settings > Plenty Connect > Settings > Recycle bin: opened a new screen or dialog
 
-![Settings > About](shots/038-settings-about.png)  
-Settings > About
+![Settings > Plenty Connect > Settings > Recipes and meal plan](shots/030-settings-plenty-connect-settings-recipes-and-meal-plan.png)  
+Settings > Plenty Connect > Settings > Recipes and meal plan
 
-- Settings > About: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Recipes and meal plan: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Shopping list](shots/031-settings-plenty-connect-settings-shopping-list.png)  
+Settings > Plenty Connect > Settings > Shopping list
+
+- Settings > Plenty Connect > Settings > Shopping list: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Cooking history](shots/032-settings-plenty-connect-settings-cooking-history.png)  
+Settings > Plenty Connect > Settings > Cooking history
+
+- Settings > Plenty Connect > Settings > Cooking history: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Notifications](shots/033-settings-plenty-connect-settings-notifications.png)  
+Settings > Plenty Connect > Settings > Notifications
+
+- Settings > Plenty Connect > Settings > Notifications: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Permissions](shots/034-settings-plenty-connect-settings-permissions.png)  
+Settings > Plenty Connect > Settings > Permissions
+
+- Settings > Plenty Connect > Settings > Permissions: opened a new screen or dialog
+
+- Settings > Plenty Connect > Settings > Make it yours: opened another app (com.google.android.apps.nexuslauncher)
+
+![Settings > Plenty Connect > Settings > Accessibility](shots/035-settings-plenty-connect-settings-accessibility.png)  
+Settings > Plenty Connect > Settings > Accessibility
+
+- Settings > Plenty Connect > Settings > Accessibility: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Language and region](shots/036-settings-plenty-connect-settings-language-and-region.png)  
+Settings > Plenty Connect > Settings > Language and region
+
+- Settings > Plenty Connect > Settings > Language and region: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Format](shots/037-settings-plenty-connect-settings-format.png)  
+Settings > Plenty Connect > Settings > Format
+
+- Settings > Plenty Connect > Settings > Format: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Privacy and security](shots/038-settings-plenty-connect-settings-privacy-and-security.png)  
+Settings > Plenty Connect > Settings > Privacy and security
+
+- Settings > Plenty Connect > Settings > Privacy and security: opened a new screen or dialog
+
+- Settings > Plenty Connect > Settings > Help: opened another app (com.android.chrome)
+
+![Settings > Plenty Connect > Settings > About](shots/039-settings-plenty-connect-settings-about.png)  
+Settings > Plenty Connect > Settings > About
+
+- Settings > Plenty Connect > Settings > About: opened a new screen or dialog
+
+- Settings > Plenty Connect > see: **nothing happened**
+
+- Settings > Plenty Connect > Add a recipe: changed something on the page
+
+![Settings > Plenty Connect > Add a recipe (changed)](shots/040-settings-plenty-connect-add-a-recipe-changed.png)  
+Settings > Plenty Connect > Add a recipe (changed)
+
+- Settings > Plenty Connect > Recipes, tab 1 of 4: changed something on the page
+
+![Settings > Plenty Connect > Recipes, tab 1 of 4 (changed)](shots/041-settings-plenty-connect-recipes-tab-1-of-4-changed.png)  
+Settings > Plenty Connect > Recipes, tab 1 of 4 (changed)
+
+- Settings > Plenty Connect > Find, tab 2 of 4: changed something on the page
+
+![Settings > Plenty Connect > Find, tab 2 of 4 (changed)](shots/042-settings-plenty-connect-find-tab-2-of-4-changed.png)  
+Settings > Plenty Connect > Find, tab 2 of 4 (changed)
+
+- Settings > Plenty Connect > Plan, tab 3 of 4: changed something on the page
+
+![Settings > Plenty Connect > Plan, tab 3 of 4 (changed)](shots/043-settings-plenty-connect-plan-tab-3-of-4-changed.png)  
+Settings > Plenty Connect > Plan, tab 3 of 4 (changed)
+
+- Settings > Plenty Connect > Books, tab 4 of 4: changed something on the page
+
+![Settings > Plenty Connect > Books, tab 4 of 4 (changed)](shots/044-settings-plenty-connect-books-tab-4-of-4-changed.png)  
+Settings > Plenty Connect > Books, tab 4 of 4 (changed)
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_SAFhCnfP.", "removed", null], ["Work phone", "dev_b8dhdY_5.", "on", null], ["Google sdk_gphone64_x86_64", "dev_4cjc_1s8.", "on", null]], "records": {"recipes": {"dev_4cjc_1s8.": 1, "dev_b8dhdY_5.": 1}, "mealplan": {"dev_4cjc_1s8.": 1, "dev_b8dhdY_5.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:6Z8xEgPlxV0tut7SRCbkI1lJKtAWNPHojhmSfXmFBxP7ZtK9fA", "dev_6UI0z5Wx.", "removed", null], ["s1:8OUGJFEQ1wLWeMEBp2DuBQe4lEYGFnFfFpkGW0uofAGhF9qMmaQ", "dev_t2Ydaa3V.", "on", null], ["s1:vSFZCsJiGOsakF91dxI3ELKwuIw63QurEb5xPO3psKgEqBBVZ8KXDQCifoC29jxMSqcKor4V", "dev_4p5SCNIq.", "on", null]], "records": {"recipes": {"dev_4p5SCNIq.": 1, "dev_t2Ydaa3V.": 1}, "mealplan": {"dev_4p5SCNIq.": 1, "dev_t2Ydaa3V.": 1}}}
 
-![reinstalled: first open 1](shots/039-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/045-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/040-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/046-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/041-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/047-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/042-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/048-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_SAFhCnfP.", "removed", null], ["Work phone", "dev_b8dhdY_5.", "on", null], ["Google sdk_gphone64_x86_64", "dev_4cjc_1s8.", "removed", "dev_hOUR5YeWTTLs"], ["Google sdk_gphone64_x86_64", "dev_hOUR5YeW.", "on", null]], "records": {"recipes": {"dev_b8dhdY_5.": 1, "dev_hOUR5YeW.": 1}, "mealplan": {"dev_b8dhdY_5.": 1, "dev_hOUR5YeW.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:6Z8xEgPlxV0tut7SRCbkI1lJKtAWNPHojhmSfXmFBxP7ZtK9fA", "dev_6UI0z5Wx.", "removed", null], ["s1:8OUGJFEQ1wLWeMEBp2DuBQe4lEYGFnFfFpkGW0uofAGhF9qMmaQ", "dev_t2Ydaa3V.", "on", null], ["s1:vSFZCsJiGOsakF91dxI3ELKwuIw63QurEb5xPO3psKgEqBBVZ8KXDQCifoC29jxMSqcKor4V", "dev_4p5SCNIq.", "removed", "dev_0rzi_sbwNiAc"], ["s1:vSFZCsJiGOsakF91dxI3ELKwuIw63QurEb5xPO3psKgEqBBVZ8KXDQCifoC29jxMSqcKor4V", "dev_0rzi_sbw.", "on", null]], "records": {"recipes": {"dev_0rzi_sbw.": 1, "dev_t2Ydaa3V.": 1}, "mealplan": {"dev_0rzi_sbw.": 1, "dev_t2Ydaa3V.": 1}}}
 
-![reinstalled: main screen](shots/043-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/049-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/044-plenty-connect-page.png)  
+![Plenty Connect page](shots/050-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/045-left-plenty-connect.png)  
+![left Plenty Connect](shots/051-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["Old Pixel", "dev_SAFhCnfP.", "removed", null], ["Work phone", "dev_b8dhdY_5.", "on", null], ["Google sdk_gphone64_x86_64", "dev_4cjc_1s8.", "removed", "dev_hOUR5YeWTTLs"], ["Google sdk_gphone64_x86_64", "dev_hOUR5YeW.", "on", null]], "records": {"recipes": {"dev_b8dhdY_5.": 1, "dev_hOUR5YeW.": 1}, "mealplan": {"dev_b8dhdY_5.": 1, "dev_hOUR5YeW.": 1}}}
+- left and joined again: {"devices": [["s1:6Z8xEgPlxV0tut7SRCbkI1lJKtAWNPHojhmSfXmFBxP7ZtK9fA", "dev_6UI0z5Wx.", "removed", null], ["s1:8OUGJFEQ1wLWeMEBp2DuBQe4lEYGFnFfFpkGW0uofAGhF9qMmaQ", "dev_t2Ydaa3V.", "on", null], ["s1:vSFZCsJiGOsakF91dxI3ELKwuIw63QurEb5xPO3psKgEqBBVZ8KXDQCifoC29jxMSqcKor4V", "dev_4p5SCNIq.", "removed", "dev_0rzi_sbwNiAc"], ["s1:vSFZCsJiGOsakF91dxI3ELKwuIw63QurEb5xPO3psKgEqBBVZ8KXDQCifoC29jxMSqcKor4V", "dev_0rzi_sbw.", "on", null]], "records": {"recipes": {"dev_0rzi_sbw.": 1, "dev_t2Ydaa3V.": 1}, "mealplan": {"dev_0rzi_sbw.": 1, "dev_t2Ydaa3V.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
 - Sam: shares a calendar (Sam's footy), a note (Holiday ideas) and a list (Camping gear) with Declan, can edit;
   keeps a diary note and a text to himself (Declan must not see them).
 - The household: Family calendar (with Dinner at Nan's), School terms (a calendar link, from the server),
-  Groceries list, a Wi-Fi note (view only), Aunty May (a family contact), a library card in Wallet.
+  Groceries shopping list, a Wi-Fi note (view only), Aunty May (a family contact), a library card in Wallet.
 - Declan's old phone (removed from the server): one of each thing for every app, "From your old phone (…)". They must come back.
 - Declan's work phone (still on the server): one of each, "From your other phone (…)". They stay that phone's.
-- Recordings (with their audio): one from the old phone, one from the work phone, and "Sam's voice memo" shared with Declan, view only.
+- Recordings (with their audio): from the old phone, a plain one, a WAV meeting with a description, transcript and markers, a FLAC
+  song idea and a 41 MB WAV lecture (sent in pieces); one from the work phone; and "Sam's voice memo" shared with Declan, view only.
 - Recipes: a meal on the plan with each recipe. Warranty: a warranty. Plants: a home with a plant in it. Files: Declan's settings with two clouds, from the old phone.
 - Talk: a contact, a call and a text from each phone (and the same for Contacts, Phone and Messages on their own).
 
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.16.0 on port 8787, data in /tmp/household-1LNWcN
+Plenty Connect 0.20.0 on port 8787, data in /tmp/household-pt9mOn
 ```

@@ -1,65 +1,15 @@
-# household-p2-recipes: cancelled
+# household-p2-recipes: success
 
-- commit: a0acd080aee7db0cca4f1d9eafe5b5fecd8b87c4
+- commit: bc1832db610cd97b5994aab79fb4573bad9c1cb0
 - ref: p2-recipes
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47599230529
-- time: 2026-12-06T03:18:01Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47602520929
+- time: 2026-12-06T03:42:31Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1040:84 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1040:87 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1049:62 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1049:65 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1050:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1051:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1051:50 'static field PROTOCOL: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1052:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1052:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1182:50 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1342:62 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1342:65 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1343:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:50 'static field PROTOCOL: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/Converters.kt:41:34 Condition is always 'false'.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:21:97 Unchecked cast of 'MutableList<Contact?>' to 'ArrayList<Contact>'.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:78:46 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:150:67 Unchecked cast of 'MutableList<Long?>' to 'ArrayList<Long>'.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:25:26 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:38:71 'field locale: Locale!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:44:16 'field locale: Locale!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:333:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:28 'static field PROTOCOL_SKYPE: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:28 'static field PROTOCOL_GOOGLE_TALK: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:28 'static field PROTOCOL_QQ: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:28 'static field PROTOCOL_JABBER: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:171:66 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:40 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:64 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:68:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:88:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:242:34 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:261:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/FingerprintTab.kt:22:35 'constructor(): Handler' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:20:37 'constructor(): Handler' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:232:23 'val adapterPosition: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/RenamePatternTab.kt:135:24 Java type mismatch: inferred type is 'Date?', but 'Date' was expected.
@@ -105,7 +55,7 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-conn
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796526191545.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796527562643.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -115,7 +65,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 31s
+BUILD SUCCESSFUL in 1m 41s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -130,4 +80,54 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
   tap(find(name) or n)          # change it back
 /home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   tap(find(name) or n)          # change it back
+/home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  tap(find(name) or n)          # change it back
+/home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  tap(find(name) or n)          # change it back
+/home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  tap(find(name) or n)          # change it back
+Screen: normal, 1080x2400
+
+## Plenty Connect app first
+
+- the Plenty Connect app joined the test household
+
+## light
+
+- light: main screen: opened From your old phone (recipe). Easy
+- light: main screen: opened From your other phone (recipe). Easy
+- light: tab Recipes, tab 1 of 4: opened From your old phone (recipe). Easy. Favourite
+- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Plenty Connect > Sync now: opened a new screen or dialog
+- Settings > Plenty Connect > Sort: opened a new screen or dialog
+- Settings > Plenty Connect > Settings: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Other ways to sync: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Your data: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Recycle bin: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Recipes and meal plan: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Shopping list: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Cooking history: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Notifications: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Permissions: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Make it yours: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Accessibility: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Language and region: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Format: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Privacy and security: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Help: opened another app (com.android.chrome)
+- Settings > Plenty Connect > Settings > About: opened a new screen or dialog
+- Settings > Plenty Connect > see: **nothing happened**
+- Settings > Plenty Connect > Add a recipe: changed something on the page
+- Settings > Plenty Connect > Recipes, tab 1 of 4: changed something on the page
+- Settings > Plenty Connect > Find, tab 2 of 4: changed something on the page
+- Settings > Plenty Connect > Plan, tab 3 of 4: changed something on the page
+- Settings > Plenty Connect > Books, tab 4 of 4: changed something on the page
+
+## Scenarios (checked on the server)
+
+- first install, after the Plenty Connect app: {"devices": [["s1:w3CDeikZdGLoWKIU_4vOQMu2wbXyJusafcfY8xy823oox43TSg", "dev_nuGjNMp6.", "removed", null], ["s1:26xjVOl2FfJB6XG0S-B7SudhFRJHMZ7b6u2_rzGRvHCH-fErTMw", "dev_TiDzbjyW.", "on", null], ["s1:GTXWOJcdBnpC7pP9z4OcYGbpYitEBAq6nD26s48DrsnkO9NdVlLwDn7gd48iOU415vxWAHrz", "dev_ENY27CVg.", "on", null]], "records": {"recipes": {"dev_ENY27CVg.": 1, "dev_TiDzbjyW.": 1}, "mealplan": {"dev_ENY27CVg.": 1, "dev_TiDzbjyW.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:w3CDeikZdGLoWKIU_4vOQMu2wbXyJusafcfY8xy823oox43TSg", "dev_nuGjNMp6.", "removed", null], ["s1:26xjVOl2FfJB6XG0S-B7SudhFRJHMZ7b6u2_rzGRvHCH-fErTMw", "dev_TiDzbjyW.", "on", null], ["s1:GTXWOJcdBnpC7pP9z4OcYGbpYitEBAq6nD26s48DrsnkO9NdVlLwDn7gd48iOU415vxWAHrz", "dev_ENY27CVg.", "removed", "dev_x8vGxtO3L93M"], ["s1:GTXWOJcdBnpC7pP9z4OcYGbpYitEBAq6nD26s48DrsnkO9NdVlLwDn7gd48iOU415vxWAHrz", "dev_x8vGxtO3.", "on", null]], "records": {"recipes": {"dev_TiDzbjyW.": 1, "dev_x8vGxtO3.": 1}, "mealplan": {"dev_TiDzbjyW.": 1, "dev_x8vGxtO3.": 1}}}
+- left and joined again: {"devices": [["s1:w3CDeikZdGLoWKIU_4vOQMu2wbXyJusafcfY8xy823oox43TSg", "dev_nuGjNMp6.", "removed", null], ["s1:26xjVOl2FfJB6XG0S-B7SudhFRJHMZ7b6u2_rzGRvHCH-fErTMw", "dev_TiDzbjyW.", "on", null], ["s1:GTXWOJcdBnpC7pP9z4OcYGbpYitEBAq6nD26s48DrsnkO9NdVlLwDn7gd48iOU415vxWAHrz", "dev_ENY27CVg.", "removed", "dev_x8vGxtO3L93M"], ["s1:GTXWOJcdBnpC7pP9z4OcYGbpYitEBAq6nD26s48DrsnkO9NdVlLwDn7gd48iOU415vxWAHrz", "dev_x8vGxtO3.", "on", null]], "records": {"recipes": {"dev_TiDzbjyW.": 1, "dev_x8vGxtO3.": 1}, "mealplan": {"dev_TiDzbjyW.": 1, "dev_x8vGxtO3.": 1}}}
+1 problems
 ```

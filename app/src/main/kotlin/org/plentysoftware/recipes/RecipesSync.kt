@@ -79,7 +79,7 @@ object RecipesSync {
      */
     internal fun summary(context: Context, refused: List<Pair<String, String>>): String? {
         val (name, why) = refused.firstOrNull() ?: return null
-        val first = if (name.isBlank()) why else context.getString(R.string.rc_sync_named, name, why)
+        val first = context.getString(if (name.isBlank()) R.string.rc_sync_unnamed else R.string.rc_sync_named, name.trim(), why)
         val more = refused.size - 1
         return if (more == 0) first else first + " " + context.resources.getQuantityString(R.plurals.rc_sync_more, more, more)
     }

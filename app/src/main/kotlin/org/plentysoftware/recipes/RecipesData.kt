@@ -104,7 +104,10 @@ object RecipesData : PlentyDataSource {
                 .put("history", JSONArray(CookingHistory.all(context).filter { h -> recipes.any { it.id == h.recipeId } }.map { it.toJson() }))
                 .toString(1).toByteArray())
             val names = recipes.flatMap { listOf(it.photo) + it.pages }.filter { it.isNotEmpty() }.distinct()
-            for (n in names) store.photoFile(n)?.let { put("photos/$n", it.readBytes()) }
+            val files = names.mapNotNull { n -> store.photoFile(n)?.let { n to it } }.toMap()
+            // photos up to [PHOTO_BUDGET] go (a big book with every page scanned could fill the phone's memory); the
+            // recipes themselves always do
+            for (n in photosThatFit(files.map { (n, f) -> n to f.length() })) files[n]?.let { put("photos/$n", it.readBytes()) }
             // each recipe in schema.org form too, so other recipe apps can read the file
             for (r in recipes) put("schema/" + r.id + ".json", SchemaRecipe.toJson(r).toString(1).toByteArray())
         }
@@ -159,9 +162,27 @@ object RecipesData : PlentyDataSource {
                 .put("recipes", JSONArray(recipes.map { it.toJson() }))
                 .toString().toByteArray())
             val names = recipes.flatMap { listOf(it.photo) + it.pages }.filter { it.isNotEmpty() }.distinct()
-            for (n in names) store.photoFile(n)?.let { put("photos/$n", it.readBytes()) }
+            val files = names.mapNotNull { n -> store.photoFile(n)?.let { n to it } }.toMap()
+            // photos up to [PHOTO_BUDGET] go (a big book with every page scanned could fill the phone's memory); the
+            // recipes themselves always do
+            for (n in photosThatFit(files.map { (n, f) -> n to f.length() })) files[n]?.let { put("photos/$n", it.readBytes()) }
         }
         return SEND_PREFIX + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+    }
+
+    /** The most photos (in bytes, before they're packed) one Send once carries. */
+    const val PHOTO_BUDGET = 40L * 1024 * 1024
+
+    /** The photos ([sizes]: name and size in bytes, in the recipes' order) that fit in [budget], in order. */
+    internal fun photosThatFit(sizes: List<Pair<String, Long>>, budget: Long = PHOTO_BUDGET): List<String> {
+        var total = 0L
+        val out = ArrayList<String>()
+        for ((n, size) in sizes) {
+            if (size <= 0 || total + size > budget) continue
+            total += size
+            out += n
+        }
+        return out
     }
 
     /**

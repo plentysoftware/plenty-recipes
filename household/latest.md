@@ -1,133 +1,133 @@
 # household: success
 
-- commit: 358a742f5a6796211f2475230ba941369661b0f7
+- commit: bc5e11e5ace930369afb4b5eec6d0b8aab817723
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47615394920
-- time: 2026-12-06T06:29:39Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47748699992
+- time: 2026-12-07T05:17:47Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:20:37 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:232:23 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/RenamePatternTab.kt:135:24 Java type mismatch: inferred type is 'Date?', but 'Date' was expected.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:137:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:480:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:589:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:390:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-
-> Task :plenty-apps:commons:compileDebugJavaWithJavac
-> Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarDebug
-> Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-
-> Task :app:compileFossDebugKotlin
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
-
-> Task :app:compileFossDebugJavaWithJavac
-> Task :app:compressFossDebugJavaRes
-> Task :app:mergeFossDebugJavaResource
-> Task :app:dexBuilderFossDebug
-> Task :app:mergeProjectDexFossDebug
-> Task :app:mergeLibDexFossDebug
-> Task :app:packageFossDebug
-> Task :app:createFossDebugApkListingFileRedirect
-> Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796537547127.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 1m 49s
-62 actionable tasks: 62 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-/home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-Screen: normal, 1080x2400
-
-## Plenty Connect app first
-
-- the Plenty Connect app joined the test household
-
-## light
-
-- light: main screen: opened From your old phone (recipe). Easy
-- light: main screen: opened From your other phone (recipe). Easy
-- light: tab Recipes, tab 1 of 4: opened From your old phone (recipe). Easy. Favourite
-- Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Plenty Connect > Sync now: opened a new screen or dialog
-- Settings > Plenty Connect > Sort: opened a new screen or dialog
-- Settings > Plenty Connect > Settings: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Other ways to sync: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Your data: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Recycle bin: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Recipes and meal plan: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Shopping list: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Cooking history: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Notifications: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Permissions: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Make it yours: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Accessibility: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Language and region: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Format: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Privacy and security: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Help: opened another app (com.android.chrome)
-- Settings > Plenty Connect > Settings > About: opened a new screen or dialog
-- Settings > Plenty Connect > see: **nothing happened**
-- Settings > Plenty Connect > Add a recipe: changed something on the page
-- Settings > Plenty Connect > Recipes, tab 1 of 4: changed something on the page
-- Settings > Plenty Connect > Find, tab 2 of 4: changed something on the page
-- Settings > Plenty Connect > Plan, tab 3 of 4: changed something on the page
-- Settings > Plenty Connect > Books, tab 4 of 4: changed something on the page
+- Settings > Notifications > Sound, Kitchen timer beep: opened a dialog
+- Settings > Notifications > Hear it: opened a dialog
+- Settings > Notifications > About Hear it: opened a dialog
+- Settings > Notifications > Vibrate: changed something on the page
+- Settings > Notifications > Keep ringing, Until I stop it: opened a dialog
+- Settings > Notifications > About Keep ringing: opened a dialog
+- Settings > Notifications > Show over the lock screen: changed something on the page
+- Settings > Notifications > About Show over the lock screen: opened a dialog
+- Settings > Notifications > Keep the screen on while cooking: changed something on the page
+- Settings > Notifications > About Keep the screen on while cooking: opened a dialog
+- Settings > Notifications > Notification settings: opened another app (com.android.settings)
+- Settings > Notifications > About Notification settings: opened a dialog
+- Settings > Permissions: opened a new screen
+- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Notifications: opened a dialog
+- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Camera: opened a dialog
+- Settings > Permissions > Full-screen alerts, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Full-screen alerts: opened a dialog
+- Settings > Permissions > Do Not Disturb access, Not allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Do Not Disturb access: opened a dialog
+- Settings > Permissions > App permissions: opened another app (com.android.settings)
+- Settings > Permissions > About App permissions: opened a dialog
+- Settings > Make it yours: opened a new screen
+- Settings > Make it yours > Light or dark, Follow phone: opened a dialog
+- Settings > Make it yours > About Light or dark: opened a dialog
+- Settings > Make it yours > Style, Plenty: opened a dialog
+- Settings > Make it yours > About Style: opened a dialog
+- Settings > Make it yours > True black in dark mode: changed something on the page
+- Settings > Make it yours > About True black in dark mode: opened a dialog
+- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
+- Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
+- Settings > Make it yours > Accent colour, Red #C2401F: opened a dialog
+- Settings > Make it yours > About Accent colour: opened a dialog
+- Settings > Make it yours > Theme colour, Dark green #2E4A2A: opened a dialog
+- Settings > Make it yours > About Theme colour: opened a dialog
+- Settings > Make it yours > Corners, Round: opened a dialog
+- Settings > Make it yours > About Corners: opened a dialog
+- Settings > Make it yours > Spacing, Normal: opened a dialog
+- Settings > Make it yours > About Spacing: opened a dialog
+- Settings > Make it yours > Names under the tabs, Always: opened a dialog
+- Settings > Make it yours > About Names under the tabs: opened a dialog
+- Settings > Make it yours > Add the Today widget: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Make it yours > About Add the Today widget: opened a dialog
+- Settings > Accessibility: opened a new screen
+- Settings > Accessibility > Bold text: changed something on the page
+- Settings > Accessibility > About Bold text: opened a dialog
+- Settings > Accessibility > High contrast: changed something on the page
+- Settings > Accessibility > About High contrast: opened a dialog
+- Settings > Accessibility > Easier reading spacing: changed something on the page
+- Settings > Accessibility > About Easier reading spacing: opened a dialog
+- Settings > Accessibility > Show ticks on switches: changed something on the page
+- Settings > Accessibility > About Show ticks on switches: opened a dialog
+- Settings > Accessibility > Bigger buttons: changed something on the page
+- Settings > Accessibility > About Bigger buttons: opened a dialog
+- Settings > Accessibility > No swiping: changed something on the page
+- Settings > Accessibility > About No swiping: opened a dialog
+- Settings > Accessibility > Less motion: changed something on the page
+- Settings > Accessibility > About Less motion: opened a dialog
+- Settings > Accessibility > Messages stay longer: changed something on the page
+- Settings > Accessibility > About Messages stay longer: opened a dialog
+- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
+- Settings > Language and region: opened a new screen
+- Settings > Language and region > Language, English: opened a dialog
+- Settings > Language and region > About Language: opened a dialog
+- Settings > Language and region > Region, As the phone: United States: opened a dialog
+- Settings > Language and region > About Region: opened a dialog
+- Settings > Language and region > Format: opened a new screen
+- Settings > Language and region > Format > Units, Region default: Imperial: opened a dialog
+- Settings > Language and region > Format > About Units: opened a dialog
+- Settings > Language and region > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
+- Settings > Language and region > Format > About Temperature: opened a dialog
+- Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
+- Settings > Language and region > Format > About Currency: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Language and region > Format > About Date format: opened a dialog
+- Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
+- Settings > Language and region > Format > About Time format: opened a dialog
+- Settings > Language and region > Format > First day of the week, Region default: Sunday: opened a dialog
+- Settings > Language and region > Format > About First day of the week: opened a dialog
+- Settings > Format: opened a new screen
+- Settings > Format > Units, Region default: Imperial: opened a dialog
+- Settings > Format > About Units: opened a dialog
+- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
+- Settings > Format > About Temperature: opened a dialog
+- Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
+- Settings > Format > About Currency: opened a dialog
+- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Format > About Date format: opened a dialog
+- Settings > Format > Time format, Region default: 12-hour: opened a dialog
+- Settings > Format > About Time format: opened a dialog
+- Settings > Format > First day of the week, Region default: Sunday: opened a dialog
+- Settings > Format > About First day of the week: opened a dialog
+- Settings > Privacy and security: opened a new screen
+- Settings > Privacy and security > App lock, Off: opened a dialog
+- Settings > Privacy and security > About App lock: opened a dialog
+- Settings > Privacy and security > Hide from screenshots: changed something on the page
+- Settings > Privacy and security > About Hide from screenshots: opened a dialog
+- Settings > Help: opened another app (com.android.chrome)
+- Settings > About: opened a new screen
+- Settings > About > Privacy, README: opened another app (com.android.chrome)
+- Settings > About > Security, SECURITY.md: opened another app (com.android.chrome)
+- Settings > About > Version, 0.20.1 (7): changed something on the page
+- Settings > About > About Version: opened a dialog
+- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > What's new: opened another app (com.android.chrome)
+- Settings > About > Fossify: opened another app (com.android.chrome)
+- Settings > About > About Fossify: opened a dialog
+- Settings > About > Tesseract OCR (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > Tesseract4Android (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > tessdata_fast, English (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > schema.org Recipe (CC BY-SA 3.0): opened another app (com.android.chrome)
+- Settings > About > Mealie (ideas): opened another app (com.android.chrome)
+- Settings > About > Nextcloud Cookbook (ideas): opened another app (com.android.chrome)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:6QRaPCJc5nv4sRmWRnGpUdqA0QYK7IrpwFFfI89ulbvW1FNujg", "dev_kXMcCEnm.", "removed", null], ["s1:lGbsTldxZb53JZs04EhwgAUReFDXCH4ONQVrRmRlWvqx0pvamLk", "dev_rUdr88Z8.", "on", null], ["s1:PZxREKhbryEdlx1q-9_n8mnP0vc97b5nK5J7b_xIJ2c1bMP2qFyZq4_Yqu7VmRuW2YcvRvK9", "dev_HgHJf54R.", "on", null]], "records": {"recipes": {"dev_HgHJf54R.": 1, "dev_rUdr88Z8.": 1}, "mealplan": {"dev_HgHJf54R.": 1, "dev_rUdr88Z8.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:6QRaPCJc5nv4sRmWRnGpUdqA0QYK7IrpwFFfI89ulbvW1FNujg", "dev_kXMcCEnm.", "removed", null], ["s1:lGbsTldxZb53JZs04EhwgAUReFDXCH4ONQVrRmRlWvqx0pvamLk", "dev_rUdr88Z8.", "on", null], ["s1:PZxREKhbryEdlx1q-9_n8mnP0vc97b5nK5J7b_xIJ2c1bMP2qFyZq4_Yqu7VmRuW2YcvRvK9", "dev_HgHJf54R.", "removed", "dev_KrRhO7yzCW80"], ["s1:PZxREKhbryEdlx1q-9_n8mnP0vc97b5nK5J7b_xIJ2c1bMP2qFyZq4_Yqu7VmRuW2YcvRvK9", "dev_KrRhO7yz.", "on", null]], "records": {"recipes": {"dev_KrRhO7yz.": 1, "dev_rUdr88Z8.": 1}, "mealplan": {"dev_KrRhO7yz.": 1, "dev_rUdr88Z8.": 1}}}
-- left and joined again: {"devices": [["s1:6QRaPCJc5nv4sRmWRnGpUdqA0QYK7IrpwFFfI89ulbvW1FNujg", "dev_kXMcCEnm.", "removed", null], ["s1:lGbsTldxZb53JZs04EhwgAUReFDXCH4ONQVrRmRlWvqx0pvamLk", "dev_rUdr88Z8.", "on", null], ["s1:PZxREKhbryEdlx1q-9_n8mnP0vc97b5nK5J7b_xIJ2c1bMP2qFyZq4_Yqu7VmRuW2YcvRvK9", "dev_HgHJf54R.", "removed", "dev_KrRhO7yzCW80"], ["s1:PZxREKhbryEdlx1q-9_n8mnP0vc97b5nK5J7b_xIJ2c1bMP2qFyZq4_Yqu7VmRuW2YcvRvK9", "dev_KrRhO7yz.", "on", null]], "records": {"recipes": {"dev_KrRhO7yz.": 1, "dev_rUdr88Z8.": 1}, "mealplan": {"dev_KrRhO7yz.": 1, "dev_rUdr88Z8.": 1}}}
-1 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:FRmY64yDaOxqYOAQ2667VLN-JqgOQJZAasUGCBsV7wb6cQMDcA", "dev_ZVdBbvxW.", "removed", null], ["s1:gwQ9qNY184_tbwlLJUUOplOEePYGlNnEu9zPSBtH-MixHOXmW0s", "dev_Lkjbm8bU.", "on", null], ["s1:O9dIvEm4uJTJj0zP4UWFJY8UgA0QLbbt0qhcFt-7kxwBK9d8hSWfjmni7AFo_FEULsfO_3TS", "dev_VjTNwQc_.", "on", null]], "records": {"recipes": {"dev_Lkjbm8bU.": 1, "dev_VjTNwQc_.": 1}, "mealplan": {"dev_Lkjbm8bU.": 1, "dev_VjTNwQc_.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:FRmY64yDaOxqYOAQ2667VLN-JqgOQJZAasUGCBsV7wb6cQMDcA", "dev_ZVdBbvxW.", "removed", null], ["s1:gwQ9qNY184_tbwlLJUUOplOEePYGlNnEu9zPSBtH-MixHOXmW0s", "dev_Lkjbm8bU.", "on", null], ["s1:O9dIvEm4uJTJj0zP4UWFJY8UgA0QLbbt0qhcFt-7kxwBK9d8hSWfjmni7AFo_FEULsfO_3TS", "dev_VjTNwQc_.", "on", null]], "records": {"recipes": {"dev_Lkjbm8bU.": 1, "dev_VjTNwQc_.": 1}, "mealplan": {"dev_Lkjbm8bU.": 1, "dev_VjTNwQc_.": 1}}}
+3 problems
 ```

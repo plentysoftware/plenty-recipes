@@ -2,8 +2,10 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Plenty Connect > see**
-Screen: normal, 1080x2400
+- Nothing happened after tapping **Settings > Plenty Connect > Sync now, Synced**
+- Reinstall: the new install didn't get a device of its own (it would write over the old install's things)
+- Leave and join again: no Plenty Connect page in Settings
+Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 
 ## Plenty Connect app first
@@ -87,157 +89,845 @@ light: settings
 ![Settings > Plenty Connect](shots/022-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
-- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen
 
-![Settings > Plenty Connect > Sync now](shots/023-settings-plenty-connect-sync-now.png)  
-Settings > Plenty Connect > Sync now
+- Settings > Plenty Connect > Sync now: changed something on the page
 
-- Settings > Plenty Connect > Sync now: opened a new screen or dialog
+![Settings > Plenty Connect > Sync now (changed)](shots/023-settings-plenty-connect-sync-now-changed.png)  
+Settings > Plenty Connect > Sync now (changed)
 
-![Settings > Plenty Connect > Sort](shots/024-settings-plenty-connect-sort.png)  
-Settings > Plenty Connect > Sort
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/024-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes
 
-- Settings > Plenty Connect > Sort: opened a new screen or dialog
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
 
-![Settings > Plenty Connect > Settings](shots/025-settings-plenty-connect-settings.png)  
-Settings > Plenty Connect > Settings
+![Settings > Plenty Connect > About Sync in the background](shots/025-settings-plenty-connect-about-sync-in-the-background.png)  
+Settings > Plenty Connect > About Sync in the background
 
-- Settings > Plenty Connect > Settings: opened a new screen or dialog
+- Settings > Plenty Connect > About Sync in the background: opened a dialog
 
-![Settings > Plenty Connect > Settings > Plenty Connect](shots/026-settings-plenty-connect-settings-plenty-connect.png)  
-Settings > Plenty Connect > Settings > Plenty Connect
+![Settings > Plenty Connect > About Encrypted link](shots/026-settings-plenty-connect-about-encrypted-link.png)  
+Settings > Plenty Connect > About Encrypted link
 
-- Settings > Plenty Connect > Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Plenty Connect > About Encrypted link: opened a dialog
 
-![Settings > Plenty Connect > Settings > Other ways to sync](shots/027-settings-plenty-connect-settings-other-ways-to-sync.png)  
-Settings > Plenty Connect > Settings > Other ways to sync
+- Settings > Plenty Connect > Sync now, Synced: **nothing happened**
 
-- Settings > Plenty Connect > Settings > Other ways to sync: opened a new screen or dialog
+- Settings > Plenty Connect > Recipes: changed something on the page
 
-![Settings > Plenty Connect > Settings > Your data](shots/028-settings-plenty-connect-settings-your-data.png)  
-Settings > Plenty Connect > Settings > Your data
+![Settings > Plenty Connect > Recipes (changed)](shots/027-settings-plenty-connect-recipes-changed.png)  
+Settings > Plenty Connect > Recipes (changed)
 
-- Settings > Plenty Connect > Settings > Your data: opened a new screen or dialog
+- Settings > Plenty Connect > Meal plan: changed something on the page
 
-![Settings > Plenty Connect > Settings > Recycle bin](shots/029-settings-plenty-connect-settings-recycle-bin.png)  
-Settings > Plenty Connect > Settings > Recycle bin
+![Settings > Plenty Connect > Meal plan (changed)](shots/028-settings-plenty-connect-meal-plan-changed.png)  
+Settings > Plenty Connect > Meal plan (changed)
 
-- Settings > Plenty Connect > Settings > Recycle bin: opened a new screen or dialog
+![Settings > Other ways to sync](shots/029-settings-other-ways-to-sync.png)  
+Settings > Other ways to sync
 
-![Settings > Plenty Connect > Settings > Recipes and meal plan](shots/030-settings-plenty-connect-settings-recipes-and-meal-plan.png)  
-Settings > Plenty Connect > Settings > Recipes and meal plan
+- Settings > Other ways to sync: opened a new screen
 
-- Settings > Plenty Connect > Settings > Recipes and meal plan: opened a new screen or dialog
+![Settings > Other ways to sync > Sync with your other phone, Off](shots/030-settings-other-ways-to-sync-sync-with-your-other-phone-off.png)  
+Settings > Other ways to sync > Sync with your other phone, Off
 
-![Settings > Plenty Connect > Settings > Shopping list](shots/031-settings-plenty-connect-settings-shopping-list.png)  
-Settings > Plenty Connect > Settings > Shopping list
+- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
 
-- Settings > Plenty Connect > Settings > Shopping list: opened a new screen or dialog
+![Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone](shots/031-settings-other-ways-to-sync-sync-with-your-other-phone-off-p.png)  
+Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone
 
-![Settings > Plenty Connect > Settings > Cooking history](shots/032-settings-plenty-connect-settings-cooking-history.png)  
-Settings > Plenty Connect > Settings > Cooking history
+- Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone: opened a new screen
 
-- Settings > Plenty Connect > Settings > Cooking history: opened a new screen or dialog
+![Settings > Other ways to sync > Sync with your other phone, Off > About Pair a phone](shots/032-settings-other-ways-to-sync-sync-with-your-other-phone-off-a.png)  
+Settings > Other ways to sync > Sync with your other phone, Off > About Pair a phone
 
-![Settings > Plenty Connect > Settings > Notifications](shots/033-settings-plenty-connect-settings-notifications.png)  
-Settings > Plenty Connect > Settings > Notifications
+- Settings > Other ways to sync > Sync with your other phone, Off > About Pair a phone: opened a dialog
 
-- Settings > Plenty Connect > Settings > Notifications: opened a new screen or dialog
+![Settings > Other ways to sync > About Sync with your other phone](shots/033-settings-other-ways-to-sync-about-sync-with-your-other-phone.png)  
+Settings > Other ways to sync > About Sync with your other phone
 
-![Settings > Plenty Connect > Settings > Permissions](shots/034-settings-plenty-connect-settings-permissions.png)  
-Settings > Plenty Connect > Settings > Permissions
+- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
 
-- Settings > Plenty Connect > Settings > Permissions: opened a new screen or dialog
+![Settings > Other ways to sync > Sync through a folder, Off](shots/034-settings-other-ways-to-sync-sync-through-a-folder-off.png)  
+Settings > Other ways to sync > Sync through a folder, Off
 
-![Settings > Plenty Connect > Settings > Make it yours](shots/035-settings-plenty-connect-settings-make-it-yours.png)  
-Settings > Plenty Connect > Settings > Make it yours
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
 
-- Settings > Plenty Connect > Settings > Make it yours: opened a new screen or dialog
+- Settings > Other ways to sync > Sync through a folder, Off > Choose folder, None: opened another app (com.google.android.documentsui)
 
-![Settings > Plenty Connect > Settings > Accessibility](shots/036-settings-plenty-connect-settings-accessibility.png)  
-Settings > Plenty Connect > Settings > Accessibility
+![Settings > Other ways to sync > Sync through a folder, Off > About Choose folder](shots/035-settings-other-ways-to-sync-sync-through-a-folder-off-about-.png)  
+Settings > Other ways to sync > Sync through a folder, Off > About Choose folder
 
-- Settings > Plenty Connect > Settings > Accessibility: opened a new screen or dialog
+- Settings > Other ways to sync > Sync through a folder, Off > About Choose folder: opened a dialog
 
-![Settings > Plenty Connect > Settings > Language and region](shots/037-settings-plenty-connect-settings-language-and-region.png)  
-Settings > Plenty Connect > Settings > Language and region
+![Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password](shots/036-settings-other-ways-to-sync-sync-through-a-folder-off-lock-t.png)  
+Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password
 
-- Settings > Plenty Connect > Settings > Language and region: opened a new screen or dialog
+- Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password: opened a dialog
 
-![Settings > Plenty Connect > Settings > Format](shots/038-settings-plenty-connect-settings-format.png)  
-Settings > Plenty Connect > Settings > Format
+![Settings > Other ways to sync > Sync through a folder, Off > About Lock the sync files](shots/037-settings-other-ways-to-sync-sync-through-a-folder-off-about-.png)  
+Settings > Other ways to sync > Sync through a folder, Off > About Lock the sync files
 
-- Settings > Plenty Connect > Settings > Format: opened a new screen or dialog
+- Settings > Other ways to sync > Sync through a folder, Off > About Lock the sync files: opened a dialog
 
-![Settings > Plenty Connect > Settings > Privacy and security](shots/039-settings-plenty-connect-settings-privacy-and-security.png)  
-Settings > Plenty Connect > Settings > Privacy and security
+![Settings > Other ways to sync > About Sync through a folder](shots/038-settings-other-ways-to-sync-about-sync-through-a-folder.png)  
+Settings > Other ways to sync > About Sync through a folder
 
-- Settings > Plenty Connect > Settings > Privacy and security: opened a new screen or dialog
+- Settings > Other ways to sync > About Sync through a folder: opened a dialog
 
-- Settings > Plenty Connect > Settings > Help: opened another app (com.android.chrome)
+![Settings > Your data](shots/039-settings-your-data.png)  
+Settings > Your data
 
-![Settings > Plenty Connect > Settings > About](shots/040-settings-plenty-connect-settings-about.png)  
-Settings > Plenty Connect > Settings > About
+- Settings > Your data: opened a new screen
 
-- Settings > Plenty Connect > Settings > About: opened a new screen or dialog
+![Settings > Your data > Choose what to export](shots/040-settings-your-data-choose-what-to-export.png)  
+Settings > Your data > Choose what to export
 
-- Settings > Plenty Connect > see: **nothing happened**
+- Settings > Your data > Choose what to export: opened a dialog
 
-- Settings > Plenty Connect > Add a recipe: changed something on the page
+![Settings > Your data > About Choose what to export](shots/041-settings-your-data-about-choose-what-to-export.png)  
+Settings > Your data > About Choose what to export
 
-![Settings > Plenty Connect > Add a recipe (changed)](shots/041-settings-plenty-connect-add-a-recipe-changed.png)  
-Settings > Plenty Connect > Add a recipe (changed)
+- Settings > Your data > About Choose what to export: opened a dialog
 
-- Settings > Plenty Connect > Recipes, tab 1 of 4: changed something on the page
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
 
-![Settings > Plenty Connect > Recipes, tab 1 of 4 (changed)](shots/042-settings-plenty-connect-recipes-tab-1-of-4-changed.png)  
-Settings > Plenty Connect > Recipes, tab 1 of 4 (changed)
+![Settings > Your data > About Choose what to import](shots/042-settings-your-data-about-choose-what-to-import.png)  
+Settings > Your data > About Choose what to import
 
-- Settings > Plenty Connect > Find, tab 2 of 4: changed something on the page
+- Settings > Your data > About Choose what to import: opened a dialog
 
-![Settings > Plenty Connect > Find, tab 2 of 4 (changed)](shots/043-settings-plenty-connect-find-tab-2-of-4-changed.png)  
-Settings > Plenty Connect > Find, tab 2 of 4 (changed)
+![Settings > Your data > Move to a new phone](shots/043-settings-your-data-move-to-a-new-phone.png)  
+Settings > Your data > Move to a new phone
 
-- Settings > Plenty Connect > Plan, tab 3 of 4: changed something on the page
+- Settings > Your data > Move to a new phone: opened a new screen
 
-![Settings > Plenty Connect > Plan, tab 3 of 4 (changed)](shots/044-settings-plenty-connect-plan-tab-3-of-4-changed.png)  
-Settings > Plenty Connect > Plan, tab 3 of 4 (changed)
+![Settings > Your data > Move to a new phone > Save to a folder](shots/044-settings-your-data-move-to-a-new-phone-save-to-a-folder.png)  
+Settings > Your data > Move to a new phone > Save to a folder
 
-- Settings > Plenty Connect > Books, tab 4 of 4: changed something on the page
+- Settings > Your data > Move to a new phone > Save to a folder: opened a dialog
 
-![Settings > Plenty Connect > Books, tab 4 of 4 (changed)](shots/045-settings-plenty-connect-books-tab-4-of-4-changed.png)  
-Settings > Plenty Connect > Books, tab 4 of 4 (changed)
+![Settings > Your data > Move to a new phone > About Save to a folder](shots/045-settings-your-data-move-to-a-new-phone-about-save-to-a-folde.png)  
+Settings > Your data > Move to a new phone > About Save to a folder
+
+- Settings > Your data > Move to a new phone > About Save to a folder: opened a dialog
+
+![Settings > Your data > Move to a new phone > Share](shots/046-settings-your-data-move-to-a-new-phone-share.png)  
+Settings > Your data > Move to a new phone > Share
+
+- Settings > Your data > Move to a new phone > Share: opened a dialog
+
+![Settings > Your data > Move to a new phone > About Share](shots/047-settings-your-data-move-to-a-new-phone-about-share.png)  
+Settings > Your data > Move to a new phone > About Share
+
+- Settings > Your data > Move to a new phone > About Share: opened a dialog
+
+![Settings > Your data > Move to a new phone > Send to a phone nearby](shots/048-settings-your-data-move-to-a-new-phone-send-to-a-phone-nearb.png)  
+Settings > Your data > Move to a new phone > Send to a phone nearby
+
+- Settings > Your data > Move to a new phone > Send to a phone nearby: opened a dialog
+
+![Settings > Your data > Move to a new phone > About Send to a phone nearby](shots/049-settings-your-data-move-to-a-new-phone-about-send-to-a-phone.png)  
+Settings > Your data > Move to a new phone > About Send to a phone nearby
+
+- Settings > Your data > Move to a new phone > About Send to a phone nearby: opened a dialog
+
+- Settings > Your data > Move to a new phone > From a file: opened another app (com.google.android.documentsui)
+
+![Settings > Your data > Move to a new phone > About From a file](shots/050-settings-your-data-move-to-a-new-phone-about-from-a-file.png)  
+Settings > Your data > Move to a new phone > About From a file
+
+- Settings > Your data > Move to a new phone > About From a file: opened a dialog
+
+![Settings > Your data > Move to a new phone > Scan another phone's code](shots/051-settings-your-data-move-to-a-new-phone-scan-another-phone-s-.png)  
+Settings > Your data > Move to a new phone > Scan another phone's code
+
+- Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
+
+![Settings > Your data > Move to a new phone > About Scan another phone's code](shots/052-settings-your-data-move-to-a-new-phone-about-scan-another-ph.png)  
+Settings > Your data > Move to a new phone > About Scan another phone's code
+
+- Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
+
+![Settings > Your data > About Move to a new phone](shots/053-settings-your-data-about-move-to-a-new-phone.png)  
+Settings > Your data > About Move to a new phone
+
+- Settings > Your data > About Move to a new phone: opened a dialog
+
+![Settings > Your data > What's stored](shots/054-settings-your-data-what-s-stored.png)  
+Settings > Your data > What's stored
+
+- Settings > Your data > What's stored: opened a dialog
+
+![Settings > Your data > About What's stored](shots/055-settings-your-data-about-what-s-stored.png)  
+Settings > Your data > About What's stored
+
+- Settings > Your data > About What's stored: opened a dialog
+
+![Settings > Recycle bin](shots/056-settings-recycle-bin.png)  
+Settings > Recycle bin
+
+- Settings > Recycle bin: opened a new screen
+
+![Settings > Recipes and meal plan](shots/057-settings-recipes-and-meal-plan.png)  
+Settings > Recipes and meal plan
+
+- Settings > Recipes and meal plan: opened a new screen
+
+![Settings > Recipes and meal plan > Serves, for new recipes, 4](shots/058-settings-recipes-and-meal-plan-serves-for-new-recipes-4.png)  
+Settings > Recipes and meal plan > Serves, for new recipes, 4
+
+- Settings > Recipes and meal plan > Serves, for new recipes, 4: opened a dialog
+
+![Settings > Recipes and meal plan > About Serves, for new recipes](shots/059-settings-recipes-and-meal-plan-about-serves-for-new-recipes.png)  
+Settings > Recipes and meal plan > About Serves, for new recipes
+
+- Settings > Recipes and meal plan > About Serves, for new recipes: opened a dialog
+
+![Settings > Recipes and meal plan > Sort recipes by, Newest first](shots/060-settings-recipes-and-meal-plan-sort-recipes-by-newest-first.png)  
+Settings > Recipes and meal plan > Sort recipes by, Newest first
+
+- Settings > Recipes and meal plan > Sort recipes by, Newest first: opened a dialog
+
+- Settings > Recipes and meal plan > Convert amounts: changed something on the page
+
+![Settings > Recipes and meal plan > Convert amounts (changed)](shots/061-settings-recipes-and-meal-plan-convert-amounts-changed.png)  
+Settings > Recipes and meal plan > Convert amounts (changed)
+
+![Settings > Recipes and meal plan > About Convert amounts](shots/062-settings-recipes-and-meal-plan-about-convert-amounts.png)  
+Settings > Recipes and meal plan > About Convert amounts
+
+- Settings > Recipes and meal plan > About Convert amounts: opened a dialog
+
+- Settings > Recipes and meal plan > Show nutrition: changed something on the page
+
+![Settings > Recipes and meal plan > Show nutrition (changed)](shots/063-settings-recipes-and-meal-plan-show-nutrition-changed.png)  
+Settings > Recipes and meal plan > Show nutrition (changed)
+
+![Settings > Recipes and meal plan > About Show nutrition](shots/064-settings-recipes-and-meal-plan-about-show-nutrition.png)  
+Settings > Recipes and meal plan > About Show nutrition
+
+- Settings > Recipes and meal plan > About Show nutrition: opened a dialog
+
+- Settings > Recipes and meal plan > Share the meal plan with the household: changed something on the page
+
+![Settings > Recipes and meal plan > Share the meal plan with the household (changed)](shots/065-settings-recipes-and-meal-plan-share-the-meal-plan-with-the-.png)  
+Settings > Recipes and meal plan > Share the meal plan with the household (changed)
+
+![Settings > Recipes and meal plan > About Share the meal plan with the household](shots/066-settings-recipes-and-meal-plan-about-share-the-meal-plan-wit.png)  
+Settings > Recipes and meal plan > About Share the meal plan with the household
+
+- Settings > Recipes and meal plan > About Share the meal plan with the household: opened a dialog
+
+![Settings > Shopping list](shots/067-settings-shopping-list.png)  
+Settings > Shopping list
+
+- Settings > Shopping list: opened a new screen
+
+![Settings > Shopping list > Where things go, Plenty Recipes' own list](shots/068-settings-shopping-list-where-things-go-plenty-recipes-own-li.png)  
+Settings > Shopping list > Where things go, Plenty Recipes' own list
+
+- Settings > Shopping list > Where things go, Plenty Recipes' own list: opened a dialog
+
+![Settings > Shopping list > About Where things go](shots/069-settings-shopping-list-about-where-things-go.png)  
+Settings > Shopping list > About Where things go
+
+- Settings > Shopping list > About Where things go: opened a dialog
+
+- Settings > Shopping list > Shop tab: changed something on the page
+
+![Settings > Shopping list > Shop tab (changed)](shots/070-settings-shopping-list-shop-tab-changed.png)  
+Settings > Shopping list > Shop tab (changed)
+
+![Settings > Shopping list > About Shop tab](shots/071-settings-shopping-list-about-shop-tab.png)  
+Settings > Shopping list > About Shop tab
+
+- Settings > Shopping list > About Shop tab: opened a dialog
+
+![Settings > Shopping list > Home Assistant list](shots/072-settings-shopping-list-home-assistant-list.png)  
+Settings > Shopping list > Home Assistant list
+
+- Settings > Shopping list > Home Assistant list: opened a dialog
+
+![Settings > Shopping list > About Home Assistant list](shots/073-settings-shopping-list-about-home-assistant-list.png)  
+Settings > Shopping list > About Home Assistant list
+
+- Settings > Shopping list > About Home Assistant list: opened a dialog
+
+![Settings > Shopping list > Connect Home Assistant here](shots/074-settings-shopping-list-connect-home-assistant-here.png)  
+Settings > Shopping list > Connect Home Assistant here
+
+- Settings > Shopping list > Connect Home Assistant here: opened a dialog
+
+![Settings > Shopping list > About Connect Home Assistant here](shots/075-settings-shopping-list-about-connect-home-assistant-here.png)  
+Settings > Shopping list > About Connect Home Assistant here
+
+- Settings > Shopping list > About Connect Home Assistant here: opened a dialog
+
+![Settings > Shopping list > About Restock](shots/076-settings-shopping-list-about-restock.png)  
+Settings > Shopping list > About Restock
+
+- Settings > Shopping list > About Restock: opened a dialog
+
+![Settings > Shopping list > About About Restock](shots/077-settings-shopping-list-about-about-restock.png)  
+Settings > Shopping list > About About Restock
+
+- Settings > Shopping list > About About Restock: opened a dialog
+
+![Settings > Cooking history](shots/078-settings-cooking-history.png)  
+Settings > Cooking history
+
+- Settings > Cooking history: opened a new screen
+
+![Settings > Notifications](shots/079-settings-notifications.png)  
+Settings > Notifications
+
+- Settings > Notifications: opened a new screen
+
+![Settings > Notifications > Sound, Kitchen timer beep](shots/080-settings-notifications-sound-kitchen-timer-beep.png)  
+Settings > Notifications > Sound, Kitchen timer beep
+
+- Settings > Notifications > Sound, Kitchen timer beep: opened a dialog
+
+![Settings > Notifications > Hear it](shots/081-settings-notifications-hear-it.png)  
+Settings > Notifications > Hear it
+
+- Settings > Notifications > Hear it: opened a dialog
+
+![Settings > Notifications > About Hear it](shots/082-settings-notifications-about-hear-it.png)  
+Settings > Notifications > About Hear it
+
+- Settings > Notifications > About Hear it: opened a dialog
+
+- Settings > Notifications > Vibrate: changed something on the page
+
+![Settings > Notifications > Vibrate (changed)](shots/083-settings-notifications-vibrate-changed.png)  
+Settings > Notifications > Vibrate (changed)
+
+![Settings > Notifications > Keep ringing, Until I stop it](shots/084-settings-notifications-keep-ringing-until-i-stop-it.png)  
+Settings > Notifications > Keep ringing, Until I stop it
+
+- Settings > Notifications > Keep ringing, Until I stop it: opened a dialog
+
+![Settings > Notifications > About Keep ringing](shots/085-settings-notifications-about-keep-ringing.png)  
+Settings > Notifications > About Keep ringing
+
+- Settings > Notifications > About Keep ringing: opened a dialog
+
+- Settings > Notifications > Show over the lock screen: changed something on the page
+
+![Settings > Notifications > Show over the lock screen (changed)](shots/086-settings-notifications-show-over-the-lock-screen-changed.png)  
+Settings > Notifications > Show over the lock screen (changed)
+
+![Settings > Notifications > About Show over the lock screen](shots/087-settings-notifications-about-show-over-the-lock-screen.png)  
+Settings > Notifications > About Show over the lock screen
+
+- Settings > Notifications > About Show over the lock screen: opened a dialog
+
+- Settings > Notifications > Keep the screen on while cooking: changed something on the page
+
+![Settings > Notifications > Keep the screen on while cooking (changed)](shots/088-settings-notifications-keep-the-screen-on-while-cooking-chan.png)  
+Settings > Notifications > Keep the screen on while cooking (changed)
+
+![Settings > Notifications > About Keep the screen on while cooking](shots/089-settings-notifications-about-keep-the-screen-on-while-cookin.png)  
+Settings > Notifications > About Keep the screen on while cooking
+
+- Settings > Notifications > About Keep the screen on while cooking: opened a dialog
+
+- Settings > Notifications > Notification settings: opened another app (com.android.settings)
+
+![Settings > Notifications > About Notification settings](shots/090-settings-notifications-about-notification-settings.png)  
+Settings > Notifications > About Notification settings
+
+- Settings > Notifications > About Notification settings: opened a dialog
+
+![Settings > Permissions](shots/091-settings-permissions.png)  
+Settings > Permissions
+
+- Settings > Permissions: opened a new screen
+
+- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
+
+![Settings > Permissions > About Notifications](shots/092-settings-permissions-about-notifications.png)  
+Settings > Permissions > About Notifications
+
+- Settings > Permissions > About Notifications: opened a dialog
+
+- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
+
+![Settings > Permissions > About Camera](shots/093-settings-permissions-about-camera.png)  
+Settings > Permissions > About Camera
+
+- Settings > Permissions > About Camera: opened a dialog
+
+- Settings > Permissions > Full-screen alerts, Allowed: opened another app (com.android.settings)
+
+![Settings > Permissions > About Full-screen alerts](shots/094-settings-permissions-about-full-screen-alerts.png)  
+Settings > Permissions > About Full-screen alerts
+
+- Settings > Permissions > About Full-screen alerts: opened a dialog
+
+- Settings > Permissions > Do Not Disturb access, Not allowed: opened another app (com.android.settings)
+
+![Settings > Permissions > About Do Not Disturb access](shots/095-settings-permissions-about-do-not-disturb-access.png)  
+Settings > Permissions > About Do Not Disturb access
+
+- Settings > Permissions > About Do Not Disturb access: opened a dialog
+
+- Settings > Permissions > App permissions: opened another app (com.android.settings)
+
+![Settings > Permissions > About App permissions](shots/096-settings-permissions-about-app-permissions.png)  
+Settings > Permissions > About App permissions
+
+- Settings > Permissions > About App permissions: opened a dialog
+
+![Settings > Make it yours](shots/097-settings-make-it-yours.png)  
+Settings > Make it yours
+
+- Settings > Make it yours: opened a new screen
+
+![Settings > Make it yours > Light or dark, Follow phone](shots/098-settings-make-it-yours-light-or-dark-follow-phone.png)  
+Settings > Make it yours > Light or dark, Follow phone
+
+- Settings > Make it yours > Light or dark, Follow phone: opened a dialog
+
+![Settings > Make it yours > About Light or dark](shots/099-settings-make-it-yours-about-light-or-dark.png)  
+Settings > Make it yours > About Light or dark
+
+- Settings > Make it yours > About Light or dark: opened a dialog
+
+![Settings > Make it yours > Style, Plenty](shots/100-settings-make-it-yours-style-plenty.png)  
+Settings > Make it yours > Style, Plenty
+
+- Settings > Make it yours > Style, Plenty: opened a dialog
+
+![Settings > Make it yours > About Style](shots/101-settings-make-it-yours-about-style.png)  
+Settings > Make it yours > About Style
+
+- Settings > Make it yours > About Style: opened a dialog
+
+- Settings > Make it yours > True black in dark mode: changed something on the page
+
+![Settings > Make it yours > True black in dark mode (changed)](shots/102-settings-make-it-yours-true-black-in-dark-mode-changed.png)  
+Settings > Make it yours > True black in dark mode (changed)
+
+![Settings > Make it yours > About True black in dark mode](shots/103-settings-make-it-yours-about-true-black-in-dark-mode.png)  
+Settings > Make it yours > About True black in dark mode
+
+- Settings > Make it yours > About True black in dark mode: opened a dialog
+
+- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
+
+![Settings > Make it yours > Use the Plenty Apps colours (changed)](shots/104-settings-make-it-yours-use-the-plenty-apps-colours-changed.png)  
+Settings > Make it yours > Use the Plenty Apps colours (changed)
+
+![Settings > Make it yours > About Use the Plenty Apps colours](shots/105-settings-make-it-yours-about-use-the-plenty-apps-colours.png)  
+Settings > Make it yours > About Use the Plenty Apps colours
+
+- Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
+
+![Settings > Make it yours > Accent colour, Red #C2401F](shots/106-settings-make-it-yours-accent-colour-red-c2401f.png)  
+Settings > Make it yours > Accent colour, Red #C2401F
+
+- Settings > Make it yours > Accent colour, Red #C2401F: opened a dialog
+
+![Settings > Make it yours > About Accent colour](shots/107-settings-make-it-yours-about-accent-colour.png)  
+Settings > Make it yours > About Accent colour
+
+- Settings > Make it yours > About Accent colour: opened a dialog
+
+![Settings > Make it yours > Theme colour, Dark green #2E4A2A](shots/108-settings-make-it-yours-theme-colour-dark-green-2e4a2a.png)  
+Settings > Make it yours > Theme colour, Dark green #2E4A2A
+
+- Settings > Make it yours > Theme colour, Dark green #2E4A2A: opened a dialog
+
+![Settings > Make it yours > About Theme colour](shots/109-settings-make-it-yours-about-theme-colour.png)  
+Settings > Make it yours > About Theme colour
+
+- Settings > Make it yours > About Theme colour: opened a dialog
+
+![Settings > Make it yours > Corners, Round](shots/110-settings-make-it-yours-corners-round.png)  
+Settings > Make it yours > Corners, Round
+
+- Settings > Make it yours > Corners, Round: opened a dialog
+
+![Settings > Make it yours > About Corners](shots/111-settings-make-it-yours-about-corners.png)  
+Settings > Make it yours > About Corners
+
+- Settings > Make it yours > About Corners: opened a dialog
+
+![Settings > Make it yours > Spacing, Normal](shots/112-settings-make-it-yours-spacing-normal.png)  
+Settings > Make it yours > Spacing, Normal
+
+- Settings > Make it yours > Spacing, Normal: opened a dialog
+
+![Settings > Make it yours > About Spacing](shots/113-settings-make-it-yours-about-spacing.png)  
+Settings > Make it yours > About Spacing
+
+- Settings > Make it yours > About Spacing: opened a dialog
+
+![Settings > Make it yours > Names under the tabs, Always](shots/114-settings-make-it-yours-names-under-the-tabs-always.png)  
+Settings > Make it yours > Names under the tabs, Always
+
+- Settings > Make it yours > Names under the tabs, Always: opened a dialog
+
+![Settings > Make it yours > About Names under the tabs](shots/115-settings-make-it-yours-about-names-under-the-tabs.png)  
+Settings > Make it yours > About Names under the tabs
+
+- Settings > Make it yours > About Names under the tabs: opened a dialog
+
+- Settings > Make it yours > Add the Today widget: opened another app (com.google.android.apps.nexuslauncher)
+
+![Settings > Make it yours > About Add the Today widget](shots/116-settings-make-it-yours-about-add-the-today-widget.png)  
+Settings > Make it yours > About Add the Today widget
+
+- Settings > Make it yours > About Add the Today widget: opened a dialog
+
+![Settings > Accessibility](shots/117-settings-accessibility.png)  
+Settings > Accessibility
+
+- Settings > Accessibility: opened a new screen
+
+- Settings > Accessibility > Bold text: changed something on the page
+
+![Settings > Accessibility > Bold text (changed)](shots/118-settings-accessibility-bold-text-changed.png)  
+Settings > Accessibility > Bold text (changed)
+
+![Settings > Accessibility > About Bold text](shots/119-settings-accessibility-about-bold-text.png)  
+Settings > Accessibility > About Bold text
+
+- Settings > Accessibility > About Bold text: opened a dialog
+
+- Settings > Accessibility > High contrast: changed something on the page
+
+![Settings > Accessibility > High contrast (changed)](shots/120-settings-accessibility-high-contrast-changed.png)  
+Settings > Accessibility > High contrast (changed)
+
+![Settings > Accessibility > About High contrast](shots/121-settings-accessibility-about-high-contrast.png)  
+Settings > Accessibility > About High contrast
+
+- Settings > Accessibility > About High contrast: opened a dialog
+
+- Settings > Accessibility > Easier reading spacing: changed something on the page
+
+![Settings > Accessibility > Easier reading spacing (changed)](shots/122-settings-accessibility-easier-reading-spacing-changed.png)  
+Settings > Accessibility > Easier reading spacing (changed)
+
+![Settings > Accessibility > About Easier reading spacing](shots/123-settings-accessibility-about-easier-reading-spacing.png)  
+Settings > Accessibility > About Easier reading spacing
+
+- Settings > Accessibility > About Easier reading spacing: opened a dialog
+
+- Settings > Accessibility > Show ticks on switches: changed something on the page
+
+![Settings > Accessibility > Show ticks on switches (changed)](shots/124-settings-accessibility-show-ticks-on-switches-changed.png)  
+Settings > Accessibility > Show ticks on switches (changed)
+
+![Settings > Accessibility > About Show ticks on switches](shots/125-settings-accessibility-about-show-ticks-on-switches.png)  
+Settings > Accessibility > About Show ticks on switches
+
+- Settings > Accessibility > About Show ticks on switches: opened a dialog
+
+- Settings > Accessibility > Bigger buttons: changed something on the page
+
+![Settings > Accessibility > Bigger buttons (changed)](shots/126-settings-accessibility-bigger-buttons-changed.png)  
+Settings > Accessibility > Bigger buttons (changed)
+
+![Settings > Accessibility > About Bigger buttons](shots/127-settings-accessibility-about-bigger-buttons.png)  
+Settings > Accessibility > About Bigger buttons
+
+- Settings > Accessibility > About Bigger buttons: opened a dialog
+
+- Settings > Accessibility > No swiping: changed something on the page
+
+![Settings > Accessibility > No swiping (changed)](shots/128-settings-accessibility-no-swiping-changed.png)  
+Settings > Accessibility > No swiping (changed)
+
+![Settings > Accessibility > About No swiping](shots/129-settings-accessibility-about-no-swiping.png)  
+Settings > Accessibility > About No swiping
+
+- Settings > Accessibility > About No swiping: opened a dialog
+
+- Settings > Accessibility > Less motion: changed something on the page
+
+![Settings > Accessibility > Less motion (changed)](shots/130-settings-accessibility-less-motion-changed.png)  
+Settings > Accessibility > Less motion (changed)
+
+![Settings > Accessibility > About Less motion](shots/131-settings-accessibility-about-less-motion.png)  
+Settings > Accessibility > About Less motion
+
+- Settings > Accessibility > About Less motion: opened a dialog
+
+- Settings > Accessibility > Messages stay longer: changed something on the page
+
+![Settings > Accessibility > Messages stay longer (changed)](shots/132-settings-accessibility-messages-stay-longer-changed.png)  
+Settings > Accessibility > Messages stay longer (changed)
+
+![Settings > Accessibility > About Messages stay longer](shots/133-settings-accessibility-about-messages-stay-longer.png)  
+Settings > Accessibility > About Messages stay longer
+
+- Settings > Accessibility > About Messages stay longer: opened a dialog
+
+- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
+
+![Settings > Language and region](shots/134-settings-language-and-region.png)  
+Settings > Language and region
+
+- Settings > Language and region: opened a new screen
+
+![Settings > Language and region > Language, English](shots/135-settings-language-and-region-language-english.png)  
+Settings > Language and region > Language, English
+
+- Settings > Language and region > Language, English: opened a dialog
+
+![Settings > Language and region > About Language](shots/136-settings-language-and-region-about-language.png)  
+Settings > Language and region > About Language
+
+- Settings > Language and region > About Language: opened a dialog
+
+![Settings > Language and region > Region, As the phone: United States](shots/137-settings-language-and-region-region-as-the-phone-united-stat.png)  
+Settings > Language and region > Region, As the phone: United States
+
+- Settings > Language and region > Region, As the phone: United States: opened a dialog
+
+![Settings > Language and region > About Region](shots/138-settings-language-and-region-about-region.png)  
+Settings > Language and region > About Region
+
+- Settings > Language and region > About Region: opened a dialog
+
+![Settings > Language and region > Format](shots/139-settings-language-and-region-format.png)  
+Settings > Language and region > Format
+
+- Settings > Language and region > Format: opened a new screen
+
+![Settings > Language and region > Format > Units, Region default: Imperial](shots/140-settings-language-and-region-format-units-region-default-imp.png)  
+Settings > Language and region > Format > Units, Region default: Imperial
+
+- Settings > Language and region > Format > Units, Region default: Imperial: opened a dialog
+
+![Settings > Language and region > Format > About Units](shots/141-settings-language-and-region-format-about-units.png)  
+Settings > Language and region > Format > About Units
+
+- Settings > Language and region > Format > About Units: opened a dialog
+
+![Settings > Language and region > Format > Temperature, Region default: Fahrenheit (°F)](shots/142-settings-language-and-region-format-temperature-region-defau.png)  
+Settings > Language and region > Format > Temperature, Region default: Fahrenheit (°F)
+
+- Settings > Language and region > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
+
+![Settings > Language and region > Format > About Temperature](shots/143-settings-language-and-region-format-about-temperature.png)  
+Settings > Language and region > Format > About Temperature
+
+- Settings > Language and region > Format > About Temperature: opened a dialog
+
+![Settings > Language and region > Format > Currency, Region default: US Dollar (USD)](shots/144-settings-language-and-region-format-currency-region-default-.png)  
+Settings > Language and region > Format > Currency, Region default: US Dollar (USD)
+
+- Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
+
+![Settings > Language and region > Format > About Currency](shots/145-settings-language-and-region-format-about-currency.png)  
+Settings > Language and region > Format > About Currency
+
+- Settings > Language and region > Format > About Currency: opened a dialog
+
+![Settings > Language and region > Format > Date format, Region default: 12/07/2026](shots/146-settings-language-and-region-format-date-format-region-defau.png)  
+Settings > Language and region > Format > Date format, Region default: 12/07/2026
+
+- Settings > Language and region > Format > Date format, Region default: 12/07/2026: opened a dialog
+
+![Settings > Language and region > Format > About Date format](shots/147-settings-language-and-region-format-about-date-format.png)  
+Settings > Language and region > Format > About Date format
+
+- Settings > Language and region > Format > About Date format: opened a dialog
+
+![Settings > Language and region > Format > Time format, Region default: 12-hour](shots/148-settings-language-and-region-format-time-format-region-defau.png)  
+Settings > Language and region > Format > Time format, Region default: 12-hour
+
+- Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
+
+![Settings > Language and region > Format > About Time format](shots/149-settings-language-and-region-format-about-time-format.png)  
+Settings > Language and region > Format > About Time format
+
+- Settings > Language and region > Format > About Time format: opened a dialog
+
+![Settings > Language and region > Format > First day of the week, Region default: Sunday](shots/150-settings-language-and-region-format-first-day-of-the-week-re.png)  
+Settings > Language and region > Format > First day of the week, Region default: Sunday
+
+- Settings > Language and region > Format > First day of the week, Region default: Sunday: opened a dialog
+
+![Settings > Language and region > Format > About First day of the week](shots/151-settings-language-and-region-format-about-first-day-of-the-w.png)  
+Settings > Language and region > Format > About First day of the week
+
+- Settings > Language and region > Format > About First day of the week: opened a dialog
+
+![Settings > Format](shots/152-settings-format.png)  
+Settings > Format
+
+- Settings > Format: opened a new screen
+
+![Settings > Format > Units, Region default: Imperial](shots/153-settings-format-units-region-default-imperial.png)  
+Settings > Format > Units, Region default: Imperial
+
+- Settings > Format > Units, Region default: Imperial: opened a dialog
+
+![Settings > Format > About Units](shots/154-settings-format-about-units.png)  
+Settings > Format > About Units
+
+- Settings > Format > About Units: opened a dialog
+
+![Settings > Format > Temperature, Region default: Fahrenheit (°F)](shots/155-settings-format-temperature-region-default-fahrenheit-f.png)  
+Settings > Format > Temperature, Region default: Fahrenheit (°F)
+
+- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
+
+![Settings > Format > About Temperature](shots/156-settings-format-about-temperature.png)  
+Settings > Format > About Temperature
+
+- Settings > Format > About Temperature: opened a dialog
+
+![Settings > Format > Currency, Region default: US Dollar (USD)](shots/157-settings-format-currency-region-default-us-dollar-usd.png)  
+Settings > Format > Currency, Region default: US Dollar (USD)
+
+- Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
+
+![Settings > Format > About Currency](shots/158-settings-format-about-currency.png)  
+Settings > Format > About Currency
+
+- Settings > Format > About Currency: opened a dialog
+
+![Settings > Format > Date format, Region default: 12/07/2026](shots/159-settings-format-date-format-region-default-12-07-2026.png)  
+Settings > Format > Date format, Region default: 12/07/2026
+
+- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
+
+![Settings > Format > About Date format](shots/160-settings-format-about-date-format.png)  
+Settings > Format > About Date format
+
+- Settings > Format > About Date format: opened a dialog
+
+![Settings > Format > Time format, Region default: 12-hour](shots/161-settings-format-time-format-region-default-12-hour.png)  
+Settings > Format > Time format, Region default: 12-hour
+
+- Settings > Format > Time format, Region default: 12-hour: opened a dialog
+
+![Settings > Format > About Time format](shots/162-settings-format-about-time-format.png)  
+Settings > Format > About Time format
+
+- Settings > Format > About Time format: opened a dialog
+
+![Settings > Format > First day of the week, Region default: Sunday](shots/163-settings-format-first-day-of-the-week-region-default-sunday.png)  
+Settings > Format > First day of the week, Region default: Sunday
+
+- Settings > Format > First day of the week, Region default: Sunday: opened a dialog
+
+![Settings > Format > About First day of the week](shots/164-settings-format-about-first-day-of-the-week.png)  
+Settings > Format > About First day of the week
+
+- Settings > Format > About First day of the week: opened a dialog
+
+![Settings > Privacy and security](shots/165-settings-privacy-and-security.png)  
+Settings > Privacy and security
+
+- Settings > Privacy and security: opened a new screen
+
+![Settings > Privacy and security > App lock, Off](shots/166-settings-privacy-and-security-app-lock-off.png)  
+Settings > Privacy and security > App lock, Off
+
+- Settings > Privacy and security > App lock, Off: opened a dialog
+
+![Settings > Privacy and security > About App lock](shots/167-settings-privacy-and-security-about-app-lock.png)  
+Settings > Privacy and security > About App lock
+
+- Settings > Privacy and security > About App lock: opened a dialog
+
+- Settings > Privacy and security > Hide from screenshots: changed something on the page
+
+![Settings > Privacy and security > Hide from screenshots (changed)](shots/168-settings-privacy-and-security-hide-from-screenshots-changed.png)  
+Settings > Privacy and security > Hide from screenshots (changed)
+
+![Settings > Privacy and security > About Hide from screenshots](shots/169-settings-privacy-and-security-about-hide-from-screenshots.png)  
+Settings > Privacy and security > About Hide from screenshots
+
+- Settings > Privacy and security > About Hide from screenshots: opened a dialog
+
+- Settings > Help: opened another app (com.android.chrome)
+
+![Settings > About](shots/170-settings-about.png)  
+Settings > About
+
+- Settings > About: opened a new screen
+
+- Settings > About > Privacy, README: opened another app (com.android.chrome)
+
+- Settings > About > Security, SECURITY.md: opened another app (com.android.chrome)
+
+- Settings > About > Version, 0.20.1 (7): changed something on the page
+
+![Settings > About > Version, 0.20.1 (7) (changed)](shots/171-settings-about-version-0-20-1-7-changed.png)  
+Settings > About > Version, 0.20.1 (7) (changed)
+
+![Settings > About > About Version](shots/172-settings-about-about-version.png)  
+Settings > About > About Version
+
+- Settings > About > About Version: opened a dialog
+
+- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+
+- Settings > About > What's new: opened another app (com.android.chrome)
+
+- Settings > About > Fossify: opened another app (com.android.chrome)
+
+![Settings > About > About Fossify](shots/173-settings-about-about-fossify.png)  
+Settings > About > About Fossify
+
+- Settings > About > About Fossify: opened a dialog
+
+- Settings > About > Tesseract OCR (Apache-2.0): opened another app (com.android.chrome)
+
+- Settings > About > Tesseract4Android (Apache-2.0): opened another app (com.android.chrome)
+
+- Settings > About > tessdata_fast, English (Apache-2.0): opened another app (com.android.chrome)
+
+- Settings > About > schema.org Recipe (CC BY-SA 3.0): opened another app (com.android.chrome)
+
+- Settings > About > Mealie (ideas): opened another app (com.android.chrome)
+
+- Settings > About > Nextcloud Cookbook (ideas): opened another app (com.android.chrome)
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:6QRaPCJc5nv4sRmWRnGpUdqA0QYK7IrpwFFfI89ulbvW1FNujg", "dev_kXMcCEnm.", "removed", null], ["s1:lGbsTldxZb53JZs04EhwgAUReFDXCH4ONQVrRmRlWvqx0pvamLk", "dev_rUdr88Z8.", "on", null], ["s1:PZxREKhbryEdlx1q-9_n8mnP0vc97b5nK5J7b_xIJ2c1bMP2qFyZq4_Yqu7VmRuW2YcvRvK9", "dev_HgHJf54R.", "on", null]], "records": {"recipes": {"dev_HgHJf54R.": 1, "dev_rUdr88Z8.": 1}, "mealplan": {"dev_HgHJf54R.": 1, "dev_rUdr88Z8.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:FRmY64yDaOxqYOAQ2667VLN-JqgOQJZAasUGCBsV7wb6cQMDcA", "dev_ZVdBbvxW.", "removed", null], ["s1:gwQ9qNY184_tbwlLJUUOplOEePYGlNnEu9zPSBtH-MixHOXmW0s", "dev_Lkjbm8bU.", "on", null], ["s1:O9dIvEm4uJTJj0zP4UWFJY8UgA0QLbbt0qhcFt-7kxwBK9d8hSWfjmni7AFo_FEULsfO_3TS", "dev_VjTNwQc_.", "on", null]], "records": {"recipes": {"dev_Lkjbm8bU.": 1, "dev_VjTNwQc_.": 1}, "mealplan": {"dev_Lkjbm8bU.": 1, "dev_VjTNwQc_.": 1}}}
 
-![reinstalled: first open 1](shots/046-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/174-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/047-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/175-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/048-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/176-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/049-reinstalled-after-use-plenty-connect.png)  
-reinstalled: after Use Plenty Connect
+![reinstalled: first open 4](shots/177-reinstalled-first-open-4.png)  
+reinstalled: first open 4
 
-- uninstalled and installed again: {"devices": [["s1:6QRaPCJc5nv4sRmWRnGpUdqA0QYK7IrpwFFfI89ulbvW1FNujg", "dev_kXMcCEnm.", "removed", null], ["s1:lGbsTldxZb53JZs04EhwgAUReFDXCH4ONQVrRmRlWvqx0pvamLk", "dev_rUdr88Z8.", "on", null], ["s1:PZxREKhbryEdlx1q-9_n8mnP0vc97b5nK5J7b_xIJ2c1bMP2qFyZq4_Yqu7VmRuW2YcvRvK9", "dev_HgHJf54R.", "removed", "dev_KrRhO7yzCW80"], ["s1:PZxREKhbryEdlx1q-9_n8mnP0vc97b5nK5J7b_xIJ2c1bMP2qFyZq4_Yqu7VmRuW2YcvRvK9", "dev_KrRhO7yz.", "on", null]], "records": {"recipes": {"dev_KrRhO7yz.": 1, "dev_rUdr88Z8.": 1}, "mealplan": {"dev_KrRhO7yz.": 1, "dev_rUdr88Z8.": 1}}}
+![reinstalled: first open 5](shots/178-reinstalled-first-open-5.png)  
+reinstalled: first open 5
 
-![reinstalled: main screen](shots/050-reinstalled-main-screen.png)  
+![reinstalled: first open 6](shots/179-reinstalled-first-open-6.png)  
+reinstalled: first open 6
+
+![reinstalled: first open 7](shots/180-reinstalled-first-open-7.png)  
+reinstalled: first open 7
+
+![reinstalled: first open 8](shots/181-reinstalled-first-open-8.png)  
+reinstalled: first open 8
+
+- uninstalled and installed again: {"devices": [["s1:FRmY64yDaOxqYOAQ2667VLN-JqgOQJZAasUGCBsV7wb6cQMDcA", "dev_ZVdBbvxW.", "removed", null], ["s1:gwQ9qNY184_tbwlLJUUOplOEePYGlNnEu9zPSBtH-MixHOXmW0s", "dev_Lkjbm8bU.", "on", null], ["s1:O9dIvEm4uJTJj0zP4UWFJY8UgA0QLbbt0qhcFt-7kxwBK9d8hSWfjmni7AFo_FEULsfO_3TS", "dev_VjTNwQc_.", "on", null]], "records": {"recipes": {"dev_Lkjbm8bU.": 1, "dev_VjTNwQc_.": 1}, "mealplan": {"dev_Lkjbm8bU.": 1, "dev_VjTNwQc_.": 1}}}
+
+![reinstalled: main screen](shots/182-reinstalled-main-screen.png)  
 reinstalled: main screen
-
-![Plenty Connect page](shots/051-plenty-connect-page.png)  
-Plenty Connect page
-
-![left Plenty Connect](shots/052-left-plenty-connect.png)  
-left Plenty Connect
-
-- left and joined again: {"devices": [["s1:6QRaPCJc5nv4sRmWRnGpUdqA0QYK7IrpwFFfI89ulbvW1FNujg", "dev_kXMcCEnm.", "removed", null], ["s1:lGbsTldxZb53JZs04EhwgAUReFDXCH4ONQVrRmRlWvqx0pvamLk", "dev_rUdr88Z8.", "on", null], ["s1:PZxREKhbryEdlx1q-9_n8mnP0vc97b5nK5J7b_xIJ2c1bMP2qFyZq4_Yqu7VmRuW2YcvRvK9", "dev_HgHJf54R.", "removed", "dev_KrRhO7yzCW80"], ["s1:PZxREKhbryEdlx1q-9_n8mnP0vc97b5nK5J7b_xIJ2c1bMP2qFyZq4_Yqu7VmRuW2YcvRvK9", "dev_KrRhO7yz.", "on", null]], "records": {"recipes": {"dev_KrRhO7yz.": 1, "dev_rUdr88Z8.": 1}, "mealplan": {"dev_KrRhO7yz.": 1, "dev_rUdr88Z8.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -255,5 +945,5 @@ left Plenty Connect
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.0 on port 8787, data in /tmp/household-tS2PGj
+Plenty Connect 0.20.2 on port 8787, data in /tmp/household-9RpKBY
 ```

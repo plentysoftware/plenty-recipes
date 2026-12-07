@@ -1,9 +1,9 @@
 # screens-p3-recipes: success
 
-- commit: 99ef610daf99c50679b2e300f8b872f4fba0e3a2
+- commit: bc5e11e5ace930369afb4b5eec6d0b8aab817723
 - ref: p3-recipes
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47656469683
-- time: 2026-12-06T17:41:05Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47734770951
+- time: 2026-12-07T03:04:54Z
 
 ## Errors
 ```
@@ -80,7 +80,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/06/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog

@@ -603,10 +603,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/06/2026](shots/121-settings-format-date-format-region-default-12-06-2026.png)  
-Settings > Format > Date format, Region default: 12/06/2026
+![Settings > Format > Date format, Region default: 12/07/2026](shots/121-settings-format-date-format-region-default-12-07-2026.png)  
+Settings > Format > Date format, Region default: 12/07/2026
 
-- Settings > Format > Date format, Region default: 12/06/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/122-settings-format-about-date-format.png)  
 Settings > Format > About Date format

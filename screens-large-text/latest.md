@@ -1,133 +1,133 @@
 # screens-large-text: success
 
-- commit: 358a742f5a6796211f2475230ba941369661b0f7
+- commit: bc5e11e5ace930369afb4b5eec6d0b8aab817723
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47615394811
-- time: 2026-12-06T07:16:55Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47748700011
+- time: 2026-12-07T05:26:05Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Shopping list: opened a new screen or dialog
-- Settings > Shopping list > Where things go, Plenty Recipes' own list: opened a new screen or dialog
-- Settings > Shopping list > About Where things go: opened a new screen or dialog
-- Settings > Shopping list > Shop tab: changed something on the page
-- Settings > Shopping list > About Shop tab: opened a new screen or dialog
-- Settings > Shopping list > Home Assistant list: opened a new screen or dialog
-- Settings > Shopping list > About Home Assistant list: opened a new screen or dialog
-- Settings > Shopping list > Connect Home Assistant here: opened a new screen or dialog
-- Settings > Shopping list > About Connect Home Assistant here: opened a new screen or dialog
-- Settings > Shopping list > About Restock: opened a new screen or dialog
-- Settings > Shopping list > About About Restock: opened a new screen or dialog
-- Settings > Cooking history: opened a new screen or dialog
-- Settings > Notifications: opened a new screen or dialog
-- Settings > Notifications > Sound, Kitchen timer beep: opened a new screen or dialog
-- Settings > Notifications > Hear it: opened a new screen or dialog
-- Settings > Notifications > About Hear it: opened a new screen or dialog
-- Settings > Notifications > Vibrate: changed something on the page
-- Settings > Notifications > Keep ringing, Until I stop it: opened a new screen or dialog
-- Settings > Notifications > About Keep ringing: opened a new screen or dialog
 - Settings > Notifications > Show over the lock screen: changed something on the page
-- Settings > Notifications > About Show over the lock screen: opened a new screen or dialog
+- Settings > Notifications > About Show over the lock screen: opened a dialog
 - Settings > Notifications > Keep the screen on while cooking: changed something on the page
-- Settings > Notifications > About Keep the screen on while cooking: opened a new screen or dialog
+- Settings > Notifications > About Keep the screen on while cooking: opened a dialog
 - Settings > Notifications > Notification settings: opened another app (com.android.settings)
-- Settings > Notifications > About Notification settings: opened a new screen or dialog
-- Settings > Permissions: opened a new screen or dialog
+- Settings > Notifications > About Notification settings: opened a dialog
+- Settings > Permissions: opened a new screen
 - Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Notifications: opened a new screen or dialog
+- Settings > Permissions > About Notifications: opened a dialog
 - Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Camera: opened a new screen or dialog
+- Settings > Permissions > About Camera: opened a dialog
 - Settings > Permissions > Full-screen alerts, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Full-screen alerts: opened a new screen or dialog
+- Settings > Permissions > About Full-screen alerts: opened a dialog
 - Settings > Permissions > Do Not Disturb access, Not allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Do Not Disturb access: opened a new screen or dialog
+- Settings > Permissions > About Do Not Disturb access: opened a dialog
 - Settings > Permissions > App permissions: opened another app (com.android.settings)
-- Settings > Permissions > About App permissions: opened a new screen or dialog
-- Settings > Make it yours: opened a new screen or dialog
-- Settings > Make it yours > Light or dark, Follow phone: opened a new screen or dialog
-- Settings > Make it yours > About Light or dark: opened a new screen or dialog
-- Settings > Make it yours > Style, Plenty: opened a new screen or dialog
-- Settings > Make it yours > About Style: opened a new screen or dialog
+- Settings > Permissions > About App permissions: opened a dialog
+- Settings > Make it yours: opened a new screen
+- Settings > Make it yours > Light or dark, Follow phone: opened a dialog
+- Settings > Make it yours > About Light or dark: opened a dialog
+- Settings > Make it yours > Style, Plenty: opened a dialog
+- Settings > Make it yours > About Style: opened a dialog
 - Settings > Make it yours > True black in dark mode: changed something on the page
-- Settings > Make it yours > About True black in dark mode: opened a new screen or dialog
-- Settings > Make it yours > Use the Plenty Apps colours: opened a new screen or dialog
-- Settings > Make it yours > Sort: opened a new screen or dialog
-- Settings > Make it yours > Settings: opened a new screen or dialog
-- Settings > Make it yours > see: **nothing happened**
-- Settings > Make it yours > Add a recipe: opened a new screen or dialog
-- Settings > Make it yours > Recipes, tab 1 of 4: **nothing happened**
-- Settings > Make it yours > Find, tab 2 of 4: changed something on the page
-- Settings > Make it yours > Plan, tab 3 of 4: changed something on the page
-- Settings > Make it yours > Books, tab 4 of 4: changed something on the page
-- Settings > Sort: opened a new screen or dialog
-- Settings > Settings: opened a new screen or dialog
-- Settings > Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Settings > Other ways to sync: opened a new screen or dialog
-- Settings > Settings > Your data: opened a new screen or dialog
-- Settings > Settings > Recycle bin: opened a new screen or dialog
-- Settings > Settings > Recipes and meal plan: opened a new screen or dialog
-- Settings > Settings > Shopping list: opened a new screen or dialog
-- Settings > Settings > Cooking history: opened a new screen or dialog
-- Settings > Settings > Notifications: opened a new screen or dialog
-- Settings > Settings > Permissions: opened a new screen or dialog
-- Settings > Settings > Make it yours: opened a new screen or dialog
-- Settings > Settings > Accessibility: opened a new screen or dialog
-- Settings > Settings > Language and region: opened a new screen or dialog
-- Settings > Settings > Format: opened a new screen or dialog
-- Settings > Settings > Privacy and security: opened a new screen or dialog
-- Settings > Settings > Help: opened another app (com.android.chrome)
-- Settings > Settings > About: opened a new screen or dialog
-- Settings > Search recipes or an ingredient: **nothing happened**
-- Settings > All: **nothing happened**
-- Settings > Mine: opened a new screen or dialog
-- Settings > Family: opened a new screen or dialog
-- Settings > Favourites: opened a new screen or dialog
-- Settings > Under 30 min: opened a new screen or dialog
-- Settings > Easy: opened a new screen or dialog
-- Settings > Cook with…: opened a new screen or dialog
-- Settings > Add a recipe: opened a new screen or dialog
-- Settings > Add a recipe > Paste a recipe link: **nothing happened**
-- Settings > Add a recipe > Get it: **nothing happened**
-- Settings > Add a recipe > Scan a cookbook. Snap page after page. Every recipe found is split out for you.: opened a new screen or dialog
-- Settings > Add a recipe > Paste text. From a message, email or note. It sorts out the ingredients and steps.: opened a new screen or dialog
-- Settings > Add a recipe > Write my own. Start from a blank page.: changed something on the page
-- Settings > Add a recipe > Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.: changed something on the page
-- Settings > Add a recipe > ddjj by: **nothing happened**
-- Settings > Add a recipe > ddjj by by: **nothing happened**
-- Settings > Add a recipe > ddjj by by by: **nothing happened**
-- Settings > Add a recipe > ddjj by by by by: **nothing happened**
-- Settings > Add a recipe > ddjj by by by by by: **nothing happened**
-- Settings > Add a recipe > ddjj by by by by b byy: **nothing happened**
-- Settings > Add a recipe > ddjj by by by by b bybyy: **nothing happened**
-- Settings > Recipes, tab 1 of 4: changed something on the page
-- Settings > Find, tab 2 of 4: opened a new screen or dialog
-- Settings > Plan, tab 3 of 4: opened a new screen or dialog
-- Settings > Books, tab 4 of 4: opened a new screen or dialog
+- Settings > Make it yours > About True black in dark mode: opened a dialog
+- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
+- Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
+- Settings > Make it yours > Accent colour, Red #C2401F: opened a dialog
+- Settings > Make it yours > About Accent colour: opened a dialog
+- Settings > Make it yours > Theme colour, Dark green #2E4A2A: opened a dialog
+- Settings > Make it yours > About Theme colour: opened a dialog
+- Settings > Make it yours > Corners, Round: opened a dialog
+- Settings > Make it yours > About Corners: opened a dialog
+- Settings > Make it yours > Spacing, Normal: opened a dialog
+- Settings > Make it yours > About Spacing: opened a dialog
+- Settings > Make it yours > Names under the tabs, Always: opened a dialog
+- Settings > Make it yours > About Names under the tabs: opened a dialog
+- Settings > Make it yours > Add the Today widget: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Make it yours > About Add the Today widget: opened a dialog
+- Settings > Accessibility: opened a new screen
+- Settings > Accessibility > Bold text: changed something on the page
+- Settings > Accessibility > About Bold text: opened a dialog
+- Settings > Accessibility > High contrast: changed something on the page
+- Settings > Accessibility > About High contrast: opened a dialog
+- Settings > Accessibility > Easier reading spacing: changed something on the page
+- Settings > Accessibility > About Easier reading spacing: opened a dialog
+- Settings > Accessibility > Show ticks on switches: changed something on the page
+- Settings > Accessibility > About Show ticks on switches: opened a dialog
+- Settings > Accessibility > Bigger buttons: changed something on the page
+- Settings > Accessibility > About Bigger buttons: opened a dialog
+- Settings > Accessibility > No swiping: changed something on the page
+- Settings > Accessibility > About No swiping: opened a dialog
+- Settings > Accessibility > Less motion: changed something on the page
+- Settings > Accessibility > About Less motion: opened a dialog
+- Settings > Accessibility > Messages stay longer: changed something on the page
+- Settings > Accessibility > About Messages stay longer: opened a dialog
+- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
+- Settings > Language and region: opened a new screen
+- Settings > Language and region > Language, English: opened a dialog
+- Settings > Language and region > About Language: opened a dialog
+- Settings > Language and region > Region, As the phone: United States: opened a dialog
+- Settings > Language and region > About Region: opened a dialog
+- Settings > Language and region > Format: opened a new screen
+- Settings > Format: opened a new screen
+- Settings > Format > Units, Region default: Imperial: opened a dialog
+- Settings > Format > About Units: opened a dialog
+- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
+- Settings > Format > About Temperature: opened a dialog
+- Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
+- Settings > Format > About Currency: opened a dialog
+- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Format > About Date format: opened a dialog
+- Settings > Format > Time format, Region default: 12-hour: opened a dialog
+- Settings > Format > About Time format: opened a dialog
+- Settings > Format > First day of the week, Region default: Sunday: opened a dialog
+- Settings > Format > About First day of the week: opened a dialog
+- Settings > Privacy and security: opened a new screen
+- Settings > Privacy and security > App lock, Off: opened a dialog
+- Settings > Privacy and security > About App lock: opened a dialog
+- Settings > Privacy and security > Hide from screenshots: changed something on the page
+- Settings > Privacy and security > About Hide from screenshots: opened a dialog
+- Settings > Help: opened another app (com.android.chrome)
+- Settings > About: opened a new screen
+- Settings > About > Privacy, README: opened another app (com.android.chrome)
+- Settings > About > Security, SECURITY.md: opened another app (com.android.chrome)
+- Settings > About > Version, 0.20.1 (7): changed something on the page
+- Settings > About > About Version: opened a dialog
+- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > What's new: opened another app (com.android.chrome)
+- Settings > About > Fossify: opened a web page in the browser
+- Settings > About > About Fossify: opened a dialog
+- Settings > About > Tesseract OCR (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > Tesseract4Android (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > tessdata_fast, English (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > schema.org Recipe (CC BY-SA 3.0): opened another app (com.android.chrome)
+- Settings > About > Mealie (ideas): opened another app (com.android.chrome)
+- Settings > About > Nextcloud Cookbook (ideas): opened a web page in the browser
 
 ## dark (true black)
 
 - dark (true black): tab Books, tab 4 of 4: opened Import a PDF book
-- Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Other ways to sync: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Recycle bin: opened a new screen or dialog
-- Settings > Recipes and meal plan: opened a new screen or dialog
-- Settings > Shopping list: opened a new screen or dialog
-- Settings > Cooking history: opened a new screen or dialog
-- Settings > Notifications: opened a new screen or dialog
-- Settings > Permissions: opened a new screen or dialog
-- Settings > Make it yours: opened a new screen or dialog
-- Settings > Accessibility: opened a new screen or dialog
-- Settings > Language and region: opened a new screen or dialog
-- Settings > Format: opened a new screen or dialog
-- Settings > Privacy and security: opened a new screen or dialog
-- Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen
+- Settings > Other ways to sync: opened a new screen
+- Settings > Your data: opened a new screen
+- Settings > Recycle bin: opened a new screen
+- Settings > Recipes and meal plan: opened a new screen
+- Settings > Shopping list: opened a new screen
+- Settings > Cooking history: opened a new screen
+- Settings > Notifications: opened a new screen
+- Settings > Permissions: opened a new screen
+- Settings > Make it yours: opened a new screen
+- Settings > Accessibility: opened a new screen
+- Settings > Language and region: opened a new screen
+- Settings > Format: opened a new screen
+- Settings > Privacy and security: opened a new screen
+- Settings > Help: opened a web page in the browser
+- Settings > About: opened a new screen
 
 ## The icon on the home screen
 
-13 problems
+0 problems
 ```

@@ -1,9 +1,9 @@
 # screens-p3-recipes-large-text: success
 
-- commit: 99ef610daf99c50679b2e300f8b872f4fba0e3a2
+- commit: bc5e11e5ace930369afb4b5eec6d0b8aab817723
 - ref: p3-recipes
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47656469683
-- time: 2026-12-06T16:12:44Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47734770951
+- time: 2026-12-07T03:07:46Z
 
 ## Errors
 ```
@@ -79,7 +79,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/06/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -104,7 +104,7 @@
 - Settings > About > Tesseract4Android (Apache-2.0): opened another app (com.android.chrome)
 - Settings > About > tessdata_fast, English (Apache-2.0): opened another app (com.android.chrome)
 - Settings > About > schema.org Recipe (CC BY-SA 3.0): opened another app (com.android.chrome)
-- Settings > About > Mealie (ideas): opened a web page in the browser
+- Settings > About > Mealie (ideas): opened another app (com.android.chrome)
 - Settings > About > Nextcloud Cookbook (ideas): opened another app (com.android.chrome)
 
 ## dark (true black)

@@ -3,8 +3,8 @@ name: Screens
 # every other screen in the shared workflow (large text, small phone, tablet, sideways, dim dark). The workflow is
 # plenty-apps' (shared by every Plenty app). Screenshots and a report for each go to the ci-results branch: "screens"
 # for the phone, "screens-<variant>" for the rest ("screens-<branch>" and "screens-<branch>-<variant>" for the round's
-# work branches, p2-..., which check fewer screens to spare the runners). Runs on every push to main and to p2-...
-# branches, or start it by hand.
+# work branches, p2-... and p3-..., which check all six too, so nothing is released unchecked). Runs on every push to
+# main and to those branches, or start it by hand.
 on:
   workflow_dispatch:
   push:
@@ -21,5 +21,5 @@ jobs:
       build: ':app:assembleFossDebug'
       apk: 'app/build/outputs/apk/foss/debug'
       dir: '.'
-      variants: ${{ github.ref_name == 'main' && '["normal", "large-text", "small-phone", "tablet", "sideways", "dim-dark"]' || '["normal", "large-text"]' }}
+      variants: '["normal", "large-text", "small-phone", "tablet", "sideways", "dim-dark"]'
       name: ${{ github.ref_name == 'main' && 'screens' || format('screens-{0}', github.ref_name) }}

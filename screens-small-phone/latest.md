@@ -1,133 +1,133 @@
 # screens-small-phone: success
 
-- commit: 358a742f5a6796211f2475230ba941369661b0f7
+- commit: bc5e11e5ace930369afb4b5eec6d0b8aab817723
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47615394811
-- time: 2026-12-06T06:57:10Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47748700011
+- time: 2026-12-07T05:12:30Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 2m 43s
-62 actionable tasks: 62 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-/home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-recipes/plenty-recipes/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-Screen: small-phone, 720x1280
-
-## light
-
-- Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Plenty Connect > Scan the QR code: opened a new screen or dialog
-- Settings > Plenty Connect > About Scan the QR code: opened a new screen or dialog
-- Settings > Plenty Connect > Paste a join link: opened a new screen or dialog
-- Settings > Other ways to sync: opened a new screen or dialog
-- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen or dialog
-- Settings > Other ways to sync > About Sync with your other phone: opened a new screen or dialog
-- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen or dialog
-- Settings > Other ways to sync > About Sync through a folder: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Your data > Choose what to export: opened a new screen or dialog
-- Settings > Your data > About Choose what to export: opened a new screen or dialog
-- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
-- Settings > Your data > About Choose what to import: opened a new screen or dialog
-- Settings > Your data > Move to a new phone: opened a new screen or dialog
-- Settings > Your data > About Move to a new phone: opened a new screen or dialog
-- Settings > Your data > What's stored: opened a new screen or dialog
-- Settings > Your data > About What's stored: opened a new screen or dialog
-- Settings > Recycle bin: opened a new screen or dialog
-- Settings > Recipes and meal plan: opened a new screen or dialog
-- Settings > Recipes and meal plan > Serves, for new recipes, 4: opened a new screen or dialog
-- Settings > Recipes and meal plan > About Serves, for new recipes: opened a new screen or dialog
-- Settings > Recipes and meal plan > Sort recipes by, Newest first: opened a new screen or dialog
-- Settings > Recipes and meal plan > Convert amounts: changed something on the page
-- Settings > Recipes and meal plan > About Convert amounts: opened a new screen or dialog
-- Settings > Recipes and meal plan > Show nutrition: opened another app (com.google.android.apps.nexuslauncher)
-- Settings > Recipes and meal plan > Your data: opened a new screen or dialog
-- Settings > Recipes and meal plan > Recycle bin: opened a new screen or dialog
-- Settings > Recipes and meal plan > Recipes and meal plan: opened a new screen or dialog
-- Settings > Recipes and meal plan > Shopping list: opened a new screen or dialog
-- Settings > Recipes and meal plan > Cooking history: opened a new screen or dialog
-- Settings > Recipes and meal plan > Notifications: opened a new screen or dialog
-- Settings > Recipes and meal plan > Permissions: opened a new screen or dialog
-- Settings > Recipes and meal plan > Make it yours: opened a new screen or dialog
-- Settings > Recipes and meal plan > Accessibility: opened a new screen or dialog
-- Settings > Recipes and meal plan > Language and region: opened a new screen or dialog
-- Settings > Recipes and meal plan > Format: opened a new screen or dialog
-- Settings > Recipes and meal plan > Privacy and security: opened a new screen or dialog
-- Settings > Recipes and meal plan > Help: opened another app (com.android.chrome)
-- Settings > Recipes and meal plan > About: opened a new screen or dialog
-- Settings > Settings: opened a new screen or dialog
-- Settings > Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Settings > Other ways to sync: opened a new screen or dialog
-- Settings > Settings > Your data: opened a new screen or dialog
-- Settings > Settings > Recycle bin: opened a new screen or dialog
-- Settings > Settings > Recipes and meal plan: opened a new screen or dialog
-- Settings > Settings > Shopping list: opened a new screen or dialog
-- Settings > Settings > Cooking history: opened a new screen or dialog
-- Settings > Settings > Notifications: opened a new screen or dialog
-- Settings > Settings > Permissions: opened a new screen or dialog
-- Settings > Settings > Make it yours: opened a new screen or dialog
-- Settings > Settings > Accessibility: opened a new screen or dialog
-- Settings > Settings > Language and region: opened a new screen or dialog
-- Settings > Settings > Format: opened a new screen or dialog
-- Settings > Settings > Privacy and security: opened a new screen or dialog
-- Settings > Settings > Help: opened another app (com.android.chrome)
-- Settings > Settings > About: opened a new screen or dialog
-- Settings > Search recipes or an ingredient: **nothing happened**
-- Settings > Add a recipe: **nothing happened**
-- Settings > Recipes, tab 1 of 4: **nothing happened**
-- Settings > Find, tab 2 of 4: opened a new screen or dialog
-- Settings > Plan, tab 3 of 4: opened a new screen or dialog
-- Settings > Books, tab 4 of 4: changed something on the page
+- Settings > Notifications > About Keep ringing: opened a dialog
+- Settings > Notifications > Show over the lock screen: changed something on the page
+- Settings > Notifications > About Show over the lock screen: opened a dialog
+- Settings > Notifications > Keep the screen on while cooking: changed something on the page
+- Settings > Notifications > About Keep the screen on while cooking: opened a dialog
+- Settings > Notifications > Notification settings: opened another app (com.android.settings)
+- Settings > Notifications > About Notification settings: opened a dialog
+- Settings > Permissions: opened a new screen
+- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Notifications: opened a dialog
+- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Camera: opened a dialog
+- Settings > Permissions > Full-screen alerts, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Full-screen alerts: opened a dialog
+- Settings > Permissions > Do Not Disturb access, Not allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Do Not Disturb access: opened a dialog
+- Settings > Permissions > App permissions: opened another app (com.android.settings)
+- Settings > Permissions > About App permissions: opened a dialog
+- Settings > Make it yours: opened a new screen
+- Settings > Make it yours > Light or dark, Follow phone: opened a dialog
+- Settings > Make it yours > About Light or dark: opened a dialog
+- Settings > Make it yours > Style, Plenty: opened a dialog
+- Settings > Make it yours > About Style: opened a dialog
+- Settings > Make it yours > True black in dark mode: changed something on the page
+- Settings > Make it yours > About True black in dark mode: opened a dialog
+- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
+- Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
+- Settings > Make it yours > Accent colour, Red #C2401F: opened a dialog
+- Settings > Make it yours > About Accent colour: opened a dialog
+- Settings > Make it yours > Theme colour, Dark green #2E4A2A: opened a dialog
+- Settings > Make it yours > About Theme colour: opened a dialog
+- Settings > Make it yours > Corners, Round: opened a dialog
+- Settings > Make it yours > About Corners: opened a dialog
+- Settings > Make it yours > Spacing, Normal: opened a dialog
+- Settings > Make it yours > About Spacing: opened a dialog
+- Settings > Make it yours > Names under the tabs, Always: opened a dialog
+- Settings > Make it yours > About Names under the tabs: opened a dialog
+- Settings > Make it yours > Add the Today widget: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Make it yours > About Add the Today widget: opened a dialog
+- Settings > Accessibility: opened a new screen
+- Settings > Accessibility > Bold text: changed something on the page
+- Settings > Accessibility > About Bold text: opened a dialog
+- Settings > Accessibility > High contrast: changed something on the page
+- Settings > Accessibility > About High contrast: opened a dialog
+- Settings > Accessibility > Easier reading spacing: changed something on the page
+- Settings > Accessibility > About Easier reading spacing: opened a dialog
+- Settings > Accessibility > Show ticks on switches: changed something on the page
+- Settings > Accessibility > About Show ticks on switches: opened a dialog
+- Settings > Accessibility > Bigger buttons: changed something on the page
+- Settings > Accessibility > About Bigger buttons: opened a dialog
+- Settings > Accessibility > No swiping: changed something on the page
+- Settings > Accessibility > About No swiping: opened a dialog
+- Settings > Accessibility > Less motion: changed something on the page
+- Settings > Accessibility > About Less motion: opened a dialog
+- Settings > Accessibility > Messages stay longer: changed something on the page
+- Settings > Accessibility > About Messages stay longer: opened a dialog
+- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
+- Settings > Language and region: opened a new screen
+- Settings > Language and region > Language, English: opened a dialog
+- Settings > Language and region > About Language: opened a dialog
+- Settings > Language and region > Region, As the phone: United States: opened a dialog
+- Settings > Language and region > About Region: opened a dialog
+- Settings > Language and region > Format: opened a new screen
+- Settings > Format: opened a new screen
+- Settings > Format > Units, Region default: Imperial: opened a dialog
+- Settings > Format > About Units: opened a dialog
+- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
+- Settings > Format > About Temperature: opened a dialog
+- Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
+- Settings > Format > About Currency: opened a dialog
+- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Format > About Date format: opened a dialog
+- Settings > Format > Time format, Region default: 12-hour: opened a dialog
+- Settings > Format > About Time format: opened a dialog
+- Settings > Format > First day of the week, Region default: Sunday: opened a dialog
+- Settings > Format > About First day of the week: opened a dialog
+- Settings > Privacy and security: opened a new screen
+- Settings > Privacy and security > App lock, Off: opened a dialog
+- Settings > Privacy and security > About App lock: opened a dialog
+- Settings > Privacy and security > Hide from screenshots: changed something on the page
+- Settings > Privacy and security > About Hide from screenshots: opened a dialog
+- Settings > Help: opened another app (com.android.chrome)
+- Settings > About: opened a new screen
+- Settings > About > Privacy, README: opened another app (com.android.chrome)
+- Settings > About > Security, SECURITY.md: opened another app (com.android.chrome)
+- Settings > About > Version, 0.20.1 (7): changed something on the page
+- Settings > About > About Version: opened a dialog
+- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > What's new: opened another app (com.android.chrome)
+- Settings > About > Fossify: opened another app (com.android.chrome)
+- Settings > About > About Fossify: opened a dialog
+- Settings > About > Tesseract OCR (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > Tesseract4Android (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > tessdata_fast, English (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > schema.org Recipe (CC BY-SA 3.0): opened another app (com.android.chrome)
+- Settings > About > Mealie (ideas): opened another app (com.android.chrome)
+- Settings > About > Nextcloud Cookbook (ideas): opened another app (com.android.chrome)
 
 ## dark (true black)
 
-- Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Other ways to sync: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Recycle bin: opened a new screen or dialog
-- Settings > Recipes and meal plan: opened a new screen or dialog
-- Settings > Shopping list: opened a new screen or dialog
-- Settings > Cooking history: opened a new screen or dialog
-- Settings > Notifications: opened a new screen or dialog
-- Settings > Permissions: opened a new screen or dialog
-- Settings > Make it yours: opened a new screen or dialog
-- Settings > Accessibility: opened a new screen or dialog
-- Settings > Language and region: opened a new screen or dialog
-- Settings > Format: opened a new screen or dialog
-- Settings > Privacy and security: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen
+- Settings > Other ways to sync: opened a new screen
+- Settings > Your data: opened a new screen
+- Settings > Recycle bin: opened a new screen
+- Settings > Recipes and meal plan: opened a new screen
+- Settings > Shopping list: opened a new screen
+- Settings > Cooking history: opened a new screen
+- Settings > Notifications: opened a new screen
+- Settings > Permissions: opened a new screen
+- Settings > Make it yours: opened a new screen
+- Settings > Accessibility: opened a new screen
+- Settings > Language and region: opened a new screen
+- Settings > Format: opened a new screen
+- Settings > Privacy and security: opened a new screen
 - Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen or dialog
+- Settings > About: opened a new screen
 
 ## The icon on the home screen
 
-3 problems
+0 problems
 ```

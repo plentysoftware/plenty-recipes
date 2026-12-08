@@ -1,16 +1,15 @@
 # screens-sideways: success
 
-- commit: bc5e11e5ace930369afb4b5eec6d0b8aab817723
+- commit: d8170a8c60c3c5b9fe16d098dac25d67d63ad9ce
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47748700011
-- time: 2026-12-07T05:25:26Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/48148073400
+- time: 2026-12-08T23:23:48Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Shopping list > About Connect Home Assistant here: opened a dialog
 - Settings > Shopping list > About Restock: opened a dialog
 - Settings > Shopping list > About About Restock: opened a dialog
 - Settings > Cooking history: opened a new screen
@@ -58,6 +57,7 @@
 - Settings > Make it yours > Names under the tabs, Always: opened a dialog
 - Settings > Make it yours > About Names under the tabs: opened a dialog
 - Settings > Make it yours > Add the Today widget: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Make it yours > About Add the Today widget: opened a dialog
 - Settings > Accessibility: opened a new screen
 - Settings > Accessibility > Bold text: changed something on the page
 - Settings > Accessibility > About Bold text: opened a dialog
@@ -89,7 +89,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -104,7 +104,7 @@
 - Settings > About: opened a new screen
 - Settings > About > Privacy, README: opened another app (com.android.chrome)
 - Settings > About > Security, SECURITY.md: opened another app (com.android.chrome)
-- Settings > About > Version, 0.20.1 (7): changed something on the page
+- Settings > About > Version, 0.20.3 (8): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: changed something on the page
 

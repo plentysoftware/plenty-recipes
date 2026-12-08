@@ -1,16 +1,15 @@
 # household: success
 
-- commit: bc5e11e5ace930369afb4b5eec6d0b8aab817723
+- commit: d8170a8c60c3c5b9fe16d098dac25d67d63ad9ce
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47748699992
-- time: 2026-12-07T05:17:47Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/48148073231
+- time: 2026-12-08T21:17:51Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Notifications > Sound, Kitchen timer beep: opened a dialog
 - Settings > Notifications > Hear it: opened a dialog
 - Settings > Notifications > About Hear it: opened a dialog
 - Settings > Notifications > Vibrate: changed something on the page
@@ -84,7 +83,7 @@
 - Settings > Language and region > Format > About Temperature: opened a dialog
 - Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Language and region > Format > About Currency: opened a dialog
-- Settings > Language and region > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/08/2026: opened a dialog
 - Settings > Language and region > Format > About Date format: opened a dialog
 - Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Language and region > Format > About Time format: opened a dialog
@@ -97,7 +96,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -112,7 +111,7 @@
 - Settings > About: opened a new screen
 - Settings > About > Privacy, README: opened another app (com.android.chrome)
 - Settings > About > Security, SECURITY.md: opened another app (com.android.chrome)
-- Settings > About > Version, 0.20.1 (7): changed something on the page
+- Settings > About > Version, 0.20.3 (8): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > What's new: opened another app (com.android.chrome)
@@ -127,7 +126,8 @@
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:FRmY64yDaOxqYOAQ2667VLN-JqgOQJZAasUGCBsV7wb6cQMDcA", "dev_ZVdBbvxW.", "removed", null], ["s1:gwQ9qNY184_tbwlLJUUOplOEePYGlNnEu9zPSBtH-MixHOXmW0s", "dev_Lkjbm8bU.", "on", null], ["s1:O9dIvEm4uJTJj0zP4UWFJY8UgA0QLbbt0qhcFt-7kxwBK9d8hSWfjmni7AFo_FEULsfO_3TS", "dev_VjTNwQc_.", "on", null]], "records": {"recipes": {"dev_Lkjbm8bU.": 1, "dev_VjTNwQc_.": 1}, "mealplan": {"dev_Lkjbm8bU.": 1, "dev_VjTNwQc_.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:FRmY64yDaOxqYOAQ2667VLN-JqgOQJZAasUGCBsV7wb6cQMDcA", "dev_ZVdBbvxW.", "removed", null], ["s1:gwQ9qNY184_tbwlLJUUOplOEePYGlNnEu9zPSBtH-MixHOXmW0s", "dev_Lkjbm8bU.", "on", null], ["s1:O9dIvEm4uJTJj0zP4UWFJY8UgA0QLbbt0qhcFt-7kxwBK9d8hSWfjmni7AFo_FEULsfO_3TS", "dev_VjTNwQc_.", "on", null]], "records": {"recipes": {"dev_Lkjbm8bU.": 1, "dev_VjTNwQc_.": 1}, "mealplan": {"dev_Lkjbm8bU.": 1, "dev_VjTNwQc_.": 1}}}
-3 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:XT9V99slhqiEGzVjstvFP9FM3XMjavipCRS6SWbSiSCg75h2SQ", "dev_4x7k8vAa.", "removed", null], ["s1:nplV-yglYjzB0oRxsKDMjSnJROxbSFOubxV2CvPIe5W5UvTikxg", "dev_2US04h1b.", "on", null], ["s1:l0v2PwnlFCRgnJPagtBOROF-dZPMYmr_4XKW90R0_zmSCT5stk1M9J4o4GXI1kAY8eCp_Rv6", "dev_bInjM94t.", "on", null]], "records": {"recipes": {"dev_2US04h1b.": 1, "dev_bInjM94t.": 1}, "mealplan": {"dev_2US04h1b.": 1, "dev_bInjM94t.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:XT9V99slhqiEGzVjstvFP9FM3XMjavipCRS6SWbSiSCg75h2SQ", "dev_4x7k8vAa.", "removed", null], ["s1:nplV-yglYjzB0oRxsKDMjSnJROxbSFOubxV2CvPIe5W5UvTikxg", "dev_2US04h1b.", "on", null], ["s1:l0v2PwnlFCRgnJPagtBOROF-dZPMYmr_4XKW90R0_zmSCT5stk1M9J4o4GXI1kAY8eCp_Rv6", "dev_bInjM94t.", "removed", "dev_q6C0oeiXxe03"], ["s1:l0v2PwnlFCRgnJPagtBOROF-dZPMYmr_4XKW90R0_zmSCT5stk1M9J4o4GXI1kAY8eCp_Rv6", "dev_q6C0oeiX.", "on", null]], "records": {"recipes": {"dev_2US04h1b.": 1, "dev_q6C0oeiX.": 1}, "mealplan": {"dev_2US04h1b.": 1, "dev_q6C0oeiX.": 1}}}
+- left and joined again: {"devices": [["s1:XT9V99slhqiEGzVjstvFP9FM3XMjavipCRS6SWbSiSCg75h2SQ", "dev_4x7k8vAa.", "removed", null], ["s1:nplV-yglYjzB0oRxsKDMjSnJROxbSFOubxV2CvPIe5W5UvTikxg", "dev_2US04h1b.", "on", null], ["s1:l0v2PwnlFCRgnJPagtBOROF-dZPMYmr_4XKW90R0_zmSCT5stk1M9J4o4GXI1kAY8eCp_Rv6", "dev_bInjM94t.", "removed", "dev_q6C0oeiXxe03"], ["s1:l0v2PwnlFCRgnJPagtBOROF-dZPMYmr_4XKW90R0_zmSCT5stk1M9J4o4GXI1kAY8eCp_Rv6", "dev_q6C0oeiX.", "on", null]], "records": {"recipes": {"dev_2US04h1b.": 1, "dev_q6C0oeiX.": 1}, "mealplan": {"dev_2US04h1b.": 1, "dev_q6C0oeiX.": 1}}}
+0 problems
 ```

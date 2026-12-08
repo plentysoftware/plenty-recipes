@@ -2,9 +2,7 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Plenty Connect > Sync now, Synced**
-- Reinstall: the new install didn't get a device of its own (it would write over the old install's things)
-- Leave and join again: no Plenty Connect page in Settings
+None found.
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 
@@ -111,7 +109,7 @@ Settings > Plenty Connect > About Encrypted link
 
 - Settings > Plenty Connect > About Encrypted link: opened a dialog
 
-- Settings > Plenty Connect > Sync now, Synced: **nothing happened**
+- Settings > Plenty Connect > Sync now, Synced: synced (the row may already read Synced)
 
 - Settings > Plenty Connect > Recipes: changed something on the page
 
@@ -730,10 +728,10 @@ Settings > Language and region > Format > About Currency
 
 - Settings > Language and region > Format > About Currency: opened a dialog
 
-![Settings > Language and region > Format > Date format, Region default: 12/07/2026](shots/146-settings-language-and-region-format-date-format-region-defau.png)  
-Settings > Language and region > Format > Date format, Region default: 12/07/2026
+![Settings > Language and region > Format > Date format, Region default: 12/08/2026](shots/146-settings-language-and-region-format-date-format-region-defau.png)  
+Settings > Language and region > Format > Date format, Region default: 12/08/2026
 
-- Settings > Language and region > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/08/2026: opened a dialog
 
 ![Settings > Language and region > Format > About Date format](shots/147-settings-language-and-region-format-about-date-format.png)  
 Settings > Language and region > Format > About Date format
@@ -795,10 +793,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/07/2026](shots/159-settings-format-date-format-region-default-12-07-2026.png)  
-Settings > Format > Date format, Region default: 12/07/2026
+![Settings > Format > Date format, Region default: 12/08/2026](shots/159-settings-format-date-format-region-default-12-08-2026.png)  
+Settings > Format > Date format, Region default: 12/08/2026
 
-- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/160-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -861,10 +859,10 @@ Settings > About
 
 - Settings > About > Security, SECURITY.md: opened another app (com.android.chrome)
 
-- Settings > About > Version, 0.20.1 (7): changed something on the page
+- Settings > About > Version, 0.20.3 (8): changed something on the page
 
-![Settings > About > Version, 0.20.1 (7) (changed)](shots/171-settings-about-version-0-20-1-7-changed.png)  
-Settings > About > Version, 0.20.1 (7) (changed)
+![Settings > About > Version, 0.20.3 (8) (changed)](shots/171-settings-about-version-0-20-3-8-changed.png)  
+Settings > About > Version, 0.20.3 (8) (changed)
 
 ![Settings > About > About Version](shots/172-settings-about-about-version.png)  
 Settings > About > About Version
@@ -898,7 +896,7 @@ Settings > About > About Fossify
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:FRmY64yDaOxqYOAQ2667VLN-JqgOQJZAasUGCBsV7wb6cQMDcA", "dev_ZVdBbvxW.", "removed", null], ["s1:gwQ9qNY184_tbwlLJUUOplOEePYGlNnEu9zPSBtH-MixHOXmW0s", "dev_Lkjbm8bU.", "on", null], ["s1:O9dIvEm4uJTJj0zP4UWFJY8UgA0QLbbt0qhcFt-7kxwBK9d8hSWfjmni7AFo_FEULsfO_3TS", "dev_VjTNwQc_.", "on", null]], "records": {"recipes": {"dev_Lkjbm8bU.": 1, "dev_VjTNwQc_.": 1}, "mealplan": {"dev_Lkjbm8bU.": 1, "dev_VjTNwQc_.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:XT9V99slhqiEGzVjstvFP9FM3XMjavipCRS6SWbSiSCg75h2SQ", "dev_4x7k8vAa.", "removed", null], ["s1:nplV-yglYjzB0oRxsKDMjSnJROxbSFOubxV2CvPIe5W5UvTikxg", "dev_2US04h1b.", "on", null], ["s1:l0v2PwnlFCRgnJPagtBOROF-dZPMYmr_4XKW90R0_zmSCT5stk1M9J4o4GXI1kAY8eCp_Rv6", "dev_bInjM94t.", "on", null]], "records": {"recipes": {"dev_2US04h1b.": 1, "dev_bInjM94t.": 1}, "mealplan": {"dev_2US04h1b.": 1, "dev_bInjM94t.": 1}}}
 
 ![reinstalled: first open 1](shots/174-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -909,25 +907,24 @@ reinstalled: first open 2
 ![reinstalled: first open 3](shots/176-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: first open 4](shots/177-reinstalled-first-open-4.png)  
-reinstalled: first open 4
+![reinstalled: after Use Plenty Connect](shots/177-reinstalled-after-use-plenty-connect.png)  
+reinstalled: after Use Plenty Connect
 
-![reinstalled: first open 5](shots/178-reinstalled-first-open-5.png)  
-reinstalled: first open 5
+- uninstalled and installed again: {"devices": [["s1:XT9V99slhqiEGzVjstvFP9FM3XMjavipCRS6SWbSiSCg75h2SQ", "dev_4x7k8vAa.", "removed", null], ["s1:nplV-yglYjzB0oRxsKDMjSnJROxbSFOubxV2CvPIe5W5UvTikxg", "dev_2US04h1b.", "on", null], ["s1:l0v2PwnlFCRgnJPagtBOROF-dZPMYmr_4XKW90R0_zmSCT5stk1M9J4o4GXI1kAY8eCp_Rv6", "dev_bInjM94t.", "removed", "dev_q6C0oeiXxe03"], ["s1:l0v2PwnlFCRgnJPagtBOROF-dZPMYmr_4XKW90R0_zmSCT5stk1M9J4o4GXI1kAY8eCp_Rv6", "dev_q6C0oeiX.", "on", null]], "records": {"recipes": {"dev_2US04h1b.": 1, "dev_q6C0oeiX.": 1}, "mealplan": {"dev_2US04h1b.": 1, "dev_q6C0oeiX.": 1}}}
 
-![reinstalled: first open 6](shots/179-reinstalled-first-open-6.png)  
-reinstalled: first open 6
-
-![reinstalled: first open 7](shots/180-reinstalled-first-open-7.png)  
-reinstalled: first open 7
-
-![reinstalled: first open 8](shots/181-reinstalled-first-open-8.png)  
-reinstalled: first open 8
-
-- uninstalled and installed again: {"devices": [["s1:FRmY64yDaOxqYOAQ2667VLN-JqgOQJZAasUGCBsV7wb6cQMDcA", "dev_ZVdBbvxW.", "removed", null], ["s1:gwQ9qNY184_tbwlLJUUOplOEePYGlNnEu9zPSBtH-MixHOXmW0s", "dev_Lkjbm8bU.", "on", null], ["s1:O9dIvEm4uJTJj0zP4UWFJY8UgA0QLbbt0qhcFt-7kxwBK9d8hSWfjmni7AFo_FEULsfO_3TS", "dev_VjTNwQc_.", "on", null]], "records": {"recipes": {"dev_Lkjbm8bU.": 1, "dev_VjTNwQc_.": 1}, "mealplan": {"dev_Lkjbm8bU.": 1, "dev_VjTNwQc_.": 1}}}
-
-![reinstalled: main screen](shots/182-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/178-reinstalled-main-screen.png)  
 reinstalled: main screen
+
+![Plenty Connect page](shots/179-plenty-connect-page.png)  
+Plenty Connect page
+
+![left Plenty Connect](shots/180-left-plenty-connect.png)  
+left Plenty Connect
+
+![join screen](shots/181-join-screen.png)  
+join screen
+
+- left and joined again: {"devices": [["s1:XT9V99slhqiEGzVjstvFP9FM3XMjavipCRS6SWbSiSCg75h2SQ", "dev_4x7k8vAa.", "removed", null], ["s1:nplV-yglYjzB0oRxsKDMjSnJROxbSFOubxV2CvPIe5W5UvTikxg", "dev_2US04h1b.", "on", null], ["s1:l0v2PwnlFCRgnJPagtBOROF-dZPMYmr_4XKW90R0_zmSCT5stk1M9J4o4GXI1kAY8eCp_Rv6", "dev_bInjM94t.", "removed", "dev_q6C0oeiXxe03"], ["s1:l0v2PwnlFCRgnJPagtBOROF-dZPMYmr_4XKW90R0_zmSCT5stk1M9J4o4GXI1kAY8eCp_Rv6", "dev_q6C0oeiX.", "on", null]], "records": {"recipes": {"dev_2US04h1b.": 1, "dev_q6C0oeiX.": 1}, "mealplan": {"dev_2US04h1b.": 1, "dev_q6C0oeiX.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -945,5 +942,5 @@ reinstalled: main screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.2 on port 8787, data in /tmp/household-9RpKBY
+Plenty Connect 0.20.3 on port 8787, data in /tmp/household-v4xDzk
 ```

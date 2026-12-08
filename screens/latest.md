@@ -1,9 +1,9 @@
 # screens: success
 
-- commit: bc5e11e5ace930369afb4b5eec6d0b8aab817723
+- commit: d8170a8c60c3c5b9fe16d098dac25d67d63ad9ce
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/47748700011
-- time: 2026-12-07T05:13:03Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/48148073400
+- time: 2026-12-08T22:19:02Z
 
 ## Errors
 ```
@@ -80,7 +80,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -95,7 +95,7 @@
 - Settings > About: opened a new screen
 - Settings > About > Privacy, README: opened another app (com.android.chrome)
 - Settings > About > Security, SECURITY.md: opened another app (com.android.chrome)
-- Settings > About > Version, 0.20.1 (7): changed something on the page
+- Settings > About > Version, 0.20.3 (8): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > What's new: opened another app (com.android.chrome)

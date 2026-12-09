@@ -1,16 +1,15 @@
 # screens-dim-dark: success
 
-- commit: d8170a8c60c3c5b9fe16d098dac25d67d63ad9ce
+- commit: 1fc94c4391da90cbce0e98767af1fb194c7c6516
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/48148073400
-- time: 2026-12-08T22:43:05Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/48389499824
+- time: 2026-12-09T20:46:59Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/Converters.kt:41:34 Condition is always 'false'.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:21:97 Unchecked cast of 'MutableList<Contact?>' to 'ArrayList<Contact>'.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:78:46 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
@@ -58,7 +57,7 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/sr
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:218:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:221:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -93,7 +92,7 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/app/src/main/kotlin/or
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796763086559.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796846319663.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/build/reports/problems/problems-report.html
 
@@ -103,7 +102,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 42s
+BUILD SUCCESSFUL in 2m 20s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: dim-dark, 1080x2400, text 1x
@@ -113,6 +112,7 @@ Screen: dim-dark, 1080x2400, text 1x
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
+- Settings > Backups: opened a new screen
 - Settings > Recycle bin: opened a new screen
 - Settings > Recipes and meal plan: opened a new screen
 - Settings > Shopping list: opened a new screen

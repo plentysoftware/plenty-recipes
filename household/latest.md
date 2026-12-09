@@ -1,9 +1,9 @@
 # household: success
 
-- commit: d8170a8c60c3c5b9fe16d098dac25d67d63ad9ce
+- commit: 1fc94c4391da90cbce0e98767af1fb194c7c6516
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/48148073231
-- time: 2026-12-08T21:17:51Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/48389499836
+- time: 2026-12-09T20:57:45Z
 
 ## Errors
 ```
@@ -83,7 +83,7 @@
 - Settings > Language and region > Format > About Temperature: opened a dialog
 - Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Language and region > Format > About Currency: opened a dialog
-- Settings > Language and region > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/09/2026: opened a dialog
 - Settings > Language and region > Format > About Date format: opened a dialog
 - Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Language and region > Format > About Time format: opened a dialog
@@ -96,7 +96,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -109,11 +109,11 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Privacy, README: opened another app (com.android.chrome)
-- Settings > About > Security, SECURITY.md: opened another app (com.android.chrome)
-- Settings > About > Version, 0.20.3 (8): changed something on the page
+- Settings > About > Version, 0.20.4 (9): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > Privacy: opened another app (com.android.chrome)
+- Settings > About > About Privacy: opened a dialog
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
@@ -126,8 +126,8 @@
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:XT9V99slhqiEGzVjstvFP9FM3XMjavipCRS6SWbSiSCg75h2SQ", "dev_4x7k8vAa.", "removed", null], ["s1:nplV-yglYjzB0oRxsKDMjSnJROxbSFOubxV2CvPIe5W5UvTikxg", "dev_2US04h1b.", "on", null], ["s1:l0v2PwnlFCRgnJPagtBOROF-dZPMYmr_4XKW90R0_zmSCT5stk1M9J4o4GXI1kAY8eCp_Rv6", "dev_bInjM94t.", "on", null]], "records": {"recipes": {"dev_2US04h1b.": 1, "dev_bInjM94t.": 1}, "mealplan": {"dev_2US04h1b.": 1, "dev_bInjM94t.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:XT9V99slhqiEGzVjstvFP9FM3XMjavipCRS6SWbSiSCg75h2SQ", "dev_4x7k8vAa.", "removed", null], ["s1:nplV-yglYjzB0oRxsKDMjSnJROxbSFOubxV2CvPIe5W5UvTikxg", "dev_2US04h1b.", "on", null], ["s1:l0v2PwnlFCRgnJPagtBOROF-dZPMYmr_4XKW90R0_zmSCT5stk1M9J4o4GXI1kAY8eCp_Rv6", "dev_bInjM94t.", "removed", "dev_q6C0oeiXxe03"], ["s1:l0v2PwnlFCRgnJPagtBOROF-dZPMYmr_4XKW90R0_zmSCT5stk1M9J4o4GXI1kAY8eCp_Rv6", "dev_q6C0oeiX.", "on", null]], "records": {"recipes": {"dev_2US04h1b.": 1, "dev_q6C0oeiX.": 1}, "mealplan": {"dev_2US04h1b.": 1, "dev_q6C0oeiX.": 1}}}
-- left and joined again: {"devices": [["s1:XT9V99slhqiEGzVjstvFP9FM3XMjavipCRS6SWbSiSCg75h2SQ", "dev_4x7k8vAa.", "removed", null], ["s1:nplV-yglYjzB0oRxsKDMjSnJROxbSFOubxV2CvPIe5W5UvTikxg", "dev_2US04h1b.", "on", null], ["s1:l0v2PwnlFCRgnJPagtBOROF-dZPMYmr_4XKW90R0_zmSCT5stk1M9J4o4GXI1kAY8eCp_Rv6", "dev_bInjM94t.", "removed", "dev_q6C0oeiXxe03"], ["s1:l0v2PwnlFCRgnJPagtBOROF-dZPMYmr_4XKW90R0_zmSCT5stk1M9J4o4GXI1kAY8eCp_Rv6", "dev_q6C0oeiX.", "on", null]], "records": {"recipes": {"dev_2US04h1b.": 1, "dev_q6C0oeiX.": 1}, "mealplan": {"dev_2US04h1b.": 1, "dev_q6C0oeiX.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:kyab0Q0JtWQFvB9RH8eKkM-lZY-tmDDgMb87HZ36B05uk26gQQ", "dev_AjAunAWK.", "removed", null], ["s1:gbvrK9XKRzxGztKxSXddsUB6R4DZE9Cwuff1VLi3-gA3Qas6qqQ", "dev_WroeFAWl.", "on", null], ["s1:zAQcBMxb5_kPIMs4HQk2XAz7xyh5AVW9e854ZxqyDHZIEU-P5Xo_wKtv66tGPB1lX515hX_w", "dev_sMRun1xJ.", "on", null]], "records": {"recipes": {"dev_WroeFAWl.": 1, "dev_sMRun1xJ.": 1}, "mealplan": {"dev_WroeFAWl.": 1, "dev_sMRun1xJ.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:kyab0Q0JtWQFvB9RH8eKkM-lZY-tmDDgMb87HZ36B05uk26gQQ", "dev_AjAunAWK.", "removed", null], ["s1:gbvrK9XKRzxGztKxSXddsUB6R4DZE9Cwuff1VLi3-gA3Qas6qqQ", "dev_WroeFAWl.", "on", null], ["s1:zAQcBMxb5_kPIMs4HQk2XAz7xyh5AVW9e854ZxqyDHZIEU-P5Xo_wKtv66tGPB1lX515hX_w", "dev_sMRun1xJ.", "removed", "dev_Qfesb9P_D_KU"], ["s1:zAQcBMxb5_kPIMs4HQk2XAz7xyh5AVW9e854ZxqyDHZIEU-P5Xo_wKtv66tGPB1lX515hX_w", "dev_Qfesb9P_.", "on", null]], "records": {"recipes": {"dev_Qfesb9P_.": 1, "dev_WroeFAWl.": 1}, "mealplan": {"dev_Qfesb9P_.": 1, "dev_WroeFAWl.": 1}}}
+- left and joined again: {"devices": [["s1:kyab0Q0JtWQFvB9RH8eKkM-lZY-tmDDgMb87HZ36B05uk26gQQ", "dev_AjAunAWK.", "removed", null], ["s1:gbvrK9XKRzxGztKxSXddsUB6R4DZE9Cwuff1VLi3-gA3Qas6qqQ", "dev_WroeFAWl.", "on", null], ["s1:zAQcBMxb5_kPIMs4HQk2XAz7xyh5AVW9e854ZxqyDHZIEU-P5Xo_wKtv66tGPB1lX515hX_w", "dev_sMRun1xJ.", "removed", "dev_Qfesb9P_D_KU"], ["s1:zAQcBMxb5_kPIMs4HQk2XAz7xyh5AVW9e854ZxqyDHZIEU-P5Xo_wKtv66tGPB1lX515hX_w", "dev_Qfesb9P_.", "on", null]], "records": {"recipes": {"dev_Qfesb9P_.": 1, "dev_WroeFAWl.": 1}, "mealplan": {"dev_Qfesb9P_.": 1, "dev_WroeFAWl.": 1}}}
 0 problems
 ```

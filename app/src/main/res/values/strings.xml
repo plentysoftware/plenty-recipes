@@ -28,8 +28,6 @@
     <string name="rc_quick_picks">Quick picks</string>
     <string name="rc_under_30">Under 30 min</string>
     <string name="rc_cook_with">Cook with…</string>
-    <string name="rc_pantry_title">What can I make from my pantry?</string>
-    <string name="rc_pantry_later">Coming with the Restock pantry link</string>
     <string name="rc_found_n">Found %1$d</string>
     <string name="rc_nothing_found">No recipes match.</string>
     <string name="rc_empty_title">No recipes yet</string>
@@ -465,8 +463,6 @@
     <string name="rs_widget_add">Add the Today widget</string>
     <string name="rs_widget_add_info">Today\'s meals from your plan on your home screen. Tap one to open its recipe.</string>
     <string name="rs_widget_by_hand">Your home screen can\'t add it from here. Press and hold an empty spot on your home screen, tap Widgets, and find Plenty Recipes.</string>
-    <string name="rs_privacy_policy">Privacy</string>
-    <string name="rs_security">Security</string>
     <plurals name="rc_book_shared_moved">
         <item quantity="one">Book shared. %d recipe was on this phone only, so it moved to your account to be shared too.</item>
         <item quantity="other">Book shared. %d recipes were on this phone only, so they moved to your account to be shared too.</item>

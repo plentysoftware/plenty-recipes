@@ -300,16 +300,7 @@ class RecipesActivity : RecipesBaseActivity() {
                 Bits.chip(this, getString(R.string.rc_favourites), false) { filter = FAVOURITES; draw() },
                 Bits.chip(this, getString(R.string.rc_cook_with), false) { switchTo(FIND) },
             )))
-            out.add(Bits.card(this) {
-                background = PlentyUi.rounded(context, PlentyUi.cardColor(context), 18, stroke = PlentyTheme.mix(getProperTextColor(), PlentyUi.cardColor(context), 0.6f))
-                addView(PlentyUi.iconButton(context, R.drawable.rc_ic_pantry, getString(R.string.rc_pantry_title), getProperTextColor()) {}.apply { isClickable = false; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
-                addView(LinearLayout(context).apply {
-                    orientation = LinearLayout.VERTICAL
-                    addView(PlentyUi.text(context, getString(R.string.rc_pantry_title), 0.95f, bold = true))
-                    addView(PlentyUi.text(context, getString(R.string.rc_pantry_later), 0.8f).apply { alpha = 0.75f })
-                }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-                contentDescription = getString(R.string.rc_pantry_title) + ". " + getString(R.string.rc_pantry_later)
-            })
+            // "What can I make from my pantry?" comes back once the Restock pantry link is built: nothing shown before then
         }
         if (recipes.isEmpty()) {
             out.add(emptyCard())

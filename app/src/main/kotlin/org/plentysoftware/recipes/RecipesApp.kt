@@ -28,6 +28,8 @@ class RecipesApp : org.fossify.commons.FossifyApp() {
         org.plentysoftware.bin.PlentyBin.emptier = { c -> RecipeStore.get(c).emptyBin() }
         // Settings > Your data
         org.plentysoftware.share.PlentyData.app = RecipesData
+        // scheduled backups (Settings › Backups): the same export as Your data's
+        org.plentysoftware.share.PlentyBackups.schedule(this)
         // Plenty Connect: background sync at the phone's interval (the same for every Plenty app), soon after changes
         org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> RecipesSync.maybeSync(c, force, done) }
         org.plentysoftware.connect.Connect.onLeft = { c -> RecipesSync.forget(c) }

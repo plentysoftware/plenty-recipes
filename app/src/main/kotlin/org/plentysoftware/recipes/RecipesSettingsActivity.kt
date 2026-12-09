@@ -97,6 +97,7 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
             context = this,
             icon = R.drawable.rc_ic_recipes,
             description = s(R.string.rs_desc),
+            backupRows = org.plentysoftware.share.PlentyBackups.rows(this) { screen.draw() },
             appSections = listOf(
                 SettingsSection(
                     s(R.string.rs_section_recipes), listOf(
@@ -119,10 +120,6 @@ class RecipesSettingsActivity : RecipesBaseActivity() {
             helpUrl = "$REPO#help",
             about = SharedPages.AboutInfo(
                 sourceUrl = REPO,
-                extra = listOf(
-                    SettingsRow.Action(s(R.string.rs_privacy_policy), value = { "README" }) { SharedPages.openLink(it, "$REPO#privacy") },
-                    SettingsRow.Action(s(R.string.rs_security), value = { "SECURITY.md" }) { SharedPages.openLink(it, "$REPO/blob/main/SECURITY.md") },
-                ),
                 credits = listOf(
                     "Tesseract OCR (Apache-2.0)" to "https://github.com/tesseract-ocr/tesseract",
                     "Tesseract4Android (Apache-2.0)" to "https://github.com/adaptech-cz/Tesseract4Android",

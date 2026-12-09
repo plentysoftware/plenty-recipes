@@ -1,24 +1,15 @@
 # screens-sideways: success
 
-- commit: d8170a8c60c3c5b9fe16d098dac25d67d63ad9ce
+- commit: 1fc94c4391da90cbce0e98767af1fb194c7c6516
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/48148073400
-- time: 2026-12-08T23:23:48Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/48389499824
+- time: 2026-12-09T21:52:38Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Shopping list > About Restock: opened a dialog
-- Settings > Shopping list > About About Restock: opened a dialog
-- Settings > Cooking history: opened a new screen
-- Settings > Notifications: opened a new screen
-- Settings > Notifications > Sound, Kitchen timer beep: opened a dialog
-- Settings > Notifications > Hear it: opened a dialog
-- Settings > Notifications > About Hear it: opened a dialog
-- Settings > Notifications > Vibrate: changed something on the page
-- Settings > Notifications > Keep ringing, Until I stop it: opened a dialog
 - Settings > Notifications > About Keep ringing: opened a dialog
 - Settings > Notifications > Show over the lock screen: changed something on the page
 - Settings > Notifications > About Show over the lock screen: opened a dialog
@@ -57,7 +48,6 @@
 - Settings > Make it yours > Names under the tabs, Always: opened a dialog
 - Settings > Make it yours > About Names under the tabs: opened a dialog
 - Settings > Make it yours > Add the Today widget: opened another app (com.google.android.apps.nexuslauncher)
-- Settings > Make it yours > About Add the Today widget: opened a dialog
 - Settings > Accessibility: opened a new screen
 - Settings > Accessibility > Bold text: changed something on the page
 - Settings > Accessibility > About Bold text: opened a dialog
@@ -89,7 +79,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -102,17 +92,27 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Privacy, README: opened another app (com.android.chrome)
-- Settings > About > Security, SECURITY.md: opened another app (com.android.chrome)
-- Settings > About > Version, 0.20.3 (8): changed something on the page
+- Settings > About > Version, 0.20.4 (9): changed something on the page
 - Settings > About > About Version: opened a dialog
-- Settings > About > Made by, Plenty Software: changed something on the page
+- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > Privacy: opened another app (com.android.chrome)
+- Settings > About > About Privacy: opened a dialog
+- Settings > About > What's new: opened another app (com.android.chrome)
+- Settings > About > Fossify: opened another app (com.android.chrome)
+- Settings > About > About Fossify: opened a dialog
+- Settings > About > Tesseract OCR (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > Tesseract4Android (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > tessdata_fast, English (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > schema.org Recipe (CC BY-SA 3.0): opened a web page in the browser
+- Settings > About > Mealie (ideas): opened another app (com.android.chrome)
+- Settings > About > Nextcloud Cookbook (ideas): opened another app (com.android.chrome)
 
 ## dark (true black)
 
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
+- Settings > Backups: opened a new screen
 - Settings > Recycle bin: opened a new screen
 - Settings > Recipes and meal plan: opened a new screen
 - Settings > Shopping list: opened a new screen

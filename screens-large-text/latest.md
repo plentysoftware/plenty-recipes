@@ -1,9 +1,9 @@
 # screens-large-text: success
 
-- commit: 1fc94c4391da90cbce0e98767af1fb194c7c6516
+- commit: dfac1d2987a8fbb09d45b74596ded9d7b437b684
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/48389499824
-- time: 2026-12-09T21:10:57Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49176035860
+- time: 2026-12-14T04:53:51Z
 
 ## Errors
 ```
@@ -78,7 +78,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -104,7 +104,7 @@
 - Settings > About > tessdata_fast, English (Apache-2.0): opened another app (com.android.chrome)
 - Settings > About > schema.org Recipe (CC BY-SA 3.0): opened another app (com.android.chrome)
 - Settings > About > Mealie (ideas): opened another app (com.android.chrome)
-- Settings > About > Nextcloud Cookbook (ideas): opened another app (com.android.chrome)
+- Settings > About > Nextcloud Cookbook (ideas): opened a web page in the browser
 
 ## dark (true black)
 

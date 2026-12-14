@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: 1fc94c4391da90cbce0e98767af1fb194c7c6516
+- commit: dfac1d2987a8fbb09d45b74596ded9d7b437b684
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/48389499836
-- time: 2026-12-09T21:02:40Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49176035925
+- time: 2026-12-14T04:40:06Z
 
 ## Errors
 ```
@@ -83,7 +83,7 @@
 - Settings > Language and region > Format > About Temperature: opened a dialog
 - Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Language and region > Format > About Currency: opened a dialog
-- Settings > Language and region > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Language and region > Format > About Date format: opened a dialog
 - Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Language and region > Format > About Time format: opened a dialog
@@ -96,7 +96,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -117,7 +117,7 @@
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
-- Settings > About > Tesseract OCR (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > Tesseract OCR (Apache-2.0): opened a web page in the browser
 - Settings > About > Tesseract4Android (Apache-2.0): opened another app (com.android.chrome)
 - Settings > About > tessdata_fast, English (Apache-2.0): opened another app (com.android.chrome)
 - Settings > About > schema.org Recipe (CC BY-SA 3.0): opened another app (com.android.chrome)
@@ -126,8 +126,8 @@
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:IIaZLxqwVCVgFWblsCllIuOAqJ38K_skP_fYUdUDRt_rcuqscA", "dev_bBtnhZDE.", "removed", null], ["s1:SRt5gNg4FRxEKNyr2c37t2s3A4TgCkHDFw2kU_DvBRq8bQ6Dolc", "dev_tsA-1bz4.", "on", null], ["s1:1p0u2Rb3xPz_eYQB4F3-HbnYaIQVkTBHFLkARmQ-Y2mT-XhzRu4z2H4sVzL5d_KqhRXnVBqL", "dev_XDJPM9J9.", "on", null]], "records": {"recipes": {"dev_XDJPM9J9.": 1, "dev_tsA-1bz4.": 1}, "mealplan": {"dev_XDJPM9J9.": 1, "dev_tsA-1bz4.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:IIaZLxqwVCVgFWblsCllIuOAqJ38K_skP_fYUdUDRt_rcuqscA", "dev_bBtnhZDE.", "removed", null], ["s1:SRt5gNg4FRxEKNyr2c37t2s3A4TgCkHDFw2kU_DvBRq8bQ6Dolc", "dev_tsA-1bz4.", "on", null], ["s1:1p0u2Rb3xPz_eYQB4F3-HbnYaIQVkTBHFLkARmQ-Y2mT-XhzRu4z2H4sVzL5d_KqhRXnVBqL", "dev_XDJPM9J9.", "removed", "dev_xhXMX0JHq4-w"], ["s1:1p0u2Rb3xPz_eYQB4F3-HbnYaIQVkTBHFLkARmQ-Y2mT-XhzRu4z2H4sVzL5d_KqhRXnVBqL", "dev_xhXMX0JH.", "on", null]], "records": {"recipes": {"dev_tsA-1bz4.": 1, "dev_xhXMX0JH.": 1}, "mealplan": {"dev_tsA-1bz4.": 1, "dev_xhXMX0JH.": 1}}}
-- left and joined again: {"devices": [["s1:IIaZLxqwVCVgFWblsCllIuOAqJ38K_skP_fYUdUDRt_rcuqscA", "dev_bBtnhZDE.", "removed", null], ["s1:SRt5gNg4FRxEKNyr2c37t2s3A4TgCkHDFw2kU_DvBRq8bQ6Dolc", "dev_tsA-1bz4.", "on", null], ["s1:1p0u2Rb3xPz_eYQB4F3-HbnYaIQVkTBHFLkARmQ-Y2mT-XhzRu4z2H4sVzL5d_KqhRXnVBqL", "dev_XDJPM9J9.", "removed", "dev_xhXMX0JHq4-w"], ["s1:1p0u2Rb3xPz_eYQB4F3-HbnYaIQVkTBHFLkARmQ-Y2mT-XhzRu4z2H4sVzL5d_KqhRXnVBqL", "dev_xhXMX0JH.", "on", null]], "records": {"recipes": {"dev_tsA-1bz4.": 1, "dev_xhXMX0JH.": 1}, "mealplan": {"dev_tsA-1bz4.": 1, "dev_xhXMX0JH.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:gdJo2N_eK1oQxcZAwgbaN4EaWXmUb1QBqRlNUxW5FI8waaCPYQ", "dev_w1R2EqmK.", "removed", null], ["s1:z1RypujviYZtdaH0E7Z4TUD8z3dxZGeR_m5VBcMxt5aA7i6ePDw", "dev_ADUdKi3z.", "on", null], ["s1:0J1rTpEj1gxcjX8NeIKKiQq5vLRW0VDX0u_tIh2zHibfMvYGMld_gyYIJ4PJY6yCEc3V5Ykj", "dev_0ZbRPmy6.", "on", null]], "records": {"recipes": {"dev_0ZbRPmy6.": 1, "dev_ADUdKi3z.": 1}, "mealplan": {"dev_0ZbRPmy6.": 1, "dev_ADUdKi3z.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:gdJo2N_eK1oQxcZAwgbaN4EaWXmUb1QBqRlNUxW5FI8waaCPYQ", "dev_w1R2EqmK.", "removed", null], ["s1:z1RypujviYZtdaH0E7Z4TUD8z3dxZGeR_m5VBcMxt5aA7i6ePDw", "dev_ADUdKi3z.", "on", null], ["s1:0J1rTpEj1gxcjX8NeIKKiQq5vLRW0VDX0u_tIh2zHibfMvYGMld_gyYIJ4PJY6yCEc3V5Ykj", "dev_0ZbRPmy6.", "removed", "dev_H_IvOOOJePD3"], ["s1:0J1rTpEj1gxcjX8NeIKKiQq5vLRW0VDX0u_tIh2zHibfMvYGMld_gyYIJ4PJY6yCEc3V5Ykj", "dev_H_IvOOOJ.", "on", null]], "records": {"recipes": {"dev_ADUdKi3z.": 1, "dev_H_IvOOOJ.": 1}, "mealplan": {"dev_ADUdKi3z.": 1, "dev_H_IvOOOJ.": 1}}}
+- left and joined again: {"devices": [["s1:gdJo2N_eK1oQxcZAwgbaN4EaWXmUb1QBqRlNUxW5FI8waaCPYQ", "dev_w1R2EqmK.", "removed", null], ["s1:z1RypujviYZtdaH0E7Z4TUD8z3dxZGeR_m5VBcMxt5aA7i6ePDw", "dev_ADUdKi3z.", "on", null], ["s1:0J1rTpEj1gxcjX8NeIKKiQq5vLRW0VDX0u_tIh2zHibfMvYGMld_gyYIJ4PJY6yCEc3V5Ykj", "dev_0ZbRPmy6.", "removed", "dev_H_IvOOOJePD3"], ["s1:0J1rTpEj1gxcjX8NeIKKiQq5vLRW0VDX0u_tIh2zHibfMvYGMld_gyYIJ4PJY6yCEc3V5Ykj", "dev_H_IvOOOJ.", "on", null]], "records": {"recipes": {"dev_ADUdKi3z.": 1, "dev_H_IvOOOJ.": 1}, "mealplan": {"dev_ADUdKi3z.": 1, "dev_H_IvOOOJ.": 1}}}
 0 problems
 ```

@@ -780,10 +780,10 @@ Settings > Language and region > Format > About Currency
 
 - Settings > Language and region > Format > About Currency: opened a dialog
 
-![Settings > Language and region > Format > Date format, Region default: 12/09/2026](shots/156-settings-language-and-region-format-date-format-region-defau.png)  
-Settings > Language and region > Format > Date format, Region default: 12/09/2026
+![Settings > Language and region > Format > Date format, Region default: 12/14/2026](shots/156-settings-language-and-region-format-date-format-region-defau.png)  
+Settings > Language and region > Format > Date format, Region default: 12/14/2026
 
-- Settings > Language and region > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/14/2026: opened a dialog
 
 ![Settings > Language and region > Format > About Date format](shots/157-settings-language-and-region-format-about-date-format.png)  
 Settings > Language and region > Format > About Date format
@@ -845,10 +845,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/09/2026](shots/169-settings-format-date-format-region-default-12-09-2026.png)  
-Settings > Format > Date format, Region default: 12/09/2026
+![Settings > Format > Date format, Region default: 12/14/2026](shots/169-settings-format-date-format-region-default-12-14-2026.png)  
+Settings > Format > Date format, Region default: 12/14/2026
 
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/170-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -935,7 +935,7 @@ Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
 
-- Settings > About > Tesseract OCR (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > Tesseract OCR (Apache-2.0): opened a web page in the browser
 
 - Settings > About > Tesseract4Android (Apache-2.0): opened another app (com.android.chrome)
 
@@ -951,7 +951,7 @@ Settings > About > About Fossify
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:IIaZLxqwVCVgFWblsCllIuOAqJ38K_skP_fYUdUDRt_rcuqscA", "dev_bBtnhZDE.", "removed", null], ["s1:SRt5gNg4FRxEKNyr2c37t2s3A4TgCkHDFw2kU_DvBRq8bQ6Dolc", "dev_tsA-1bz4.", "on", null], ["s1:1p0u2Rb3xPz_eYQB4F3-HbnYaIQVkTBHFLkARmQ-Y2mT-XhzRu4z2H4sVzL5d_KqhRXnVBqL", "dev_XDJPM9J9.", "on", null]], "records": {"recipes": {"dev_XDJPM9J9.": 1, "dev_tsA-1bz4.": 1}, "mealplan": {"dev_XDJPM9J9.": 1, "dev_tsA-1bz4.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:gdJo2N_eK1oQxcZAwgbaN4EaWXmUb1QBqRlNUxW5FI8waaCPYQ", "dev_w1R2EqmK.", "removed", null], ["s1:z1RypujviYZtdaH0E7Z4TUD8z3dxZGeR_m5VBcMxt5aA7i6ePDw", "dev_ADUdKi3z.", "on", null], ["s1:0J1rTpEj1gxcjX8NeIKKiQq5vLRW0VDX0u_tIh2zHibfMvYGMld_gyYIJ4PJY6yCEc3V5Ykj", "dev_0ZbRPmy6.", "on", null]], "records": {"recipes": {"dev_0ZbRPmy6.": 1, "dev_ADUdKi3z.": 1}, "mealplan": {"dev_0ZbRPmy6.": 1, "dev_ADUdKi3z.": 1}}}
 
 ![reinstalled: first open 1](shots/185-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -965,7 +965,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/188-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:IIaZLxqwVCVgFWblsCllIuOAqJ38K_skP_fYUdUDRt_rcuqscA", "dev_bBtnhZDE.", "removed", null], ["s1:SRt5gNg4FRxEKNyr2c37t2s3A4TgCkHDFw2kU_DvBRq8bQ6Dolc", "dev_tsA-1bz4.", "on", null], ["s1:1p0u2Rb3xPz_eYQB4F3-HbnYaIQVkTBHFLkARmQ-Y2mT-XhzRu4z2H4sVzL5d_KqhRXnVBqL", "dev_XDJPM9J9.", "removed", "dev_xhXMX0JHq4-w"], ["s1:1p0u2Rb3xPz_eYQB4F3-HbnYaIQVkTBHFLkARmQ-Y2mT-XhzRu4z2H4sVzL5d_KqhRXnVBqL", "dev_xhXMX0JH.", "on", null]], "records": {"recipes": {"dev_tsA-1bz4.": 1, "dev_xhXMX0JH.": 1}, "mealplan": {"dev_tsA-1bz4.": 1, "dev_xhXMX0JH.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:gdJo2N_eK1oQxcZAwgbaN4EaWXmUb1QBqRlNUxW5FI8waaCPYQ", "dev_w1R2EqmK.", "removed", null], ["s1:z1RypujviYZtdaH0E7Z4TUD8z3dxZGeR_m5VBcMxt5aA7i6ePDw", "dev_ADUdKi3z.", "on", null], ["s1:0J1rTpEj1gxcjX8NeIKKiQq5vLRW0VDX0u_tIh2zHibfMvYGMld_gyYIJ4PJY6yCEc3V5Ykj", "dev_0ZbRPmy6.", "removed", "dev_H_IvOOOJePD3"], ["s1:0J1rTpEj1gxcjX8NeIKKiQq5vLRW0VDX0u_tIh2zHibfMvYGMld_gyYIJ4PJY6yCEc3V5Ykj", "dev_H_IvOOOJ.", "on", null]], "records": {"recipes": {"dev_ADUdKi3z.": 1, "dev_H_IvOOOJ.": 1}, "mealplan": {"dev_ADUdKi3z.": 1, "dev_H_IvOOOJ.": 1}}}
 
 ![reinstalled: main screen](shots/189-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -979,7 +979,7 @@ left Plenty Connect
 ![join screen](shots/192-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:IIaZLxqwVCVgFWblsCllIuOAqJ38K_skP_fYUdUDRt_rcuqscA", "dev_bBtnhZDE.", "removed", null], ["s1:SRt5gNg4FRxEKNyr2c37t2s3A4TgCkHDFw2kU_DvBRq8bQ6Dolc", "dev_tsA-1bz4.", "on", null], ["s1:1p0u2Rb3xPz_eYQB4F3-HbnYaIQVkTBHFLkARmQ-Y2mT-XhzRu4z2H4sVzL5d_KqhRXnVBqL", "dev_XDJPM9J9.", "removed", "dev_xhXMX0JHq4-w"], ["s1:1p0u2Rb3xPz_eYQB4F3-HbnYaIQVkTBHFLkARmQ-Y2mT-XhzRu4z2H4sVzL5d_KqhRXnVBqL", "dev_xhXMX0JH.", "on", null]], "records": {"recipes": {"dev_tsA-1bz4.": 1, "dev_xhXMX0JH.": 1}, "mealplan": {"dev_tsA-1bz4.": 1, "dev_xhXMX0JH.": 1}}}
+- left and joined again: {"devices": [["s1:gdJo2N_eK1oQxcZAwgbaN4EaWXmUb1QBqRlNUxW5FI8waaCPYQ", "dev_w1R2EqmK.", "removed", null], ["s1:z1RypujviYZtdaH0E7Z4TUD8z3dxZGeR_m5VBcMxt5aA7i6ePDw", "dev_ADUdKi3z.", "on", null], ["s1:0J1rTpEj1gxcjX8NeIKKiQq5vLRW0VDX0u_tIh2zHibfMvYGMld_gyYIJ4PJY6yCEc3V5Ykj", "dev_0ZbRPmy6.", "removed", "dev_H_IvOOOJePD3"], ["s1:0J1rTpEj1gxcjX8NeIKKiQq5vLRW0VDX0u_tIh2zHibfMvYGMld_gyYIJ4PJY6yCEc3V5Ykj", "dev_H_IvOOOJ.", "on", null]], "records": {"recipes": {"dev_ADUdKi3z.": 1, "dev_H_IvOOOJ.": 1}, "mealplan": {"dev_ADUdKi3z.": 1, "dev_H_IvOOOJ.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -997,5 +997,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.22.0 on port 8787, data in /tmp/household-Mgd6s0
+Plenty Connect 0.30.2 on port 8787, data in /tmp/household-ZDEtrs
 ```

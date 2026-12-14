@@ -645,10 +645,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/09/2026](shots/129-settings-format-date-format-region-default-12-09-2026.png)  
-Settings > Format > Date format, Region default: 12/09/2026
+![Settings > Format > Date format, Region default: 12/14/2026](shots/129-settings-format-date-format-region-default-12-14-2026.png)  
+Settings > Format > Date format, Region default: 12/14/2026
 
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/130-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -735,7 +735,7 @@ Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
 
-- Settings > About > Tesseract OCR (Apache-2.0): opened a web page in the browser
+- Settings > About > Tesseract OCR (Apache-2.0): opened another app (com.android.chrome)
 
 - Settings > About > Tesseract4Android (Apache-2.0): opened another app (com.android.chrome)
 
@@ -862,7 +862,7 @@ Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
-- Settings > Help: opened a web page in the browser
+- Settings > Help: opened another app (com.android.chrome)
 
 ![Settings > About](shots/172-settings-about.png)  
 Settings > About

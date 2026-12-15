@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: dfac1d2987a8fbb09d45b74596ded9d7b437b684
+- commit: b38a3d2da2e79974bcc95237b385a7529f11d0d2
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49176035925
-- time: 2026-12-14T04:40:06Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49512236374
+- time: 2026-12-15T11:33:56Z
 
 ## Errors
 ```
@@ -83,7 +83,7 @@
 - Settings > Language and region > Format > About Temperature: opened a dialog
 - Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Language and region > Format > About Currency: opened a dialog
-- Settings > Language and region > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/15/2026: opened a dialog
 - Settings > Language and region > Format > About Date format: opened a dialog
 - Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Language and region > Format > About Time format: opened a dialog
@@ -96,7 +96,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -109,7 +109,7 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.4 (9): changed something on the page
+- Settings > About > Version, 0.21.0 (10): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > Privacy: opened another app (com.android.chrome)
@@ -117,7 +117,7 @@
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
-- Settings > About > Tesseract OCR (Apache-2.0): opened a web page in the browser
+- Settings > About > Tesseract OCR (Apache-2.0): opened another app (com.android.chrome)
 - Settings > About > Tesseract4Android (Apache-2.0): opened another app (com.android.chrome)
 - Settings > About > tessdata_fast, English (Apache-2.0): opened another app (com.android.chrome)
 - Settings > About > schema.org Recipe (CC BY-SA 3.0): opened another app (com.android.chrome)
@@ -126,8 +126,8 @@
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:gdJo2N_eK1oQxcZAwgbaN4EaWXmUb1QBqRlNUxW5FI8waaCPYQ", "dev_w1R2EqmK.", "removed", null], ["s1:z1RypujviYZtdaH0E7Z4TUD8z3dxZGeR_m5VBcMxt5aA7i6ePDw", "dev_ADUdKi3z.", "on", null], ["s1:0J1rTpEj1gxcjX8NeIKKiQq5vLRW0VDX0u_tIh2zHibfMvYGMld_gyYIJ4PJY6yCEc3V5Ykj", "dev_0ZbRPmy6.", "on", null]], "records": {"recipes": {"dev_0ZbRPmy6.": 1, "dev_ADUdKi3z.": 1}, "mealplan": {"dev_0ZbRPmy6.": 1, "dev_ADUdKi3z.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:gdJo2N_eK1oQxcZAwgbaN4EaWXmUb1QBqRlNUxW5FI8waaCPYQ", "dev_w1R2EqmK.", "removed", null], ["s1:z1RypujviYZtdaH0E7Z4TUD8z3dxZGeR_m5VBcMxt5aA7i6ePDw", "dev_ADUdKi3z.", "on", null], ["s1:0J1rTpEj1gxcjX8NeIKKiQq5vLRW0VDX0u_tIh2zHibfMvYGMld_gyYIJ4PJY6yCEc3V5Ykj", "dev_0ZbRPmy6.", "removed", "dev_H_IvOOOJePD3"], ["s1:0J1rTpEj1gxcjX8NeIKKiQq5vLRW0VDX0u_tIh2zHibfMvYGMld_gyYIJ4PJY6yCEc3V5Ykj", "dev_H_IvOOOJ.", "on", null]], "records": {"recipes": {"dev_ADUdKi3z.": 1, "dev_H_IvOOOJ.": 1}, "mealplan": {"dev_ADUdKi3z.": 1, "dev_H_IvOOOJ.": 1}}}
-- left and joined again: {"devices": [["s1:gdJo2N_eK1oQxcZAwgbaN4EaWXmUb1QBqRlNUxW5FI8waaCPYQ", "dev_w1R2EqmK.", "removed", null], ["s1:z1RypujviYZtdaH0E7Z4TUD8z3dxZGeR_m5VBcMxt5aA7i6ePDw", "dev_ADUdKi3z.", "on", null], ["s1:0J1rTpEj1gxcjX8NeIKKiQq5vLRW0VDX0u_tIh2zHibfMvYGMld_gyYIJ4PJY6yCEc3V5Ykj", "dev_0ZbRPmy6.", "removed", "dev_H_IvOOOJePD3"], ["s1:0J1rTpEj1gxcjX8NeIKKiQq5vLRW0VDX0u_tIh2zHibfMvYGMld_gyYIJ4PJY6yCEc3V5Ykj", "dev_H_IvOOOJ.", "on", null]], "records": {"recipes": {"dev_ADUdKi3z.": 1, "dev_H_IvOOOJ.": 1}, "mealplan": {"dev_ADUdKi3z.": 1, "dev_H_IvOOOJ.": 1}}}
-0 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:1id0ncV-d8qasGLv2wkJlY-HIWuEMJhDiDamO06c7vMWxQ2kiQ", "dev_o7n47Pus.", "removed", null], ["s1:ylOl1Xu8Nx5ekymdMr45XGGAVt6KOik1tc3uCeV4jya05NxNDxk", "dev_dYgm3lzK.", "on", null], ["s1:l7V196HbbN2AjQt95p2jDfVIOnvWoT6j4hYq5U3cykyJeFwaCE-JVjd5A4Rt6r0KTvIlaVU1", "dev_HW1jm-IB.", "on", null]], "records": {"recipes": {"dev_HW1jm-IB.": 1, "dev_dYgm3lzK.": 1}, "mealplan": {"dev_HW1jm-IB.": 1, "dev_dYgm3lzK.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:1id0ncV-d8qasGLv2wkJlY-HIWuEMJhDiDamO06c7vMWxQ2kiQ", "dev_o7n47Pus.", "removed", null], ["s1:ylOl1Xu8Nx5ekymdMr45XGGAVt6KOik1tc3uCeV4jya05NxNDxk", "dev_dYgm3lzK.", "on", null], ["s1:l7V196HbbN2AjQt95p2jDfVIOnvWoT6j4hYq5U3cykyJeFwaCE-JVjd5A4Rt6r0KTvIlaVU1", "dev_HW1jm-IB.", "removed", "dev_FP_56WbDDJEt"], ["s1:l7V196HbbN2AjQt95p2jDfVIOnvWoT6j4hYq5U3cykyJeFwaCE-JVjd5A4Rt6r0KTvIlaVU1", "dev_FP_56WbD.", "on", null]], "records": {"recipes": {"dev_FP_56WbD.": 1, "dev_dYgm3lzK.": 1}, "mealplan": {"dev_FP_56WbD.": 1, "dev_dYgm3lzK.": 1}}}
+- left and joined again: {"devices": [["s1:1id0ncV-d8qasGLv2wkJlY-HIWuEMJhDiDamO06c7vMWxQ2kiQ", "dev_o7n47Pus.", "removed", null], ["s1:ylOl1Xu8Nx5ekymdMr45XGGAVt6KOik1tc3uCeV4jya05NxNDxk", "dev_dYgm3lzK.", "on", null], ["s1:l7V196HbbN2AjQt95p2jDfVIOnvWoT6j4hYq5U3cykyJeFwaCE-JVjd5A4Rt6r0KTvIlaVU1", "dev_HW1jm-IB.", "removed", "dev_FP_56WbDDJEt"], ["s1:l7V196HbbN2AjQt95p2jDfVIOnvWoT6j4hYq5U3cykyJeFwaCE-JVjd5A4Rt6r0KTvIlaVU1", "dev_FP_56WbD.", "on", null]], "records": {"recipes": {"dev_FP_56WbD.": 1, "dev_dYgm3lzK.": 1}, "mealplan": {"dev_FP_56WbD.": 1, "dev_dYgm3lzK.": 1}}}
+5 problems
 ```

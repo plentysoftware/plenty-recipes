@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="family_plan" value="false" />
+    <boolean name="plan_breakfast" value="true" />
+    <int name="default_serves" value="6" />
+    <string name="sort">cooked</string>
+    <string name="units">metric</string>
+</map>

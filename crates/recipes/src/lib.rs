@@ -26,23 +26,37 @@
     )
 )]
 
+pub mod bin;
+pub mod books;
+pub mod cooking;
+pub mod devices;
 pub mod durations;
 pub mod export;
-
+pub mod find;
+pub mod history;
 pub mod ids;
 pub mod imports;
-
 pub mod ingredient;
 pub mod json;
-
+pub mod plan;
 pub mod recipe;
 pub mod schema;
-
+pub mod settings;
+pub mod shopping;
+pub mod sync;
+pub mod takeover;
 pub mod text;
-
+pub mod timers;
 pub mod units;
 pub mod words;
 
 /// The sources that ask for words, so a test can check every word they ask for is there.
 #[cfg(test)]
-pub(crate) const SOURCES: &[&str] = &[];
+pub(crate) const SOURCES: &[&str] = &[
+    include_str!("plan.rs"),
+    include_str!("shopping.rs"),
+    include_str!("find.rs"),
+    include_str!("history.rs"),
+    include_str!("timers.rs"),
+    include_str!("imports.rs"),
+];

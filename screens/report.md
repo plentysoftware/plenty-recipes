@@ -384,7 +384,7 @@ Settings > Permissions > About Do Not Disturb access
 
 - Settings > Permissions > About Do Not Disturb access: opened a dialog
 
-- Settings > Permissions > App permissions: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Permissions > App permissions: opened another app (com.android.settings)
 
 ![Settings > Permissions > About App permissions](shots/078-settings-permissions-about-app-permissions.png)  
 Settings > Permissions > About App permissions
@@ -645,10 +645,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/14/2026](shots/129-settings-format-date-format-region-default-12-14-2026.png)  
-Settings > Format > Date format, Region default: 12/14/2026
+![Settings > Format > Date format, Region default: 12/15/2026](shots/129-settings-format-date-format-region-default-12-15-2026.png)  
+Settings > Format > Date format, Region default: 12/15/2026
 
-- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/130-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -707,10 +707,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.4 (9): changed something on the page
+- Settings > About > Version, 0.21.0 (10): changed something on the page
 
-![Settings > About > Version, 0.20.4 (9) (changed)](shots/141-settings-about-version-0-20-4-9-changed.png)  
-Settings > About > Version, 0.20.4 (9) (changed)
+![Settings > About > Version, 0.21.0 (10) (changed)](shots/141-settings-about-version-0-21-0-10-changed.png)  
+Settings > About > Version, 0.21.0 (10) (changed)
 
 ![Settings > About > About Version](shots/142-settings-about-about-version.png)  
 Settings > About > About Version
@@ -735,7 +735,7 @@ Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
 
-- Settings > About > Tesseract OCR (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > Tesseract OCR (Apache-2.0): opened a web page in the browser
 
 - Settings > About > Tesseract4Android (Apache-2.0): opened another app (com.android.chrome)
 

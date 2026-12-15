@@ -1,9 +1,9 @@
 # screens: success
 
-- commit: dfac1d2987a8fbb09d45b74596ded9d7b437b684
+- commit: b38a3d2da2e79974bcc95237b385a7529f11d0d2
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49176035860
-- time: 2026-12-14T03:15:36Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49512236154
+- time: 2026-12-15T12:12:55Z
 
 ## Errors
 ```
@@ -25,7 +25,7 @@
 - Settings > Permissions > About Full-screen alerts: opened a dialog
 - Settings > Permissions > Do Not Disturb access, Not allowed: opened another app (com.android.settings)
 - Settings > Permissions > About Do Not Disturb access: opened a dialog
-- Settings > Permissions > App permissions: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Permissions > App permissions: opened another app (com.android.settings)
 - Settings > Permissions > About App permissions: opened a dialog
 - Settings > Make it yours: opened a new screen
 - Settings > Make it yours > Light or dark, Follow phone: opened a dialog
@@ -79,7 +79,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -92,7 +92,7 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.4 (9): changed something on the page
+- Settings > About > Version, 0.21.0 (10): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > Privacy: opened another app (com.android.chrome)
@@ -100,7 +100,7 @@
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
-- Settings > About > Tesseract OCR (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > Tesseract OCR (Apache-2.0): opened a web page in the browser
 - Settings > About > Tesseract4Android (Apache-2.0): opened another app (com.android.chrome)
 - Settings > About > tessdata_fast, English (Apache-2.0): opened another app (com.android.chrome)
 - Settings > About > schema.org Recipe (CC BY-SA 3.0): opened another app (com.android.chrome)

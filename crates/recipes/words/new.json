@@ -25,6 +25,7 @@
     "rn_ingredients_count#other": "%d ingredients",
     "rn_steps_count#one": "%d step",
     "rn_steps_count#other": "%d steps",
+    "rn_scan_paused": "Reading paused after page %1$s of %2$s.",
     "rn_pause": "Pause",
     "rn_carry_on": "Carry on",
     "rn_add_minute": "+1 min",

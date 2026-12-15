@@ -489,6 +489,10 @@ export component RecipesWindow inherits PlentyWindow {
     callback sc-leave(int);
     callback sc-more-tapped();
     in property <bool> sc-more-shown: true;
+    // reading was stopped: Carry on reads the rest
+    in property <bool> sc-paused;
+    in property <string> sc-resume;
+    callback sc-resume-tapped();
     callback sc-save-tapped();
     callback sc-poll();
     Timer { interval: 700ms; running: root.screen == 15 && root.sc-stage == 1; triggered => { root.sc-poll(); } }
@@ -1487,6 +1491,7 @@ export component RecipesWindow inherits PlentyWindow {
                         }
                     }
                     if root.sc-stage == 2 && root.sc-more-shown: Button { label: root.sc-more; tonal: true; clicked => { root.sc-more-tapped(); } }
+                    if root.sc-stage == 2 && root.sc-paused: Button { label: root.sc-resume; tonal: true; clicked => { root.sc-resume-tapped(); } }
                 }
             }
             if root.sc-stage == 2 && root.sc-found.length > 0: HorizontalLayout {

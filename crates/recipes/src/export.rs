@@ -9,7 +9,7 @@ use std::io::Write;
 use base64::Engine as _;
 use serde_json::{json, Map, Value};
 
-use crate::recipe::{Book, Cooked, PlanEntry, Recipe};
+use crate::recipe::{Book, Cooked, PlanEntry, Recipe, ShopItem};
 use crate::schema;
 
 /// What starts a Send once code with recipes and their photos (0.20.1 on); older phones send plain text.
@@ -123,6 +123,8 @@ pub struct Export<'a> {
     pub plan: &'a [PlanEntry],
     /// Cooking history (only your recipes' goes).
     pub history: &'a [Cooked],
+    /// The app's own shopping list (only when it's ticked in Choose what to export; 0.20.4 reads past it).
+    pub shop: &'a [ShopItem],
 }
 
 /// The app's own zip.
@@ -159,6 +161,12 @@ pub fn zip(e: &Export<'_>, photos: &dyn Photos) -> Result<Vec<u8>, String> {
                 .collect(),
         ),
     );
+    if !e.shop.is_empty() {
+        o.insert(
+            "shopping".into(),
+            Value::Array(e.shop.iter().map(|i| Value::Object(i.to_json())).collect()),
+        );
+    }
     let mut z = ZipOut::new();
     let text = serde_json::to_string_pretty(&Value::Object(o)).map_err(|_| "json".to_string())?;
     z.put("plenty-recipes.json", text.as_bytes())?;
@@ -298,6 +306,7 @@ mod tests {
                 books: &[Book::named("Nan")],
                 plan: &[meal, household],
                 history: &history,
+                shop: &[],
             },
             &photos,
         )

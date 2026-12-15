@@ -19,7 +19,7 @@ use serde_json::Value;
 use crate::durations;
 use crate::ingredient;
 use crate::json::{self, Obj};
-use crate::recipe::{Book, Cooked, Ingredient, PlanEntry, Recipe, REMOTE};
+use crate::recipe::{Book, Cooked, Ingredient, PlanEntry, Recipe, ShopItem, REMOTE};
 use crate::schema;
 use crate::text;
 
@@ -64,6 +64,8 @@ pub struct Got {
     pub history: Vec<Cooked>,
     /// Photos by key, as the file had them (any picture format).
     pub photos: Vec<(String, Vec<u8>)>,
+    /// The app's own shopping list (a Plenty Recipes file that had it ticked).
+    pub shop: Vec<ShopItem>,
 }
 
 impl Got {
@@ -304,6 +306,11 @@ fn own_export(text: &str, files: &[(String, Vec<u8>)]) -> Result<Got, Problem> {
     got.history = json::objects(&o, "history")
         .into_iter()
         .map(Cooked::from_json)
+        .collect();
+    got.shop = json::objects(&o, "shopping")
+        .into_iter()
+        .map(ShopItem::from_json)
+        .filter(|i| !i.name.trim().is_empty())
         .collect();
     Ok(got)
 }

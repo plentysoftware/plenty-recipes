@@ -25,6 +25,25 @@
     "rn_add_minute": "+1 min",
     "rn_stop": "Stop",
     "rn_too_big": "That file is too big to bring in (200 MB at most).",
-    "rn_cant_open": "Couldn't open that file."
+    "rn_cant_open": "Couldn't open that file.",
+    "rn_tick_recipes": "Recipes and photos",
+    "rn_tick_books": "Books",
+    "rn_tick_plan": "Meal plan",
+    "rn_tick_history": "Cooking history",
+    "rn_tick_shop": "Shopping list (this app's own)",
+    "rn_tick_settings": "Settings",
+    "rn_tick_connect": "Plenty Connect details",
+    "rn_backup_8mb": "Plenty Connect keeps a locked copy only when the backup is 8 MB or less. Most recipe collections with photos are bigger, so a folder is the usual place.",
+    "rn_whats_stored": "%1$s recipes\n%2$s photos and scanned pages\n%3$s books\n%4$s meals on the plan\n%5$s in your cooking history\n%6$s on this app's own shopping list\n%7$s in the recycle bin",
+    "rn_volume_keys_note": "While you cook, volume down goes to the next step and volume up goes back. While a timer rings, the volume keys quieten it as usual.",
+    "rn_perm_alarms": "Alarms",
+    "rn_perm_full_screen": "Full-screen alerts",
+    "rn_privacy_links": "When you get a recipe from a link, the app fetches that page and its photo straight from the website, as your browser would. The website sees your phone's internet address. Nothing else is sent, and nothing goes through us.",
+    "rn_online_recipes": "Recipe websites: only the links you give it, and their photos.",
+    "rn_online_ha": "Home Assistant: only when you connect it in this app (Settings › Shopping list).",
+    "rn_sync_settings": "Settings",
+    "rn_own_formats": "Other recipe apps",
+    "rn_online_connect": "Your own Plenty Connect server, once you join it.",
+    "rn_short_plan": "This week's plan"
   }
 }

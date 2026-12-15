@@ -168,9 +168,159 @@ pub fn add_to_list(k: &mut Kept, phone: &dyn Phone, names: &[String]) -> Result<
     Ok(n)
 }
 
-fn changed(phone: &dyn Phone) {
-    phone.widgets_changed();
+/// After a change people made: the widget drawn again and a sync soon.
+pub fn changed(phone: &dyn Phone) {
+    refreshed(phone);
     phone.run_job(jobs::SYNC, true);
+    phone.run_job(jobs::OTHER, false);
+}
+
+/// After a change from elsewhere (a sync): the widget and the shortcuts drawn again.
+pub fn refreshed(phone: &dyn Phone) {
+    phone.widgets_changed();
+    phone.set_shortcuts(&crate::widgets::shortcuts());
+}
+
+/// Moves a meal to another day.
+pub fn move_meal(
+    k: &mut Kept,
+    phone: &dyn Phone,
+    id: &str,
+    day: jiff::civil::Date,
+) -> Result<(), Problem> {
+    let mut p = k.plan.clone();
+    if let Some(e) = p.iter_mut().find(|e| e.id == id) {
+        plan::move_to(e, day);
+    }
+    k.save_plan(p, phone.now())?;
+    changed(phone);
+    Ok(())
+}
+
+/// Renames a book (its recipes follow). False when the name's taken or empty.
+pub fn rename_book(k: &mut Kept, phone: &dyn Phone, from: &str, to: &str) -> Result<bool, Problem> {
+    let to = to.trim();
+    if to.is_empty()
+        || books::all(&k.books, &k.recipes)
+            .iter()
+            .any(|b| b.name.eq_ignore_ascii_case(to) && b.name != from)
+    {
+        return Ok(false);
+    }
+    let mut shelf = books::all(&k.books, &k.recipes);
+    let mut list = k.recipes.clone();
+    let touched = books::rename(&mut shelf, &mut list, from, to);
+    k.save_books(shelf, phone.now())?;
+    for r in list.into_iter().filter(|r| touched.contains(&r.id)) {
+        save(k, phone, r)?;
+    }
+    changed(phone);
+    Ok(true)
+}
+
+/// Deletes a book (its recipes stay).
+pub fn delete_book(k: &mut Kept, phone: &dyn Phone, name: &str) -> Result<(), Problem> {
+    let mut shelf = k.books.clone();
+    let mut list = k.recipes.clone();
+    let touched = books::delete(&mut shelf, &mut list, name);
+    k.save_books(shelf, phone.now())?;
+    for r in list.into_iter().filter(|r| touched.contains(&r.id)) {
+        save(k, phone, r)?;
+    }
+    changed(phone);
+    Ok(())
+}
+
+/// Puts a recipe in (or takes it out of) a book.
+pub fn set_in_book(
+    k: &mut Kept,
+    phone: &dyn Phone,
+    id: &str,
+    book: &str,
+    on: bool,
+) -> Result<(), Problem> {
+    let Some(mut r) = k.recipe(id).cloned() else {
+        return Ok(());
+    };
+    if on && !r.books.iter().any(|b| b == book) {
+        r.books.push(book.to_string());
+    } else if !on {
+        r.books.retain(|b| b != book);
+    }
+    if on {
+        let mut shelf = k.books.clone();
+        if books::add(&mut shelf, Book::named(book)) {
+            k.save_books(shelf, phone.now())?;
+        }
+    }
+    save(k, phone, r)
+}
+
+/// Make a copy of my own: a new recipe of yours, "Soup (copy)".
+pub fn copy_of(k: &mut Kept, phone: &dyn Phone, id: &str) -> Result<Option<String>, Problem> {
+    let Some(r) = k.recipe(id).cloned() else {
+        return Ok(None);
+    };
+    let new_id = Ids::of(phone).next();
+    let copy = Recipe {
+        id: new_id.clone(),
+        name: crate::fill("rc_copy_of", &[&r.name]),
+        owner: String::new(),
+        remote: String::new(),
+        rev: 0,
+        dirty: false,
+        view_only: false,
+        share: "private".into(),
+        place: recipes::recipe::place::ACCOUNT.into(),
+        created: 0,
+        favourite: false,
+        ..r
+    };
+    save(k, phone, copy)?;
+    Ok(Some(new_id))
+}
+
+/// Clear cooking history.
+pub fn clear_history(k: &mut Kept, phone: &dyn Phone) -> Result<(), Problem> {
+    k.save_history(Vec::new(), phone.now())?;
+    phone.widgets_changed();
+    Ok(())
+}
+
+/// Takes one entry out of the cooking history.
+pub fn remove_cooked(k: &mut Kept, phone: &dyn Phone, id: &str) -> Result<(), Problem> {
+    let list = k.history.iter().filter(|c| c.id != id).cloned().collect();
+    k.save_history(list, phone.now())
+}
+
+/// Shares a book (or makes it just yours with "private"): your recipes in it widen to it.
+pub fn share_book(
+    k: &mut Kept,
+    phone: &dyn Phone,
+    name: &str,
+    share: &str,
+) -> Result<String, Problem> {
+    let mut shelf = books::all(&k.books, &k.recipes);
+    let mut list = k.recipes.clone();
+    let (moved, touched) = books::share(&mut shelf, &mut list, name, share);
+    k.save_books(shelf, phone.now())?;
+    for r in list.into_iter().filter(|r| touched.contains(&r.id)) {
+        save(k, phone, r)?;
+    }
+    changed(phone);
+    Ok(if !books::is_shared(share) {
+        crate::w("rc_book_unshared")
+    } else if moved > 0 {
+        crate::count("rc_book_shared_moved", i64::try_from(moved).unwrap_or(0))
+    } else {
+        crate::w("rc_book_shared_done")
+    })
+}
+
+/// The first open is done.
+pub fn welcomed(k: &mut Kept) -> Result<(), Problem> {
+    k.state.welcomed = true;
+    k.save_state()
 }
 
 #[cfg(test)]

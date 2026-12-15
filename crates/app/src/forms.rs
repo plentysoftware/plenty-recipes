@@ -1280,6 +1280,11 @@ fn bring_in(win: &RecipesWindow, st: &mut Ui, phone: &dyn AppPhone, f: &Picked, 
                     );
                 }
             }
+            // settings brought back take effect now (the look, and the page showing)
+            crate::apply_look(win, st);
+            if win.get_screen() == 1 {
+                show_settings(win, st, phone);
+            }
             say(win, Some(said));
         }
         Err(e) => say(win, Some(e)),

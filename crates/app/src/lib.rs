@@ -968,7 +968,7 @@ fn show_bin(win: &RecipesWindow, st: &Ui, phone: &dyn AppPhone) {
     win.set_bin_export_label(bw.export.into());
 }
 
-fn apply_look(win: &RecipesWindow, st: &Ui) {
+pub(crate) fn apply_look(win: &RecipesWindow, st: &Ui) {
     let t = st.t();
     let c = &t.state.shared.choices;
     apply_theme(win, c, true, BAR, ACCENT);

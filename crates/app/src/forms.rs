@@ -661,6 +661,8 @@ pub(crate) fn show_scan(win: &RecipesWindow, st: &mut Ui, phone: &dyn AppPhone) 
         }
         Some(s) if !s.pages.is_empty() && s.unread() == 0 => {
             win.set_sc_stage(2);
+            // a PDF book has all its pages (0.20.4)
+            win.set_sc_more_shown(!s.is_pdf);
             win.set_sc_results(recipes_logic::scan::results_words(&s).into());
             let found: Vec<RFound> = s
                 .found
@@ -730,8 +732,36 @@ fn pages_in(win: &RecipesWindow, st: &mut Ui, phone: &dyn AppPhone, photos: Vec<
     show_scan(win, st, phone);
 }
 
-/// Import a PDF book (Books' + menu): a PDF straight into Scan.
+thread_local! {
+    /// A PDF brought in while a kept scan waits: read once the person says to start a new scan.
+    static PENDING_PDF: RefCell<Option<Picked>> = const { RefCell::new(None) };
+}
+
+/// A kept scan waits: asks Carry on (it) or Start a new one (`what` says what then happens), and says whether it asked.
+fn ask_about_kept_scan(win: &RecipesWindow, st: &mut Ui, what: &str) -> bool {
+    let Some(s) = st.t().state.scan.clone().filter(|s| !s.is_empty()) else {
+        return false;
+    };
+    let line = recipes_logic::scan::kept_line(&st.t()).unwrap_or_else(|| s.book.clone());
+    confirm(
+        win,
+        st,
+        what,
+        &w("rc_scan_carry_on_title"),
+        &fill("rc_scan_carry_on_body", &[&line]),
+        &w("rc_scan_carry_on"),
+        &w("rc_scan_start_new"),
+        false,
+    );
+    true
+}
+
+/// Import a PDF book (Books' + menu): a PDF straight into Scan (a kept scan is asked about first, never thrown away
+/// unasked).
 pub(crate) fn pick_pdf_book(win: &RecipesWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    if ask_about_kept_scan(win, st, "scan_pdf_book") {
+        return;
+    }
     open_scan(win, st, phone, Some(false));
     pick_pdf(win, phone);
 }
@@ -951,8 +981,13 @@ pub(crate) fn menu_picked(
     what: &str,
     v: &str,
 ) -> bool {
-    let _ = (win, st, phone, what, v);
-    false
+    let _ = (st, phone);
+    match (what, v) {
+        ("scan_more", "take") => win.invoke_sc_take_tapped(),
+        ("scan_more", "pick") => win.invoke_sc_pick_tapped(),
+        _ => return false,
+    }
+    true
 }
 
 pub(crate) fn chose(
@@ -1008,6 +1043,11 @@ pub(crate) fn confirmed(
 ) -> bool {
     match what {
         "scan_carry_on" => open_scan(win, st, phone, Some(true)),
+        // Carry on with the kept scan: the PDF isn't read
+        "scan_pdf_book" | "scan_pdf_file" => {
+            PENDING_PDF.with(|p| *p.borrow_mut() = None);
+            open_scan(win, st, phone, Some(true));
+        }
         "scan_leave" => {
             phone.stop_scan();
             crate::screens::go_tab(win, st, phone, 0);
@@ -1035,6 +1075,18 @@ pub(crate) fn confirm_cancelled(
     match what {
         "scan_carry_on" => {
             open_scan(win, st, phone, Some(false));
+            true
+        }
+        "scan_pdf_book" => {
+            open_scan(win, st, phone, Some(false));
+            pick_pdf(win, phone);
+            true
+        }
+        "scan_pdf_file" => {
+            open_scan(win, st, phone, Some(false));
+            if let Some(f) = PENDING_PDF.with(|p| p.borrow_mut().take()) {
+                pdf_in(win, st, phone, f);
+            }
             true
         }
         "scan_leave" => {
@@ -1288,6 +1340,10 @@ fn file_picked(win: &RecipesWindow, st: &mut Ui, phone: &dyn AppPhone, tag: &str
         _ => {
             // Import a file (Add a recipe, Your data): a PDF goes to Scan, the rest come in as recipes
             if f.bytes.starts_with(b"%PDF") {
+                if ask_about_kept_scan(win, st, "scan_pdf_file") {
+                    PENDING_PDF.with(|p| *p.borrow_mut() = Some(f));
+                    return;
+                }
                 open_scan(win, st, phone, Some(false));
                 pdf_in(win, st, phone, f);
                 return;
@@ -1683,24 +1739,17 @@ pub(crate) fn wire(win: &RecipesWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn App
         }
         show_scan(&win, &mut s, phone.as_ref());
     });
+    // Scan more pages: another photo, taken or picked (picked ones come one at a time)
     on!(win, st, phone, on_sc_more_tapped, || {
-        let weak = win.as_weak();
-        crate::with_camera(
-            phone.as_ref(),
-            Box::new(move |phone: &dyn AppPhone| {
-                phone.take_photo(Box::new(move |got| {
-                    if let Some(b) = got {
-                        hand_in(
-                            &weak,
-                            "scan_photos:",
-                            vec![Picked {
-                                bytes: b,
-                                ..Default::default()
-                            }],
-                        );
-                    }
-                }));
-            }),
+        let mut s = st_mut!(st);
+        crate::menu(
+            &win,
+            &mut s,
+            "scan_more",
+            vec![
+                (w("rc_take_photos"), "take".into(), false),
+                (w("rc_from_gallery"), "pick".into(), false),
+            ],
         );
     });
     on!(win, st, phone, on_sc_save_tapped, || {

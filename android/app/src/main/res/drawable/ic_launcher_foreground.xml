@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plenty Recipes app icon. Written by plenty-fdroid/tools/make_icons.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="16.8" android:translateY="16.8" android:scaleX="0.62" android:scaleY="0.62">
+        <group android:scaleX="1.2" android:scaleY="1.2">
+            <path android:pathData="M16 32q17-7 34 2v42q-17-8-34-2z" android:fillColor="#FFF3E9D2" />
+            <path android:pathData="M84 32q-17-7-34 2v42q17-8 34-2z" android:fillColor="#FFFFFFFF" />
+            <path android:pathData="M23 44h20M23 51h20M23 58h14" android:strokeColor="#FFB9AF95" android:strokeWidth="3" android:strokeLineCap="round" />
+            <path android:pathData="M61 47c-2.5-2.5 2.5-5 0-8M67 47c-2.5-2.5 2.5-5 0-8M73 47c-2.5-2.5 2.5-5 0-8" android:strokeColor="#FF5E9A4E" android:strokeWidth="2.4" android:strokeLineCap="round" />
+            <path android:pathData="M66,49h2a1.5,1.5 0 0 1 1.5,1.5v0.5a1.5,1.5 0 0 1 -1.5,1.5h-2a1.5,1.5 0 0 1 -1.5,-1.5v-0.5a1.5,1.5 0 0 1 1.5,-1.5z" android:fillColor="#FF9A3016" />
+            <path android:pathData="M57.2,52h19.6a2.2,2.2 0 0 1 2.2,2.2v0.1a2.2,2.2 0 0 1 -2.2,2.2h-19.6a2.2,2.2 0 0 1 -2.2,-2.2v-0.1a2.2,2.2 0 0 1 2.2,-2.2z" android:fillColor="#FFE8704C" />
+            <path android:pathData="M53.7,58h1.6a1.7,1.7 0 0 1 1.7,1.7v0.1a1.7,1.7 0 0 1 -1.7,1.7h-1.6a1.7,1.7 0 0 1 -1.7,-1.7v-0.1a1.7,1.7 0 0 1 1.7,-1.7z" android:fillColor="#FFC2401F" />
+            <path android:pathData="M78.7,58h1.6a1.7,1.7 0 0 1 1.7,1.7v0.1a1.7,1.7 0 0 1 -1.7,1.7h-1.6a1.7,1.7 0 0 1 -1.7,-1.7v-0.1a1.7,1.7 0 0 1 1.7,-1.7z" android:fillColor="#FFC2401F" />
+            <path android:pathData="M57 56.5h20v5a7.5 7.5 0 0 1-7.5 7.5h-5a7.5 7.5 0 0 1-7.5-7.5z" android:fillColor="#FFC2401F" />
+        </group>
+    </group>
+</vector>

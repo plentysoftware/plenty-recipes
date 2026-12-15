@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Today widget: 0.20.4's layout and view ids, drawn from Rust (plenty-shell's PlentyWidget) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rc_widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rc_widget_bg"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <TextView
+        android:id="@+id/rc_widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="32dp"
+        android:gravity="center_vertical"
+        android:textColor="#FFFFFFFF"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/rc_widget_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="40dp"
+        android:gravity="center_vertical"
+        android:text="@string/rc_widget_empty"
+        android:textColor="#FFFFFFFF"
+        android:textSize="14sp" />
+
+    <TextView android:id="@+id/rc_widget_line1" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="40dp" android:gravity="center_vertical" android:maxLines="2" android:ellipsize="end"
+        android:textColor="#FFFFFFFF" android:textSize="15sp" android:visibility="gone" />
+    <TextView android:id="@+id/rc_widget_line2" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="40dp" android:gravity="center_vertical" android:maxLines="2" android:ellipsize="end"
+        android:textColor="#FFFFFFFF" android:textSize="15sp" android:visibility="gone" />
+    <TextView android:id="@+id/rc_widget_line3" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="40dp" android:gravity="center_vertical" android:maxLines="2" android:ellipsize="end"
+        android:textColor="#FFFFFFFF" android:textSize="15sp" android:visibility="gone" />
+    <TextView android:id="@+id/rc_widget_line4" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="40dp" android:gravity="center_vertical" android:maxLines="2" android:ellipsize="end"
+        android:textColor="#FFFFFFFF" android:textSize="15sp" android:visibility="gone" />
+</LinearLayout>

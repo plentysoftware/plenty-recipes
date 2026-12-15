@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- only to fetch recipe links you give it (and their photos), to sync with your own Plenty Connect server once
+         you join it, to reach Home Assistant if you connect it in the app, and your other device on the Wi-Fi -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Sync with another device: finding your paired device on the Wi-Fi -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- cooking timers: ring at the right second, over the lock screen, through Do Not Disturb (alarms) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- a kitchen timer is a timer: allowed exact alarms without asking (Android 13+), as 0.20.4 -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- reading a scanned cookbook or PDF on the phone while you use other apps (PlentyJob) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- a photo of a dish or of cookbook pages (asked for when you first take one, with its reason) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- App lock with a fingerprint -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" tools:node="remove" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false" android:extractNativeLibs="false" android:supportsRtl="true"
+        android:appCategory="productivity">
+        <!-- the Rust library plenty-shell loads when the app isn't open (timers, their buttons, the widget, the door,
+             sync, the scan) -->
+        <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_recipes" />
+        <!-- plenty-shell's PlentyActivity: Android's NativeActivity, which also takes a shortcut while the app is
+             already open; it hands the volume keys to Cooking while it asks -->
+        <activity android:name="org.plentysoftware.shell.PlentyActivity" android:exported="true" android:label="@string/app_home_name"
+            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_recipes" />
+        </activity>
+        <!-- 0.20.4's main activity's name, kept so home-screen icons keep working; a recipe link (or recipe text)
+             shared from the browser or another app comes in here -->
+        <activity-alias android:name="org.plentysoftware.recipes.RecipesActivity" android:exported="true"
+            android:label="@string/app_home_name" android:targetActivity="org.plentysoftware.shell.PlentyActivity">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_recipes" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+        <!-- Plenty Connect: the server's QR code holds a plentyconnect://join link -->
+        <activity android:name="org.plentysoftware.connect.ConnectJoinActivity" android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="plentyconnect" android:host="join" />
+            </intent-filter>
+        </activity>
+        <!-- Android's app-settings button: 0.20.4's name (`.SettingsEntry`); PlentyOpen opens Recipes at Settings -->
+        <activity android:name="org.plentysoftware.recipes.SettingsEntry" android:exported="true"
+            android:label="@string/settings" android:theme="@android:style/Theme.NoDisplay"
+            android:excludeFromRecents="true" android:noHistory="true">
+            <meta-data android:name="org.plentysoftware.open_place" android:value="settings" />
+            <intent-filter>
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- cooking timers: 0.20.4's receiver name, plenty-shell's PlentyAlarm inside -->
+        <receiver android:name="org.plentysoftware.recipes.TimerReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <!-- a timer going off: plenty-shell's ringing service and its plain ringing screen over the lock screen -->
+        <service android:name="org.plentysoftware.shell.PlentyRing" android:directBootAware="true" android:exported="false"
+            android:foregroundServiceType="systemExempted|mediaPlayback" />
+        <activity android:name="org.plentysoftware.shell.PlentyRingScreen" android:directBootAware="true"
+            android:exported="false" android:excludeFromRecents="true" android:launchMode="singleInstance"
+            android:showWhenLocked="true" android:turnScreenOn="true" android:taskAffinity="${applicationId}.ringing"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+        <!-- reading a scanned cookbook: plenty-shell's long job, with its progress and Stop -->
+        <service android:name="org.plentysoftware.shell.PlentyJob" android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Reading scanned cookbook pages on the phone" />
+        </service>
+        <!-- the Today widget: 0.20.4's provider class name, so placed widgets keep working; plenty-shell's
+             PlentyWidget -->
+        <receiver android:name="org.plentysoftware.recipes.TodayWidget" android:exported="true" android:label="@string/rc_widget_description">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/rc_widget_today_info" />
+        </receiver>
+    </application>
+</manifest>

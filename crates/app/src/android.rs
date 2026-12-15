@@ -25,6 +25,11 @@ const MAX_ASSET: usize = 32 * 1024 * 1024;
 static CLIENT: OnceLock<Option<Arc<Client>>> = OnceLock::new();
 /// The scan's long job is reading.
 static SCANNING: AtomicBool = AtomicBool::new(false);
+/// Which reading is the current one: Stop, then Carry on, starts a new one while the old finishes its page; the old
+/// then leaves without touching the new one's notification or flag (two at once closed the app on the Pixel).
+static SCAN_GEN: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+/// Held by the reading thread: a new one waits for the old to finish its page.
+static SCAN_ONE: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 /// Where 0.20.4 sealed the Home Assistant token (Plenty Core's secret store reads the same format).
 const HA_TOKEN: plenty_shell::secret::Sealed<'static> = plenty_shell::secret::Sealed {
@@ -389,7 +394,15 @@ fn scan_job(p: &'static ShellPhone) {
     if SCANNING.swap(true, Ordering::SeqCst) {
         return;
     }
+    let gen = SCAN_GEN.fetch_add(1, Ordering::SeqCst) + 1;
     std::thread::spawn(move || {
+        let _one = SCAN_ONE
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let current = || SCAN_GEN.load(Ordering::SeqCst) == gen;
+        if !current() {
+            return;
+        }
         let phone = Hook(p);
         let k = kept::kept(p.files().as_deref(), &phone);
         let Some(reader) = text_reader(p) else {
@@ -420,7 +433,7 @@ fn scan_job(p: &'static ShellPhone) {
                     open: recipes_logic::scan::OPEN.into(),
                 },
             );
-            if plenty_shell::job::stop_asked(p) || !SCANNING.load(Ordering::SeqCst) {
+            if plenty_shell::job::stop_asked(p) || !SCANNING.load(Ordering::SeqCst) || !current() {
                 stopped = true;
                 break;
             }
@@ -434,6 +447,10 @@ fn scan_job(p: &'static ShellPhone) {
             }
         }
         let _ = plenty_shell::job::finish(p);
+        if !current() {
+            // a newer reading carries on: its notification and flag are its own
+            return;
+        }
         SCANNING.store(false, Ordering::SeqCst);
         let title = recipes_logic::w(if stopped {
             "rc_scan_paused_title"

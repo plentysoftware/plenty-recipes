@@ -74,14 +74,16 @@ component RecipeCardView inherits Rectangle {
         }
         if root.card.favourite: Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/heart-filled.svg"); colorize: PlentyTheme.text-accent; width: 20px; height: 20px; y: (parent.height - self.height) / 2; }
     }
+    // a hold is never also a tap when the finger lifts
+    property <bool> was-held;
     TouchArea {
-        clicked => { root.tapped(); }
+        clicked => { if (!root.was-held) { root.tapped(); } root.was-held = false; }
         pointer-event(e) => {
-            if (e.kind == PointerEventKind.down) { hold.running = true; }
+            if (e.kind == PointerEventKind.down) { root.was-held = false; hold.running = true; }
             if (e.kind == PointerEventKind.up || e.kind == PointerEventKind.cancel) { hold.running = false; }
         }
     }
-    hold := Timer { interval: 550ms; running: false; triggered => { self.running = false; root.held(); } }
+    hold := Timer { interval: 550ms; running: false; triggered => { self.running = false; root.was-held = true; root.held(); } }
 }
 
 // A small label over a list ("24 recipes", "Quick picks").
@@ -890,7 +892,8 @@ export component RecipesWindow inherits PlentyWindow {
                                 VerticalLayout {
                                     horizontal-stretch: 1;
                                     spacing: 6px;
-                                    for m[mi] in d.meals: Rectangle {
+                                    for m[mi] in d.meals: mrow := Rectangle {
+                                        property <bool> was-held;
                                         min-height: PlentyTheme.touch;
                                         accessible-role: button;
                                         accessible-label: m.slot + ", " + m.name;
@@ -901,13 +904,13 @@ export component RecipesWindow inherits PlentyWindow {
                                             Text { text: m.name; color: PlentyTheme.text; font-size: 1.071rem; wrap: word-wrap; }
                                         }
                                         TouchArea {
-                                            clicked => { root.p-meal-tapped(di, mi); }
+                                            clicked => { if (!mrow.was-held) { root.p-meal-tapped(di, mi); } mrow.was-held = false; }
                                             pointer-event(e) => {
-                                                if (e.kind == PointerEventKind.down) { mhold.running = true; }
+                                                if (e.kind == PointerEventKind.down) { mrow.was-held = false; mhold.running = true; }
                                                 if (e.kind == PointerEventKind.up || e.kind == PointerEventKind.cancel) { mhold.running = false; }
                                             }
                                         }
-                                        mhold := Timer { interval: 550ms; running: false; triggered => { self.running = false; root.p-meal-held(di, mi); } }
+                                        mhold := Timer { interval: 550ms; running: false; triggered => { self.running = false; mrow.was-held = true; root.p-meal-held(di, mi); } }
                                     }
                                     HorizontalLayout {
                                         alignment: start;
@@ -1060,7 +1063,8 @@ export component RecipesWindow inherits PlentyWindow {
                             if root.v-lines.length == 0: Text { text: root.v-no-ingredients; color: PlentyTheme.quiet; font-size: 1.0rem; }
                             for l[i] in root.v-lines: VerticalLayout {
                                 if l.heading: Text { text: l.text; color: PlentyTheme.text-accent; font-size: 0.929rem; font-weight: 700; wrap: word-wrap; min-height: 32px; vertical-alignment: center; accessible-role: text; }
-                                if !l.heading: Rectangle {
+                                if !l.heading: lrow := Rectangle {
+                                    property <bool> was-held;
                                     min-height: PlentyTheme.touch;
                                     accessible-role: checkbox;
                                     accessible-checked: l.ticked;
@@ -1081,13 +1085,13 @@ export component RecipesWindow inherits PlentyWindow {
                                         Text { text: l.text; color: l.ticked ? PlentyTheme.quiet : PlentyTheme.text; font-size: 1.071rem; vertical-alignment: center; wrap: word-wrap; horizontal-stretch: 1; }
                                     }
                                     TouchArea {
-                                        clicked => { root.v-line-tapped(i); }
+                                        clicked => { if (!lrow.was-held) { root.v-line-tapped(i); } lrow.was-held = false; }
                                         pointer-event(e) => {
-                                            if (e.kind == PointerEventKind.down) { lhold.running = true; }
+                                            if (e.kind == PointerEventKind.down) { lrow.was-held = false; lhold.running = true; }
                                             if (e.kind == PointerEventKind.up || e.kind == PointerEventKind.cancel) { lhold.running = false; }
                                         }
                                     }
-                                    lhold := Timer { interval: 550ms; running: false; triggered => { self.running = false; root.v-line-held(i); } }
+                                    lhold := Timer { interval: 550ms; running: false; triggered => { self.running = false; lrow.was-held = true; root.v-line-held(i); } }
                                 }
                             }
                             if root.v-lines.length > 0: Button { label: root.v-shop-button; tonal: true; clicked => { root.v-shop(); } }

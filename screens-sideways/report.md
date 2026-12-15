@@ -2,7 +2,7 @@
 
 ## Problems
 
-None found.
+- Nothing happened after tapping **Settings > Make it yours > Add the Today widget**
 Screen: sideways, 2400x1080, text 1x
 
 
@@ -93,7 +93,7 @@ Settings > Your data > About Choose what to export
 
 - Settings > Your data > About Choose what to export: opened a dialog
 
-- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+- Settings > Your data > Choose what to import: opened another app (com.google.android.apps.nexuslauncher)
 
 ![Settings > Your data > About Choose what to import](shots/021-settings-your-data-about-choose-what-to-import.png)  
 Settings > Your data > About Choose what to import
@@ -474,7 +474,7 @@ Settings > Make it yours > About Names under the tabs
 
 - Settings > Make it yours > About Names under the tabs: opened a dialog
 
-- Settings > Make it yours > Add the Today widget: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Make it yours > Add the Today widget: **nothing happened**
 
 ![Settings > Make it yours > About Add the Today widget](shots/094-settings-make-it-yours-about-add-the-today-widget.png)  
 Settings > Make it yours > About Add the Today widget
@@ -633,10 +633,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/14/2026](shots/125-settings-format-date-format-region-default-12-14-2026.png)  
-Settings > Format > Date format, Region default: 12/14/2026
+![Settings > Format > Date format, Region default: 12/15/2026](shots/125-settings-format-date-format-region-default-12-15-2026.png)  
+Settings > Format > Date format, Region default: 12/15/2026
 
-- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/126-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -695,10 +695,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.4 (9): changed something on the page
+- Settings > About > Version, 0.21.0 (10): changed something on the page
 
-![Settings > About > Version, 0.20.4 (9) (changed)](shots/137-settings-about-version-0-20-4-9-changed.png)  
-Settings > About > Version, 0.20.4 (9) (changed)
+![Settings > About > Version, 0.21.0 (10) (changed)](shots/137-settings-about-version-0-21-0-10-changed.png)  
+Settings > About > Version, 0.21.0 (10) (changed)
 
 ![Settings > About > About Version](shots/138-settings-about-about-version.png)  
 Settings > About > About Version

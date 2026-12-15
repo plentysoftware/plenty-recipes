@@ -123,6 +123,7 @@ export component RecipesWindow inherits PlentyWindow {
     }
     changed screen => { self.take-back-focus(); }
     changed tab => { self.take-back-focus(); }
+    changed wide => { root.tick(); }
     // 0 the tabs, 1 settings, 2 first open, 5 the bin, 7 joining, 8 use Plenty Connect?, 9 blocked for privacy,
     // 10 a recipe, 11 cooking, 12 all ingredients, 13 add a recipe, 14 the editor, 15 scan, 16 cooking history,
     // 17 a scanned page, 18 which recipe?, 19 paste text
@@ -140,7 +141,8 @@ export component RecipesWindow inherits PlentyWindow {
     in-out property <string> message;
     in property <bool> can-undo;
     in property <bool> long-messages;
-    in property <bool> wide;
+    // a tablet or sideways: recipe cards two across, a recipe's ingredients beside its method
+    out property <bool> wide: root.width >= 600px;
     callback undo();
     callback tick();
     in-out property <bool> f-asking;

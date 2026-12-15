@@ -2,13 +2,13 @@
 
 ## Version
 
-Released: **0.20.4 (beta)**, Kotlin, on `main`. On `rust`: **0.21.0 (beta), rewritten in Rust** on Plenty Core (submodule on branch `recipes-core`, from 0.17.0), VERSION_CODE 10 (APKs 101, 102, 103). Not released: part 3 (the Pixel 9a) comes first.
+Released: **0.20.4 (beta)**, Kotlin, on `main`. On `rust`: **0.21.0 (beta), rewritten in Rust** on Plenty Core (submodule on branch `recipes-core`, 0.18.0 merged in), VERSION_CODE 10 (APKs 101, 102, 103). Not released: part 3 (the Pixel 9a) comes first.
 
 ## The Rust rewrite (branch `rust`)
 
 - **Part 1 (15 Dec, done):** the outline, the engine (`crates/recipes`), Plenty Core's pieces on `recipes-core` (`plenty-web`, the + menu, eleven icons, volume keys, `job`), `crates/logic` started.
 - **Part 2 (15 Dec, done):** `crates/logic` finished (Plenty Connect's round, other-device and folder sync, Your data, Backups, web import, Home Assistant, timers, scanning, the plan, the shopping list, PDFs, the widget, shortcuts; 17 tests); `crates/app` (every screen of handover §5, §6 and §7, Settings in the family order); `android/` (0.20.4's component names, channels and shortcut ids; `PlentyJob`); Build and Release as Budget's; the OCR compare (`ocr-compare.yml`, made-up cookbook pages). Build green on GitHub with three debug APKs.
-- **Part 3:** the Pixel 9a (see "Check first"), fixes, Plenty Core released with Recipes' pieces, merge `notes-core` (0.18.0) into `recipes-core` for printing and A4 pages, then 0.21.0.
+- **Part 3:** the Pixel 9a (see "Check first"), fixes, Plenty Core released with Recipes' pieces, the recipe card, week and book on 0.18.0's A4 `document`, then 0.21.0.
 
 ## Check first on the Pixel (part 3)
 
@@ -26,7 +26,7 @@ Released: **0.20.4 (beta)**, Kotlin, on `main`. On `rust`: **0.21.0 (beta), rewr
 - 15 Dec: **Your data's tick boxes:** data alone is the app's own zip (0.20.4 reads it); with Settings or Plenty Connect details ticked it goes in Plenty Core's Export everything file around that zip. The own shopping list goes in only when ticked (a `shopping` key 0.20.4 reads past).
 - 15 Dec: **picked photos come one at a time** (Plenty Core's picker opens one file); Scan more pages adds the next.
 - 15 Dec: **the editor's tools add at the end of the box** (a fraction, a heading, a new step): plenty-ui's text box can't say where the cursor is.
-- 15 Dec: **printing goes through the share sheet** and PDFs use Plenty Core's list pages until `notes-core` (Core 0.18.0) is merged into `recipes-core`.
+- 15 Dec: Core 0.18.0 merged into `recipes-core` (57c0c74): **Print** uses Android's printing (`print`); the PDFs still use Plenty Core's list pages (moving them to 0.18.0's A4 `document` is part 3).
 - 15 Dec: **the Today widget is added from Make it yours › Widgets** (Plenty Core's page), not Recipes and meal plan.
 - 15 Dec: **before Where things go is chosen the own list is the Shop tab's**, as 0.20.4 (the tab was on by default).
 - 15 Dec: a timer going off before the phone's first unlock rings (Plenty Core keeps the plan) but its "Time's up" is only noted after the unlock.
@@ -40,7 +40,7 @@ Released: **0.20.4 (beta)**, Kotlin, on `main`. On `rust`: **0.21.0 (beta), rewr
 
 ## For the Plenty Core chat
 
-- `recipes-core` (not merged, not released): `plenty-web`, `PlentyMenu` `at-action`, eleven icons, volume keys for a screen, `job`. Release after `notes-core` (0.18.0) as 0.19.0.
+- `recipes-core` (not merged, not released): `plenty-web`, `PlentyMenu` `at-action`, eleven icons, volume keys for a screen, `job`. 0.18.0 merged in (57c0c74). Release as 0.19.0.
 - Asks: a ring that doesn't show over the lock screen (above); whether a screen reader is on (Cooking's tap halves should be off then); a multi-photo picker; a text box that can insert at its cursor.
 
 ## For the Plenty Connect chat

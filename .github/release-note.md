@@ -38,6 +38,3 @@ Rewritten in Rust on Plenty Core. Everything is where it was, with easier cookin
 - Books (scanned, PDF, your own), imports from Mealie, Nextcloud Cookbook, Paprika and Tandoor, and PDFs of a recipe, the week or a book.
 - Household sharing on Plenty Connect (private, the household, or chosen people who can edit or only view; a recipe in a shared book is shared with it), Share with someone, once (QR code or another app), Sync with another device or through a folder, Your data, Transfer between devices, Backups, the settings file, What's stored, App lock and Hide from screenshots.
 
-**Still to come back**
-
-- Printing goes through the share sheet for now (to an app that prints or saves PDFs); Android's own printing comes with the next Plenty Core.

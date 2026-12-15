@@ -1032,7 +1032,7 @@ export component RecipesWindow inherits PlentyWindow {
                         clip: true;
                         if root.v-has-photo: Image { source: root.v-photo; width: parent.width; height: parent.height; image-fit: cover; accessible-role: image; accessible-label: root.v-photo-spoken; }
                         if !root.v-has-photo: Image { source: @image-url("icons/pot.svg"); colorize: PlentyTheme.text-accent; width: 64px; height: 64px; }
-                        if root.v-can-edit: Button { label: root.v-change-photo; tonal: true; width: self.preferred-width; height: self.preferred-height; x: parent.width - self.width - 12px; y: parent.height - self.height - 12px; clicked => { root.v-photo-tapped(); } }
+                        if root.v-can-edit: Button { label: root.v-change-photo; tonal: true; width: self.preferred-width + 32px; height: PlentyTheme.touch; x: parent.width - self.width - 12px; y: parent.height - self.height - 12px; clicked => { root.v-photo-tapped(); } }
                     }
                     if root.v-whose != "": Text { text: root.v-whose; color: PlentyTheme.quiet; font-size: 1.0rem; wrap: word-wrap; }
                     if root.v-shared != "": Text { text: root.v-shared; color: PlentyTheme.text-accent; font-size: 1.0rem; wrap: word-wrap; }

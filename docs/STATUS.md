@@ -2,7 +2,7 @@
 
 ## Version
 
-Released: **0.20.4 (beta)**, Kotlin, on `main`. On `rust`: **0.21.0 (beta), rewritten in Rust** on Plenty Core (submodule on branch `recipes-core`, 0.18.0 merged in, now at 9d0c438), VERSION_CODE 10 (APKs 101, 102, 103). Not released.
+Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026), on `main` and `rust`, VERSION_CODE 10 (APKs 101, 102, 103), on **Plenty Core 0.19.0** (daec657, Recipes' pieces released). Before it: 0.20.4 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 
@@ -23,6 +23,7 @@ Released: **0.20.4 (beta)**, Kotlin, on `main`. On `rust`: **0.21.0 (beta), rewr
 
 ## Decisions made for Declan
 
+- 15 Dec: **released 0.21.0 with ocrs as the text reader** before real cookbook pages were tried (made-up pages: 92% of words against Tesseract's 97%; usable speed and memory on the Pixel). People may notice: a scanned line now and then to correct; fractions like ⅓ read badly. Declan decides for good after real pages.
 - Part 1's and part 2's decisions stand (0.21.0; `plenty-web` in Core; `PdfRenderer` and `pdf-writer`; `ocrs` with `Layout::Blocks`; files read as 0.20.4 reads them; unknown fields kept; photos linked, not copied; Plenty Connect's round the app's own on 0.20.4's bookkeeping; Your data's tick boxes; picked photos one at a time; the editor's tools add at the end of the box; the Today widget from Make it yours; the own list on the Shop tab until Where things go is chosen; a timer before the first unlock rings but its "Time's up" is noted after the unlock).
 - 15 Dec (part 3, people may notice): **Stop reading pauses** a scan: what's found so far shows with Carry on, and opening the scan again reads on ("Reading paused: open the scan to carry on", 0.20.4's words). **Scan more pages** offers Take photos or Pick photos (0.20.4 only took photos; picked photos come one at a time) and isn't offered for a PDF book (0.20.4).
 - 15 Dec (part 3, people may notice): Import a PDF book, or a PDF through Import a file, asks Carry on or Start a new one when a scan waits (it threw the kept one away). Carry on keeps the waiting scan and leaves the PDF unread.

@@ -82,11 +82,6 @@ pub(crate) fn words(win: &RecipesWindow) {
         label: SharedString::new(),
         rows: ModelRc::new(VecModel::from(ways)),
     }])));
-    win.set_e_views(strings(vec![
-        w("rc_tidy_view"),
-        w("rc_plain_text"),
-        w("rc_next_to_scan"),
-    ]));
     win.set_e_name_label(w("rc_name").into());
     win.set_e_about_label(w("rc_description").into());
     win.set_e_prep_label(w("rc_prep_min").into());
@@ -481,6 +476,12 @@ fn open_editor_with(
     st.forms.last_view = 0;
     fill_editor(win, st, &r);
     let scan = r.pages.first().and_then(|p| photo_image(st, p, 1400));
+    // Next to scan only for a recipe with a scanned page (0.20.4)
+    let mut views = vec![w("rc_tidy_view"), w("rc_plain_text")];
+    if scan.is_some() {
+        views.push(w("rc_next_to_scan"));
+    }
+    win.set_e_views(strings(views));
     win.set_e_has_scan(scan.is_some());
     win.set_e_scan(scan.unwrap_or_default());
     let tools = vec![
@@ -490,14 +491,19 @@ fn open_editor_with(
         w("rc_tool_split"),
         w("rc_tool_heading"),
     ];
-    win.set_e_tools(chip_rows(&tools, &[], win.get_wide()));
+    win.set_e_tools(chip_rows(win, &tools, &[]));
     st.forms.print = print_of(&editor_recipe(win, st));
     let _ = phone;
     win.set_screen(14);
 }
 
+/// Leaving would lose something: the boxes were changed, or it's a new recipe brought in (pasted, from a link or
+/// a scan) that hasn't been saved yet.
 fn editor_changed(win: &RecipesWindow, st: &Ui) -> bool {
-    print_of(&editor_recipe(win, st)) != st.forms.print
+    let r = editor_recipe(win, st);
+    print_of(&r) != st.forms.print
+        || (st.forms.edit_for == "new"
+            && (!r.ingredients.is_empty() || !r.steps.is_empty() || !r.source_url.is_empty()))
 }
 
 fn editor_close(win: &RecipesWindow, st: &mut Ui, phone: &dyn AppPhone) {
@@ -511,6 +517,8 @@ fn editor_close(win: &RecipesWindow, st: &mut Ui, phone: &dyn AppPhone) {
             crate::recipe::show_recipe(win, st, phone);
             win.set_screen(10);
         }
+        // back to Add a recipe or Paste text, where it came from
+        back @ (13 | 19) => win.set_screen(back),
         _ => crate::screens::go_tab(win, st, phone, 0),
     }
 }
@@ -775,6 +783,8 @@ pub(crate) fn open_history(win: &RecipesWindow, st: &mut Ui, phone: &dyn AppPhon
 
 pub(crate) fn show_history(win: &RecipesWindow, st: &mut Ui, phone: &dyn AppPhone) {
     win.set_h_info(w("rc_history_info").into());
+    // the date's format first: it reads the settings, and the kept things can't be locked twice (it hung)
+    let format = st.region(phone).date_format();
     let (rows, ids): (Vec<RCooked>, Vec<String>) = {
         let t = st.t();
         t.history
@@ -784,7 +794,10 @@ pub(crate) fn show_history(win: &RecipesWindow, st: &mut Ui, phone: &dyn AppPhon
                 let day = jiff::Timestamp::from_millisecond(c.at)
                     .map(|x| x.to_zoned(crate::zone()).date())
                     .unwrap_or_default();
-                let mut line = crate::show_date_of(st, phone, day);
+                let mut line = plenty_ui::settings::show_date(
+                    &format,
+                    (i32::from(day.year()), day.month() as u32, day.day() as u32),
+                );
                 if c.serves > 0 {
                     line = format!("{line} · {}", fill("rc_serves_n", &[&c.serves.to_string()]));
                 }

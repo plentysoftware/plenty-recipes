@@ -244,7 +244,7 @@ fn show_recipes(win: &RecipesWindow, st: &mut Ui) {
         w("rn_not_cooked_lately"),
         w("rc_cook_with"),
     ];
-    win.set_r_picks(chip_rows(&picks, &[], win.get_wide()));
+    win.set_r_picks(chip_rows(win, &picks, &[]));
     win.set_r_list_label(label.into());
     st.tabs.shown = cards.iter().map(|c| c.id.clone()).collect();
     let across = if win.get_wide() { 2 } else { 1 };
@@ -268,9 +268,8 @@ const TIMES: [i64; 5] = [15, 30, 45, 60, 0];
 
 fn show_find(win: &RecipesWindow, st: &mut Ui) {
     let ask = st.tabs.ask.clone();
-    let wide = win.get_wide();
-    let names: Vec<String> = ask.ingredients.iter().map(|i| format!("{i} ✕")).collect();
-    win.set_f_ingredients(chip_rows(&names, &vec![true; names.len()], wide));
+    let names: Vec<String> = ask.ingredients.iter().map(|i| format!("{i} ×")).collect();
+    win.set_f_ingredients(chip_rows(win, &names, &vec![true; names.len()]));
     win.set_f_two(ask.ingredients.len() > 1);
     win.set_f_need_all(i32::from(ask.need_all));
     let times = vec![
@@ -284,7 +283,7 @@ fn show_find(win: &RecipesWindow, st: &mut Ui) {
         .iter()
         .map(|m| ask.max_minutes == *m && (*m > 0 || !ask.is_empty()))
         .collect();
-    win.set_f_times(chip_rows(&times, &on, wide));
+    win.set_f_times(chip_rows(win, &times, &on));
     let efforts: Vec<String> = Effort::ALL
         .iter()
         .map(|e| views::effort_words(*e))
@@ -293,7 +292,7 @@ fn show_find(win: &RecipesWindow, st: &mut Ui) {
         .iter()
         .map(|e| ask.efforts.contains(e))
         .collect();
-    win.set_f_efforts(chip_rows(&efforts, &eon, wide));
+    win.set_f_efforts(chip_rows(win, &efforts, &eon));
     if ask.is_empty() {
         win.set_f_results_label(SharedString::new());
         win.set_f_cards(ModelRc::new(VecModel::from(Vec::<RCard>::new())));
@@ -970,10 +969,12 @@ pub(crate) fn menu_picked(
                         recipes::export::send_text(&rs, &recipes_logic::data::Folder(&t)).ok()
                     };
                     if let Some(text) = text {
-                        crate::send_once(win, phone, &w("rc_send_book_once"), &text);
+                        crate::send_once(win, phone, &name, &text);
                     }
                 }
                 "pdf" => {
+                    // today's date before the lock: it reads the settings too
+                    let day = crate::show_date_of(st, phone, today_date());
                     let bytes = {
                         let t = st.t();
                         let rs: Vec<&recipes::recipe::Recipe> = t
@@ -981,11 +982,7 @@ pub(crate) fn menu_picked(
                             .iter()
                             .filter(|r| r.books.contains(&name))
                             .collect();
-                        recipes_logic::pdf::book(
-                            &name,
-                            &rs,
-                            &crate::show_date_of(st, phone, today_date()),
-                        )
+                        recipes_logic::pdf::book(&name, &rs, &day)
                     };
                     pdf_menu(win, st, &name, bytes);
                 }
@@ -1020,8 +1017,9 @@ pub(crate) fn menu_picked(
             }
             "text" => {
                 let text = {
-                    let t = st.t();
+                    // the week before the lock: it reads the settings too (it hung)
                     let week = week_days(st, phone);
+                    let t = st.t();
                     let rs = recipes::plan::week_recipes(&t.plan, &t.recipes, &week);
                     recipes::shopping::week_text(&rs)
                 };
@@ -1112,8 +1110,9 @@ pub(crate) fn menu_picked(
                         .collect();
                     recipes::export::send_text(&rs, &recipes_logic::data::Folder(&t)).ok()
                 };
+                let n = i64::try_from(st.tabs.selected.len()).unwrap_or(0);
                 if let Some(text) = text {
-                    crate::send_once(win, phone, &w("rc_send_once"), &text);
+                    crate::send_once(win, phone, &recipes_logic::count("rc_recipes_n", n), &text);
                 }
             }
         }
@@ -1141,8 +1140,9 @@ pub(crate) fn pdf_menu(win: &RecipesWindow, st: &mut Ui, name: &str, bytes: Vec<
 }
 
 fn week_names(st: &Ui, phone: &dyn AppPhone) -> Vec<String> {
-    let t = st.t();
+    // the week before the lock: it reads the settings too (it hung)
     let week = week_days(st, phone);
+    let t = st.t();
     let rs = recipes::plan::week_recipes(&t.plan, &t.recipes, &week);
     let mut out: Vec<String> = Vec::new();
     for l in recipes::shopping::week_lines(&rs) {
@@ -1156,6 +1156,8 @@ fn week_names(st: &Ui, phone: &dyn AppPhone) -> Vec<String> {
 
 fn week_pdf(st: &Ui, phone: &dyn AppPhone) -> Vec<u8> {
     let week = week_days(st, phone);
+    // today's date before the lock: it reads the settings too
+    let day = crate::show_date_of(st, phone, today_date());
     let t = st.t();
     let days: Vec<(String, Vec<String>)> = views::week(&t, &week, today_date())
         .into_iter()
@@ -1175,12 +1177,7 @@ fn week_pdf(st: &Ui, phone: &dyn AppPhone) -> Vec<u8> {
         "rc_pdf_week_title",
         &[&views::long_day(week[0]), &views::long_day(week[6])],
     );
-    recipes_logic::pdf::week(
-        &title,
-        &days,
-        &list,
-        &crate::show_date_of(st, phone, today_date()),
-    )
+    recipes_logic::pdf::week(&title, &days, &list, &day)
 }
 
 /// Opens a book: the Recipes tab with its chip.

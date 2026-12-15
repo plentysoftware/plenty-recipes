@@ -119,6 +119,10 @@ export component RecipesWindow inherits PlentyWindow {
         else if (root.dialog != 0) { root.dialog-back(); }
         else if (root.screen == 0 && root.selecting) { root.select-close(); }
         else if (root.screen == 0) { root.tabs-back(); }
+        // Settings steps back a page at a time (Android's Back as the top bar's arrow), the bin back to Settings
+        else if (root.screen == 1) { root.settings-back(); }
+        else if (root.screen == 5) { root.screen = 1; }
+        else if (root.screen == 7) { root.join-back(); }
         else { root.screen-back(); }
     }
     changed screen => { self.take-back-focus(); }
@@ -970,7 +974,7 @@ export component RecipesWindow inherits PlentyWindow {
             }
             BottomBar {
                 tabs: root.tabs;
-                current: root.tab;
+                current <=> root.tab;
                 labels-always: root.tab-labels;
                 chosen(i) => { root.tab = i; root.tab-chosen(i); }
             }
@@ -1020,7 +1024,7 @@ export component RecipesWindow inherits PlentyWindow {
                         clip: true;
                         if root.v-has-photo: Image { source: root.v-photo; width: parent.width; height: parent.height; image-fit: cover; accessible-role: image; accessible-label: root.v-photo-spoken; }
                         if !root.v-has-photo: Image { source: @image-url("icons/pot.svg"); colorize: PlentyTheme.text-accent; width: 64px; height: 64px; }
-                        if root.v-can-edit: Button { label: root.v-change-photo; tonal: true; x: parent.width - self.width - 12px; y: parent.height - self.height - 12px; clicked => { root.v-photo-tapped(); } }
+                        if root.v-can-edit: Button { label: root.v-change-photo; tonal: true; width: self.preferred-width; height: self.preferred-height; x: parent.width - self.width - 12px; y: parent.height - self.height - 12px; clicked => { root.v-photo-tapped(); } }
                     }
                     if root.v-whose != "": Text { text: root.v-whose; color: PlentyTheme.quiet; font-size: 1.0rem; wrap: word-wrap; }
                     if root.v-shared != "": Text { text: root.v-shared; color: PlentyTheme.text-accent; font-size: 1.0rem; wrap: word-wrap; }
@@ -1165,7 +1169,7 @@ export component RecipesWindow inherits PlentyWindow {
     if root.screen == 11: cook := Rectangle {
         background: PlentyTheme.page;
         property <length> down-x;
-        property <bool> swiped;
+        property <length> down-y;
         VerticalLayout {
             Rectangle {
                 background: PlentyTheme.bar;
@@ -1224,17 +1228,17 @@ export component RecipesWindow inherits PlentyWindow {
                         min-height: 120px;
                         Text { text: root.c-text; color: PlentyTheme.text; font-size: root.c-text-size; wrap: word-wrap; width: parent.width; vertical-alignment: top; }
                         // messy hands: tap the right half for next, the left half for back; swipe either way
+                        // (one decision on the finger's lift: a swipe is never also a tap)
                         if root.c-taps: TouchArea {
                             pointer-event(e) => {
-                                if (e.kind == PointerEventKind.down) { cook.down-x = self.mouse-x; cook.swiped = false; }
-                                if (e.kind == PointerEventKind.up && root.c-swipes) {
-                                    if (self.mouse-x - cook.down-x > 70px) { cook.swiped = true; root.c-go(-1); }
-                                    else if (cook.down-x - self.mouse-x > 70px) { cook.swiped = true; root.c-go(1); }
+                                if (e.kind == PointerEventKind.down) { cook.down-x = self.mouse-x; cook.down-y = self.mouse-y; }
+                                if (e.kind == PointerEventKind.up) {
+                                    if (abs(self.mouse-x - cook.down-x) > 70px) {
+                                        if (root.c-swipes) { root.c-go(self.mouse-x < cook.down-x ? 1 : -1); }
+                                    } else if (abs(self.mouse-x - cook.down-x) < 24px && abs(self.mouse-y - cook.down-y) < 24px) {
+                                        root.c-go(cook.down-x > self.width / 2 ? 1 : -1);
+                                    }
                                 }
-                            }
-                            clicked => {
-                                if (cook.swiped) { cook.swiped = false; }
-                                else { root.c-go(self.pressed-x > self.width / 2 ? 1 : -1); }
                             }
                         }
                     }
@@ -1301,8 +1305,9 @@ export component RecipesWindow inherits PlentyWindow {
                                     border-width: 2px;
                                     border-color: l.ticked ? PlentyTheme.accent : PlentyTheme.quiet;
                                     background: l.ticked ? PlentyTheme.accent : transparent;
+                                    if l.ticked: Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/check.svg"); colorize: PlentyTheme.on-accent; width: 16px; height: 16px; }
                                 }
-                                Text { text: l.text; color: PlentyTheme.text; font-size: root.c-text-size * 0.8; vertical-alignment: center; wrap: word-wrap; horizontal-stretch: 1; }
+                                Text { text: l.text; color: l.ticked ? PlentyTheme.quiet : PlentyTheme.text; font-size: root.c-text-size * 0.8; vertical-alignment: center; wrap: word-wrap; horizontal-stretch: 1; }
                             }
                             TouchArea { clicked => { root.v-line-tapped(i); } }
                         }

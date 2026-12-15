@@ -218,7 +218,7 @@ pub(crate) fn show_recipe(win: &RecipesWindow, st: &mut Ui, phone: &dyn AppPhone
                 found.iter().map(|f| (f.seconds, f.words.clone())).collect();
             let chips = t
                 .iter()
-                .map(|(_, words)| fill("rc_start_timer_x", &[words]))
+                .map(|(secs, words)| fill("rc_start_timer_x", &[&timer_words(*secs, words)]))
                 .collect();
             timers.push(t);
             RStep {
@@ -249,7 +249,17 @@ pub(crate) fn show_recipe(win: &RecipesWindow, st: &mut Ui, phone: &dyn AppPhone
     win.set_v_source(r.source_url.clone().into());
     let mut tags: Vec<String> = r.tags.clone();
     tags.extend(r.books.iter().cloned());
-    win.set_v_tags(chip_rows(&tags, &[], win.get_wide()));
+    win.set_v_tags(chip_rows(win, &tags, &[]));
+}
+
+/// A step's timer as its button says it: "10 min", "1 hr 15" (a range, "20-25 minutes", by its first number, the
+/// time the timer is set for); seconds as the step words them.
+fn timer_words(seconds: i64, words: &str) -> String {
+    if seconds >= 60 && seconds % 60 == 0 {
+        recipes::durations::short(seconds / 60)
+    } else {
+        words.to_string()
+    }
 }
 
 fn recipe(st: &Ui) -> Option<Recipe> {
@@ -386,7 +396,7 @@ pub(crate) fn show_cooking(win: &RecipesWindow, st: &mut Ui, phone: &dyn AppPhon
             st.open
                 .step_timers
                 .iter()
-                .map(|(_, words)| fill("rc_start_timer_x", &[words]))
+                .map(|(secs, words)| fill("rc_start_timer_x", &[&timer_words(*secs, words)]))
                 .collect(),
         ));
         win.set_c_change_time(
@@ -527,8 +537,9 @@ pub(crate) fn menu_picked(
                             .ok()
                         })
                     };
+                    let name = recipe(st).map(|r| r.name).unwrap_or_default();
                     if let Some(text) = text {
-                        crate::send_once(win, phone, &w("rc_send_once"), &text);
+                        crate::send_once(win, phone, &name, &text);
                     }
                 }
                 "text" => {

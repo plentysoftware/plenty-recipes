@@ -188,7 +188,12 @@ pub fn running(timers: &[Timer], now: i64) -> Option<Running> {
             soonest.title(),
         )
     } else {
-        (soonest.title(), w("rn_timer_running_one"))
+        let state = if soonest.running {
+            "rn_timer_running_one"
+        } else {
+            "rn_timer_paused_one"
+        };
+        (soonest.title(), w(state))
     };
     let pause = if soonest.running {
         ("pause", w("rn_pause"))

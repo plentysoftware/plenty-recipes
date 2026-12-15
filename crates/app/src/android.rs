@@ -902,6 +902,12 @@ fn notification_hook(action: &str, _note: i32, p: &ShellPhone) {
 
 /// The timers' rings: rung, +1 min, Stop, set again after a restart, a time change or an update.
 fn alarm_hook(event: &plenty_shell::alarm::Event, p: &ShellPhone) {
+    // a volume key while a timer rings changes the alarm volume, as Android does for any alarm (the shell takes the
+    // keys while ringing, so the step doesn't move)
+    if let plenty_shell::alarm::Event::VolumeKey { up, .. } = event {
+        plenty_shell::notify::step_alarm_volume(p, *up);
+        return;
+    }
     // before the first unlock what's kept can't be read; the ring itself still rings (the shell keeps its plan)
     if !plenty_shell::device::unlocked(p) {
         return;

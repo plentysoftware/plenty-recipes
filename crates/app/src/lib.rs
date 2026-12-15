@@ -496,20 +496,40 @@ pub(crate) fn strings(v: Vec<String>) -> ModelRc<SharedString> {
     ))
 }
 
-/// Chips in rows that fit a phone's width (by their words' length).
-pub(crate) fn chip_rows(labels: &[String], on: &[bool], wide: bool) -> ModelRc<RChips> {
-    let room = if wide { 60 } else { 30 };
+thread_local! {
+    /// Make it yours' text size (1.0 normal), for how many chips fit a line.
+    static TEXT_SCALE: std::cell::Cell<f32> = const { std::cell::Cell::new(1.0) };
+}
+
+/// Chips in rows that fit the screen: a chip is about 7.2 dp a letter plus 34 dp of padding, 8 dp apart (measured
+/// on the Pixel 9a), the letters scaled by Make it yours' text size. Two panes (wide) get half the width.
+pub(crate) fn chip_rows(win: &RecipesWindow, labels: &[String], on: &[bool]) -> ModelRc<RChips> {
+    let w = win.window();
+    let mut width = w.size().width as f32 / w.scale_factor().max(0.5);
+    if width < 240.0 {
+        // not laid out yet: a phone's width
+        width = 412.0;
+    }
+    if win.get_wide() {
+        width /= 2.0;
+    }
+    // the page's padding either side
+    let room = width - 32.0;
+    let letter = 7.2 * TEXT_SCALE.with(std::cell::Cell::get);
     let mut rows: Vec<RChips> = Vec::new();
     let mut cur: Vec<(String, bool)> = Vec::new();
-    let mut used = 0;
+    let mut used = 0.0;
     let mut start = 0;
     for (i, l) in labels.iter().enumerate() {
-        let n = l.chars().count() + 4;
-        if !cur.is_empty() && used + n > room {
+        let n = l.chars().count() as f32 * letter + 34.0;
+        if !cur.is_empty() && used + 8.0 + n > room {
             rows.push(chips_of(&cur, start));
             start = i;
             cur.clear();
-            used = 0;
+            used = 0.0;
+        }
+        if !cur.is_empty() {
+            used += 8.0;
         }
         cur.push((l.clone(), on.get(i).copied().unwrap_or(false)));
         used += n;
@@ -952,6 +972,14 @@ fn apply_look(win: &RecipesWindow, st: &Ui) {
     let t = st.t();
     let c = &t.state.shared.choices;
     apply_theme(win, c, true, BAR, ACCENT);
+    TEXT_SCALE.with(|t| {
+        t.set(match c.font_size {
+            0 => 0.85,
+            2 => 1.15,
+            3 => 1.3,
+            _ => 1.0,
+        });
+    });
     win.set_long_messages(c.long_messages);
     win.set_tab_labels(c.tab_labels == 0);
 }
@@ -1606,8 +1634,14 @@ fn wire(win: &RecipesWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
     }
 }
 
+thread_local! {
+    /// What Send once is sending (its title and words), for its "Bluetooth or another app".
+    static SENDING: std::cell::RefCell<Option<(String, String)>> = const { std::cell::RefCell::new(None) };
+}
+
 /// Send once: words in a QR code; too big, over the Wi-Fi; else Android's share sheet.
 pub(crate) fn send_once(win: &RecipesWindow, phone: &dyn AppPhone, title: &str, text: &str) {
+    SENDING.with(|s| *s.borrow_mut() = Some((title.to_string(), text.to_string())));
     let nearby = phone.nearby();
     let body = text.to_string();
     let t2 = title.to_string();
@@ -1773,11 +1807,18 @@ fn wire_dialogs(win: &RecipesWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPho
         }
     });
     on!(win, st, phone, on_so_another_way, || {
-        othersync::code_closed();
         win.set_dialog(0);
+        // the pairing code's button is Done; Send once's opens Android's share sheet with the same words
+        if othersync::code_closed() {
+            return;
+        }
+        if let Some((title, text)) = SENDING.with(|s| s.borrow_mut().take()) {
+            phone.share_text(&title, &text);
+        }
     });
     on!(win, st, phone, on_so_closed, || {
         othersync::code_closed();
+        SENDING.with(|s| *s.borrow_mut() = None);
     });
     on!(win, st, phone, on_pw_done, |text| {
         let s = st_mut!(st);

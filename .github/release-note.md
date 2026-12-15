@@ -23,6 +23,8 @@ Rewritten in Rust on Plenty Core. Everything is where it was, with easier cookin
 - First open is one screen; Settings, Cooking history, the recycle bin, Make it yours and About are Plenty Core's, the same in every Plenty app. The Today widget is added from Make it yours.
 - "Your other devices" and "Sync with another device", as in every Plenty app.
 - Choose what to export and import have tick boxes for recipes and photos, books, the meal plan, cooking history, this app's own shopping list, settings and Plenty Connect details.
+- Scan a cookbook: **Stop reading** pauses, showing the recipes found so far with **Carry on**; **Scan more pages** lets you take a photo or pick one.
+- The PDFs of a recipe, the week and a book are A4 pages with headings, numbered steps and "1 of 3" at the foot, and Print opens Android's print preview.
 
 **Everything 0.20.4 did, still here**
 

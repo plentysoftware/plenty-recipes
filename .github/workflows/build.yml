@@ -19,7 +19,7 @@ jobs:
         with:
           workspaces: |
             . -> target
-      - name: The engine's tests (crates/recipes), as Plenty Core asks
+      - name: The engine's and the app logic's tests (crates/recipes, crates/logic), as Plenty Core asks
         run: |
           rustup toolchain install stable --profile minimal --component clippy,rustfmt
           cargo fmt --all --check

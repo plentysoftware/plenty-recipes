@@ -224,16 +224,15 @@ pub fn found_line(r: &Recipe) -> String {
     } else if r.steps.is_empty() {
         w("rc_check_no_steps")
     } else {
-        fill(
-            "rc_ready_counts",
-            &[
-                &r.ingredients
-                    .iter()
-                    .filter(|i| !i.heading)
-                    .count()
-                    .to_string(),
-                &r.steps.len().to_string(),
-            ],
+        // "8 ingredients · 1 step" (0.20.4's one line said "1 steps")
+        let n = |x: usize| i64::try_from(x).unwrap_or(0);
+        format!(
+            "{} · {}",
+            count(
+                "rn_ingredients_count",
+                n(r.ingredients.iter().filter(|i| !i.heading).count())
+            ),
+            count("rn_steps_count", n(r.steps.len()))
         )
     }
 }

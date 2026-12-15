@@ -44,6 +44,8 @@ pub(crate) struct Forms {
     pub(crate) lock_for: String,
     /// The editor's view last shown (the boxes and the plain text follow each other).
     pub(crate) last_view: i32,
+    /// Scan: reading was stopped here; what's found so far shows, and Carry on (or opening the scan again) reads on.
+    pub(crate) scan_paused: bool,
 }
 
 pub(crate) fn words(win: &RecipesWindow) {
@@ -123,6 +125,7 @@ pub(crate) fn words(win: &RecipesWindow) {
     win.set_sc_check_word(w("rc_edit").into());
     win.set_sc_leave_out(w("rc_leave_out").into());
     win.set_sc_more(w("rc_scan_more").into());
+    win.set_sc_resume(w("rc_scan_carry_on").into());
     win.set_sc_none(w("rc_none_found").into());
     win.set_h_title(w("rs_history").into());
     win.set_h_empty(w("rc_history_empty").into());
@@ -611,6 +614,8 @@ pub(crate) fn open_scan(
     phone: &dyn AppPhone,
     carry_on: Option<bool>,
 ) {
+    // opening the scan reads on where it was stopped ("Reading paused: open the scan to carry on")
+    st.forms.scan_paused = false;
     let kept = st.t().state.scan.clone().filter(|s| !s.is_empty());
     match (kept, carry_on) {
         (Some(_), Some(true)) => {}
@@ -659,11 +664,21 @@ pub(crate) fn show_scan(win: &RecipesWindow, st: &mut Ui, phone: &dyn AppPhone) 
             win.set_sc_progress(if of > 0 { done as f32 / of as f32 } else { 0.0 });
             let _ = s;
         }
-        Some(s) if !s.pages.is_empty() && s.unread() == 0 => {
+        Some(s) if !s.pages.is_empty() && (s.unread() == 0 || st.forms.scan_paused) => {
             win.set_sc_stage(2);
+            let paused = s.unread() > 0;
+            win.set_sc_paused(paused);
             // a PDF book has all its pages (0.20.4)
-            win.set_sc_more_shown(!s.is_pdf);
-            win.set_sc_results(recipes_logic::scan::results_words(&s).into());
+            win.set_sc_more_shown(!s.is_pdf && !paused);
+            let mut results = recipes_logic::scan::results_words(&s);
+            if paused {
+                let (done, of) = recipes_logic::scan::progress(&st.t());
+                results = format!(
+                    "{}\n{results}",
+                    fill("rn_scan_paused", &[&done.to_string(), &of.to_string()])
+                );
+            }
+            win.set_sc_results(results.into());
             let found: Vec<RFound> = s
                 .found
                 .iter()
@@ -1706,9 +1721,16 @@ pub(crate) fn wire(win: &RecipesWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn App
     on!(win, st, phone, on_sc_pdf_tapped, || {
         pick_pdf(&win, phone.as_ref());
     });
+    // Stop reading: paused (it started again straight away), what's found so far shows with Carry on
     on!(win, st, phone, on_sc_stop_tapped, || {
         phone.stop_scan();
         let mut s = st_mut!(st);
+        s.forms.scan_paused = true;
+        show_scan(&win, &mut s, phone.as_ref());
+    });
+    on!(win, st, phone, on_sc_resume_tapped, || {
+        let mut s = st_mut!(st);
+        s.forms.scan_paused = false;
         show_scan(&win, &mut s, phone.as_ref());
     });
     on!(win, st, phone, on_sc_poll, || {

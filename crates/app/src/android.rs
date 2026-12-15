@@ -498,8 +498,9 @@ impl crate::AppPhone for Android<'static> {
         plenty_shell::files::share_files(self.0, &paths, "Plenty Recipes")
     }
     fn print_pdf(&self, name: &str, bytes: &[u8]) -> Result<(), String> {
-        // printing comes with Plenty Core 0.18.0; until then the PDF goes to an app that prints or saves it
-        self.share_files(&[(name.to_string(), "application/pdf".into(), bytes.to_vec())])
+        // Android's own printing (Plenty Core 0.18.0): a printer, or Save as PDF
+        let path = write_shared(self.0, name, bytes)?;
+        plenty_shell::print::print(self.0, &path, name.trim_end_matches(".pdf"))
     }
     fn save_file(
         &self,

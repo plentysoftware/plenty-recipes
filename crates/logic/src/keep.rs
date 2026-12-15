@@ -11,12 +11,15 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use plenty_store::{Store, StoreError, TakenIn};
+use plenty_ui::lock::Lock;
+use plenty_ui::shared::Shared;
 use recipes::bin::Binned;
 use recipes::json::{self, Obj};
 use recipes::recipe::{Book, Cooked, PlanEntry, Recipe, ShopItem};
 use recipes::takeover::Scan;
 use recipes::timers::Timer;
 use serde_json::{json, Value};
+use std::collections::BTreeMap;
 
 /// The app's state file, beside the store.
 pub const STATE_FILE: &str = "recipes-app.json";
@@ -59,6 +62,191 @@ impl From<std::io::Error> for Problem {
     }
 }
 
+/// A record this phone sent Plenty Connect as its own (0.20.4's `ConnectPush` state, `plenty_connect/<c>.json`):
+/// its revision there, the hash of what was sent, and how it was shared.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Known {
+    /// The server's revision.
+    pub rev: i64,
+    /// The hash of the data sent ("" sends it again on top of `rev`).
+    pub hash: String,
+    /// How it was shared.
+    pub share: String,
+}
+
+/// This phone's own: never exported, never sent.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Own {
+    /// Where the recipes pull got to (`recipes-v1`).
+    pub since_recipes: i64,
+    /// Where the plan pull got to (`mealplan-v1`).
+    pub since_plan: i64,
+    /// When the last sync finished (ms), or 0.
+    pub last_sync: i64,
+    /// The last sync's problem, in plain words.
+    pub last_problem: Option<String>,
+    /// How often to sync in the background (minutes).
+    pub sync_minutes: i64,
+    /// What this app sends: recipes (and books through them).
+    pub send_recipes: bool,
+    /// What this app sends: the meal plan.
+    pub send_plan: bool,
+    /// What this app sends: its settings (Plenty Core's settings copy).
+    pub send_settings: bool,
+    /// What this phone sent as its own, by collection, then server id.
+    pub sent: BTreeMap<String, BTreeMap<String, Known>>,
+    /// A big delete held for a second look (ms first seen), by collection (0.20.4's `.held`).
+    pub held: BTreeMap<String, i64>,
+    /// Backups: OFF, DAILY or WEEKLY (Plenty Core's page).
+    pub backup_every: String,
+    /// The folder backups go to (a tree address), if picked.
+    pub backup_folder: Option<String>,
+    /// A locked copy on Plenty Connect too.
+    pub backup_to_connect: bool,
+    /// When the last backup was made (ms).
+    pub backup_last: i64,
+    /// The last backup's problem.
+    pub backup_problem: Option<String>,
+    /// How many backups stay in the folder (the person's choice), else Plenty Core's.
+    pub backup_keep: Option<usize>,
+    /// Cooking's step text size: 0 Normal, 1 Large, 2 Larger (handover §6.1, this phone's own).
+    pub text_size: i64,
+}
+
+impl Default for Own {
+    fn default() -> Self {
+        Own {
+            since_recipes: 0,
+            since_plan: 0,
+            last_sync: 0,
+            last_problem: None,
+            sync_minutes: 15,
+            send_recipes: true,
+            send_plan: true,
+            send_settings: true,
+            sent: BTreeMap::new(),
+            held: BTreeMap::new(),
+            backup_every: "OFF".into(),
+            backup_folder: None,
+            backup_to_connect: false,
+            backup_last: 0,
+            backup_problem: None,
+            backup_keep: None,
+            text_size: 0,
+        }
+    }
+}
+
+impl Own {
+    fn to_json(&self) -> Value {
+        let sent: serde_json::Map<String, Value> = self
+            .sent
+            .iter()
+            .map(|(c, m)| {
+                (
+                    c.clone(),
+                    Value::Object(
+                        m.iter()
+                            .map(|(id, k)| {
+                                (id.clone(), json!({"r": k.rev, "h": k.hash, "s": k.share}))
+                            })
+                            .collect(),
+                    ),
+                )
+            })
+            .collect();
+        json!({
+            "since_recipes": self.since_recipes,
+            "since_plan": self.since_plan,
+            "last_sync": self.last_sync,
+            "last_problem": self.last_problem,
+            "sync_minutes": self.sync_minutes,
+            "send_recipes": self.send_recipes,
+            "send_plan": self.send_plan,
+            "send_settings": self.send_settings,
+            "sent": sent,
+            "held": self.held,
+            "backup_every": self.backup_every,
+            "backup_folder": self.backup_folder,
+            "backup_to_connect": self.backup_to_connect,
+            "backup_last": self.backup_last,
+            "backup_problem": self.backup_problem,
+            "backup_keep": self.backup_keep,
+            "text_size": self.text_size,
+        })
+    }
+
+    fn from_json(p: &Value) -> Own {
+        let d = Own::default();
+        let b = |k: &str, v: bool| p.get(k).and_then(Value::as_bool).unwrap_or(v);
+        let i = |k: &str, v: i64| p.get(k).and_then(Value::as_i64).unwrap_or(v);
+        let s = |k: &str| {
+            p.get(k)
+                .and_then(Value::as_str)
+                .filter(|v| !v.is_empty())
+                .map(str::to_string)
+        };
+        Own {
+            since_recipes: i("since_recipes", 0),
+            since_plan: i("since_plan", 0),
+            last_sync: i("last_sync", 0),
+            last_problem: s("last_problem"),
+            sync_minutes: i("sync_minutes", d.sync_minutes),
+            send_recipes: b("send_recipes", true),
+            send_plan: b("send_plan", true),
+            send_settings: b("send_settings", true),
+            sent: p
+                .get("sent")
+                .and_then(Value::as_object)
+                .map(|o| o.iter().map(|(c, m)| (c.clone(), known_of(m))).collect())
+                .unwrap_or_default(),
+            held: p
+                .get("held")
+                .and_then(Value::as_object)
+                .map(|o| {
+                    o.iter()
+                        .filter_map(|(c, v)| v.as_i64().map(|n| (c.clone(), n)))
+                        .collect()
+                })
+                .unwrap_or_default(),
+            backup_every: s("backup_every").unwrap_or(d.backup_every),
+            backup_folder: s("backup_folder"),
+            backup_to_connect: b("backup_to_connect", false),
+            backup_last: i("backup_last", 0),
+            backup_problem: s("backup_problem"),
+            backup_keep: p
+                .get("backup_keep")
+                .and_then(Value::as_u64)
+                .and_then(|n| usize::try_from(n).ok()),
+            text_size: i("text_size", 0).clamp(0, 2),
+        }
+    }
+}
+
+/// What was sent, as 0.20.4's `ConnectPush` writes it: `{"<server id>": {"r": rev, "h": hash, "s": share}}`.
+pub fn known_of(v: &Value) -> BTreeMap<String, Known> {
+    v.as_object()
+        .map(|o| {
+            o.iter()
+                .map(|(id, k)| {
+                    (
+                        id.clone(),
+                        Known {
+                            rev: k.get("r").and_then(Value::as_i64).unwrap_or(0),
+                            hash: k.get("h").and_then(Value::as_str).unwrap_or("").to_string(),
+                            share: k
+                                .get("s")
+                                .and_then(Value::as_str)
+                                .unwrap_or("private")
+                                .to_string(),
+                        },
+                    )
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
 /// The app's own state, beside the store.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct State {
@@ -80,6 +268,16 @@ pub struct State {
     pub timers: Vec<Timer>,
     /// A scan kept for later.
     pub scan: Option<Scan>,
+    /// The shared settings (look, accessibility, region, screenshots, the bin): Plenty Core's.
+    pub shared: Shared,
+    /// App lock.
+    pub lock: Lock,
+    /// This phone's own (Plenty Connect's place, Backups, cooking's text size).
+    pub own: Own,
+    /// First open is done.
+    pub welcomed: bool,
+    /// The person has answered the shopping list's first question (Home Assistant or the own list).
+    pub shop_asked: bool,
 }
 
 fn pairs(v: Option<&Value>) -> Vec<(String, String)> {
@@ -108,6 +306,11 @@ impl State {
             "deletes": self.deletes.iter().map(|(c, i)| json!([c, i])).collect::<Vec<_>>(),
             "timers": self.timers.iter().map(|t| Value::Object(t.to_json())).collect::<Vec<_>>(),
             "scan": self.scan.as_ref().map(|s| Value::Object(s.to_json())),
+            "Prefs": Value::Object(self.shared.to_prefs()),
+            "lock": Value::Object(self.lock.to_prefs()),
+            "phone": self.own.to_json(),
+            "welcomed": self.welcomed,
+            "shop_asked": self.shop_asked,
         })
     }
 
@@ -146,6 +349,19 @@ impl State {
                 .get("scan")
                 .and_then(Value::as_object)
                 .and_then(|s| Scan::from_json(&Value::Object(s.clone()).to_string())),
+            shared: o
+                .get("Prefs")
+                .and_then(Value::as_object)
+                .map(Shared::from_prefs)
+                .unwrap_or_default(),
+            lock: o
+                .get("lock")
+                .and_then(Value::as_object)
+                .map(Lock::from_prefs)
+                .unwrap_or_default(),
+            own: Own::from_json(o.get("phone").unwrap_or(&Value::Null)),
+            welcomed: json::flag(o, "welcomed"),
+            shop_asked: json::flag(o, "shop_asked"),
         }
     }
 

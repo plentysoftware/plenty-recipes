@@ -189,6 +189,37 @@ pub fn run(
         k.state.timers = recipes::timers::read_list(&list);
         report.counts.timers = k.state.timers.len();
     }
+    // the shared settings (look, region, screenshots, the bin) and App lock, as Plenty Core reads them for every app
+    if let Some(main) = prefs(&app, plenty_store::takeover::MAIN_PREFS).filter(|m| !m.is_empty()) {
+        k.state.shared = plenty_ui::shared::Shared::from_prefs(&main);
+        k.state.lock = plenty_ui::lock::Lock::from_prefs(&main);
+    }
+    // Plenty Connect's bookkeeping: where each pull got to, and what this phone sent as its own (so nothing doubles)
+    if let Some(pull) = prefs(&app, "plenty_connect_pull") {
+        let at = |key: &str| pull.get(key).and_then(Value::as_i64).unwrap_or(0);
+        k.state.own.since_recipes = at(recipes::sync::PULL_RECIPES);
+        k.state.own.since_plan = at(recipes::sync::PULL_PLAN);
+    }
+    for c in [recipes::sync::RECIPES, recipes::sync::PLAN] {
+        if let Some(v) = read(&format!("plenty_connect/{c}.json"))
+            .and_then(|t| serde_json::from_str::<Value>(&t).ok())
+        {
+            k.state
+                .own
+                .sent
+                .insert(c.to_string(), crate::keep::known_of(&v));
+        }
+        if let Some(h) =
+            read(&format!("plenty_connect/{c}.held")).and_then(|t| t.trim().parse::<i64>().ok())
+        {
+            k.state.own.held.insert(c.to_string(), h);
+        }
+    }
+    // 0.20.4 was used here: first open is done
+    k.state.welcomed = report.counts.recipes > 0
+        || report.counts.binned > 0
+        || !k.state.settings.is_empty()
+        || files.join(paths::BOOKS).exists();
     k.state.took_over = true;
     k.state.took_over_at = now;
     k.save_state()?;

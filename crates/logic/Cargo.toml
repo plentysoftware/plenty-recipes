@@ -1,6 +1,6 @@
 [package]
 name = "recipes-logic"
-description = "Plenty Recipes' app logic without screens: what's kept in Plenty Core's store, the takeover of 0.20.4, the changes people make (with the bin and Undo), and later Plenty Connect's round, other-device sync, Your data, Backups, timers, scanning and the widget, all testable on a computer through the Phone trait"
+description = "Plenty Recipes' app logic without screens: what's kept in Plenty Core's store, the takeover of 0.20.4, the changes people make (with the bin and Undo), what each screen shows, Plenty Connect's round with photos, other-device and folder sync, Your data, Backups, web import, Home Assistant, timers, scanning, the Settings pages, the widget and shortcuts, all testable on a computer through the Phone trait"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -10,7 +10,15 @@ recipes = { path = "../recipes" }
 jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 sha2 = "0.10"
+base64 = "0.22"
 plenty-store = { path = "../../plenty-core/crates/plenty-store" }
+plenty-model = { path = "../../plenty-core/crates/plenty-model" }
+plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
+plenty-shell = { path = "../../plenty-core/crates/plenty-shell" }
+plenty-sync = { path = "../../plenty-core/crates/plenty-sync", default-features = false }
+plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
+plenty-web = { path = "../../plenty-core/crates/plenty-web" }
+plenty-pdf = { path = "../../plenty-core/crates/plenty-pdf" }
 
 [dev-dependencies]
 tempfile = "3"

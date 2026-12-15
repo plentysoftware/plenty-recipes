@@ -53,18 +53,18 @@ Everything 0.20.4 does (handover §10, checked against its code), then the rewri
 
 | Where (0.20.4) | Holds | Marks |
 |---|---|---|
-| `files/Recipes/recipes/<id>.json` | one recipe each, every field, unknown ones kept | E |
-| `files/Recipes/photos/` | photos and scanned pages (`<hex>.jpg`, `h_<hash>.jpg`) | E (names checked) |
-| `files/Recipes/bin/` | deleted recipes and when (`deleted`) | E |
-| `files/Recipes/books.json` | name, kind, pages, share | E |
-| `files/Recipes/plan.json` | id, day, slot, recipe, text, serves, from, remote, rev, dirty, was | E |
-| `files/Recipes/history.json` | id, recipe, name, at, serves | E |
-| `files/shopping_here.json` | the own list | E |
-| `files/scan/session.json`, `files/scan/pages/` | a kept scan | E |
-| `files/recipes_photo_hashes.json`, `recipes_photo_sha.json`, `recipes_remote_deletes.txt` | sync bookkeeping | E |
-| prefs `plenty_recipes`, `plenty_recipes_shop`, `plenty_recipes_timer_settings` | settings (`ha_url`, `told_restock` phone-only; `units` → `convert`) | E |
+| `files/Recipes/recipes/<id>.json` | one recipe each, every field, unknown ones kept | E L |
+| `files/Recipes/photos/` | photos and scanned pages (`<hex>.jpg`, `h_<hash>.jpg`) | E (names checked) L |
+| `files/Recipes/bin/` | deleted recipes and when (`deleted`) | E L |
+| `files/Recipes/books.json` | name, kind, pages, share | E L |
+| `files/Recipes/plan.json` | id, day, slot, recipe, text, serves, from, remote, rev, dirty, was | E L |
+| `files/Recipes/history.json` | id, recipe, name, at, serves | E L |
+| `files/shopping_here.json` | the own list | E L |
+| `files/scan/session.json`, `files/scan/pages/` | a kept scan | E L |
+| `files/recipes_photo_hashes.json`, `recipes_photo_sha.json`, `recipes_remote_deletes.txt` | sync bookkeeping | E L |
+| prefs `plenty_recipes`, `plenty_recipes_shop`, `plenty_recipes_timer_settings` | settings (`ha_url`, `told_restock` phone-only; `units` → `convert`) | E L |
 | the Home Assistant token (Keystore alias `plenty_recipes_ha_token`) | sealed; never exported | |
-| prefs `plenty_recipes_timers` (`list`) | running timers | E |
+| prefs `plenty_recipes_timers` (`list`) | running timers | E L |
 
 - [ ] Plenty Connect: `recipes` and `mealplan`, shapes unchanged (`ownShare`, `bookShares`, `photoFile`, `null` nutrition), cursors `recipes-v1` and `mealplan-v1`, local ids `s` + 22 of the server id's hash, the plan's `name` — E
 - [ ] Home Assistant through the server: `todo` records (`list`, `haList`, `title`, `done`, `order`, `shopping`) — E

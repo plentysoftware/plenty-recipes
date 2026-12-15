@@ -1,0 +1,94 @@
+//! What Recipes' logic asks of the phone. On Android the app's `android.rs` answers through Plenty Core's shell; in
+//! tests, `fake` answers and remembers what was asked. Everything has a harmless default.
+
+use std::cell::Cell;
+use std::path::PathBuf;
+
+use sha2::{Digest, Sha256};
+
+/// The phone, as Recipes' logic sees it.
+pub trait Phone {
+    /// Now, in ms since 1970.
+    fn now(&self) -> i64;
+    /// The phone's time zone (an IANA name, "Australia/Brisbane").
+    fn zone(&self) -> String;
+    /// Random bytes for new ids (the shell's random source; tests give fixed ones).
+    fn seed(&self) -> Vec<u8>;
+    /// The app's own folder (holding 0.20.4's `files/` and `shared_prefs/`), or None on a computer.
+    fn app_dir(&self) -> Option<PathBuf>;
+    /// Where the Rust app keeps its store and photos (`files/rust` in the app's folder on the phone).
+    fn data_dir(&self) -> Option<PathBuf> {
+        self.app_dir().map(|d| d.join("files").join("rust"))
+    }
+    /// Draws the Today widget again.
+    fn widgets_changed(&self) {}
+    /// Runs a background job soon (a sync after a change), on a network when `network`.
+    fn run_job(&self, _job: &str, _network: bool) {}
+    /// A line in the phone's log: ids and counts only, never a recipe's words.
+    fn log(&self, _line: &str) {}
+}
+
+/// The phone's time zone, as jiff knows it (UTC when the name isn't known).
+pub fn tz(phone: &dyn Phone) -> jiff::tz::TimeZone {
+    jiff::tz::TimeZone::get(&phone.zone()).unwrap_or(jiff::tz::TimeZone::UTC)
+}
+
+/// Today, on the phone.
+pub fn today(phone: &dyn Phone) -> jiff::civil::Date {
+    jiff::Timestamp::from_millisecond(phone.now())
+        .map(|t| t.to_zoned(tz(phone)).date())
+        .unwrap_or_default()
+}
+
+/// New ids (UUIDs, as 0.20.4's) from the phone's random source: each one the SHA-256 of the seed, the moment and a
+/// count, so two ids are never the same.
+pub struct Ids {
+    seed: Vec<u8>,
+    n: Cell<u64>,
+}
+
+impl Ids {
+    /// Ids from the phone.
+    pub fn of(phone: &dyn Phone) -> Ids {
+        let mut seed = phone.seed();
+        seed.extend_from_slice(&phone.now().to_le_bytes());
+        Ids {
+            seed,
+            n: Cell::new(0),
+        }
+    }
+
+    fn bytes(&self) -> [u8; 16] {
+        let n = self.n.get() + 1;
+        self.n.set(n);
+        let mut h = Sha256::new();
+        h.update(&self.seed);
+        h.update(n.to_le_bytes());
+        let d = h.finalize();
+        let mut b = [0u8; 16];
+        for (o, i) in b.iter_mut().zip(d.iter()) {
+            *o = *i;
+        }
+        b
+    }
+
+    /// A new UUID.
+    pub fn next(&self) -> String {
+        recipes::ids::uuid(self.bytes())
+    }
+
+    /// A new photo name ("3f9c2a1b-7d4.jpg").
+    pub fn photo(&self) -> String {
+        recipes::ids::photo_name(self.bytes())
+    }
+}
+
+/// The background jobs.
+pub mod jobs {
+    /// Plenty Connect's sync.
+    pub const SYNC: &str = "sync";
+    /// A scheduled backup.
+    pub const BACKUP: &str = "backup";
+    /// Sync with your other devices and the folder.
+    pub const OTHER: &str = "other_sync";
+}

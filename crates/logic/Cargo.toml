@@ -1,0 +1,19 @@
+[package]
+name = "recipes-logic"
+description = "Plenty Recipes' app logic without screens: what's kept in Plenty Core's store, the takeover of 0.20.4, the changes people make (with the bin and Undo), and later Plenty Connect's round, other-device sync, Your data, Backups, timers, scanning and the widget, all testable on a computer through the Phone trait"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+recipes = { path = "../recipes" }
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+plenty-store = { path = "../../plenty-core/crates/plenty-store" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

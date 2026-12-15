@@ -1,0 +1,2 @@
+[{"@context":"https://schema.org","@type":"Recipe","name":"One","recipeIngredient":["1 egg"],"recipeInstructions":"Boil."},
+ {"@context":"https://schema.org","@type":"Recipe","name":"Two","recipeIngredient":["2 eggs"],"recipeInstructions":["Fry."]}]

@@ -1,0 +1,7 @@
+{"name":"Mealie lasagne","description":"Layers","recipe_yield":"6 servings","prep_time":"20 minutes","perform_time":"1 hour",
+ "org_url":"https://example.com/lasagne",
+ "recipe_ingredient":[{"title":"Sauce","quantity":500,"unit":{"name":"g"},"food":{"name":"beef mince"},"note":""},
+   {"display":"1 jar passata"},{"quantity":0,"unit":null,"food":null,"note":"salt to taste"}],
+ "recipe_instructions":[{"text":"Brown the mince."},{"text":"Layer and bake."}],
+ "tags":[{"name":"Dinner"}],"recipe_category":[{"name":"Italian"}],
+ "notes":[{"title":"Tip","text":"Rest before cutting"}]}

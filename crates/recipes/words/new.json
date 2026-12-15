@@ -1,0 +1,30 @@
+{
+  "about": "The rewrite's new words (design handover §6 and §4), never replacing one of 0.20.4's.",
+  "words": {
+    "rn_meals_on_plan": "Meals on the plan",
+    "rn_meals_on_plan_info": "Which meals each day has on the plan.",
+    "rn_not_cooked_lately": "Not cooked lately",
+    "rn_week_one_month": "%1$d – %2$d %3$s",
+    "rn_week_two_months": "%1$d %2$s – %3$d %4$s",
+    "rn_week_two_years": "%1$d %2$s %3$d – %4$d %5$s %6$d",
+    "rn_month_1": "January",
+    "rn_month_2": "February",
+    "rn_month_3": "March",
+    "rn_month_4": "April",
+    "rn_month_5": "May",
+    "rn_month_6": "June",
+    "rn_month_7": "July",
+    "rn_month_8": "August",
+    "rn_month_9": "September",
+    "rn_month_10": "October",
+    "rn_month_11": "November",
+    "rn_month_12": "December",
+    "rn_timer_running_one": "Running",
+    "rn_pause": "Pause",
+    "rn_carry_on": "Carry on",
+    "rn_add_minute": "+1 min",
+    "rn_stop": "Stop",
+    "rn_too_big": "That file is too big to bring in (200 MB at most).",
+    "rn_cant_open": "Couldn't open that file."
+  }
+}

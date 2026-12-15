@@ -15,3 +15,4 @@ captures/
 
 # the text reader's models, fetched by the build (plenty-core/tools/ocr-models.sh), pinned by SHA-256
 /android/app/src/main/assets/
+/tools/ocr-compare/target

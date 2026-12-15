@@ -1,0 +1,57 @@
+name: OCR compare
+# Plenty Core's text reader (ocrs, pure Rust; Layout::Blocks as Recipes reads cookbook pages, and Layout::Rows) against
+# Tesseract 5 (tessdata_fast 4.1.0, the language file 0.20.4 shipped; page layouts 3 and 4) on made-up cookbook pages:
+# one column with fractions, two recipes side by side, and small type tilted with a grey cast
+# (tools/cookbook_pages.py). Each reader's text is scored against the true words and put through Recipes' own recipe
+# splitter (tools/ocr-compare). The table is in the run's summary and its "ocr-compare" file.
+on:
+  workflow_dispatch:
+  push:
+    branches: [rust]
+    paths: ['plenty-core', 'crates/recipes/src/text.rs', 'tools/ocr-compare/**', 'tools/cookbook_pages.py', '.github/workflows/ocr-compare.yml']
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            tools/ocr-compare -> target
+      - name: Tesseract 5, its language file (tessdata_fast 4.1.0, pinned) and the page fonts
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr python3-pil fonts-dejavu-core > /dev/null
+          tesseract --version | head -1
+          mkdir -p tessdata
+          curl -sSfL -o tessdata/eng.traineddata https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/4.1.0/eng.traineddata
+          echo "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2  tessdata/eng.traineddata" | sha256sum -c -
+      - name: ocrs's models (pinned in plenty-ocr)
+        run: sh plenty-core/tools/ocr-models.sh models
+      - name: The made-up cookbook pages
+        run: python3 tools/cookbook_pages.py work
+      - name: Read every page with both
+        run: |
+          rustup toolchain install stable --profile minimal
+          (cd tools/ocr-compare && cargo build -q)
+          tools/ocr-compare/target/debug/ocr-compare read models work/*.png 2> times.txt
+          cat times.txt
+          for f in work/*.png; do
+            b="${f%.png}"
+            tesseract "$f" "$b.tesseract-psm3" -l eng --tessdata-dir tessdata --psm 3 2>/dev/null
+            tesseract "$f" "$b.tesseract-psm4" -l eng --tessdata-dir tessdata --psm 4 2>/dev/null
+          done
+      - name: Score them
+        run: |
+          tools/ocr-compare/target/debug/ocr-compare score work ocrs-blocks ocrs-rows tesseract-psm3 tesseract-psm4 > ocr-compare.md
+          { echo; echo '```'; cat times.txt; echo '```'; } >> ocr-compare.md
+          cat ocr-compare.md >> "$GITHUB_STEP_SUMMARY"
+          cat ocr-compare.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ocr-compare
+          path: |
+            ocr-compare.md
+            work/*.txt

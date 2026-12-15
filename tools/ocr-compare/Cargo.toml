@@ -1,0 +1,29 @@
+# Plenty Recipes' OCR compare (CI only): Plenty Core's text reader (ocrs) against Tesseract on made-up cookbook pages,
+# each reader's text scored against the page's true words and put through Recipes' own recipe splitter. Its own
+# workspace, so the app's workspace doesn't carry the text reader.
+[package]
+name = "ocr-compare"
+version = "0.21.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+publish = false
+
+[dependencies]
+plenty-ocr = { path = "../../plenty-core/crates/plenty-ocr" }
+recipes = { path = "../../crates/recipes" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+[profile.dev.package.ocrs]
+opt-level = 3
+[profile.dev.package.rten]
+opt-level = 3
+[profile.dev.package.rten-gemm]
+opt-level = 3
+[profile.dev.package.rten-simd]
+opt-level = 3
+[profile.dev.package.rten-vecmath]
+opt-level = 3
+[profile.dev.package.rten-tensor]
+opt-level = 3
+
+[workspace]

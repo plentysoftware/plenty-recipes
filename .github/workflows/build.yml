@@ -1,37 +1,32 @@
 name: Build
+# Plenty Recipes in Rust: the engine (and, from part 2, the app logic and the app) tested on the computer, and the
+# licences of everything in it checked. Part 2 adds the Android app (three debug APKs, one per processor) with the
+# text reader's models, as Plenty Budget's Build.
 on:
   push:
-    branches: ['**']
+    branches: [rust, main]
   pull_request:
   workflow_dispatch:
-permissions:
-  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@v4
         with:
           submodules: recursive
-      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+      - uses: Swatinem/rust-cache@v2
         with:
-          distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
-      - name: Build Plenty Recipes and run its tests
+          workspaces: |
+            . -> target
+      - name: The engine's tests (crates/recipes), as Plenty Core asks
         run: |
-          set -o pipefail
-          ./gradlew --no-daemon :app:assembleFossDebug :app:testFossDebugUnitTest 2>&1 | tee build.log
-      - name: Save the build report (ci-results branch, folder "build")
-        if: always() && github.event_name != 'pull_request'
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          # main's result in "build", a work branch's in "build-<branch>"
-          kind=build
-          if [ "${GITHUB_REF_NAME}" != "main" ]; then kind="build-$(echo "${GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9._\n-' '-')"; fi
-          bash plenty-apps/tools/publish_ci_result.sh "$kind" "${{ job.status }}" build.log
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          cargo fmt --all --check
+          cargo clippy --workspace --all-targets -- -D warnings
+          cargo test --workspace
+      - uses: taiki-e/install-action@v2
         with:
-          name: plenty-recipes-debug
-          path: app/build/outputs/apk/foss/debug/*.apk
+          tool: cargo-deny
+      - name: Licences of every crate (deny.toml)
+        run: cargo deny --manifest-path Cargo.toml check licenses

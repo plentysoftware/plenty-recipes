@@ -1,0 +1,4 @@
+{
+  "about": "Words the Rust rewrite says differently from 0.20.4 on purpose (design handover §4 #17 and the family's words), each replacing 0.20.4's under its name.",
+  "words": {}
+}

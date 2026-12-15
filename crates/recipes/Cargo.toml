@@ -1,0 +1,22 @@
+[package]
+name = "recipes"
+description = "Plenty Recipes' engine: recipes, ingredients (amounts, units, scaling), steps and their times, books and their sharing, the meal plan, the shopping list and Home Assistant's calls, cooking history, timers, Find, reading recipes from text and from web pages (schema.org), every import format 0.20.4 reads, the app's own export and Send once, the takeover of 0.20.4's files, Plenty Connect's and other-device sync's record shapes, the recycle bin, settings and the words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jiff = { version = "0.2", default-features = false, features = ["std"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+regex = { version = "1", default-features = false, features = ["std", "unicode-perl", "unicode-case"] }
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+# the pure-Rust deflate for zip and gzip (as Plenty Core's plenty-crypto)
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+sha2 = "0.10"
+base64 = "0.22"
+plenty-model = { path = "../../plenty-core/crates/plenty-model" }
+plenty-web = { path = "../../plenty-core/crates/plenty-web" }
+plenty-sync = { path = "../../plenty-core/crates/plenty-sync", default-features = false }
+
+[lints]
+workspace = true

@@ -2,47 +2,47 @@
 
 ## Version
 
-Released: **0.20.4 (beta)**, Kotlin, on `main`. In progress on `rust`: **0.21.0 (beta), rewritten in Rust** on Plenty Core (submodule at branch `recipes-core`, from 0.17.0), VERSION_CODE 10 (APKs 101, 102, 103).
+Released: **0.20.4 (beta)**, Kotlin, on `main`. On `rust`: **0.21.0 (beta), rewritten in Rust** on Plenty Core (submodule on branch `recipes-core`, from 0.17.0), VERSION_CODE 10 (APKs 101, 102, 103). Not released: part 3 (the Pixel 9a) comes first.
 
 ## The Rust rewrite (branch `rust`)
 
-- **Part 1 (15 Dec, done):** the outline (`docs/20261215 Plenty Recipes Rust outline 1.0.0.md`, also in the inbox); the engine (`crates/recipes`, 103 tests: 0.20.4's `ParsersTest`, `UpdateTest`, `SyncPartsTest`, `PhoneSyncTest` and `Recipes0201Test` as vectors, the handover's §8 examples, every import format, the takeover with files shaped as 0.20.4 writes them); Plenty Core's pieces on `recipes-core` (`plenty-web`, the + menu, eleven icons, volume keys for a screen, a long job with Stop; sample screen Recipes pieces; Check green); `crates/logic` started (6 tests: what's kept in the store, the takeover of 0.20.4 end to end, delete with Undo and the bin explained once, the plan, We cooked this, books, the own list; the `Phone` trait with a fake). Work went ahead straight after the outline, on the family's earlier answers (Declan: keep flowing when earlier answers cover it). Build green on GitHub.
-- **Part 2:** the rest of `crates/logic`, `crates/app` (every screen of handover §5 and §7 and the six new things), `android/`, Build and Release as Budget's, an OCR compare on made-up cookbook pages, GitHub's APK with the text reader's models. Merge `notes-core` (Core 0.18.0) into `recipes-core` once it's on `main` (printing, A4 pages).
-- **Part 3:** the Pixel 9a check, fixes, Plenty Core released with Recipes' pieces, then 0.21.0.
+- **Part 1 (15 Dec, done):** the outline, the engine (`crates/recipes`), Plenty Core's pieces on `recipes-core` (`plenty-web`, the + menu, eleven icons, volume keys, `job`), `crates/logic` started.
+- **Part 2 (15 Dec, done):** `crates/logic` finished (Plenty Connect's round, other-device and folder sync, Your data, Backups, web import, Home Assistant, timers, scanning, the plan, the shopping list, PDFs, the widget, shortcuts; 17 tests); `crates/app` (every screen of handover §5, §6 and §7, Settings in the family order); `android/` (0.20.4's component names, channels and shortcut ids; `PlentyJob`); Build and Release as Budget's; the OCR compare (`ocr-compare.yml`, made-up cookbook pages). Build green on GitHub with three debug APKs.
+- **Part 3:** the Pixel 9a (see "Check first"), fixes, Plenty Core released with Recipes' pieces, merge `notes-core` (0.18.0) into `recipes-core` for printing and A4 pages, then 0.21.0.
+
+## Check first on the Pixel (part 3)
+
+1. Install over 0.20.4 with recipes, photos, a book, the plan, history, the own list, a kept scan, a running timer and Home Assistant connected: everything there, the timer still rings, Home Assistant works without the token typed again, nothing re-uploads.
+2. A timer on silent, through Do Not Disturb and over the lock screen; the notification's Pause, +1 min, Stop.
+3. Cooking: tap halves, swipes, the volume keys (and not while ringing), the screen staying on and going back to normal.
+4. A recipe link shared from the browser; a link on the home network asks first.
+5. Scan two cookbook pages and a PDF: speed, memory, Stop, Keep for later, reopening.
+6. Plenty Connect with a 0.20.4 phone in the same household: recipes, books and the plan both ways, nothing doubled.
 
 ## Decisions made for Declan
 
-- 15 Dec: **version 0.21.0**, VERSION_CODE 10 (APKs ×10 + 1, 2, 3), not a handover number (family answer 73, Standard §15).
-- 15 Dec: **work went ahead on the family's earlier answers** without waiting for a go on the outline (Declan, 15 Dec: keep flowing when the answers cover it).
-- 15 Dec: **reading web pages is a Plenty Core piece** (`plenty-web`, with `scraper`): JSON-LD, meta, microdata, words, character sets, addresses and the safe-hop rule. Recipes is the second app to read pages (after Warranty, which has its own copy), so Standard §4.5 puts it in Core; Warranty moves to it with its next update. A JSON-LD `@type` written as "http://schema.org/Recipe" now counts as a Recipe (0.20.4 missed those). People may notice: a few more pages import.
-- 15 Dec: **PDF pages to pictures are Android's `PdfRenderer`** through Core's shell (Standard §4.3, Declan's yes), so neither `hayro` nor `pdfium-render` (handover §11, §15) is needed. **Writing PDFs is Core's `plenty-pdf`** (`pdf-writer`, Helvetica): ½, ¼, ¾ print as they are; ⅓, ⅔, ⅛ and other fractions Helvetica lacks will print as 1/3, 2/3, 1/8. People may notice.
-- 15 Dec: **the text reader is `ocrs`** in Core's `plenty-ocr`, `Layout::Blocks` for cookbook pages (Standard §4.4, as Budget). The handover's comparison against Tesseract on cookbook pages runs in part 2 (made-up pages in GitHub Actions) and part 3 (real pages on the Pixel). Tesseract only with Declan's yes.
-- 15 Dec: **files are read as 0.20.4 reads them** (`optInt` takes "4" as 4, `null` and missing take the default) and **written as JSON 0.20.4 reads**, not byte for byte as Android's `JSONObject` lays it out (0.20.4 only ever parses its files and exports). Exact where it matters: `PLENTYRECIPES1:`, photo names (`isSafeName`, `h_<hash>.jpg`), record field names and kinds, the plan record's `name`, the local id `s` + 22.
-- 15 Dec: **fields this version doesn't know are kept** in recipes, books and meals (Standard §9.2), where 0.20.4 dropped them.
-- 15 Dec: the engine never decodes pictures: imports hand photos back as bytes and the app logic makes them JPEGs in the photos folder (Core's `picture`), so the engine stays testable without the phone.
-- 15 Dec: Meals on the plan adds `plan_other` (on); Dinner can't be turned off; a meal already in a hidden slot still shows (handover §6.5).
-- 15 Dec: the takeover **links** 0.20.4's photos and scanned pages into the new folder (a hard link: no second copy, the old file unchanged), copying only where a link can't be made. Recipes keep their photo names, so Plenty Connect's and other-device sync's hashes still match and nothing re-uploads.
-- 15 Dec: a recipe file without an id takes its file name (0.20.4 gave it a new random id on every read).
-- 15 Dec: a recipe from Plenty Connect keeps its scanned pages here when a newer copy comes down (0.20.4 dropped them, as the server never has pages).
-- 15 Dec: a long scan runs as a special-use foreground service (Android 14) with the old `scan` channel, through Core's new `job` piece.
-- 15 Dec: weeks across a new year read "29 December 2026 – 4 January 2027" (the handover gave only "29 December – 4 January" for months).
+- Part 1's decisions stand (0.21.0; `plenty-web` in Core; `PdfRenderer` and `pdf-writer`; `ocrs` with `Layout::Blocks`; files read as 0.20.4 reads them; unknown fields kept; photos linked, not copied).
+- 15 Dec: **Plenty Connect's round is the app's own** on the engine's shapes (as Budget's), with 0.20.4's bookkeeping taken over (pull places, what was sent and at which revision). Your own records go up once more after the update (the new app words its JSON differently), on top of their revision, so nothing doubles. Restoring "your own things from an old install" isn't needed: they come down as yours.
+- 15 Dec: **Your data's tick boxes:** data alone is the app's own zip (0.20.4 reads it); with Settings or Plenty Connect details ticked it goes in Plenty Core's Export everything file around that zip. The own shopping list goes in only when ticked (a `shopping` key 0.20.4 reads past).
+- 15 Dec: **picked photos come one at a time** (Plenty Core's picker opens one file); Scan more pages adds the next.
+- 15 Dec: **the editor's tools add at the end of the box** (a fraction, a heading, a new step): plenty-ui's text box can't say where the cursor is.
+- 15 Dec: **printing goes through the share sheet** and PDFs use Plenty Core's list pages until `notes-core` (Core 0.18.0) is merged into `recipes-core`.
+- 15 Dec: **the Today widget is added from Make it yours › Widgets** (Plenty Core's page), not Recipes and meal plan.
+- 15 Dec: **before Where things go is chosen the own list is the Shop tab's**, as 0.20.4 (the tab was on by default).
+- 15 Dec: a timer going off before the phone's first unlock rings (Plenty Core keeps the plan) but its "Time's up" is only noted after the unlock.
+- 15 Dec: First open draws the icon whole (`whole-icon`); shared words are Plenty Core's (`plenty_perm_camera`, `plenty_perm_notifications`, `plenty_core_allow_notifications`, `plenty_core_back`, `plenty_bin_told`).
 
 ## Held (waiting for Declan's go)
 
-- Nothing. Every question the handover leaves open is answered by the family's earlier answers or the Standard (above).
+- **The text reader:** on three made-up cookbook pages (`ocr-compare.yml`, run 49483293466) `ocrs` read 92% of the words (264 of 284) and Tesseract 97% (277 of 284); both split the two-column page into its two recipes with every ingredient line (`ocrs` in `Layout::Blocks`; in rows it ran the columns together); neither read the small ½ ¼ ¾ ⅓ ⅔ (0 of 7); `ocrs` took about 1 s a page on GitHub's computer. Suggested: stay with `ocrs` (pure Rust, nothing to download; Tesseract wraps C++ and needs your yes), and read real cookbook pages on the Pixel in part 3 before deciding for good. Built: `ocrs`; the editor's Add a fraction stays.
 
-## Next (part 2 needs first)
-
-- `crates/app` starts from Budget's (`crates/app`, Slint fork, `android.rs` answering `Phone`); `android/` with 0.20.4's component names (read them from `app/src/main/AndroidManifest.xml`: `RecipesActivity`, `TodayWidget`, the timer receivers), channels `timers`, `ringing`, `scan`, shortcuts `add`, `plan`, `shop`, and `PlentyJob` declared (special use).
-- Build workflow: add Budget's Android steps (Slint download, cargo-deny for the app, cargo ndk, the text reader's models into assets, Gradle debug APKs).
-- `crates/logic` next: Plenty Connect's round (the engine's `sync` shapes; photos by `photoFile`), other-device and folder sync (`devices`), Your data and Backups (the engine's `export`/`imports`), web import (Core's `fetch_hop` + `plenty_web::next_hop`), Home Assistant (token through the shell's Keystore, alias `plenty_recipes_ha_token`), timers on Core's `alarm`/`ring`, scanning (`plenty-ocr` `Layout::Blocks`, `pdf`, `job`), the widget and shortcuts.
-- Merge `notes-core` (0.18.0) into `recipes-core` once it's on `origin/main`, for printing and A4 pages.
-- An OCR compare on made-up cookbook pages (GitHub Actions, as Budget's `ocr-compare.yml`).
+- **Show over the lock screen off** (Settings › Notifications): Plenty Core's ringing always shows Time's up over the lock screen. Suggested: Core gives a ring a "not over the lock screen" choice (For the Plenty Core chat). Built: the switch is kept and travels, and Time's up shows over the lock screen whatever it says.
 
 ## For the Plenty Core chat
 
-- `recipes-core` (not merged, not released, Check green): `plenty-web` (Warranty should move to it), `PlentyMenu` `at-action`, eleven icons, `screen::volume_keys`/`take_volume_key`, `job` (`PlentyJob`). Release after `notes-core` (0.18.0) as 0.19.0.
+- `recipes-core` (not merged, not released): `plenty-web`, `PlentyMenu` `at-action`, eleven icons, volume keys for a screen, `job`. Release after `notes-core` (0.18.0) as 0.19.0.
+- Asks: a ring that doesn't show over the lock screen (above); whether a screen reader is on (Cooking's tap halves should be off then); a multi-photo picker; a text box that can insert at its cursor.
 
 ## For the Plenty Connect chat
 
-- Nothing for the server (collections, records and the Home Assistant path unchanged). At release: the 0.21.0 listing words (handover §12).
+- Nothing for the server. At release: the 0.21.0 listing words (handover §12).

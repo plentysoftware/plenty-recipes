@@ -50,19 +50,20 @@ Plenty Recipes keeps the family's recipes in one place: saved from a link, scann
 - **Scan a cookbook**: Photograph page after page, or bring in a PDF: every recipe is read on the phone and split out on its own, with its page kept beside it. A long scan carries on in the background and can be kept for later.
 - **A real editor**: Tidy boxes or one page of plain text, highlighted lines the scan wasn't sure of, fractions, °F to °C and cups to grams.
 - **Find**: By ingredients (tomato finds tomato pasta, bruschetta and shakshuka), by the time you have, and by effort.
-- **Cook**: Step by step, big and clear, with a timer button on every step that has a time in it. Timers ring through silent and Do Not Disturb.
-- **Meal plan**: The week at a glance, shared with the household, and the week's shopping list added up.
+- **Cook**: Step by step, big and clear, with a timer button on every step that has a time in it, and the step's own ingredients under it. Messy hands? Tap the right half of the step for the next one and the left half to go back, swipe, or use the volume keys (down for next, up for back). Make the step text larger, see all the ingredients without leaving the step, and the screen stays on while you cook. Timers ring like an alarm, through silent and Do Not Disturb, and their notification has Pause, +1 min and Stop.
+- **Meal plan**: The week at a glance, from the first day of the week in Settings › Format, shared with the household, and the week's shopping list added up. Pick which meals each day has (breakfast, lunch, dinner, other).
 - **Shopping list**: Send a recipe's ingredients (or the whole week's) to your shopping list, changing each name first so it matches what you buy. It goes to Home Assistant's shopping list (through your Plenty Connect server, or straight from the app), where Restock picks it up too, or to a list in the app on its own Shop tab.
 - **Cooking history**: "We cooked this" (or finishing a recipe step by step) keeps a log; each recipe shows when it was last made, and you can sort by what you haven't cooked lately.
 - **Nutrition per serve**: Filled in from recipe pages that give it, or typed in yourself.
 - **Print or share**: A clean A4 card of a recipe, the week's plan with its shopping list, or a whole book, as a PDF.
 - **Today widget**: Today's meals on your home screen; tap one to open the recipe.
+- **Shortcuts**: press and hold the icon for Add a recipe, This week's plan and Shopping list.
 - **Amounts your way**: As written, or converted to your units from Settings › Format: metric (g, ml, °C) or US (cups, oz, °F), without changing the recipe.
 - **Tablets and sideways**: Recipes, plan days and books as tiles, and a recipe's ingredients beside its method.
 - **Books**: Scanned cookbooks, PDF books and your own collections, with Mealie, Nextcloud Cookbook, Paprika and Tandoor imports.
 - **Household sharing**: Recipes, whole books and the plan on your household server: private, the whole household, or just some people, each able to edit or only view. A recipe added to a shared book is shared with it.
 - **Share with someone, once**: send a recipe or a whole book to a phone nearby with a QR code (over Wi-Fi), or through another app, no server needed.
-- **Your other phone**: keep your recipes (with their photos), books, meal plan and shopping list in step with your other phone without a server (paired once with a QR code, encrypted, over Wi-Fi), or through a folder you both sync (Settings › Plenty Connect › Other ways to sync).
+- **Your other devices**: keep your recipes (with their photos), books, meal plan and shopping list in step with your other devices without a server (paired once with a QR code, encrypted, over Wi-Fi), or through a folder you both sync (Settings › Other ways to sync).
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
 - **Your data**: export and import with tick boxes for exactly what goes in (your settings file too), and moving to a new phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
@@ -109,7 +110,7 @@ Choose **Scan a cookbook** and photograph page after page, or bring in a PDF. Ev
 <details>
 <summary><b>Will timers ring if my phone is on silent?</b></summary>
 
-Yes: cooking timers ring like an alarm, through silent and Do Not Disturb. Use **Try the sound** in settings to hear it.
+Yes: cooking timers ring like an alarm, through silent and Do Not Disturb. Use **Settings > Notifications > Hear it** to hear it.
 
 </details>
 
@@ -135,7 +136,7 @@ On a recipe, tap **Add to shopping list** under the ingredients (or press and ho
 The first time, it asks where your list lives:
 
 - **Home Assistant**: things go on Home Assistant's Shopping List (or another to-do list you pick). With Plenty Connect and Home Assistant set up on the server, it goes through the server and Plenty To Do shows it too. Without a server, connect Home Assistant in **Settings > Shopping list** with its address and a long-lived access token.
-- **Plenty Recipes' own list**: a Shop tab appears at the bottom. This list stays on this phone: it isn't backed up or synced.
+- **Plenty Recipes' own list**: a Shop tab appears at the bottom. This list is kept on this phone, and on your other devices when they sync with each other (Settings > Other ways to sync). It goes into an export only when you tick it.
 
 Change it any time in **Settings > Shopping list**, where you can also turn the Shop tab on to see Home Assistant's list in the app.
 
@@ -158,14 +159,21 @@ Tap **We cooked this** on a recipe, or tap **Done** at the end of cooking step b
 <details>
 <summary><b>How do I print a recipe or the week's plan?</b></summary>
 
-On a recipe, tap **⋮ > Print or share as PDF**. On Plan, tap the PDF button at the top for the week (with its shopping list). On Books, **⋮ > Print or share as PDF** makes the whole book. Choose **Print** (Android's printing can also save a PDF) or **Share**.
+On a recipe, tap **⋮ > Print or share as PDF**. On Plan, tap **⋮ > Print or share the week** (with its shopping list). On Books, **⋮ > Print or share as PDF** makes the whole book. Choose **Print** or **Share**.
 
 </details>
 
 <details>
 <summary><b>How do I add the Today widget?</b></summary>
 
-**Settings > Recipes and meal plan > Add the Today widget**, or press and hold your home screen, tap **Widgets** and find Plenty Recipes. It shows today's meals from your plan; tap one to open its recipe.
+**Settings > Make it yours > Add the Today widget**, or press and hold your home screen, tap **Widgets** and find Plenty Recipes. It shows today's meals from your plan; tap one to open its recipe.
+
+</details>
+
+<details>
+<summary><b>How do I cook with messy hands?</b></summary>
+
+While cooking, tap the right half of the step to go to the next one and the left half to go back, or swipe left and right (unless **Settings > Accessibility > No swiping** is on). The volume keys work too: volume down is next, volume up is back, only on the cooking screen and only while no timer is ringing. **⋮ > Text size** makes the step bigger. With TalkBack on, use the big Back and Next buttons.
 
 </details>
 
@@ -392,22 +400,34 @@ Still stuck? [Open an issue](https://github.com/plentysoftware/plenty-recipes/is
 
 ## Build
 
+Plenty Recipes is written in Rust on [Plenty Core](https://github.com/plentysoftware/plenty-core) (its screens in
+[Slint](https://slint.dev)). GitHub Actions builds every APK (`.github/workflows/build.yml`); to build one yourself:
+
 ```
 git clone --recurse-submodules https://github.com/plentysoftware/plenty-recipes
 cd plenty-recipes
-./gradlew :app:assembleFossDebug
+cargo test --workspace
+(cd crates/app && cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release)
+sh plenty-core/tools/ocr-models.sh android/app/src/main/assets
+./gradlew -p android assembleDebug
 ```
 
 ## Credits
 
-Built on [Tesseract OCR](https://github.com/tesseract-ocr/tesseract), [Tesseract4Android](https://github.com/adaptech-cz/Tesseract4Android), [Fossify Commons](https://github.com/FossifyOrg/Commons) and [Fossify Clock (its timers)](https://github.com/FossifyOrg/Clock). Thank you to everyone who made them.
+Built on [Plenty Core](https://github.com/plentysoftware/plenty-core) and [Slint](https://slint.dev). Thank you to everyone who made what it stands on.
 
 | Also uses | Licence |
 |---|---|
-| [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) | Apache-2.0 |
-| [Tesseract4Android](https://github.com/adaptech-cz/Tesseract4Android) | Apache-2.0 |
+| [ocrs](https://github.com/robertknight/ocrs) and [rten](https://github.com/robertknight/rten), by Robert Knight (reading scanned pages, on the phone) | MIT or Apache-2.0 |
+| [Ocrs models](https://github.com/robertknight/ocrs-models), trained on the HierText dataset by Google Research | CC BY-SA 4.0 |
+| [scraper](https://github.com/rust-scraper/scraper) and html5ever (reading recipe pages) | ISC; MIT or Apache-2.0 |
+| [jiff](https://github.com/BurntSushi/jiff) (dates and weeks) | MIT or Unlicense |
+| [serde_json](https://github.com/serde-rs/json), [regex](https://github.com/rust-lang/regex), [sha2](https://github.com/RustCrypto/hashes), [base64](https://github.com/marshallpierce/rust-base64), [flate2](https://github.com/rust-lang/flate2-rs), [image](https://github.com/image-rs/image), [pdf-writer](https://github.com/typst/pdf-writer), ureq and rustls | MIT or Apache-2.0 |
+| [zip](https://github.com/zip-rs/zip2) | MIT |
+| [zxing-android-embedded](https://github.com/journeyapps/zxing-android-embedded) (QR codes) | Apache-2.0 |
+| [schema.org](https://schema.org/Recipe) Recipe | CC BY-SA 3.0 |
 
-And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://apps.plentysoftware.org/credits/).
+Ideas from [Mealie](https://mealie.io) and [Nextcloud Cookbook](https://github.com/nextcloud/cookbook).
 
 ## Privacy
 
@@ -417,10 +437,10 @@ What Plenty Recipes reaches over the network, and nothing else:
 
 - **Recipe links you give it**, and their photos. A page out on the internet can't send the phone on to an address on your home network, and a link another app sends in is only fetched straight away when it's out on the internet.
 - **Your own Plenty Connect server**, if you join one, over its encrypted link.
-- **Your other phone**, only if you pair it (Other ways to sync): straight to it on your Wi-Fi, encrypted, or through a sync folder you pick (locked with a password).
+- **Your other devices**, only if you pair them (Other ways to sync): straight to it on your Wi-Fi, encrypted, or through a sync folder you pick (locked with a password).
 - **Home Assistant**, only if you use it for the shopping list: through your Plenty Connect server, or straight from the app with an address and a long-lived access token. That token is sealed with a key in the phone's keystore and is never in backups, exports, settings files or anything sent to the server or another phone. Plain http is only allowed for addresses on your home network (or Tailscale, or .local), and a name is checked to still point there each time. A recipe link given as plain http to a site out on the internet is fetched over https.
 
-Scans and PDFs are read on the phone. Photos are picked one at a time with Android's photo picker, so the app never sees the rest of your photos. Plenty Recipes' own shopping list stays on the phone, and your other phone if you pair them (not backed up, and not on Plenty Connect). Your cooking history goes in your backups with your recipes. Only a PDF card you choose to print or share, the camera's photo and a scanned page opened in the photo viewer can ever be handed to another app.
+Scans and PDFs are read on the phone. Photos are picked one at a time with Android's photo picker, so the app never sees the rest of your photos. Plenty Recipes' own shopping list stays on the phone, and your other devices if you pair them (not on Plenty Connect; in an export only when you tick it). Your cooking history goes in your backups with your recipes. Only a PDF card you choose to print or share, the camera's photo and a scanned page opened in the photo viewer can ever be handed to another app.
 
 ## Part of Plenty Apps
 

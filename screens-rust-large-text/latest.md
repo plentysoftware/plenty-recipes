@@ -1,15 +1,60 @@
 # screens-rust-large-text: success
 
-- commit: f83ea2e82483ba53f3aefac9c405f6d237b0e4a7
+- commit: 1b6f1eb0d790c4e62dc8961e9a2e13a3050a9dd5
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49854208351
-- time: 2026-12-16T17:48:00Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49868723363
+- time: 2026-12-16T18:37:33Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+     Copying libraries to /home/runner/work/plenty-recipes/plenty-recipes/crates/app/jniLibs
+plenty-ocr models ready in android/app/src/main/assets
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :shell:preBuild UP-TO-DATE
+> Task :shell:preDebugBuild UP-TO-DATE
+> Task :shell:processDebugNavigationResources
+> Task :app:processDebugNavigationResources
+> Task :shell:generateDebugResources
+> Task :shell:packageDebugResources
+> Task :shell:javaPreCompileDebug
+> Task :app:javaPreCompileDebug
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :shell:generateDebugAssets UP-TO-DATE
+> Task :shell:parseDebugLocalResources
+> Task :app:parseDebugLocalResources
+> Task :shell:mergeDebugAssets
+> Task :shell:generateDebugRFile
+> Task :app:generateDebugRFile
+> Task :app:mergeDebugAssets
+> Task :shell:compileDebugKotlin NO-SOURCE
+
+> Task :shell:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :shell:bundleLibCompileToJarDebug
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:compileDebugKotlin NO-SOURCE
+> Task :app:compileDebugJavaWithJavac
+> Task :app:compressDebugJavaRes NO-SOURCE
+> Task :shell:compressDebugJavaRes NO-SOURCE
+> Task :app:mergeDebugJavaResource
+> Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
+> Task :shell:bundleLibRuntimeToDirDebug
+> Task :shell:writeDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:checkDebugAarMetadata
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
@@ -17,12 +62,12 @@
 > Task :app:mergeLibDexDebug
 > Task :shell:mapDebugSourceSetPaths
 > Task :shell:compileDebugLibraryResources
-> Task :app:mergeDebugResources
 
 > Task :shell:processDebugManifest
 /home/runner/work/plenty-recipes/plenty-recipes/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:79:9-80:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:79 to replace other declarations but no other declaration present
 
+> Task :app:mergeDebugResources
 > Task :app:mergeDebugJniLibFolders
 
 > Task :app:processDebugMainManifest
@@ -38,24 +83,40 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :shell:mergeDebugJniLibFolders
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:mergeExtDexDebug
-> Task :app:validateSigningDebug
 > Task :app:processDebugManifestForPackage
+> Task :app:mergeExtDexDebug
 > Task :app:mergeDebugNativeLibs
+> Task :app:processDebugResources
+> Task :app:validateSigningDebug
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
+> Task :shell:checkDebugAarMetadata
+> Task :shell:stripDebugDebugSymbols NO-SOURCE
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libocrs.so, libplenty_recipes.so, librten.so. Run with --info option to learn more.
 
-> Task :app:processDebugResources
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
+> Task :shell:copyDebugJniLibsProjectAndLocalJars
+> Task :shell:extractDebugAnnotations
+> Task :shell:extractDeepLinksForAarDebug
+> Task :shell:mergeDebugGeneratedProguardFiles
+> Task :shell:mergeDebugConsumerProguardFiles
+> Task :shell:prepareDebugArtProfile
+> Task :shell:prepareLintJarForPublish
+> Task :shell:mergeDebugJavaResource
+> Task :shell:syncDebugLibJars
+> Task :shell:bundleDebugAar
+> Task :shell:assembleDebug
+
 > Task :app:packageDebug
+There are no .so files available to package in the APK for armeabi-v7a.
+There are no .so files available to package in the APK for arm64-v8a.
+
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-> Task :app:checkDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797440680481.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797445087309.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/android/build/reports/problems/problems-report.html
 
@@ -65,69 +126,8 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 5m 29s
-53 actionable tasks: 53 executed
+BUILD SUCCESSFUL in 56s
+63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-Screen: large-text, 1080x2400, text 1.5x
-
-## light
-
-- Settings > Plenty Connect: opened a new screen
-- Settings > Plenty Connect > Scan the QR code: opened a dialog
-- Settings > Plenty Connect > Paste a join link: changed something on the page
-- Settings > Other ways to sync: opened a new screen
-- Settings > Other ways to sync > Sync with another device, Off: opened a new screen
-- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
-- Settings > Your data: opened a new screen
-- Settings > Your data > Choose what to export: opened a new screen
-- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
-- Settings > Your data > Transfer between devices: opened a new screen
-- Settings > Your data > Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.: opened another app (com.google.android.documentsui)
-- Settings > Your data > What's stored: changed something on the page
-- Settings > Backups: opened a new screen
-- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
-- Settings > Backups > How often, Off: changed something on the page
-- Settings > Backups > Keep, The newest 7: changed something on the page
-- Settings > Backups > Password for backups: changed something on the page
-- Settings > Backups > Back up now, Never: changed something on the page
-- Settings > Recycle bin: opened a new screen
-- Settings > Recycle bin > Use the recycle bin: changed something on the page
-- Settings > Recipes and meal plan: opened a new screen
-- Settings > Recipes and meal plan > Serves, for new recipes, 4: opened a new screen
-- Settings > Recipes and meal plan > Sort recipes by, Newest first: opened a new screen
-- Settings > Recipes and meal plan > Convert amounts: changed something on the page
-- Settings > Recipes and meal plan > Show nutrition: changed something on the page
-- Settings > Recipes and meal plan > Meals on the plan, Lunch, Dinner, Other: opened a new screen
-- Settings > Recipes and meal plan > Share the meal plan with the household: changed something on the page
-- Settings > Shopping list: opened a new screen
-- Settings > Shopping list > Where things go, Plenty Recipes' own list: changed something on the page
-- Settings > Shopping list > Shop tab: **nothing happened**
-- Settings > Shopping list > Home Assistant list, Shopping List: changed something on the page
-- Settings > Shopping list > Connect Home Assistant here: changed something on the page
-- Settings > Cooking history: opened a new screen
-- Settings > Language and region: opened a new screen
-- Settings > Language and region > Language, English: changed something on the page
-- Settings > Language and region > Region, As the phone: United States: changed something on the page
-- Settings > Language and region > Format: changed something on the page
-- Settings > About: opened a new screen
-- Settings > About > Version, 0.21.0: changed something on the page
-- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
-- Settings > About > Privacy: opened another app (com.android.chrome)
-- Settings > About > What's new: opened another app (com.android.chrome)
-
-## dark (true black)
-
-- Settings > Plenty Connect: opened a new screen
-- Settings > Other ways to sync: opened a new screen
-- Settings > Your data: opened a new screen
-- Settings > Backups: opened a new screen
-- Settings > Recycle bin: opened a new screen
-- Settings > Recipes and meal plan: opened a new screen
-- Settings > Shopping list: opened a new screen
-- Settings > Cooking history: opened a new screen
-- Settings > Language and region: opened a new screen
-
-## The icon on the home screen
-
-62 problems
+48 screenshots, 0 problems: out/report.md
 ```

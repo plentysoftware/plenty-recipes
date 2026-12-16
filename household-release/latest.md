@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: b38a3d2da2e79974bcc95237b385a7529f11d0d2
+- commit: f6db0b2e75e85c9f1c626f0a1b209639e5fcaab8
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49512236374
-- time: 2026-12-15T11:33:56Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49731993829
+- time: 2026-12-16T07:13:02Z
 
 ## Errors
 ```
@@ -83,7 +83,7 @@
 - Settings > Language and region > Format > About Temperature: opened a dialog
 - Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Language and region > Format > About Currency: opened a dialog
-- Settings > Language and region > Format > Date format, Region default: 12/15/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/16/2026: opened a dialog
 - Settings > Language and region > Format > About Date format: opened a dialog
 - Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Language and region > Format > About Time format: opened a dialog
@@ -96,7 +96,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/16/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -126,8 +126,8 @@
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:1id0ncV-d8qasGLv2wkJlY-HIWuEMJhDiDamO06c7vMWxQ2kiQ", "dev_o7n47Pus.", "removed", null], ["s1:ylOl1Xu8Nx5ekymdMr45XGGAVt6KOik1tc3uCeV4jya05NxNDxk", "dev_dYgm3lzK.", "on", null], ["s1:l7V196HbbN2AjQt95p2jDfVIOnvWoT6j4hYq5U3cykyJeFwaCE-JVjd5A4Rt6r0KTvIlaVU1", "dev_HW1jm-IB.", "on", null]], "records": {"recipes": {"dev_HW1jm-IB.": 1, "dev_dYgm3lzK.": 1}, "mealplan": {"dev_HW1jm-IB.": 1, "dev_dYgm3lzK.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:1id0ncV-d8qasGLv2wkJlY-HIWuEMJhDiDamO06c7vMWxQ2kiQ", "dev_o7n47Pus.", "removed", null], ["s1:ylOl1Xu8Nx5ekymdMr45XGGAVt6KOik1tc3uCeV4jya05NxNDxk", "dev_dYgm3lzK.", "on", null], ["s1:l7V196HbbN2AjQt95p2jDfVIOnvWoT6j4hYq5U3cykyJeFwaCE-JVjd5A4Rt6r0KTvIlaVU1", "dev_HW1jm-IB.", "removed", "dev_FP_56WbDDJEt"], ["s1:l7V196HbbN2AjQt95p2jDfVIOnvWoT6j4hYq5U3cykyJeFwaCE-JVjd5A4Rt6r0KTvIlaVU1", "dev_FP_56WbD.", "on", null]], "records": {"recipes": {"dev_FP_56WbD.": 1, "dev_dYgm3lzK.": 1}, "mealplan": {"dev_FP_56WbD.": 1, "dev_dYgm3lzK.": 1}}}
-- left and joined again: {"devices": [["s1:1id0ncV-d8qasGLv2wkJlY-HIWuEMJhDiDamO06c7vMWxQ2kiQ", "dev_o7n47Pus.", "removed", null], ["s1:ylOl1Xu8Nx5ekymdMr45XGGAVt6KOik1tc3uCeV4jya05NxNDxk", "dev_dYgm3lzK.", "on", null], ["s1:l7V196HbbN2AjQt95p2jDfVIOnvWoT6j4hYq5U3cykyJeFwaCE-JVjd5A4Rt6r0KTvIlaVU1", "dev_HW1jm-IB.", "removed", "dev_FP_56WbDDJEt"], ["s1:l7V196HbbN2AjQt95p2jDfVIOnvWoT6j4hYq5U3cykyJeFwaCE-JVjd5A4Rt6r0KTvIlaVU1", "dev_FP_56WbD.", "on", null]], "records": {"recipes": {"dev_FP_56WbD.": 1, "dev_dYgm3lzK.": 1}, "mealplan": {"dev_FP_56WbD.": 1, "dev_dYgm3lzK.": 1}}}
-5 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:5DmzF1VnSZxzNJwVmTn2Ttzp4JBVIHr6WHHV693dfDyy8l7QYQ", "dev_vMOBEZ5A.", "removed", null], ["s1:Ot6nMQYfOjiVBWQy2GHqgSgg34FJlqTXK2qlloLWbQlTeFqkzQc", "dev_PWGRJdK5.", "on", null], ["s1:iwWFwu-j1rjEoQu12b47Mnzs4ijcS6zL0aDgTzpuP_Ls57NNcCh8g3ru7TXJX28FcKVataM1", "dev_6vc9jjC5.", "on", null]], "records": {"recipes": {"dev_6vc9jjC5.": 1, "dev_PWGRJdK5.": 1}, "mealplan": {"dev_6vc9jjC5.": 1, "dev_PWGRJdK5.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:5DmzF1VnSZxzNJwVmTn2Ttzp4JBVIHr6WHHV693dfDyy8l7QYQ", "dev_vMOBEZ5A.", "removed", null], ["s1:Ot6nMQYfOjiVBWQy2GHqgSgg34FJlqTXK2qlloLWbQlTeFqkzQc", "dev_PWGRJdK5.", "on", null], ["s1:iwWFwu-j1rjEoQu12b47Mnzs4ijcS6zL0aDgTzpuP_Ls57NNcCh8g3ru7TXJX28FcKVataM1", "dev_6vc9jjC5.", "removed", "dev_4Uw0q70vIFMj"], ["s1:iwWFwu-j1rjEoQu12b47Mnzs4ijcS6zL0aDgTzpuP_Ls57NNcCh8g3ru7TXJX28FcKVataM1", "dev_4Uw0q70v.", "on", null]], "records": {"recipes": {"dev_4Uw0q70v.": 1, "dev_PWGRJdK5.": 1}, "mealplan": {"dev_4Uw0q70v.": 1, "dev_PWGRJdK5.": 1}}}
+- left and joined again: {"devices": [["s1:5DmzF1VnSZxzNJwVmTn2Ttzp4JBVIHr6WHHV693dfDyy8l7QYQ", "dev_vMOBEZ5A.", "removed", null], ["s1:Ot6nMQYfOjiVBWQy2GHqgSgg34FJlqTXK2qlloLWbQlTeFqkzQc", "dev_PWGRJdK5.", "on", null], ["s1:iwWFwu-j1rjEoQu12b47Mnzs4ijcS6zL0aDgTzpuP_Ls57NNcCh8g3ru7TXJX28FcKVataM1", "dev_6vc9jjC5.", "removed", "dev_4Uw0q70vIFMj"], ["s1:iwWFwu-j1rjEoQu12b47Mnzs4ijcS6zL0aDgTzpuP_Ls57NNcCh8g3ru7TXJX28FcKVataM1", "dev_4Uw0q70v.", "on", null]], "records": {"recipes": {"dev_4Uw0q70v.": 1, "dev_PWGRJdK5.": 1}, "mealplan": {"dev_4Uw0q70v.": 1, "dev_PWGRJdK5.": 1}}}
+0 problems
 ```

@@ -2,14 +2,14 @@
 
 ## Version
 
-Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026), on `main` and `rust`, VERSION_CODE 10 (APKs 101, 102, 103), on **Plenty Core 0.19.0** (daec657, Recipes' pieces released). Before it: 0.20.4 (beta), Kotlin.
+Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at b38a3d2`), on `main` and `rust`, VERSION_CODE 10 (APKs 101, 102, 103), on **Plenty Core 0.19.0** (daec657, Recipes' pieces released). Before it: 0.20.4 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 
 - **Part 1 (15 Dec, done):** the outline, the engine (`crates/recipes`), Plenty Core's pieces on `recipes-core` (`plenty-web`, the + menu, eleven icons, volume keys, `job`), `crates/logic` started.
 - **Part 2 (15 Dec, done):** `crates/logic` finished; `crates/app` (every screen of handover §5, §6 and §7, Settings in the family order); `android/` (0.20.4's component names, channels and shortcut ids; `PlentyJob`); Build and Release as Budget's; the OCR compare (`ocr-compare.yml`).
 - **Part 3 (15 Dec, the Pixel 9a check, done):** GitHub's arm64 debug APK on the Pixel with made-up data; 23 things fixed on `rust` in six batches (8a6d1d0 to b228c09) and one on Plenty Core's `recipes-core` (9d0c438, Check green; the submodule points at it); the PDFs moved to Plenty Core 0.18.0's A4 `document`. Screenshots: `the inbox/4-Apps/Recipes/20261215 Recipes 0.21.0 Pixel screenshots/`.
-- **Next:** Declan's click-test; Plenty Core released with Recipes' pieces (0.19.0) and the submodule moved to it; then 0.21.0.
+- **Done:** Declan's click-test; `recipes-core` merged and released as Plenty Core 0.19.0, the submodule moved to it, then 0.21.0 released.
 
 ## Checked on the Pixel 9a (15 Dec, part 3)
 
@@ -40,7 +40,7 @@ Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026), on `main` and `rus
 
 ## For the Plenty Core chat
 
-- `recipes-core` (not merged, not released): `plenty-web`, `PlentyMenu` `at-action`, eleven icons, volume keys for a screen, `job` (part 3: `finish` after the last progress, 9d0c438). 0.18.0 merged in. Release as 0.19.0.
+- `recipes-core` (merged and released as Plenty Core 0.19.0): `plenty-web`, `PlentyMenu` `at-action`, eleven icons, volume keys for a screen, `job` (part 3: `finish` after the last progress, 9d0c438). 0.18.0 merged in. Released as 0.19.0.
 - Asks: a ring that doesn't show over the lock screen; whether a screen reader is on (Cooking's tap halves should be off then); a multi-photo picker; a text box that can insert at its cursor.
 - Family-wide, seen here: "N settings brought back. The app restarts to use them." (no Rust app restarts; Recipes now applies them at once); a dialog's text box doesn't take the focus (Extra timer); the Undo on a message is accent on a light card (low contrast); a just-finished long job's "Scan read" notification stays while a new one reads.
 

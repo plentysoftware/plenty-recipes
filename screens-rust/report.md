@@ -117,8 +117,8 @@ None.
   - Add the Today widget: opened another app or Android's own screen
 - `050.png` normal: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `051.png` normal: Settings › Make it yours › Theme, True black (over the page)
-  - Theme, True black: opened a dialog
+- `051.png` normal: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
 - `052.png` normal: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
 - `053.png` normal: Settings › Make it yours › Accent (a list of 10)

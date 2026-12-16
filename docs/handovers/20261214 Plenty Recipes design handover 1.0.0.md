@@ -2,7 +2,7 @@
 
 # Plenty Recipes: design handover for the Rust rewrite
 
-**For:** Claude Code, building Plenty Recipes again in Rust on Plenty Core. **From:** the Plenty Recipes design chat, 14 December 2026, after reading the repo (`main` at dfac1d2 and `ci-results`, 0.20.4), the Standard 2.4.0, the app layout sheet 1.0.0, the new-app starter 2.4.0, the Plenty Calculator design handover 1.0.0, Plenty Core's look changes 1.2.0, `plenty-ui` (its Settings builder, words and icons) and the app's card. **Replaces:** `20261212 Plenty Recipes rewrite handover 1.1.0.md`; move that one to `9-Old/`.
+**For:** the build session, building Plenty Recipes again in Rust on Plenty Core. **From:** the Plenty Recipes design chat, 14 December 2026, after reading the repo (`main` at dfac1d2 and `ci-results`, 0.20.4), the Standard 2.4.0, the app layout sheet 1.0.0, the new-app starter 2.4.0, the Plenty Calculator design handover 1.0.0, Plenty Core's look changes 1.2.0, `plenty-ui` (its Settings builder, words and icons) and the app's card. **Replaces:** `20261212 Plenty Recipes rewrite handover 1.1.0.md`; move that one to `9-Old/`.
 
 Plenty Recipes is turn 6 of 14. Plenty Core's first apps (Calculator, then turns 2 to 5) come first, so by the time this starts `plenty-ui` should already have the shared pieces this handover leans on. Where it doesn't, fix `plenty-ui` first (Standard §17 rule 9), never the app.
 
@@ -29,12 +29,12 @@ Plenty Recipes is turn 6 of 14. Plenty Core's first apps (Calculator, then turns
 
 ## 1. Read this first
 
-- **Rules that never bend:** no Claude credit anywhere (no `Co-Authored-By`, no `Claude-Session`, nothing in commits, PRs, notes, files or comments); commits as `Declan Plenty <support@plentysoftware.org>`; hold new ideas and bugs in `docs/STATUS.md` under Held until Declan says "go"; plain Australian English, "people" never "users"; every document for Declan named `YYYYMMDD Title X.Y.Z` with the same as its first line; exact copy-paste commands with real values.
+- **Rules that never bend:** commits as `Declan Plenty <support@plentysoftware.org>`; hold new ideas and bugs in `docs/STATUS.md` under Held until Declan says "go"; plain Australian English, "people" never "users"; every document for Declan named `YYYYMMDD Title X.Y.Z` with the same as its first line; exact copy-paste commands with real values.
 - **Outline first.** Before writing code, give Declan the rewrite outline (Standard §17 rule 7): what you'll build, in what order, the crates, how long. Wait for his go. This handover is what the outline is built from.
 - **Our own code.** Today's Kotlin is a guide to what the app does. Don't copy it, or any other project's code (Fossify, Tesseract4Android, Mealie, Nextcloud Cookbook). File formats (schema.org Recipe, Paprika's, Mealie's, Tandoor's) are facts to read, not code to copy.
 - **Android first.** No iPhone work, designs or documents.
 - **Click-testing** is Declan's, on his Pixel 9a. Run every code check yourself, fully.
-- **Pictures** are in `4-Apps/Recipes/Designs/` (list in §16), drawn in the true black theme. Where a screen has no picture, today's app is the design, as §5 describes. Today's screenshots are on `ci-results` in `screens/shots/` (and `screens-tablet/`, `screens-sideways/` and the rest). The live design canvas is Declan's, in Claude ("Plenty Recipes design").
+- **Pictures** are in `4-Apps/Recipes/Designs/` (list in §16), drawn in the true black theme. Where a screen has no picture, today's app is the design, as §5 describes. Today's screenshots are on `ci-results` in `screens/shots/` (and `screens-tablet/`, `screens-sideways/` and the rest). The live design canvas is Declan's ("Plenty Recipes design").
 
 ## 2. Decisions Declan made (14 December 2026)
 

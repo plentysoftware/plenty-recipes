@@ -2,7 +2,7 @@
 
 # Plenty Recipes in Rust: the outline
 
-**For:** Declan. **From:** Claude Code, 15 December 2026. **Built from:** `Handovers/20261214 Plenty Recipes design handover 1.0.0.md`, the Standard 3.2.0, the layout sheet 2.2.0, the family review answers 1.0.0, today's app (0.20.4, `main` dfac1d2), and the released Rust apps (Plenty Budget 0.21.0 is the closest shape: it reads text in pictures with Plenty Core's `plenty-ocr`, as Recipes will; Plenty Warranty reads web pages, as Recipes will). Declan said to keep flowing when the earlier answers cover it, so work started straight after this was written, on the family's earlier answers. Anything that truly works differently and couldn't be decided is under "Held" in the repo's `docs/STATUS.md`, with the answer that was built.
+**For:** Declan. **From:** the build session, 15 December 2026. **Built from:** `Handovers/20261214 Plenty Recipes design handover 1.0.0.md`, the Standard 3.2.0, the layout sheet 2.2.0, the family review answers 1.0.0, today's app (0.20.4, `main` dfac1d2), and the released Rust apps (Plenty Budget 0.21.0 is the closest shape: it reads text in pictures with Plenty Core's `plenty-ocr`, as Recipes will; Plenty Warranty reads web pages, as Recipes will). Declan said to keep flowing when the earlier answers cover it, so work started straight after this was written, on the family's earlier answers. Anything that truly works differently and couldn't be decided is under "Held" in the repo's `docs/STATUS.md`, with the answer that was built.
 
 ## What gets built
 

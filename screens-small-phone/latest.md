@@ -1,9 +1,9 @@
 # screens-small-phone: success
 
-- commit: b38a3d2da2e79974bcc95237b385a7529f11d0d2
+- commit: f6db0b2e75e85c9f1c626f0a1b209639e5fcaab8
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49512236154
-- time: 2026-12-15T11:44:59Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49731993767
+- time: 2026-12-16T07:53:14Z
 
 ## Errors
 ```
@@ -79,7 +79,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/16/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -100,7 +100,7 @@
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
-- Settings > About > Tesseract OCR (Apache-2.0): opened another app (com.android.chrome)
+- Settings > About > Tesseract OCR (Apache-2.0): opened a web page in the browser
 - Settings > About > Tesseract4Android (Apache-2.0): opened another app (com.android.chrome)
 - Settings > About > tessdata_fast, English (Apache-2.0): opened another app (com.android.chrome)
 - Settings > About > schema.org Recipe (CC BY-SA 3.0): opened another app (com.android.chrome)

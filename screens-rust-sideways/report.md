@@ -1,163 +1,137 @@
-# Screen check: org.plentysoftware.recipes.debug
+# Screens check: org.plentysoftware.recipes.debug
 
 ## Problems
 
-- The screenshot for **light: first open 1** came out empty
-- The screenshot for **light: main screen** came out empty
-- The screenshot for **light: tab All** came out empty
-- The screenshot for **light: tab Add a recipe** came out empty
-- The screenshot for **light: top bar Sort** came out empty
-- The screenshot for **light: settings** came out empty
-- The screenshot for **Settings > Plenty Connect** came out empty
-- The screenshot for **Settings > Plenty Connect > Paste a join link (changed)** came out empty
-- The screenshot for **Settings > Other ways to sync** came out empty
-- The screenshot for **Settings > Other ways to sync > Sync with another device, Off** came out empty
-- The screenshot for **Settings > Other ways to sync > Sync through a folder, Off** came out empty
-- The screenshot for **Settings > Your data** came out empty
-- The screenshot for **Settings > Your data > Choose what to export (changed)** came out empty
-- The screenshot for **Settings > Recipes and meal plan** came out empty
-- The screenshot for **Settings > Recipes and meal plan > Serves, for new recipes, 4 (changed)** came out empty
-- The screenshot for **Settings > Recipes and meal plan > Sort recipes by, Newest first (changed)** came out empty
-- The screenshot for **Settings > Cooking history** came out empty
-- The screenshot for **dark (true black): first open 1** came out empty
-- The screenshot for **dark (true black): main screen** came out empty
-- The screenshot for **dark (true black): tab All** came out empty
-- The screenshot for **dark (true black): tab Add a recipe** came out empty
-- The screenshot for **dark (true black): top bar Sort** came out empty
-- The screenshot for **dark (true black): settings** came out empty
-- The screenshot for **Settings > Plenty Connect** came out empty
-- The screenshot for **Settings > Other ways to sync** came out empty
-- The screenshot for **Settings > Your data** came out empty
-- The screenshot for **Settings > Recipes and meal plan** came out empty
-Screen: sideways, 2400x1080, text 1x
+None.
 
+## sideways
 
-## light
-
-
-![light: first open 1](shots/001-light-first-open-1.png)  
-light: first open 1
-
-![light: main screen](shots/002-light-main-screen.png)  
-light: main screen
-
-![light: tab All](shots/003-light-tab-all.png)  
-light: tab All
-
-![light: tab Add a recipe](shots/004-light-tab-add-a-recipe.png)  
-light: tab Add a recipe
-
-![light: top bar Sort](shots/005-light-top-bar-sort.png)  
-light: top bar Sort
-
-![light: settings](shots/006-light-settings.png)  
-light: settings
-
-![Settings > Plenty Connect](shots/007-settings-plenty-connect.png)  
-Settings > Plenty Connect
-
-- Settings > Plenty Connect: opened a new screen
-
-![Settings > Plenty Connect > Scan the QR code](shots/008-settings-plenty-connect-scan-the-qr-code.png)  
-Settings > Plenty Connect > Scan the QR code
-
-- Settings > Plenty Connect > Scan the QR code: opened a dialog
-
-- Settings > Plenty Connect > Paste a join link: changed something on the page
-
-![Settings > Plenty Connect > Paste a join link (changed)](shots/009-settings-plenty-connect-paste-a-join-link-changed.png)  
-Settings > Plenty Connect > Paste a join link (changed)
-
-![Settings > Other ways to sync](shots/010-settings-other-ways-to-sync.png)  
-Settings > Other ways to sync
-
-- Settings > Other ways to sync: opened a new screen
-
-![Settings > Other ways to sync > Sync with another device, Off](shots/011-settings-other-ways-to-sync-sync-with-another-device-off.png)  
-Settings > Other ways to sync > Sync with another device, Off
-
-- Settings > Other ways to sync > Sync with another device, Off: opened a new screen
-
-![Settings > Other ways to sync > Sync through a folder, Off](shots/012-settings-other-ways-to-sync-sync-through-a-folder-off.png)  
-Settings > Other ways to sync > Sync through a folder, Off
-
-- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
-
-![Settings > Your data](shots/013-settings-your-data.png)  
-Settings > Your data
-
-- Settings > Your data: opened a new screen
-
-- Settings > Your data > Choose what to export: changed something on the page
-
-![Settings > Your data > Choose what to export (changed)](shots/014-settings-your-data-choose-what-to-export-changed.png)  
-Settings > Your data > Choose what to export (changed)
-
-![Settings > Recipes and meal plan](shots/015-settings-recipes-and-meal-plan.png)  
-Settings > Recipes and meal plan
-
-- Settings > Recipes and meal plan: opened a new screen
-
-- Settings > Recipes and meal plan > Serves, for new recipes, 4: changed something on the page
-
-![Settings > Recipes and meal plan > Serves, for new recipes, 4 (changed)](shots/016-settings-recipes-and-meal-plan-serves-for-new-recipes-4-chan.png)  
-Settings > Recipes and meal plan > Serves, for new recipes, 4 (changed)
-
-- Settings > Recipes and meal plan > Sort recipes by, Newest first: changed something on the page
-
-![Settings > Recipes and meal plan > Sort recipes by, Newest first (changed)](shots/017-settings-recipes-and-meal-plan-sort-recipes-by-newest-first-.png)  
-Settings > Recipes and meal plan > Sort recipes by, Newest first (changed)
-
-![Settings > Cooking history](shots/018-settings-cooking-history.png)  
-Settings > Cooking history
-
-- Settings > Cooking history: opened a new screen
-
-
-## dark (true black)
-
-
-![dark (true black): first open 1](shots/019-dark-true-black-first-open-1.png)  
-dark (true black): first open 1
-
-![dark (true black): main screen](shots/020-dark-true-black-main-screen.png)  
-dark (true black): main screen
-
-![dark (true black): tab All](shots/021-dark-true-black-tab-all.png)  
-dark (true black): tab All
-
-![dark (true black): tab Add a recipe](shots/022-dark-true-black-tab-add-a-recipe.png)  
-dark (true black): tab Add a recipe
-
-![dark (true black): top bar Sort](shots/023-dark-true-black-top-bar-sort.png)  
-dark (true black): top bar Sort
-
-![dark (true black): settings](shots/024-dark-true-black-settings.png)  
-dark (true black): settings
-
-![Settings > Plenty Connect](shots/025-settings-plenty-connect.png)  
-Settings > Plenty Connect
-
-- Settings > Plenty Connect: opened a new screen
-
-![Settings > Other ways to sync](shots/026-settings-other-ways-to-sync.png)  
-Settings > Other ways to sync
-
-- Settings > Other ways to sync: opened a new screen
-
-![Settings > Your data](shots/027-settings-your-data.png)  
-Settings > Your data
-
-- Settings > Your data: opened a new screen
-
-![Settings > Recipes and meal plan](shots/028-settings-recipes-and-meal-plan.png)  
-Settings > Recipes and meal plan
-
-- Settings > Recipes and meal plan: opened a new screen
-
-
-## The icon on the home screen
-
-
-![app drawer](shots/029-app-drawer.png)  
-app drawer
+- `001.png` sideways: first open 1
+- `002.png` sideways: main screen
+- `003.png` sideways: Settings
+- `004.png` sideways: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+  - Scan the QR code: opened another app or Android's own screen
+- `005.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `006.png` sideways: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `007.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `008.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `009.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `010.png` sideways: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `011.png` sideways: Settings › Your data
+  - Your data: opened Your data
+- `012.png` sideways: Settings › Your data › Choose what to export (a list of 9)
+  - Choose what to export: opened a list of 9 choices
+  - Choose what to import: opened another app or Android's own screen
+- `013.png` sideways: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `014.png` sideways: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog
+- `015.png` sideways: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog
+- `016.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - Scan another device's code: opened another app or Android's own screen
+  - Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.: opened another app or Android's own screen
+- `017.png` sideways: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `018.png` sideways: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `019.png` sideways: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `020.png` sideways: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `021.png` sideways: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `022.png` sideways: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `023.png` sideways: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `024.png` sideways: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `025.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `026.png` sideways: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `027.png` sideways: Settings › Recipes and meal plan
+  - Recipes and meal plan: opened Recipes and meal plan
+- `028.png` sideways: Settings › Recipes and meal plan › Serves, for new recipes, 4 (a list of 9)
+  - Serves, for new recipes, 4: opened a list of 9 choices
+- `029.png` sideways: Settings › Recipes and meal plan › Sort recipes by, Newest first (over the page)
+  - Sort recipes by, Newest first: opened a dialog
+- `030.png` sideways: Settings › Recipes and meal plan › Convert amounts (switched)
+  - Convert amounts: switched on, then back
+- `031.png` sideways: Settings › Recipes and meal plan › Show nutrition (switched)
+  - Show nutrition: switched on, then back
+- `032.png` sideways: Settings › Recipes and meal plan › Meals on the plan, Lunch, Dinner, Other (over the page)
+  - Meals on the plan, Lunch, Dinner, Other: opened a dialog
+- `033.png` sideways: Settings › Recipes and meal plan › Share the meal plan with the household (switched)
+  - Share the meal plan with the household: switched on, then back
+- `034.png` sideways: Settings › Shopping list
+  - Shopping list: opened Shopping list
+- `035.png` sideways: Settings › Shopping list › Where things go, Plenty Recipes' own list (over the page)
+  - Where things go, Plenty Recipes' own list: opened a dialog
+- `036.png` sideways: Settings › Shopping list › Shop tab (switched)
+  - Shop tab: switched on, then back
+- `037.png` sideways: Settings › Shopping list › Home Assistant list, Shopping List (over the page)
+  - Home Assistant list, Shopping List: changed the page
+- `038.png` sideways: Settings › Shopping list › Connect Home Assistant here (over the page)
+  - Connect Home Assistant here: opened a dialog
+- `039.png` sideways: Settings › Shopping list › About Restock (over the page)
+  - About Restock: opened a dialog
+- `040.png` sideways: Settings › Cooking history
+  - Cooking history: opened Cooking history
+- `041.png` sideways: Settings › Notifications
+  - Notifications: opened Notifications
+- `042.png` sideways: Settings › Notifications › Sound, Kitchen timer beep (over the page)
+  - Sound, Kitchen timer beep: opened a dialog
+- `043.png` sideways: Settings › Notifications › Hear it (over the page)
+  - Hear it: changed the page
+- `044.png` sideways: Settings › Notifications › Vibrate (switched)
+  - Vibrate: switched on, then back
+- `045.png` sideways: Settings › Notifications › Keep ringing, Until I stop it (over the page)
+  - Keep ringing, Until I stop it: opened a dialog
+- `046.png` sideways: Settings › Notifications › Show over the lock screen (switched)
+  - Show over the lock screen: switched on, then back
+- `047.png` sideways: Settings › Notifications › Keep the screen on while cooking (switched)
+  - Keep the screen on while cooking: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `048.png` sideways: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. Shows running timers, and rings when one is done.: opened another app or Android's own screen
+  - Full-screen alerts, Allowed. Lets Time's up fill the screen when the phone is locked.: opened another app or Android's own screen
+  - Do Not Disturb access, Not allowed. Timers use the alarm sound, which Do Not Disturb lets through by default. Allow this so they ring through Do Not Disturb even when alarms are turned off there.: opened another app or Android's own screen
+  - Camera, Not allowed. Takes a photo of a dish or of cookbook pages to read. Only asked for when you tap Take a photo.: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `049.png` sideways: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the Today widget: opened another app or Android's own screen
+- `050.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `051.png` sideways: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `052.png` sideways: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `053.png` sideways: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `054.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `055.png` sideways: Settings › Make it yours › Home Assistant colour (over the page)
+  - Home Assistant colour: opened a dialog
+- `056.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `057.png` sideways: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `058.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `059.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog

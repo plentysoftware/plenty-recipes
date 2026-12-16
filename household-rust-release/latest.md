@@ -1,18 +1,15 @@
 # household-rust-release: success
 
-- commit: f83ea2e82483ba53f3aefac9c405f6d237b0e4a7
+- commit: 56b574721803eb792523968d5d17418cb453ca53
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49854220078
-- time: 2026-12-16T17:39:53Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49920661523
+- time: 2026-12-16T22:54:39Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:28 'static field PROTOCOL_SKYPE: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -85,7 +82,7 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-conn
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797441060334.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797460478056.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -95,13 +92,15 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 7s
+BUILD SUCCESSFUL in 3m 43s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+- screenshots allowed in org.plentysoftware.recipes before its first start (su)
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Plenty Connect app first
 
+- screenshots allowed in org.plentysoftware.connect before its first start (su)
 - the Plenty Connect app joined the test household
 
 ## light
@@ -126,8 +125,9 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:n0WWJ-WmWBiPaHCd1uOr-Gl0LsDzz3hlwbImR9UXpJ-ImD1jKA", "dev_VH0eT2er.", "removed", null], ["s1:93n8_aN_W7rC1-L5tBTbTKneyBImOH_pb32f1ZSzpAHtkDg991E", "dev_r3PrBfpC.", "on", null], ["s1:9nCyP1jQnioE2Wfwe3hsiTzOVlQ3Mnjxunhc_AzuOJkTag9JNWzYQxpZA54gfuCr5FuqoyFG", "dev_xllmw04l.", "on", null]], "records": {"recipes": {"dev_VH0eT2er.": 1, "dev_r3PrBfpC.": 1}, "mealplan": {"dev_VH0eT2er.": 1, "dev_r3PrBfpC.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:n0WWJ-WmWBiPaHCd1uOr-Gl0LsDzz3hlwbImR9UXpJ-ImD1jKA", "dev_VH0eT2er.", "removed", null], ["s1:93n8_aN_W7rC1-L5tBTbTKneyBImOH_pb32f1ZSzpAHtkDg991E", "dev_r3PrBfpC.", "on", null], ["s1:9nCyP1jQnioE2Wfwe3hsiTzOVlQ3Mnjxunhc_AzuOJkTag9JNWzYQxpZA54gfuCr5FuqoyFG", "dev_xllmw04l.", "removed", "dev_dqCVkMBzcu1L"], ["s1:9nCyP1jQnioE2Wfwe3hsiTzOVlQ3Mnjxunhc_AzuOJkTag9JNWzYQxpZA54gfuCr5FuqoyFG", "dev_dqCVkMBz.", "on", null]], "records": {"recipes": {"dev_VH0eT2er.": 1, "dev_r3PrBfpC.": 1}, "mealplan": {"dev_VH0eT2er.": 1, "dev_r3PrBfpC.": 1}}}
-- left and joined again: {"devices": [["s1:n0WWJ-WmWBiPaHCd1uOr-Gl0LsDzz3hlwbImR9UXpJ-ImD1jKA", "dev_VH0eT2er.", "removed", null], ["s1:93n8_aN_W7rC1-L5tBTbTKneyBImOH_pb32f1ZSzpAHtkDg991E", "dev_r3PrBfpC.", "on", null], ["s1:9nCyP1jQnioE2Wfwe3hsiTzOVlQ3Mnjxunhc_AzuOJkTag9JNWzYQxpZA54gfuCr5FuqoyFG", "dev_xllmw04l.", "removed", "dev_dqCVkMBzcu1L"], ["s1:9nCyP1jQnioE2Wfwe3hsiTzOVlQ3Mnjxunhc_AzuOJkTag9JNWzYQxpZA54gfuCr5FuqoyFG", "dev_dqCVkMBz.", "on", null], ["s1:9nCyP1jQnioE2Wfwe3hsiTzOVlQ3Mnjxunhc_AzuOJkTag9JNWzYQxpZA54gfuCr5FuqoyFG", "dev_yx6V8Xu_.", "on", null]], "records": {"recipes": {"dev_VH0eT2er.": 1, "dev_r3PrBfpC.": 1}, "mealplan": {"dev_VH0eT2er.": 1, "dev_r3PrBfpC.": 1}}}
-47 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:8yh1mH1NWt7XEf3Nj43loVz2KJMBG5GsOCO6Ajips0xtf8H9Ew", "dev_xqv9I0Ia.", "removed", null], ["s1:VNdxJFaca2z6A2gMPXpLbBMcPuIOvm-z-xv3n5P20PZ4et_MNWk", "dev_-4U9m2ZT.", "on", null], ["s1:d7Kfrmb0NPGw3dSlzxUMA8nX6yCjPyvHRLZFDqoVmDJMXJx32SpAFGOzpuZqGivxcPClZHDX", "dev_cu9hpYzo.", "on", null]], "records": {"recipes": {"dev_-4U9m2ZT.": 1, "dev_xqv9I0Ia.": 1}, "mealplan": {"dev_-4U9m2ZT.": 1, "dev_xqv9I0Ia.": 1}}}
+- screenshots allowed in org.plentysoftware.recipes before its first start (su)
+- uninstalled and installed again: {"devices": [["s1:8yh1mH1NWt7XEf3Nj43loVz2KJMBG5GsOCO6Ajips0xtf8H9Ew", "dev_xqv9I0Ia.", "removed", null], ["s1:VNdxJFaca2z6A2gMPXpLbBMcPuIOvm-z-xv3n5P20PZ4et_MNWk", "dev_-4U9m2ZT.", "on", null], ["s1:d7Kfrmb0NPGw3dSlzxUMA8nX6yCjPyvHRLZFDqoVmDJMXJx32SpAFGOzpuZqGivxcPClZHDX", "dev_cu9hpYzo.", "removed", "dev_BjSIEaeG-PRp"], ["s1:d7Kfrmb0NPGw3dSlzxUMA8nX6yCjPyvHRLZFDqoVmDJMXJx32SpAFGOzpuZqGivxcPClZHDX", "dev_BjSIEaeG.", "on", null]], "records": {"recipes": {"dev_-4U9m2ZT.": 1, "dev_xqv9I0Ia.": 1}, "mealplan": {"dev_-4U9m2ZT.": 1, "dev_xqv9I0Ia.": 1}}}
+- left and joined again: {"devices": [["s1:8yh1mH1NWt7XEf3Nj43loVz2KJMBG5GsOCO6Ajips0xtf8H9Ew", "dev_xqv9I0Ia.", "removed", null], ["s1:VNdxJFaca2z6A2gMPXpLbBMcPuIOvm-z-xv3n5P20PZ4et_MNWk", "dev_-4U9m2ZT.", "on", null], ["s1:d7Kfrmb0NPGw3dSlzxUMA8nX6yCjPyvHRLZFDqoVmDJMXJx32SpAFGOzpuZqGivxcPClZHDX", "dev_cu9hpYzo.", "removed", "dev_BjSIEaeG-PRp"], ["s1:d7Kfrmb0NPGw3dSlzxUMA8nX6yCjPyvHRLZFDqoVmDJMXJx32SpAFGOzpuZqGivxcPClZHDX", "dev_BjSIEaeG.", "on", null], ["s1:d7Kfrmb0NPGw3dSlzxUMA8nX6yCjPyvHRLZFDqoVmDJMXJx32SpAFGOzpuZqGivxcPClZHDX", "dev_zCr8vg0U.", "on", null]], "records": {"recipes": {"dev_-4U9m2ZT.": 1, "dev_xqv9I0Ia.": 1}, "mealplan": {"dev_-4U9m2ZT.": 1, "dev_xqv9I0Ia.": 1}}}
+3 problems
 ```

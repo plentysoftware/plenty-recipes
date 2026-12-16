@@ -1,0 +1,133 @@
+# screens-rust-small-phone: success
+
+- commit: f83ea2e82483ba53f3aefac9c405f6d237b0e4a7
+- ref: rust
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49854208351
+- time: 2026-12-16T17:46:41Z
+
+## Errors
+```
+```
+## End of the log
+```
+> Task :shell:bundleLibRuntimeToDirDebug
+> Task :shell:writeDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:checkDebugAarMetadata
+> Task :app:compileDebugNavigationResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :shell:extractDeepLinksDebug
+> Task :app:mergeLibDexDebug
+> Task :shell:mapDebugSourceSetPaths
+> Task :shell:compileDebugLibraryResources
+> Task :app:mergeDebugResources
+
+> Task :shell:processDebugManifest
+/home/runner/work/plenty-recipes/plenty-recipes/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:79:9-80:96 Warning:
+	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:79 to replace other declarations but no other declaration present
+
+> Task :app:mergeDebugJniLibFolders
+
+> Task :app:processDebugMainManifest
+/home/runner/work/plenty-recipes/plenty-recipes/android/app/src/main/AndroidManifest.xml:33:37-70 Warning:
+	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
+The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
+/home/runner/work/plenty-recipes/plenty-recipes/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/plenty-recipes/plenty-recipes/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+
+> Task :app:processDebugManifest
+> Task :shell:mergeDebugJniLibFolders
+> Task :shell:mergeDebugNativeLibs NO-SOURCE
+> Task :shell:copyDebugJniLibsProjectOnly
+> Task :app:mergeExtDexDebug
+> Task :app:validateSigningDebug
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeDebugNativeLibs
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libocrs.so, libplenty_recipes.so, librten.so. Run with --info option to learn more.
+
+> Task :app:processDebugResources
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:checkDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797440680481.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 5m 29s
+53 actionable tasks: 53 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+Screen: small-phone, 720x1280, text 1x
+
+## light
+
+- Settings > Plenty Connect: opened a new screen
+- Settings > Plenty Connect > Scan the QR code: opened a dialog
+- Settings > Plenty Connect > Paste a join link: changed something on the page
+- Settings > Other ways to sync: opened a new screen
+- Settings > Other ways to sync > Sync with another device, Off: opened a new screen
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
+- Settings > Your data: opened a new screen
+- Settings > Your data > Choose what to export: opened a new screen
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+- Settings > Your data > Transfer between devices: opened a new screen
+- Settings > Your data > Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.: opened another app (com.google.android.documentsui)
+- Settings > Your data > What's stored: changed something on the page
+- Settings > Backups: opened a new screen
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+- Settings > Backups > How often, Off: changed something on the page
+- Settings > Backups > Keep, The newest 7: changed something on the page
+- Settings > Backups > Password for backups: changed something on the page
+- Settings > Backups > Back up now, Never: changed something on the page
+- Settings > Recycle bin: opened a new screen
+- Settings > Recycle bin > Use the recycle bin: changed something on the page
+- Settings > Recipes and meal plan: opened a new screen
+- Settings > Recipes and meal plan > Serves, for new recipes, 4: opened a new screen
+- Settings > Recipes and meal plan > Sort recipes by, Newest first: opened a new screen
+- Settings > Recipes and meal plan > Convert amounts: changed something on the page
+- Settings > Recipes and meal plan > Show nutrition: changed something on the page
+- Settings > Recipes and meal plan > Meals on the plan, Lunch, Dinner, Other: opened a new screen
+- Settings > Recipes and meal plan > Share the meal plan with the household: changed something on the page
+- Settings > Shopping list: opened a new screen
+- Settings > Shopping list > Where things go, Plenty Recipes' own list: changed something on the page
+- Settings > Shopping list > Shop tab: **nothing happened**
+- Settings > Shopping list > Home Assistant list, Shopping List: changed something on the page
+- Settings > Shopping list > Connect Home Assistant here: changed something on the page
+- Settings > Shopping list > About Restock: changed something on the page
+- Settings > Make it yours: opened a new screen
+- Settings > Make it yours > Add the Today widget: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Make it yours > Widget style, Match the app: changed something on the page
+- Settings > Privacy and security: opened a new screen
+- Settings > Privacy and security > App lock, Off: opened a new screen
+- Settings > Privacy and security > Hide from screenshots: changed something on the page
+
+## dark (true black)
+
+- Settings > Plenty Connect: opened a new screen
+- Settings > Other ways to sync: opened a new screen
+- Settings > Your data: opened a new screen
+- Settings > Backups: opened a new screen
+- Settings > Recycle bin: opened a new screen
+- Settings > Recipes and meal plan: opened a new screen
+- Settings > Shopping list: opened a new screen
+- Settings > Make it yours: opened a new screen
+
+## The icon on the home screen
+
+59 problems
+```

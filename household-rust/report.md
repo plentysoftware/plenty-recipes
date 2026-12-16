@@ -2,54 +2,18 @@
 
 ## Problems
 
-- The screenshot for **light: first open 1** came out empty
-- The screenshot for **light: main screen** came out empty
-- The screenshot for **light: main screen: From your other phone (recipe), Easy** came out empty
-- The screenshot for **light: main screen: From your other phone (recipe), Easy > Share (changed)** came out empty
-- The screenshot for **light: main screen: From your other phone (recipe), Easy > Edit (changed)** came out empty
-- The screenshot for **light: main screen: From your other phone (recipe), Easy > More (changed)** came out empty
-- The screenshot for **light: main screen: From your other phone (recipe), Easy > Change photo (changed)** came out empty
-- The screenshot for **light: main screen: From your old phone (recipe), Easy** came out empty
-- The screenshot for **light: main screen: From your old phone (recipe), Easy > Share (changed)** came out empty
-- The screenshot for **light: main screen: From your old phone (recipe), Easy > Edit (changed)** came out empty
-- The screenshot for **light: main screen: From your old phone (recipe), Easy > More (changed)** came out empty
-- The screenshot for **light: main screen: From your old phone (recipe), Easy > Change photo (changed)** came out empty
-- The screenshot for **light: top bar Sort** came out empty
-- The screenshot for **light: top bar Mine** came out empty
-- The screenshot for **light: top bar Family** came out empty
-- The screenshot for **light: top bar Favourites** came out empty
-- The screenshot for **light: top bar Under 30 min** came out empty
-- The screenshot for **light: top bar Easy** came out empty
-- The screenshot for **light: top bar Not cooked lately** came out empty
-- The screenshot for **light: settings** came out empty
-- The screenshot for **Settings > Plenty Connect** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync now (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes** came out empty
 - Nothing happened after tapping **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes**
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Recipes** came out empty
 - Fresh install: 2 things from Declan's old phone didn't come back (still on the old phone's name: the app doesn't take them over with ConnectRestore yet)
-- The screenshot for **reinstalled: first open 1** came out empty
-- The screenshot for **reinstalled: after Use Plenty Connect** came out empty
-- The screenshot for **reinstalled: first open 2** came out empty
-- The screenshot for **reinstalled: main screen** came out empty
-- The screenshot for **Plenty Connect page** came out empty
-- The screenshot for **left Plenty Connect** came out empty
-- The screenshot for **join screen** came out empty
 - Leave and join again: the app got a new device instead of its own back (its things aren't its own any more)
+- screenshots allowed in org.plentysoftware.recipes.debug before its first start (run-as)
+
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 
 ## Plenty Connect app first
 
+
+- screenshots allowed in org.plentysoftware.connect.debug before its first start (run-as)
 
 ![Plenty Connect app: joined](shots/001-plenty-connect-app-joined.png)  
 Plenty Connect app: joined
@@ -195,7 +159,9 @@ Settings > Plenty Connect > Sync in the background, Every 15 minutes > Recipes
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:wi-T20rtsG5VV55CmmgEW5ROT2hLTsGQyvutAOcGQVwrCSlSOw", "dev_beXFXdC_.", "removed", null], ["s1:JNDrdWswuftMrOEMboXStS-IPkmYR0zr-Pfqg7AWMgH01LFlne8", "dev_2MJDqZj5.", "on", null], ["s1:ZjEQ7Uzr7LdyVuHPOziLc_YLK0RTTjPjpQtDajEtfYOiw97F5PXYxumtGYQye59su3pNfS6f", "dev_ZCqRu8SA.", "on", null]], "records": {"recipes": {"dev_2MJDqZj5.": 1, "dev_beXFXdC_.": 1}, "mealplan": {"dev_2MJDqZj5.": 1, "dev_beXFXdC_.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:VKNRV09pJEbSm-2EgtYf_Eg34IPcqO7ccKZAgFuQtop1nJg76g", "dev_Ja023dMo.", "removed", null], ["s1:l9pL5JYwK9bzfF7czZdub1rJBzHC1wf-5r9kyRkzrtCXyw8qxPw", "dev_lY2AeCr5.", "on", null], ["s1:mri0as0MJUEAn6mCadueL56fEm-3mNUf9xUFUnxq7zdVjmbwfxPZPlZmF4e3f6s3DtKSaft6", "dev_R-PRpj-X.", "on", null]], "records": {"recipes": {"dev_Ja023dMo.": 1, "dev_lY2AeCr5.": 1}, "mealplan": {"dev_Ja023dMo.": 1, "dev_lY2AeCr5.": 1}}}
+
+- screenshots allowed in org.plentysoftware.recipes.debug before its first start (run-as)
 
 ![reinstalled: first open 1](shots/035-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -206,7 +172,7 @@ reinstalled: after Use Plenty Connect
 ![reinstalled: first open 2](shots/037-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-- uninstalled and installed again: {"devices": [["s1:wi-T20rtsG5VV55CmmgEW5ROT2hLTsGQyvutAOcGQVwrCSlSOw", "dev_beXFXdC_.", "removed", null], ["s1:JNDrdWswuftMrOEMboXStS-IPkmYR0zr-Pfqg7AWMgH01LFlne8", "dev_2MJDqZj5.", "on", null], ["s1:ZjEQ7Uzr7LdyVuHPOziLc_YLK0RTTjPjpQtDajEtfYOiw97F5PXYxumtGYQye59su3pNfS6f", "dev_ZCqRu8SA.", "removed", "dev_S2PATyi9ePiA"], ["s1:ZjEQ7Uzr7LdyVuHPOziLc_YLK0RTTjPjpQtDajEtfYOiw97F5PXYxumtGYQye59su3pNfS6f", "dev_S2PATyi9.", "on", null]], "records": {"recipes": {"dev_2MJDqZj5.": 1, "dev_beXFXdC_.": 1}, "mealplan": {"dev_2MJDqZj5.": 1, "dev_beXFXdC_.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:VKNRV09pJEbSm-2EgtYf_Eg34IPcqO7ccKZAgFuQtop1nJg76g", "dev_Ja023dMo.", "removed", null], ["s1:l9pL5JYwK9bzfF7czZdub1rJBzHC1wf-5r9kyRkzrtCXyw8qxPw", "dev_lY2AeCr5.", "on", null], ["s1:mri0as0MJUEAn6mCadueL56fEm-3mNUf9xUFUnxq7zdVjmbwfxPZPlZmF4e3f6s3DtKSaft6", "dev_R-PRpj-X.", "removed", "dev_H1aH6DBsAtdK"], ["s1:mri0as0MJUEAn6mCadueL56fEm-3mNUf9xUFUnxq7zdVjmbwfxPZPlZmF4e3f6s3DtKSaft6", "dev_H1aH6DBs.", "on", null]], "records": {"recipes": {"dev_Ja023dMo.": 1, "dev_lY2AeCr5.": 1}, "mealplan": {"dev_Ja023dMo.": 1, "dev_lY2AeCr5.": 1}}}
 
 ![reinstalled: main screen](shots/038-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -220,7 +186,7 @@ left Plenty Connect
 ![join screen](shots/041-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:wi-T20rtsG5VV55CmmgEW5ROT2hLTsGQyvutAOcGQVwrCSlSOw", "dev_beXFXdC_.", "removed", null], ["s1:JNDrdWswuftMrOEMboXStS-IPkmYR0zr-Pfqg7AWMgH01LFlne8", "dev_2MJDqZj5.", "on", null], ["s1:ZjEQ7Uzr7LdyVuHPOziLc_YLK0RTTjPjpQtDajEtfYOiw97F5PXYxumtGYQye59su3pNfS6f", "dev_ZCqRu8SA.", "removed", "dev_S2PATyi9ePiA"], ["s1:ZjEQ7Uzr7LdyVuHPOziLc_YLK0RTTjPjpQtDajEtfYOiw97F5PXYxumtGYQye59su3pNfS6f", "dev_S2PATyi9.", "on", null], ["s1:ZjEQ7Uzr7LdyVuHPOziLc_YLK0RTTjPjpQtDajEtfYOiw97F5PXYxumtGYQye59su3pNfS6f", "dev_2tKinGGd.", "on", null]], "records": {"recipes": {"dev_2MJDqZj5.": 1, "dev_beXFXdC_.": 1}, "mealplan": {"dev_2MJDqZj5.": 1, "dev_beXFXdC_.": 1}}}
+- left and joined again: {"devices": [["s1:VKNRV09pJEbSm-2EgtYf_Eg34IPcqO7ccKZAgFuQtop1nJg76g", "dev_Ja023dMo.", "removed", null], ["s1:l9pL5JYwK9bzfF7czZdub1rJBzHC1wf-5r9kyRkzrtCXyw8qxPw", "dev_lY2AeCr5.", "on", null], ["s1:mri0as0MJUEAn6mCadueL56fEm-3mNUf9xUFUnxq7zdVjmbwfxPZPlZmF4e3f6s3DtKSaft6", "dev_R-PRpj-X.", "removed", "dev_H1aH6DBsAtdK"], ["s1:mri0as0MJUEAn6mCadueL56fEm-3mNUf9xUFUnxq7zdVjmbwfxPZPlZmF4e3f6s3DtKSaft6", "dev_H1aH6DBs.", "on", null], ["s1:mri0as0MJUEAn6mCadueL56fEm-3mNUf9xUFUnxq7zdVjmbwfxPZPlZmF4e3f6s3DtKSaft6", "dev_hLy4-urh.", "on", null]], "records": {"recipes": {"dev_Ja023dMo.": 1, "dev_lY2AeCr5.": 1}, "mealplan": {"dev_Ja023dMo.": 1, "dev_lY2AeCr5.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -238,5 +204,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.33.0 on port 8787, data in /tmp/household-EmL3JK
+Plenty Connect 0.33.0 on port 8787, data in /tmp/household-sXw0ID
 ```

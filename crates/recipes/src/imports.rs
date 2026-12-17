@@ -66,6 +66,8 @@ pub struct Got {
     pub photos: Vec<(String, Vec<u8>)>,
     /// The app's own shopping list (a Plenty Recipes file that had it ticked).
     pub shop: Vec<ShopItem>,
+    /// Recipes that waited in the bin (a Plenty Recipes backup from 17 Dec on), their photos keyed as the recipes'.
+    pub bin: Vec<crate::bin::Binned>,
 }
 
 impl Got {
@@ -294,6 +296,22 @@ fn own_export(text: &str, files: &[(String, Vec<u8>)]) -> Result<Got, Problem> {
             .filter(|p| !p.is_empty())
             .collect();
         got.recipes.push(r);
+    }
+    for b in json::objects(&o, crate::export::BIN_KEY)
+        .into_iter()
+        .take(10_000)
+    {
+        let mut b = crate::bin::Binned::from_json(b);
+        b.recipe.photo = photo(&b.recipe.photo.clone(), &mut got);
+        b.recipe.pages = b
+            .recipe
+            .pages
+            .clone()
+            .iter()
+            .map(|p| photo(p, &mut got))
+            .filter(|p| !p.is_empty())
+            .collect();
+        got.bin.push(b);
     }
     got.books = json::objects(&o, "books")
         .into_iter()

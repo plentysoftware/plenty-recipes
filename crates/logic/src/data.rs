@@ -19,6 +19,9 @@ use crate::keep::{Kept, Problem};
 use crate::phone::{Ids, Phone};
 use crate::{count, fill, w};
 
+/// How long the bin keeps things (30 days, ms).
+const BIN_KEEP_MS: i64 = recipes::bin::DAYS * 86_400_000;
+
 /// The most a backup may be for Plenty Connect's locked copy.
 pub const CONNECT_MAX: usize = 8 * 1024 * 1024;
 /// The longest side a photo brought in is kept at.
@@ -179,14 +182,20 @@ pub fn take_settings(k: &mut Kept, v: &Value) -> usize {
     n
 }
 
-/// The app's own zip of what's ticked: (name, bytes).
+/// The app's own zip of what's ticked: (name, bytes). With recipes ticked, your recipes in the bin go too (17 Dec,
+/// Declan: every backup carries the bin).
 pub fn own_zip(
     k: &Kept,
     t: Ticks,
     local: jiff::civil::DateTime,
 ) -> Result<(String, Vec<u8>), String> {
     let empty_r: Vec<Recipe> = Vec::new();
-    let bytes = export::zip(
+    let bin = if t.recipes {
+        k.bin().unwrap_or_default()
+    } else {
+        Vec::new()
+    };
+    let bytes = export::zip_with_bin(
         &Export {
             recipes: if t.recipes { &k.recipes } else { &empty_r },
             books: if t.books { &k.books } else { &[] },
@@ -194,6 +203,7 @@ pub fn own_zip(
             history: if t.history { &k.history } else { &[] },
             shop: if t.shop { &k.shop } else { &[] },
         },
+        &bin,
         &Folder(k),
     )?;
     Ok((export::file_name(local), bytes))
@@ -328,6 +338,35 @@ pub fn take_in(k: &mut Kept, phone: &dyn Phone, got: Got, t: Ticks) -> Result<Br
             }
             added.push(r.id.clone());
             fixed.push(r);
+        }
+    }
+    if t.recipes {
+        // what waited in the bin goes back in the bin with its time, never live, never over a recipe here with its
+        // id (live or binned), and not once it has waited 30 days
+        for b in &got.bin {
+            if b.recipe.id.is_empty()
+                || b.deleted <= 0
+                || now.saturating_sub(b.deleted) >= BIN_KEEP_MS
+            {
+                continue;
+            }
+            let mut r = b.recipe.clone();
+            r.photo = name_of(&r.photo);
+            r.pages = r
+                .pages
+                .iter()
+                .map(|p| name_of(p))
+                .filter(|p| !p.is_empty())
+                .collect();
+            r.remote.clear();
+            r.rev = 0;
+            r.dirty = false;
+            r.owner.clear();
+            r.view_only = false;
+            if !t.books {
+                r.books.clear();
+            }
+            let _ = k.bin_from_backup(&r, b.deleted, now);
         }
     }
     for r in fixed.iter().rev() {
@@ -670,5 +709,44 @@ mod tests {
             a.state.settings[SHOP]["ha_url"],
             json!("http://ha.lan:8123")
         );
+    }
+
+    #[test]
+    fn the_bin_goes_in_the_backup_and_comes_back_to_the_bin() {
+        let (ad, bd) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
+        let f = Fake::new(1_796_511_600_000, None);
+        let mut a = Kept::open(ad.path()).unwrap();
+        for (id, name) in [("r1", "Soup"), ("r2", "Stew")] {
+            a.put_recipe(
+                Recipe {
+                    id: id.into(),
+                    name: name.into(),
+                    ingredients: vec![Ingredient::line("1 onion")],
+                    ..Recipe::default()
+                },
+                1,
+            )
+            .unwrap();
+        }
+        let when = f.now() - 86_400_000;
+        a.bin_recipe("r2", when).unwrap();
+        let (name, bytes) = backup(&a, at(), 1).unwrap();
+
+        let mut b = Kept::open(bd.path()).unwrap();
+        bring_in(&mut b, &f, &bytes, Some(&name), Ticks::ALL).unwrap();
+        assert_eq!(b.recipes.len(), 1);
+        assert_eq!(b.recipes[0].name, "Soup");
+        let bin = b.bin().unwrap();
+        assert_eq!(bin.len(), 1);
+        assert_eq!(bin[0].recipe.id, "r2");
+        assert_eq!(bin[0].recipe.name, "Stew");
+        assert_eq!(bin[0].deleted, when);
+
+        // again: nothing more in the bin, and nothing from it comes back to life
+        bring_in(&mut b, &f, &bytes, Some(&name), Ticks::ALL).unwrap();
+        let bin = b.bin().unwrap();
+        assert_eq!(bin.len(), 1);
+        assert_eq!(bin[0].deleted, when);
+        assert!(b.recipes.iter().all(|r| r.name == "Soup"));
     }
 }

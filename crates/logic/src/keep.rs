@@ -528,6 +528,22 @@ impl Kept {
         Ok(Some(r))
     }
 
+    /// Puts a recipe from a backup's bin back in the bin with when it was deleted: never live, never over a recipe
+    /// here with its id (live or binned). Whether it went in.
+    pub fn bin_from_backup(&self, r: &Recipe, deleted: i64, now: i64) -> Result<bool, Problem> {
+        if r.id.is_empty() || self.store.get(coll::RECIPE, &r.id)?.is_some() {
+            return Ok(false);
+        }
+        self.store
+            .put(coll::RECIPE, &r.id, Value::Object(r.to_json()), now)?;
+        if let Err(e) = self.store.delete(coll::RECIPE, &r.id, deleted) {
+            // never left live
+            let _ = self.store.forget(coll::RECIPE, &r.id);
+            return Err(e.into());
+        }
+        Ok(true)
+    }
+
     /// Empties the bin of what has waited 30 days (or everything). Returns how many went.
     pub fn empty_bin(&self, now: i64, all: bool) -> Result<usize, Problem> {
         Ok(self.store.empty_bin(now, all)?)

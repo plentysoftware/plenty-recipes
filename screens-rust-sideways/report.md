@@ -100,38 +100,36 @@ None.
   - Vibrate: switched on, then back
 - `045.png` sideways: Settings › Notifications › Keep ringing, Until I stop it (over the page)
   - Keep ringing, Until I stop it: opened a dialog
-- `046.png` sideways: Settings › Notifications › Show over the lock screen (switched)
-  - Show over the lock screen: switched on, then back
-- `047.png` sideways: Settings › Notifications › Keep the screen on while cooking (switched)
+- `046.png` sideways: Settings › Notifications › Keep the screen on while cooking (switched)
   - Keep the screen on while cooking: switched on, then back
   - Notification settings: opened another app or Android's own screen
-- `048.png` sideways: Settings › Permissions
+- `047.png` sideways: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed. Shows running timers, and rings when one is done.: opened another app or Android's own screen
   - Full-screen alerts, Allowed. Lets Time's up fill the screen when the phone is locked.: opened another app or Android's own screen
   - Do Not Disturb access, Not allowed. Timers use the alarm sound, which Do Not Disturb lets through by default. Allow this so they ring through Do Not Disturb even when alarms are turned off there.: opened another app or Android's own screen
   - Camera, Not allowed. Takes a photo of a dish or of cookbook pages to read. Only asked for when you tap Take a photo.: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `049.png` sideways: Settings › Make it yours
+- `048.png` sideways: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Today widget: opened another app or Android's own screen
-- `050.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
+- `049.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `051.png` sideways: Settings › Make it yours › Theme, Follow phone (over the page)
+- `050.png` sideways: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
-- `052.png` sideways: Settings › Make it yours › App colour (a list of 10)
+- `051.png` sideways: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `053.png` sideways: Settings › Make it yours › Accent (a list of 10)
+- `052.png` sideways: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `054.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `053.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `055.png` sideways: Settings › Make it yours › Home Assistant colour (over the page)
+- `054.png` sideways: Settings › Make it yours › Home Assistant colour (over the page)
   - Home Assistant colour: opened a dialog
-- `056.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+- `055.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `057.png` sideways: Settings › Make it yours › Corners, Round (over the page)
+- `056.png` sideways: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `058.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
+- `057.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `059.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `058.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog

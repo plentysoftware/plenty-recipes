@@ -100,106 +100,104 @@ None.
   - Vibrate: switched on, then back
 - `045.png` tablet: Settings › Notifications › Keep ringing, Until I stop it (over the page)
   - Keep ringing, Until I stop it: opened a dialog
-- `046.png` tablet: Settings › Notifications › Show over the lock screen (switched)
-  - Show over the lock screen: switched on, then back
-- `047.png` tablet: Settings › Notifications › Keep the screen on while cooking (switched)
+- `046.png` tablet: Settings › Notifications › Keep the screen on while cooking (switched)
   - Keep the screen on while cooking: switched on, then back
   - Notification settings: opened another app or Android's own screen
-- `048.png` tablet: Settings › Permissions
+- `047.png` tablet: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed. Shows running timers, and rings when one is done.: opened another app or Android's own screen
   - Full-screen alerts, Allowed. Lets Time's up fill the screen when the phone is locked.: opened another app or Android's own screen
   - Do Not Disturb access, Not allowed. Timers use the alarm sound, which Do Not Disturb lets through by default. Allow this so they ring through Do Not Disturb even when alarms are turned off there.: opened another app or Android's own screen
   - Camera, Not allowed. Takes a photo of a dish or of cookbook pages to read. Only asked for when you tap Take a photo.: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `049.png` tablet: Settings › Make it yours
+- `048.png` tablet: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Today widget: opened another app or Android's own screen
-- `050.png` tablet: Settings › Make it yours › Widget style, Match the app (over the page)
+- `049.png` tablet: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `051.png` tablet: Settings › Make it yours › Theme, Follow phone (over the page)
+- `050.png` tablet: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
-- `052.png` tablet: Settings › Make it yours › App colour (a list of 10)
+- `051.png` tablet: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `053.png` tablet: Settings › Make it yours › Accent (a list of 10)
+- `052.png` tablet: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `054.png` tablet: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `053.png` tablet: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `055.png` tablet: Settings › Make it yours › Home Assistant colour (over the page)
+- `054.png` tablet: Settings › Make it yours › Home Assistant colour (over the page)
   - Home Assistant colour: opened a dialog
-- `056.png` tablet: Settings › Make it yours › Style, Plenty (over the page)
+- `055.png` tablet: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `057.png` tablet: Settings › Make it yours › Corners, Round (over the page)
+- `056.png` tablet: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `058.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
+- `057.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `059.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `058.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `060.png` tablet: Settings › Accessibility
+- `059.png` tablet: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `061.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+- `060.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `062.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `061.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `063.png` tablet: Settings › Accessibility › Bold text (switched)
+- `062.png` tablet: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `064.png` tablet: Settings › Accessibility › High contrast (switched)
+- `063.png` tablet: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `065.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `064.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `066.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+- `065.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `067.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+- `066.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `068.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `067.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `069.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+- `068.png` tablet: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `070.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `069.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `071.png` tablet: Settings › Accessibility › No swiping (switched)
+- `070.png` tablet: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `072.png` tablet: Settings › Accessibility › Less motion (switched)
+- `071.png` tablet: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `073.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `072.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `074.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+- `073.png` tablet: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `075.png` tablet: Settings › Language and region
+- `074.png` tablet: Settings › Language and region
   - Language and region: opened Language and region
-- `076.png` tablet: Settings › Language and region › Language, English (over the page)
+- `075.png` tablet: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `077.png` tablet: Settings › Language and region › Region, As the phone: United States (a list of 14)
+- `076.png` tablet: Settings › Language and region › Region, As the phone: United States (a list of 14)
   - Region, As the phone: United States: opened a list of 14 choices
-- `078.png` tablet: Settings › Language and region › Format
+- `077.png` tablet: Settings › Language and region › Format
   - Format: opened Format
-- `079.png` tablet: Settings › Language and region › Format › Units, Region default: Imperial (over the page)
+- `078.png` tablet: Settings › Language and region › Format › Units, Region default: Imperial (over the page)
   - Units, Region default: Imperial: opened a dialog
-- `080.png` tablet: Settings › Language and region › Format › Temperature, Region default: Fahrenheit (°F) (over the page)
+- `079.png` tablet: Settings › Language and region › Format › Temperature, Region default: Fahrenheit (°F) (over the page)
   - Temperature, Region default: Fahrenheit (°F): opened a dialog
-- `081.png` tablet: Settings › Language and region › Format › Currency, Region default: USD (a list of 14)
+- `080.png` tablet: Settings › Language and region › Format › Currency, Region default: USD (a list of 14)
   - Currency, Region default: USD: opened a list of 14 choices
-- `082.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `081.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `083.png` tablet: Settings › Language and region › Format › Date format, Region default: 12/17/2026 (a list of 10)
+- `082.png` tablet: Settings › Language and region › Format › Date format, Region default: 12/17/2026 (a list of 10)
   - Date format, Region default: 12/17/2026: opened a list of 10 choices
-- `084.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `083.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `085.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Sunday (over the page)
+- `084.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Sunday (over the page)
   - First day of the week, Region default: Sunday: opened a dialog
-- `086.png` tablet: Settings › Format
+- `085.png` tablet: Settings › Format
   - Format: opened Format
-- `087.png` tablet: Settings › Privacy and security
+- `086.png` tablet: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `088.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+- `087.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `089.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+- `088.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-  - Help: did nothing on screen
-- `090.png` tablet: Settings › About
+  - Help: opened another app or Android's own screen
+- `089.png` tablet: Settings › About
   - About: opened About
-- `091.png` tablet: Settings › About › Version, 0.21.0 (over the page)
+- `090.png` tablet: Settings › About › Version, 0.21.0 (over the page)
   - Version, 0.21.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - Privacy: opened another app or Android's own screen

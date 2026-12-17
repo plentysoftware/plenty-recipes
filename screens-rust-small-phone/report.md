@@ -100,69 +100,67 @@ None.
   - Vibrate: switched on, then back
 - `045.png` small-phone: Settings › Notifications › Keep ringing, Until I stop it (over the page)
   - Keep ringing, Until I stop it: opened a dialog
-- `046.png` small-phone: Settings › Notifications › Show over the lock screen (switched)
-  - Show over the lock screen: switched on, then back
-- `047.png` small-phone: Settings › Notifications › Keep the screen on while cooking (switched)
+- `046.png` small-phone: Settings › Notifications › Keep the screen on while cooking (switched)
   - Keep the screen on while cooking: switched on, then back
   - Notification settings: opened another app or Android's own screen
-- `048.png` small-phone: Settings › Permissions
+- `047.png` small-phone: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed. Shows running timers, and rings when one is done.: opened another app or Android's own screen
   - Full-screen alerts, Allowed. Lets Time's up fill the screen when the phone is locked.: opened another app or Android's own screen
   - Do Not Disturb access, Not allowed. Timers use the alarm sound, which Do Not Disturb lets through by default. Allow this so they ring through Do Not Disturb even when alarms are turned off there.: opened another app or Android's own screen
   - Camera, Not allowed. Takes a photo of a dish or of cookbook pages to read. Only asked for when you tap Take a photo.: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `049.png` small-phone: Settings › Make it yours
+- `048.png` small-phone: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Today widget: opened another app or Android's own screen
-- `050.png` small-phone: Settings › Make it yours › Widget style, Match the app (over the page)
+- `049.png` small-phone: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `051.png` small-phone: Settings › Make it yours › Theme, Follow phone (over the page)
+- `050.png` small-phone: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
-- `052.png` small-phone: Settings › Make it yours › App colour (a list of 10)
+- `051.png` small-phone: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `053.png` small-phone: Settings › Make it yours › Accent (a list of 10)
+- `052.png` small-phone: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `054.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `053.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `055.png` small-phone: Settings › Make it yours › Home Assistant colour (over the page)
+- `054.png` small-phone: Settings › Make it yours › Home Assistant colour (over the page)
   - Home Assistant colour: opened a dialog
-- `056.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
+- `055.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `057.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
+- `056.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `058.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
+- `057.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `059.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `058.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `060.png` small-phone: Settings › Accessibility
+- `059.png` small-phone: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `061.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
+- `060.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `062.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `061.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `063.png` small-phone: Settings › Accessibility › Bold text (switched)
+- `062.png` small-phone: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `064.png` small-phone: Settings › Accessibility › High contrast (switched)
+- `063.png` small-phone: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `065.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `064.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `066.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
+- `065.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `067.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
+- `066.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `068.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `067.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `069.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
+- `068.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `070.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `069.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `071.png` small-phone: Settings › Accessibility › No swiping (switched)
+- `070.png` small-phone: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `072.png` small-phone: Settings › Accessibility › Less motion (switched)
+- `071.png` small-phone: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `073.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `072.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `074.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
+- `073.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen

@@ -182,8 +182,8 @@ None.
   - Currency, Region default: USD: opened a list of 14 choices
 - `082.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `083.png` tablet: Settings › Language and region › Format › Date format, Region default: 12/16/2026 (a list of 10)
-  - Date format, Region default: 12/16/2026: opened a list of 10 choices
+- `083.png` tablet: Settings › Language and region › Format › Date format, Region default: 12/17/2026 (a list of 10)
+  - Date format, Region default: 12/17/2026: opened a list of 10 choices
 - `084.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
 - `085.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Sunday (over the page)
@@ -196,7 +196,7 @@ None.
   - App lock, Off: opened a list of 16 choices
 - `089.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-  - Help: opened another app or Android's own screen
+  - Help: did nothing on screen
 - `090.png` tablet: Settings › About
   - About: opened About
 - `091.png` tablet: Settings › About › Version, 0.21.0 (over the page)

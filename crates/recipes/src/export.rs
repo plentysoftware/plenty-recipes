@@ -9,6 +9,7 @@ use std::io::Write;
 use base64::Engine as _;
 use serde_json::{json, Map, Value};
 
+use crate::bin::Binned;
 use crate::recipe::{Book, Cooked, PlanEntry, Recipe, ShopItem};
 use crate::schema;
 
@@ -127,9 +128,23 @@ pub struct Export<'a> {
     pub shop: &'a [ShopItem],
 }
 
+/// The recycle bin's key in `plenty-recipes.json` (17 Dec): your recipes waiting there, each as 0.20.4's bin file
+/// held one (the recipe with `deleted`). 0.20.4 and the first Rust builds leave it.
+pub const BIN_KEY: &str = "bin";
+
 /// The app's own zip.
 pub fn zip(e: &Export<'_>, photos: &dyn Photos) -> Result<Vec<u8>, String> {
+    zip_with_bin(e, &[], photos)
+}
+
+/// [`zip`], with your recipes in the bin under [`BIN_KEY`] and their photos after the others' (in the same budget).
+pub fn zip_with_bin(
+    e: &Export<'_>,
+    bin: &[Binned],
+    photos: &dyn Photos,
+) -> Result<Vec<u8>, String> {
     let mine: Vec<&Recipe> = e.recipes.iter().filter(|r| r.is_mine()).collect();
+    let binned: Vec<&Binned> = bin.iter().filter(|b| b.recipe.is_mine()).collect();
     let mut o = Map::new();
     o.insert("app".into(), json!("Plenty Recipes"));
     o.insert("version".into(), json!(1));
@@ -167,10 +182,21 @@ pub fn zip(e: &Export<'_>, photos: &dyn Photos) -> Result<Vec<u8>, String> {
             Value::Array(e.shop.iter().map(|i| Value::Object(i.to_json())).collect()),
         );
     }
+    if !binned.is_empty() {
+        o.insert(
+            BIN_KEY.into(),
+            Value::Array(binned.iter().map(|b| Value::Object(b.to_json())).collect()),
+        );
+    }
     let mut z = ZipOut::new();
     let text = serde_json::to_string_pretty(&Value::Object(o)).map_err(|_| "json".to_string())?;
     z.put("plenty-recipes.json", text.as_bytes())?;
-    put_photos(&mut z, &mine, photos)?;
+    let with_bin: Vec<&Recipe> = mine
+        .iter()
+        .copied()
+        .chain(binned.iter().map(|b| &b.recipe))
+        .collect();
+    put_photos(&mut z, &with_bin, photos)?;
     for r in &mine {
         let s = serde_json::to_string_pretty(&Value::Object(schema::to_json(r)))
             .map_err(|_| "json".to_string())?;

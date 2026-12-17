@@ -100,12 +100,10 @@ None.
   - Vibrate: switched on, then back
 - `045.png` large-text: Settings › Notifications › Keep ringing, Until I stop it (over the page)
   - Keep ringing, Until I stop it: opened a dialog
-- `046.png` large-text: Settings › Notifications › Show over the lock screen (switched)
-  - Show over the lock screen: switched on, then back
-- `047.png` large-text: Settings › Notifications › Keep the screen on while cooking (switched)
+- `046.png` large-text: Settings › Notifications › Keep the screen on while cooking (switched)
   - Keep the screen on while cooking: switched on, then back
   - Notification settings: opened another app or Android's own screen
-- `048.png` large-text: Settings › Permissions
+- `047.png` large-text: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed. Shows running timers, and rings when one is done.: opened another app or Android's own screen
   - Full-screen alerts, Allowed. Lets Time's up fill the screen when the phone is locked.: opened another app or Android's own screen

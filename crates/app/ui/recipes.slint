@@ -788,9 +788,13 @@ export component RecipesWindow inherits PlentyWindow {
                 BarAction { label: root.w-more; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/more.svg"); has-icon: true; clicked => { root.select-more(); } }
             }
             // Recipes, empty
-            if root.tab == 0 && root.r-empty-title != "": Rectangle {
+            // it scrolls at large text, so the bottom bar keeps its place
+            if root.tab == 0 && root.r-empty-title != "": empty-f := Flickable {
                 vertical-stretch: 1;
-                VerticalLayout {
+                viewport-height: max(self.height, empty-lay.preferred-height);
+                empty-lay := VerticalLayout {
+                    width: empty-f.width;
+                    height: empty-f.viewport-height;
                     alignment: center;
                     padding: 24px;
                     spacing: 12px;

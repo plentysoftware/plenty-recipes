@@ -227,6 +227,10 @@ fn show_recipes(win: &RecipesWindow, st: &mut Ui) {
         win.set_r_empty_line(w("rc_empty_body").into());
         win.set_r_empty_button(w("rc_add_recipe").into());
         win.set_has_add(false);
+        // while empty: one line and one button, no search, sort or chips (Standard §6.2)
+        win.set_searchable(false);
+        win.set_has_sort(false);
+        win.set_chips(strings(Vec::new()));
     } else {
         win.set_r_empty_title(SharedString::new());
     }

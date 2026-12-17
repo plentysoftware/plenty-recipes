@@ -1,5 +1,11 @@
 # Plenty Recipes: status
 
+## Alignment round (18 Dec, on `rust`, goes out with 0.22.0)
+
+- Large text: the empty Recipes screen scrolls, so the bottom bar stays on screen (it was pushed off); while there are no recipes there's no search, sort or chips (Standard §6.2).
+- Settings › Notifications › Show over the lock screen is hidden while it does nothing (Plenty Core's ring always shows over the lock screen; comes back with Core's "not over the lock screen" choice).
+- 612ba04 and a40e570: Build 50075212180, Screens 50075212654 green.
+
 ## Version
 
 Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at b38a3d2`), on `main` and `rust`, VERSION_CODE 10 (APKs 101, 102, 103), on **Plenty Core 0.19.0** (daec657, Recipes' pieces released). Before it: 0.20.4 (beta), Kotlin.

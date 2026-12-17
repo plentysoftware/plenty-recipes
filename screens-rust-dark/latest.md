@@ -1,15 +1,16 @@
 # screens-rust-dark: success
 
-- commit: 56b574721803eb792523968d5d17418cb453ca53
+- commit: bf70239b68adb05e325cd81611c5685be7f3c135
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49879022014
-- time: 2026-12-16T19:24:49Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49951864502
+- time: 2026-12-17T02:01:43Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+    Finished `release` profile [optimized] target(s) in 1m 26s
      Copying libraries to /home/runner/work/plenty-recipes/plenty-recipes/crates/app/jniLibs
 plenty-ocr models ready in android/app/src/main/assets
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
@@ -25,15 +26,15 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugNavigationResources
 > Task :shell:generateDebugResources
 > Task :shell:packageDebugResources
-> Task :app:javaPreCompileDebug
+> Task :shell:javaPreCompileDebug
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :shell:generateDebugAssets UP-TO-DATE
-> Task :shell:javaPreCompileDebug
+> Task :app:javaPreCompileDebug
 > Task :shell:parseDebugLocalResources
-> Task :shell:mergeDebugAssets
 > Task :app:parseDebugLocalResources
-> Task :app:generateDebugRFile
+> Task :shell:mergeDebugAssets
 > Task :shell:generateDebugRFile
+> Task :app:generateDebugRFile
 > Task :app:mergeDebugAssets
 > Task :shell:compileDebugKotlin NO-SOURCE
 
@@ -53,14 +54,13 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:checkDebugDuplicateClasses
 > Task :shell:bundleLibRuntimeToDirDebug
 > Task :shell:writeDebugAarMetadata
-> Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
+> Task :app:checkDebugAarMetadata
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
 > Task :app:mergeLibDexDebug
-> Task :app:mergeDebugResources
 > Task :shell:mapDebugSourceSetPaths
 > Task :shell:compileDebugLibraryResources
 
@@ -68,6 +68,7 @@ Note: Recompile with -Xlint:deprecation for details.
 /home/runner/work/plenty-recipes/plenty-recipes/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:79:9-80:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:79 to replace other declarations but no other declaration present
 
+> Task :app:mergeDebugResources
 > Task :app:mergeDebugJniLibFolders
 
 > Task :app:processDebugMainManifest
@@ -81,29 +82,20 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 
 > Task :app:processDebugManifest
 > Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
 > Task :app:processDebugManifestForPackage
-> Task :app:mergeDebugNativeLibs
+> Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :app:mergeExtDexDebug
+> Task :shell:copyDebugJniLibsProjectOnly
 > Task :app:processDebugResources
 > Task :app:validateSigningDebug
 > Task :app:dexBuilderDebug
 > Task :app:mergeProjectDexDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
-> Task :shell:checkDebugAarMetadata
 > Task :shell:stripDebugDebugSymbols NO-SOURCE
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libocrs.so, libplenty_recipes.so, librten.so. Run with --info option to learn more.
-
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for armeabi-v7a.
-There are no .so files available to package in the APK for arm64-v8a.
-
+> Task :shell:checkDebugAarMetadata
+> Task :app:mergeDebugNativeLibs
 > Task :shell:extractDebugAnnotations
 > Task :shell:extractDeepLinksForAarDebug
 > Task :shell:mergeDebugGeneratedProguardFiles
@@ -111,12 +103,20 @@ There are no .so files available to package in the APK for arm64-v8a.
 > Task :shell:prepareDebugArtProfile
 > Task :shell:prepareLintJarForPublish
 > Task :shell:mergeDebugJavaResource
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
 > Task :shell:syncDebugLibJars
 > Task :shell:bundleDebugAar
 > Task :shell:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797447893730.json
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libocrs.so, libplenty_recipes.so, librten.so. Run with --info option to learn more.
+
+> Task :app:packageDebug
+There are no .so files available to package in the APK for armeabi-v7a.
+There are no .so files available to package in the APK for arm64-v8a.
+
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797471522422.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/android/build/reports/problems/problems-report.html
 
@@ -126,7 +126,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 13s
+BUILD SUCCESSFUL in 53s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 59 screenshots, 0 problems: out/report.md

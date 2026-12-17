@@ -359,13 +359,8 @@ fn notifications(k: &Kept, a: Allowed) -> Page {
         ring_for_options(),
         Value::Int(json::int(&p, "ring_for")),
     ));
-    rows.push(make::toggle(
-        &w("rs_lock_screen"),
-        Some(&w("rs_lock_screen_info")),
-        "lock_screen",
-        json::flag(&p, "lock_screen"),
-        None,
-    ));
+    // Show over the lock screen is kept but not shown: Plenty Core's ring always shows over the lock screen, so
+    // the switch would do nothing (held for Core's "not over the lock screen" choice)
     rows.push(make::toggle(
         &w("rs_screen_on"),
         Some(&w("rs_screen_on_info")),

@@ -9,250 +9,264 @@ Made-up content: tools/screens-before.sh (done).
 
 ## small-phone
 
-- `001.png` small-phone: main screen
-- `002.png` small-phone: the Find tab
+- `001.png` small-phone: Join Plenty Connect
+- `002.png` small-phone: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` small-phone: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` small-phone: main screen
+- `005.png` small-phone: the Find tab
   - Find tab: pictured
-- `003.png` small-phone: the Plan tab
+- `006.png` small-phone: the Plan tab
   - Plan tab: pictured
-- `004.png` small-phone: the Books tab
+- `007.png` small-phone: the Books tab
   - Books tab: pictured
-- `005.png` small-phone: the Shop tab
+- `008.png` small-phone: the Shop tab
   - Shop tab: pictured
-- `006.png` small-phone: Settings
-- `007.png` small-phone: Settings › Plenty Connect
+- `009.png` small-phone: Settings
+- `010.png` small-phone: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `008.png` small-phone: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `009.png` small-phone: Settings › Other ways to sync
+- `011.png` small-phone: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `012.png` small-phone: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `010.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
+- `013.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `011.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `014.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `012.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off
+- `015.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `013.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+- `016.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
   - Lock the sync files, With the backup password: opened a dialog
-- `014.png` small-phone: Settings › Your data
+- `017.png` small-phone: Settings › Your data
   - Your data: opened Your data
-- `015.png` small-phone: Settings › Your data › Choose what to export (a list of 9)
+- `018.png` small-phone: Settings › Your data › Choose what to export (a list of 9)
   - Choose what to export: opened a list of 9 choices
   - Choose what to import: opened another app or Android's own screen
-- `016.png` small-phone: Settings › Your data › Transfer between devices
+- `019.png` small-phone: Settings › Your data › Lock exports and backups (switched)
+  - Lock exports and backups: switched on, then back
+- `020.png` small-phone: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-- `017.png` small-phone: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog
-- `018.png` small-phone: Settings › Your data › Transfer between devices › Share (over the page)
-  - Share: opened a dialog
-- `019.png` small-phone: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `021.png` small-phone: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `022.png` small-phone: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `023.png` small-phone: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
   - Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.: opened another app or Android's own screen
-- `020.png` small-phone: Settings › Your data › What's stored (over the page)
+- `024.png` small-phone: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `021.png` small-phone: Settings › Backups
+- `025.png` small-phone: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `022.png` small-phone: Settings › Backups › How often, Off (over the page)
+- `026.png` small-phone: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `023.png` small-phone: Settings › Backups › Keep, The newest 7 (a list of 9)
-  - Keep, The newest 7: opened a list of 9 choices
-- `024.png` small-phone: Settings › Backups › Password for backups (switched)
+- `027.png` small-phone: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
+- `028.png` small-phone: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `025.png` small-phone: Settings › Backups › Cancel (over the page)
+- `029.png` small-phone: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `026.png` small-phone: Settings › Backups › Back up now, Never (over the page)
+- `030.png` small-phone: Settings › Backups › Back up now, Never (over the page)
   - Back up now, Never: changed the page
-- `027.png` small-phone: Settings › Recycle bin
+- `031.png` small-phone: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `028.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
+- `032.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `029.png` small-phone: Settings › Recycle bin › Cancel (over the page)
+- `033.png` small-phone: Settings › Recycle bin › Cancel (over the page)
   - Cancel: changed the page
-- `030.png` small-phone: Settings › Recipes and meal plan
+- `034.png` small-phone: Settings › Recipes and meal plan
   - Recipes and meal plan: opened Recipes and meal plan
-- `031.png` small-phone: Settings › Recipes and meal plan › Serves, for new recipes, 4 (a list of 9)
-  - Serves, for new recipes, 4: opened a list of 9 choices
-- `032.png` small-phone: Settings › Recipes and meal plan › Sort recipes by, Newest first (over the page)
+- `035.png` small-phone: Settings › Recipes and meal plan › Serves, for new recipes, 4 (over the page)
+  - Serves, for new recipes, 4: opened a dialog
+- `036.png` small-phone: Settings › Recipes and meal plan › Sort recipes by, Newest first (over the page)
   - Sort recipes by, Newest first: opened a dialog
-- `033.png` small-phone: Settings › Recipes and meal plan › Convert amounts (switched)
+- `037.png` small-phone: Settings › Recipes and meal plan › Convert amounts (switched)
   - Convert amounts: switched on, then back
-- `034.png` small-phone: Settings › Recipes and meal plan › Show nutrition (switched)
+- `038.png` small-phone: Settings › Recipes and meal plan › Show nutrition (switched)
   - Show nutrition: switched on, then back
   - Meals on the plan, Lunch, Dinner, Other: did nothing on screen
-- `035.png` small-phone: Settings › Recipes and meal plan › Share the meal plan with the household (switched)
+- `039.png` small-phone: Settings › Recipes and meal plan › Share the meal plan with the household (switched)
   - Share the meal plan with the household: switched on, then back
-- `036.png` small-phone: Settings › Shopping list
+- `040.png` small-phone: Settings › Shopping list
   - Shopping list: opened Shopping list
-- `037.png` small-phone: Settings › Shopping list › Where things go, Plenty Recipes' own list (over the page)
+- `041.png` small-phone: Settings › Shopping list › Where things go, Plenty Recipes' own list (over the page)
   - Where things go, Plenty Recipes' own list: opened a dialog
-- `038.png` small-phone: Settings › Shopping list › Shop tab (switched)
+- `042.png` small-phone: Settings › Shopping list › Shop tab (switched)
   - Shop tab: switched on, then back
-- `039.png` small-phone: Settings › Shopping list › Home Assistant list, Shopping List (over the page)
+- `043.png` small-phone: Settings › Shopping list › Home Assistant list, Shopping List (over the page)
   - Home Assistant list, Shopping List: changed the page
-- `040.png` small-phone: Settings › Shopping list › Connect Home Assistant here (over the page)
+- `044.png` small-phone: Settings › Shopping list › Connect Home Assistant here (over the page)
   - Connect Home Assistant here: opened a dialog
-- `041.png` small-phone: Settings › Shopping list › About Restock (over the page)
+- `045.png` small-phone: Settings › Shopping list › About Restock (over the page)
   - About Restock: opened a dialog
-- `042.png` small-phone: Settings › Cooking history
+- `046.png` small-phone: Settings › Cooking history
   - Cooking history: opened Cooking history
-- `043.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8
+- `047.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8
   - Scones. 11/12/2026 · Serves 8: opened Scones
   - Favourite: did nothing on screen
-- `044.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Share (over the page)
+- `048.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Share (over the page)
   - Share: opened a dialog
-- `045.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Edit
+- `049.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Edit
   - Edit: opened Edit recipe
-- `046.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More (over the page)
-  - More: changed the page
-- `047.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Add to shopping list (over the page)
-  - Add to shopping list: opened a dialog
-- `048.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Change photo (over the page)
+- `050.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More (over the page)
+  - More: opened a dialog
+- `051.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Change photo (over the page)
   - Change photo: changed the page
   - Take a photo: opened another app or Android's own screen
-- `049.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Fewer: Serves (over the page)
+- `052.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Fewer: Serves (over the page)
   - Fewer: Serves: changed the page
-- `050.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More: Serves (over the page)
+- `053.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More: Serves (over the page)
   - More: Serves: changed the page
-- `051.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › We cooked this (over the page)
+- `054.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › We cooked this (over the page)
   - We cooked this: changed the page
-- `052.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Ingredients · 4 (switched)
+- `055.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Ingredients · 4 (switched)
   - Ingredients · 4: switched (no change shown), then back
-- `053.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Method · 3 steps (switched)
+- `056.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Method · 3 steps (switched)
   - Method · 3 steps: switched (no change shown), then back
-- `054.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start cooking (over the page)
+- `057.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start cooking (over the page)
   - Start cooking: changed the page
-- `055.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Stop cooking (a list of 11)
+- `058.png` small-phone: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Stop cooking (a list of 11)
   - Stop cooking: opened a list of 11 choices
   - (came back to Cooking history, not Scones)
-- `056.png` small-phone: Settings › Cooking history › Scones. 18/12/2026 · Serves 8
+- `059.png` small-phone: Settings › Cooking history › Scones. 18/12/2026 · Serves 8
   - Scones. 18/12/2026 · Serves 8: opened Scones
-- `057.png` small-phone: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Add to plan (over the page)
+- `060.png` small-phone: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Add to plan (over the page)
   - Add to plan: changed the page
-- `058.png` small-phone: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Lunch (over the page)
+- `061.png` small-phone: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Lunch (over the page)
   - Lunch: opened a dialog
   - 3 cups self-raising flour: did nothing on screen
   - 1 cup cream: did nothing on screen
   - 1 cup lemonade: did nothing on screen
   - Pinch of salt: did nothing on screen
-- `059.png` small-phone: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Baking (switched)
+- `062.png` small-phone: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Add to shopping list (over the page)
+  - Add to shopping list: opened a dialog
+- `063.png` small-phone: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Baking (switched)
   - Baking: switched (no change shown), then back
-- `060.png` small-phone: Settings › Cooking history › Take Scones out of the history (over the page)
+- `064.png` small-phone: Settings › Cooking history › Take Scones out of the history (over the page)
   - Take Scones out of the history: changed the page
-- `061.png` small-phone: Settings › Notifications
+- `065.png` small-phone: Settings › Notifications
   - Notifications: opened Notifications
-- `062.png` small-phone: Settings › Notifications › Sound, Kitchen timer beep (over the page)
+- `066.png` small-phone: Settings › Notifications › Sound, Kitchen timer beep (over the page)
   - Sound, Kitchen timer beep: opened a dialog
-- `063.png` small-phone: Settings › Notifications › Hear it (over the page)
+- `067.png` small-phone: Settings › Notifications › Hear it (over the page)
   - Hear it: changed the page
-- `064.png` small-phone: Settings › Notifications › Vibrate (switched)
+- `068.png` small-phone: Settings › Notifications › Vibrate (switched)
   - Vibrate: switched on, then back
-- `065.png` small-phone: Settings › Notifications › Keep ringing, Until I stop it (over the page)
+- `069.png` small-phone: Settings › Notifications › Keep ringing, Until I stop it (over the page)
   - Keep ringing, Until I stop it: opened a dialog
-- `066.png` small-phone: Settings › Notifications › Keep the screen on while cooking (switched)
+- `070.png` small-phone: Settings › Notifications › Keep the screen on while cooking (switched)
   - Keep the screen on while cooking: switched on, then back
   - Notification settings: opened another app or Android's own screen
   - Permissions: did nothing on screen
-- `067.png` small-phone: Settings › Make it yours
+- `071.png` small-phone: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Today widget: opened another app or Android's own screen
   - Widget style, Match the app: did nothing on screen
-- `068.png` small-phone: Settings › Make it yours › Theme, Follow phone (over the page)
+- `072.png` small-phone: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
-- `069.png` small-phone: Settings › Make it yours › App colour (a list of 10)
+- `073.png` small-phone: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `070.png` small-phone: Settings › Make it yours › Accent (a list of 10)
+- `074.png` small-phone: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `071.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
-  - Same colours in every Plenty app: switched (no change shown), then back
-- `072.png` small-phone: Settings › Make it yours › Home Assistant colour (over the page)
+- `075.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `076.png` small-phone: Settings › Make it yours › Home Assistant colour (over the page)
   - Home Assistant colour: opened a dialog
-- `073.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
+- `077.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `074.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
+- `078.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `075.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
+- `079.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `076.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `080.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `077.png` small-phone: Settings › Accessibility
+- `081.png` small-phone: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `078.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
+- `082.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `079.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `083.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `080.png` small-phone: Settings › Accessibility › Bold text (switched)
+- `084.png` small-phone: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `081.png` small-phone: Settings › Accessibility › High contrast (switched)
+- `085.png` small-phone: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `082.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `086.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `083.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
+- `087.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `084.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
+- `088.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `085.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `089.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `086.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
+- `090.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `087.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `091.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `088.png` small-phone: Settings › Accessibility › No swiping (switched)
+- `092.png` small-phone: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `089.png` small-phone: Settings › Accessibility › Less motion (switched)
+- `093.png` small-phone: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `090.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `094.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `091.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
+- `095.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `092.png` small-phone: Settings › Language and region
+- `096.png` small-phone: Settings › Language and region
   - Language and region: opened Language and region
-- `093.png` small-phone: Settings › Language and region › Language, English (over the page)
+- `097.png` small-phone: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `094.png` small-phone: Settings › Language and region › Region, As the phone: Australia (a list of 9)
-  - Region, As the phone: Australia: opened a list of 9 choices
-- `095.png` small-phone: Settings › Language and region › Format
+- `098.png` small-phone: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `099.png` small-phone: Settings › Language and region › Format
   - Format: opened Format
-- `096.png` small-phone: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `100.png` small-phone: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `097.png` small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `101.png` small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `098.png` small-phone: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
-  - Currency, Region default: AUD: opened a list of 9 choices
-- `099.png` small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `102.png` small-phone: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `103.png` small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `100.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `104.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `101.png` small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
-  - Date format, Region default: 18/12/2026: opened a list of 9 choices
-- `102.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `105.png` small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+  - Date format, Region default: 18/12/2026: opened a dialog
+- `106.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `103.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `107.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `104.png` small-phone: Settings › Format
+- `108.png` small-phone: Settings › Format
   - Format: opened Format
-- `105.png` small-phone: Settings › Privacy and security
+- `109.png` small-phone: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `106.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
+- `110.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `107.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
+- `111.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `108.png` small-phone: Settings › Privacy and security › Offline mode (switched)
+- `112.png` small-phone: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `109.png` small-phone: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `113.png` small-phone: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `110.png` small-phone: Settings › Privacy and security › What this app sent. Nothing this month
+- `114.png` small-phone: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-  - Help: opened another app or Android's own screen
-- `111.png` small-phone: Settings › About
+- `115.png` small-phone: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched (no change shown), then back
+- `116.png` small-phone: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `117.png` small-phone: Settings › Privacy and security › Lock exports and backups (switched)
+  - Lock exports and backups: switched on, then back
+  - Help: did nothing on screen
+- `118.png` small-phone: Settings › About
   - About: opened About
-- `112.png` small-phone: Settings › About › App version, 0.22.0 (over the page)
+- `119.png` small-phone: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `113.png` small-phone: Settings › About › Core version, 0.31.2 (over the page)
-  - Core version, 0.31.2: changed the page
+- `120.png` small-phone: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen

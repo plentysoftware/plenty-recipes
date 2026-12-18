@@ -50,12 +50,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Slint with its screen-reader changes (fidderr/slint@a7e3398, the same download as on Declan's computer)
-        run: |
-          curl -sSL -o slint.tgz https://codeload.github.com/fidderr/slint/tar.gz/a7e339888d0b4067f283789df3dc60b3f446e124
-          echo "db4cfb48af49db3b717be18ac5c778db4ca66bc21262413992828c5fe4abf79b  slint.tgz" | sha256sum -c -
-          mkdir -p "$RUNNER_TEMP/slint" && tar -xzf slint.tgz -C "$RUNNER_TEMP/slint" --strip-components=1
-          sed -i "s#/home/plentydev/plenty/trial-deps/slint-a11y-a7e339888#$RUNNER_TEMP/slint#g" crates/app/Cargo.toml
+      - name: Slint with its screen-reader changes and the private keyboard, from one pinned source (Plenty Core's tools/slint.sh)
+        run: bash plenty-core/tools/slint.sh
       - name: Android's platform 36, and Rust for Android
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" > /dev/null
@@ -87,7 +83,7 @@ jobs:
           SIGNING_KEY_PASSWORD: ${{ secrets.PLENTY_KEYSTORE_PASSWORD }}
           TAG: ${{ steps.version.outputs.tag }}
         run: |
-          ./gradlew --no-daemon -p android assembleRelease
+          ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx4g -p android assembleRelease
           mkdir -p out
           # one APK per phone processor (each with its own version code, set in android/app/build.gradle.kts)
           d=android/app/build/outputs/apk/release

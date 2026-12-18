@@ -303,8 +303,8 @@ export component RecipesWindow inherits PlentyWindow {
     in property <int> v-serves;
     in property <bool> v-has-serves;
     in property <string> v-no-serves;
-    in property <string> v-fewer: "Fewer serves";
-    in property <string> v-more-serves: "More serves";
+    in property <string> v-fewer: "Fewer";
+    in property <string> v-more-serves: "More";
     in property <string> v-last-cooked;
     in property <string> v-cooked-button;
     in property <[string]> v-parts;
@@ -798,7 +798,7 @@ export component RecipesWindow inherits PlentyWindow {
                     alignment: center;
                     padding: 24px;
                     spacing: 12px;
-                    Pot { size: 88px; x: (parent.width - self.width) / 2; }
+                    HorizontalLayout { alignment: center; Pot { size: 88px; } }
                     Text { text: root.r-empty-title; color: PlentyTheme.text; font-size: 1.571rem; font-weight: 700; horizontal-alignment: center; wrap: word-wrap; accessible-role: text; }
                     EmptyScreen { line: root.r-empty-line; button: root.r-empty-button; add => { root.r-empty-tapped(); } }
                 }
@@ -1293,6 +1293,7 @@ export component RecipesWindow inherits PlentyWindow {
     if root.screen == 12: Rectangle {
         background: PlentyTheme.page;
         VerticalLayout {
+            padding-bottom: PlentyTheme.inset-bottom;
             TopBar { title: root.ai-title; back: true; go-back => { root.screen-back(); } }
             ScrollView {
                 vertical-stretch: 1;
@@ -1334,6 +1335,7 @@ export component RecipesWindow inherits PlentyWindow {
     if root.screen == 13: Rectangle {
         background: PlentyTheme.page;
         VerticalLayout {
+            padding-bottom: PlentyTheme.inset-bottom;
             TopBar { title: root.a-title; back: true; go-back => { root.screen-back(); } }
             ScrollView {
                 vertical-stretch: 1;
@@ -1348,7 +1350,7 @@ export component RecipesWindow inherits PlentyWindow {
                             Text { text: root.a-website; color: PlentyTheme.text; font-size: 1.143rem; font-weight: 600; }
                             HorizontalLayout {
                                 spacing: 8px;
-                                TextBox { hint: root.a-link-label; input-type: InputType.text; text <=> root.a-link; horizontal-stretch: 1; }
+                                TextBox { hint: root.a-link-label; input-type: InputType.text; text <=> root.a-link; horizontal-stretch: 1; accepted => { root.a-get-tapped(); } }
                                 VerticalLayout { alignment: center; Button { label: root.a-paste; tonal: true; clicked => { root.a-paste-tapped(); } } }
                             }
                             Text { text: root.a-hint; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
@@ -1402,8 +1404,10 @@ export component RecipesWindow inherits PlentyWindow {
                         spacing: 10px;
                         TextBox { label: root.e-prep-label; input-type: InputType.number; text <=> root.e-prep; }
                         TextBox { label: root.e-cook-label; input-type: InputType.number; text <=> root.e-cook; }
-                        TextBox { label: root.e-serves-label; input-type: InputType.number; text <=> root.e-serves; }
                     }
+                    // Serves on its own line, so its label is never squeezed out beside Prep and Cook (the click-through
+                    // saw a bare "4")
+                    if root.e-view != 1: TextBox { label: root.e-serves-label; input-type: InputType.number; text <=> root.e-serves; }
                     if root.e-view != 1: Label { text: root.e-effort-label; }
                     if root.e-view != 1: Segmented { options: root.e-efforts; chosen <=> root.e-effort; }
                     if root.e-view != 1: TextBox { label: root.e-ingredients-label; hint: root.e-ingredients-hint; text <=> root.e-ingredients; long: true; min-height: 160px; }
@@ -1518,6 +1522,7 @@ export component RecipesWindow inherits PlentyWindow {
     if root.screen == 16: Rectangle {
         background: PlentyTheme.page;
         VerticalLayout {
+            padding-bottom: PlentyTheme.inset-bottom;
             TopBar { title: root.h-title; back: true; go-back => { root.screen-back(); } }
             ScrollView {
                 vertical-stretch: 1;
@@ -1561,6 +1566,7 @@ export component RecipesWindow inherits PlentyWindow {
     if root.screen == 17: Rectangle {
         background: PlentyTheme.page;
         VerticalLayout {
+            padding-bottom: PlentyTheme.inset-bottom;
             TopBar { title: root.pv-title; back: true; go-back => { root.screen-back(); } }
             ZoomPicture { below: [root.pv-photo]; spoken: root.pv-title; vertical-stretch: 1; }
         }

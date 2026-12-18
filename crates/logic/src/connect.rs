@@ -10,7 +10,7 @@ use std::collections::{BTreeMap, HashSet};
 
 use base64::Engine as _;
 use recipes::json::Obj;
-use recipes::recipe::Recipe;
+use recipes::recipe::{PlanEntry, Recipe};
 use recipes::sync::{self as rules, Change, People, RecipeDown, PLAN, RECIPES};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
@@ -605,6 +605,188 @@ pub fn round(
     })
 }
 
+/// Your own recipes and meals back after a reinstall or on a new phone (Plenty Core 0.32.0's restore, which
+/// `plenty_sync::Engine::sync_restoring` runs before a sync; Recipes keeps its own round, so it hands the client
+/// this). Each of yours from an old install (or of this install's own name but missing here) is made again here
+/// under its own id, then moved on the server onto this install's name. Photos come down after, by their hash.
+pub struct Restore<'a> {
+    k: std::sync::Mutex<&'a mut Kept>,
+    prefix: String,
+    now: i64,
+    photos: std::sync::Mutex<Vec<(String, String)>>,
+}
+
+impl<'a> Restore<'a> {
+    /// The restore for what's kept here; `prefix` is this install's (the client's `prefix()`).
+    pub fn new(k: &'a mut Kept, prefix: &str, now: i64) -> Restore<'a> {
+        Restore {
+            k: std::sync::Mutex::new(k),
+            prefix: prefix.to_string(),
+            now,
+            photos: std::sync::Mutex::new(Vec::new()),
+        }
+    }
+
+    fn kept(&self) -> std::sync::MutexGuard<'_, &'a mut Kept> {
+        self.k.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
+    /// The local id a record takes here: after this install's prefix, or after an old install's 12 characters and dot.
+    fn local_of(&self, id: &str) -> Option<String> {
+        match id.strip_prefix(&self.prefix) {
+            Some(l) => Some(l.to_string()),
+            None => id.get(13..).map(str::to_string),
+        }
+        .filter(|l| !l.is_empty())
+    }
+
+    /// After the restore: the photos of the recipes taken back, fetched from the server.
+    pub fn photos(self, phone: &dyn Phone, server: &dyn Server) {
+        let photos = self.photos.lock().map(|p| p.clone()).unwrap_or_default();
+        let k = self.k.into_inner().unwrap_or_else(|e| e.into_inner());
+        for (id, hash) in photos {
+            let Some(mut r) = k.recipe(&id).cloned() else {
+                continue;
+            };
+            if let Some(name) = photo_down(k, phone, server, &hash) {
+                r.photo = name;
+                let _ = k.put_recipe(r, phone.now());
+            }
+        }
+        let _ = k.save_state();
+    }
+}
+
+impl plenty_model::source::RestoreApp for Restore<'_> {
+    fn restore_collections(&self) -> Vec<String> {
+        vec![RECIPES.to_string(), PLAN.to_string()]
+    }
+
+    fn is_here(&self, record: &plenty_model::record::Record, local_id: &str) -> bool {
+        let k = self.kept();
+        if record.c == PLAN {
+            k.plan.iter().any(|e| e.id == local_id)
+        } else {
+            k.recipe(local_id).is_some()
+        }
+    }
+
+    fn restore(&self, record: &plenty_model::record::Record) -> Option<String> {
+        let local = self.local_of(&record.id)?;
+        let data = record.data.as_object()?.clone();
+        let mut guard = self.kept();
+        let k: &mut Kept = &mut guard;
+        if record.c == PLAN {
+            let day = recipes::json::text(&data, "day");
+            if day.is_empty() {
+                return None;
+            }
+            let mut e = PlanEntry::new(
+                &local,
+                &day,
+                &recipes::json::text_or(&data, "slot", recipes::recipe::slot::DINNER),
+            );
+            let reference = recipes::json::text(&data, "recipe");
+            if let Some(mine) = reference.strip_prefix(&self.prefix) {
+                if k.recipe(mine).is_some() {
+                    e.recipe_id = mine.to_string();
+                }
+            }
+            e.text = recipes::json::text(&data, "text");
+            e.serves = recipes::json::int(&data, "serves");
+            let mut plan: Vec<PlanEntry> = k
+                .plan
+                .iter()
+                .filter(|x| x.id != local && x.remote != record.id)
+                .cloned()
+                .collect();
+            plan.push(e);
+            k.save_plan(plan, self.now).ok()?;
+            return Some(local);
+        }
+        let change = Change {
+            id: record.id.clone(),
+            rev: record.rev,
+            owner: record.owner.clone(),
+            share: record.share.clone(),
+            deleted: false,
+            data: Some(data),
+        };
+        let who = People {
+            me: &record.owner,
+            names: &[],
+        };
+        let RecipeDown::Save {
+            recipe,
+            photo_hash,
+            book_shares,
+        } = rules::recipe_down(&change, None, &who, &w("rc_household"), &w("rc_someone"))
+        else {
+            return None;
+        };
+        // a copy that came down from the old install goes: this one is yours again, under its own id
+        let copies: Vec<String> = k
+            .recipes
+            .iter()
+            .filter(|x| x.remote == record.id)
+            .map(|x| x.id.clone())
+            .collect();
+        for id in copies {
+            let _ = k.forget_recipe(&id);
+        }
+        let mut r = *recipe;
+        r.id = local.clone();
+        r.remote = String::new();
+        r.rev = 0;
+        r.dirty = false;
+        r.view_only = false;
+        if !book_shares.is_empty() {
+            let mut shelf = k.books.clone();
+            if recipes::books::learn_shares(&mut shelf, &book_shares) {
+                let _ = k.save_books(shelf, self.now);
+            }
+        }
+        k.put_recipe(r, self.now).ok()?;
+        if let (Some(h), Ok(mut p)) = (photo_hash, self.photos.lock()) {
+            p.push((local.clone(), h));
+        }
+        Some(local)
+    }
+
+    fn moved(&self, collection: &str, id: &str, rev: i64) {
+        let mut k = self.kept();
+        // sent again on top of the server's revision at the next round ("" hash), so what's here wins
+        k.state
+            .own
+            .sent
+            .entry(collection.to_string())
+            .or_default()
+            .insert(
+                id.to_string(),
+                Known {
+                    rev,
+                    hash: String::new(),
+                    share: String::new(),
+                },
+            );
+        let _ = k.save_state();
+    }
+
+    fn discard(&self, record: &plenty_model::record::Record, local_id: &str) {
+        let mut guard = self.kept();
+        let k: &mut Kept = &mut guard;
+        if record.c == PLAN {
+            let plan: Vec<PlanEntry> = k.plan.iter().filter(|e| e.id != local_id).cloned().collect();
+            let _ = k.save_plan(plan, self.now);
+        } else {
+            let _ = k.forget_recipe(local_id);
+            if let Ok(mut p) = self.photos.lock() {
+                p.retain(|(id, _)| id != local_id);
+            }
+        }
+    }
+}
+
 /// Left the server: what came from it goes, what's yours stays (0.20.4's `forget`).
 pub fn left(k: &mut Kept, phone: &dyn Phone) {
     let now = phone.now();
@@ -680,6 +862,45 @@ mod tests {
         fn people(&self) -> Vec<(String, String)> {
             vec![("p2".into(), "Sarah".into())]
         }
+    }
+
+    #[test]
+    fn your_own_come_back_under_this_install_and_go_up_again() {
+        use plenty_model::record::Record;
+        use plenty_model::source::RestoreApp;
+        let dir = tempfile::tempdir().unwrap();
+        let mut k = Kept::open(dir.path()).unwrap();
+        let rec = |c: &str, id: &str, data: Value| -> Record {
+            serde_json::from_value(json!({"c": c, "id": id, "rev": 4, "owner": "p1", "share": "private", "data": data}))
+                .unwrap()
+        };
+        let soup = rec(
+            RECIPES,
+            "dev_old00000.r1",
+            json!({"name": "Soup", "ingredients": ["1 onion"], "steps": ["Simmer."], "photoFile": "h9"}),
+        );
+        let meal = rec(
+            PLAN,
+            "dev_old00000.m1",
+            json!({"day": "2026-12-18", "slot": "dinner", "text": "", "recipe": "devabcdefghi.r1"}),
+        );
+        {
+            let r = Restore::new(&mut k, "devabcdefghi.", 5);
+            assert_eq!(r.restore_collections(), vec!["recipes", "mealplan"]);
+            assert_eq!(r.restore(&soup).as_deref(), Some("r1"));
+            assert!(r.is_here(&soup, "r1"));
+            assert_eq!(r.restore(&meal).as_deref(), Some("m1"));
+            r.moved(RECIPES, "devabcdefghi.r1", 7);
+            let gone = rec(RECIPES, "dev_old00000.r2", json!({"name": "Gone"}));
+            assert_eq!(r.restore(&gone).as_deref(), Some("r2"));
+            r.discard(&gone, "r2");
+            assert!(!r.is_here(&gone, "r2"));
+        }
+        let soup = k.recipe("r1").unwrap();
+        assert!(soup.remote.is_empty() && soup.is_mine() && rules::goes_up(soup));
+        assert_eq!(k.plan.iter().find(|e| e.id == "m1").unwrap().recipe_id, "r1");
+        assert!(k.plan.iter().all(|e| e.from.is_empty()));
+        assert_eq!(k.state.own.sent[RECIPES]["devabcdefghi.r1"].rev, 7);
     }
 
     #[test]

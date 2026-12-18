@@ -3,8 +3,9 @@ name: Screens
 # before, through plenty-apps' shared check): first open, the tabs, and every Settings page and button, the way a
 # person would tap them, on the six screens of the family check: a phone, large text, a small phone, a tablet,
 # sideways and dark. The app is built once for the emulator (x86_64), then checked on each screen.
-# tools/screens-before.sh first allows screenshots (the made-up person answered "Allow screenshots?"), or
-# the app hides itself and every picture is black.
+# tools/screens-before.sh (PLENTY_SCREENS_BEFORE, run by the check before its walks) allows screenshots (the made-up
+# person answered "Allow screenshots?"), or the app hides itself and every picture is black, and puts in made-up
+# recipes, a book, the week's plan and cooking history, so lists, a recipe and the editor are pictured too.
 # Screenshots and a report go to the ci-results branch: "screens" and "screens-<variant>" for main,
 # "screens-<branch>" and "screens-<branch>-<variant>" for a work branch (rust).
 on:
@@ -33,12 +34,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Slint with its screen-reader changes (fidderr/slint@a7e3398, the same download as on Declan's computer)
-        run: |
-          curl -sSL -o slint.tgz https://codeload.github.com/fidderr/slint/tar.gz/a7e339888d0b4067f283789df3dc60b3f446e124
-          echo "db4cfb48af49db3b717be18ac5c778db4ca66bc21262413992828c5fe4abf79b  slint.tgz" | sha256sum -c -
-          mkdir -p "$RUNNER_TEMP/slint" && tar -xzf slint.tgz -C "$RUNNER_TEMP/slint" --strip-components=1
-          sed -i "s#/home/plentydev/plenty/trial-deps/slint-a11y-a7e339888#$RUNNER_TEMP/slint#g" crates/app/Cargo.toml
+      - name: Slint with its screen-reader changes and the private keyboard, from one pinned source (Plenty Core's tools/slint.sh)
+        run: bash plenty-core/tools/slint.sh
       - name: Android's platform 36, Rust for Android
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" > /dev/null
@@ -56,7 +53,7 @@ jobs:
         run: |
           set -o pipefail
           sh plenty-core/tools/ocr-models.sh android/app/src/main/assets 2>&1 | tee -a build.log
-          ./gradlew --no-daemon -p android assembleDebug 2>&1 | tee -a build.log
+          ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx4g -p android assembleDebug 2>&1 | tee -a build.log
           cp "$(ls android/app/build/outputs/apk/debug/*x86_64*.apk | head -1)" screens.apk
       - uses: actions/upload-artifact@v4
         with:
@@ -77,7 +74,8 @@ jobs:
     name: screens (${{ matrix.variant }})
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    # a whole walk to Settings' last row takes up to about two hours (Plenty Core 0.32.0's check)
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
@@ -104,9 +102,8 @@ jobs:
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
           script: |
             adb install -r screens.apk
-            PLENTY_SCREEN_VARIANT=${{ matrix.variant }} bash tools/screens-before.sh org.plentysoftware.recipes.debug 
             for p in POST_NOTIFICATIONS; do adb shell pm grant org.plentysoftware.recipes.debug android.permission.$p || true; done
-            bash -c 'set -o pipefail; PLENTY_SCREEN_VARIANTS=${{ matrix.variant }} python3 plenty-core/tools/screens.py org.plentysoftware.recipes.debug out 2>&1 | tee -a build.log'
+            bash -c 'set -o pipefail; PLENTY_SCREENS_BEFORE=tools/screens-before.sh PLENTY_SCREEN_VARIANTS=${{ matrix.variant }} python3 plenty-core/tools/screens.py org.plentysoftware.recipes.debug out 2>&1 | tee -a build.log'
       - name: Save the screenshots and report
         if: always()
         env:

@@ -184,10 +184,13 @@ pub(crate) fn show_recipe(win: &RecipesWindow, st: &mut Ui, phone: &dyn AppPhone
             value: t.into(),
         });
     }
-    facts.push(RFact {
-        label: w("rc_effort").into(),
-        value: views::effort_words(r.effort_or_guess()).into(),
-    });
+    // a recipe with only a name has no effort to guess ("Easy" for nothing read as a fact; the click-through)
+    if r.effort.is_some() || r.ingredients.iter().any(|i| !i.heading) || !r.steps.is_empty() {
+        facts.push(RFact {
+            label: w("rc_effort").into(),
+            value: views::effort_words(r.effort_or_guess()).into(),
+        });
+    }
     win.set_v_facts(ModelRc::new(VecModel::from(facts)));
     win.set_v_has_serves(r.serves > 0);
     win.set_v_serves(i32::try_from(st.open.serves).unwrap_or(0));

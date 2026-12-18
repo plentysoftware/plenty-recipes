@@ -233,6 +233,14 @@ fn show_recipes(win: &RecipesWindow, st: &mut Ui) {
         win.set_chips(strings(Vec::new()));
     } else {
         win.set_r_empty_title(SharedString::new());
+        // the first recipe brings them back, however the tab was shown again (the click-through found no search
+        // with one recipe: only show_main set them)
+        win.set_searchable(true);
+        win.set_has_sort(true);
+        win.set_has_add(true);
+        let chips = views::chips(st.tabs.book.as_deref());
+        win.set_chips(strings(chips));
+        win.set_chip(i32::try_from(st.tabs.chip).unwrap_or(0));
     }
     win.set_r_front(front);
     win.set_r_has_scan(scan.is_some());

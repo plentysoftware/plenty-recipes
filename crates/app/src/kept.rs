@@ -72,56 +72,18 @@ pub fn kept(files: Option<&Path>, phone: &dyn Phone) -> Arc<Mutex<Kept>> {
                 }
             }
         };
-        privacy_start(&dir, &k);
+        privacy_start(files, &k);
         Arc::new(Mutex::new(k))
     })
     .clone()
 }
 
-static SENT: OnceLock<PathBuf> = OnceLock::new();
-
-/// The privacy round's Going online pieces, set once the switches are read (and again whenever one changes):
-/// offline mode and the proxy for outside fetches (a recipe's web page, Home Assistant), and every outside address
-/// reached noted for What this app sent (`sent.json` beside what's kept; nothing personal, only hosts and times).
-fn privacy_start(dir: &Path, k: &Kept) {
-    let path = dir.join("sent.json");
-    let _ = SENT.set(path.clone());
-    privacy_changed(k);
-    plenty_sync::outside::set_recorder(Some(Box::new(move |address: &str| {
-        let _ = plenty_privacy::sent::record_in(&path, address, crate::now_ms());
-    })));
-}
-
-/// Offline mode and the proxy as the switches now say.
-pub fn privacy_changed(k: &Kept) {
-    let s = &k.state.shared;
-    let _ = plenty_sync::outside::set(s.offline, &s.proxy);
-}
-
-/// What this app sent, the most recent first (for Privacy and security).
-pub fn sent_lines() -> Vec<plenty_ui::privacy::SentLine> {
-    let Some(path) = SENT.get() else {
-        return Vec::new();
-    };
-    let mut log = plenty_privacy::sent::SentLog::load(path);
-    log.forget_old(crate::now_ms());
-    log.summary()
-        .into_iter()
-        .map(|s| plenty_ui::privacy::SentLine {
-            host: s.host,
-            times: s.times,
-            last: s.last,
-        })
-        .collect()
-}
-
-/// Clears What this app sent.
-pub fn clear_sent() {
-    if let Some(path) = SENT.get() {
-        let mut log = plenty_privacy::sent::SentLog::load(path);
-        log.clear();
-        let _ = log.save(path);
-    }
+/// The privacy round (Plenty Core 0.33.0's `privacy_round`), once the switches are read: offline mode and the proxy
+/// for outside fetches (a recipe's web page, Home Assistant), What this app sent, Share privately, plain file names and
+/// Lock exports. Every hook comes through here first, so background jobs get it too.
+fn privacy_start(files: Option<&Path>, k: &Kept) {
+    plenty_shell::privacy_round::start(files.map(Path::to_path_buf), crate::pieces());
+    let _ = plenty_shell::privacy_round::apply(&k.state.shared);
 }
 
 /// Locks it (a lock poisoned by a crash elsewhere is still used: what's in it is whole).

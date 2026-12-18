@@ -473,12 +473,36 @@ impl crate::AppPhone for Android<'static> {
         let _ = plenty_shell::files::open_link(self.0, url);
     }
     fn genuine(&self) -> Option<bool> {
-        use plenty_privacy::genuine::{verdict, Genuine};
-        match verdict(&plenty_shell::signer::digests(self.0)) {
-            Genuine::Yes => Some(true),
-            Genuine::NotOurs => Some(false),
-            Genuine::Unknown => None,
-        }
+        plenty_shell::privacy_round::genuine(self.0)
+    }
+    fn join_host(
+        &self,
+        app: &str,
+        syncs: Vec<String>,
+        join: Box<dyn Fn(plenty_sync::link::JoinLink, bool) -> Result<(), String>>,
+    ) -> Option<std::rc::Rc<dyn plenty_ui::join_start::Host>> {
+        let p: &'static ShellPhone = self.0;
+        Some(std::rc::Rc::new(
+            plenty_shell::join::ShellJoin::new(
+                p,
+                app,
+                move || client(p).is_some_and(|c| c.is_joined() && !c.needs_rejoin()),
+                join,
+            )
+            .with_syncs(syncs),
+        ))
+    }
+    fn feedback_details(&self) -> String {
+        let a = plenty_shell::crash::about(self.0);
+        plenty_ui::feedback::details(
+            &a.name,
+            Some(&a.version),
+            None,
+            &a.android,
+            a.api,
+            &a.maker,
+            &a.model,
+        )
     }
     fn open_system(&self, page: &str) {
         let _ = match page {
@@ -552,10 +576,24 @@ impl crate::AppPhone for Android<'static> {
             },
         );
     }
-    fn pick_photos(&self, _many: bool, then: Box<dyn FnOnce(Vec<Vec<u8>>) + Send>) {
-        // one at a time with Android's photo picker (no permission needed; never the file picker, whose Recents
-        // shows the person's own file names: Plenty Core 0.32.0)
+    fn pick_photos(&self, many: bool, then: Box<dyn FnOnce(Vec<Vec<u8>>) + Send>) {
         let p = self.0;
+        // several pages at once (Scan's Pick photos: Plenty Core 0.33.0's Pick::Images), up to 20, in the order picked
+        if many {
+            let _ =
+                plenty_shell::files::pick(p, &plenty_shell::files::Pick::Images(20), move |got| {
+                    then(
+                        plenty_shell::files::many(got.as_deref())
+                            .iter()
+                            .filter_map(|address| read_picked(p, address))
+                            .map(|f| f.bytes)
+                            .collect(),
+                    );
+                });
+            return;
+        }
+        // one with Android's photo picker (no permission needed; never the file picker, whose Recents shows the
+        // person's own file names: Plenty Core 0.32.0)
         let _ = plenty_shell::files::pick(p, &plenty_shell::files::Pick::Image, move |got| {
             then(
                 got.and_then(|address| read_picked(p, &address))
@@ -663,9 +701,6 @@ impl crate::AppPhone for Android<'static> {
     }
     fn client(&self) -> Option<Arc<Client>> {
         client(self.0)
-    }
-    fn joined_here(&self) -> Option<(String, plenty_sync::family::Status)> {
-        plenty_shell::family::joined_here(self.0)
     }
     fn code_from(&self, package: &str) -> Result<plenty_sync::link::JoinLink, String> {
         let answer = plenty_shell::family::ask(self.0, package, "code", None, None);

@@ -776,7 +776,12 @@ impl plenty_model::source::RestoreApp for Restore<'_> {
         let mut guard = self.kept();
         let k: &mut Kept = &mut guard;
         if record.c == PLAN {
-            let plan: Vec<PlanEntry> = k.plan.iter().filter(|e| e.id != local_id).cloned().collect();
+            let plan: Vec<PlanEntry> = k
+                .plan
+                .iter()
+                .filter(|e| e.id != local_id)
+                .cloned()
+                .collect();
             let _ = k.save_plan(plan, self.now);
         } else {
             let _ = k.forget_recipe(local_id);
@@ -898,7 +903,10 @@ mod tests {
         }
         let soup = k.recipe("r1").unwrap();
         assert!(soup.remote.is_empty() && soup.is_mine() && rules::goes_up(soup));
-        assert_eq!(k.plan.iter().find(|e| e.id == "m1").unwrap().recipe_id, "r1");
+        assert_eq!(
+            k.plan.iter().find(|e| e.id == "m1").unwrap().recipe_id,
+            "r1"
+        );
         assert!(k.plan.iter().all(|e| e.from.is_empty()));
         assert_eq!(k.state.own.sent[RECIPES]["devabcdefghi.r1"].rev, 7);
     }

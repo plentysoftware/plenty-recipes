@@ -3,8 +3,8 @@
 ## Problems
 
 - Nothing happened after tapping **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes**
-- Fresh install: 2 things from Declan's old phone didn't come back (still on the old phone's name: the app doesn't take them over with ConnectRestore yet)
 - Leave and join again: the app got a new device instead of its own back (its things aren't its own any more)
+- Leave and join again: Declan's things went from {'recipes': 2, 'mealplan': 2} to {'recipes': 3, 'mealplan': 3} (lost or doubled)
 - screenshots allowed in org.plentysoftware.recipes.debug before its first start (run-as)
 
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -159,7 +159,7 @@ Settings > Plenty Connect > Sync in the background, Every 15 minutes > Recipes
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:VKNRV09pJEbSm-2EgtYf_Eg34IPcqO7ccKZAgFuQtop1nJg76g", "dev_Ja023dMo.", "removed", null], ["s1:l9pL5JYwK9bzfF7czZdub1rJBzHC1wf-5r9kyRkzrtCXyw8qxPw", "dev_lY2AeCr5.", "on", null], ["s1:mri0as0MJUEAn6mCadueL56fEm-3mNUf9xUFUnxq7zdVjmbwfxPZPlZmF4e3f6s3DtKSaft6", "dev_R-PRpj-X.", "on", null]], "records": {"recipes": {"dev_Ja023dMo.": 1, "dev_lY2AeCr5.": 1}, "mealplan": {"dev_Ja023dMo.": 1, "dev_lY2AeCr5.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:20XVVBL307g9FzRMfrp_ARw2cCpZSKRDMA236NlEFnBqtiqQoQ", "dev_PxFqzV28.", "removed", null], ["s1:ykPxOYsp8P20jL0wPSodjTEoBeKxyHjrRaniJujNS9oEwW7bRlQ", "dev_wfKKtruP.", "on", null], ["s1:irIEVphWWTH9V4KETYF93MUUCo7ZTca98BOhi79dmsNYTgC_k70l0L7KbHcUCebEQmGsmSOI", "dev_4nfrmUI9.", "on", null]], "records": {"recipes": {"dev_4nfrmUI9.": 1, "dev_wfKKtruP.": 1}, "mealplan": {"dev_4nfrmUI9.": 1, "dev_wfKKtruP.": 1}}}
 
 - screenshots allowed in org.plentysoftware.recipes.debug before its first start (run-as)
 
@@ -172,7 +172,7 @@ reinstalled: after Use Plenty Connect
 ![reinstalled: first open 2](shots/037-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-- uninstalled and installed again: {"devices": [["s1:VKNRV09pJEbSm-2EgtYf_Eg34IPcqO7ccKZAgFuQtop1nJg76g", "dev_Ja023dMo.", "removed", null], ["s1:l9pL5JYwK9bzfF7czZdub1rJBzHC1wf-5r9kyRkzrtCXyw8qxPw", "dev_lY2AeCr5.", "on", null], ["s1:mri0as0MJUEAn6mCadueL56fEm-3mNUf9xUFUnxq7zdVjmbwfxPZPlZmF4e3f6s3DtKSaft6", "dev_R-PRpj-X.", "removed", "dev_H1aH6DBsAtdK"], ["s1:mri0as0MJUEAn6mCadueL56fEm-3mNUf9xUFUnxq7zdVjmbwfxPZPlZmF4e3f6s3DtKSaft6", "dev_H1aH6DBs.", "on", null]], "records": {"recipes": {"dev_Ja023dMo.": 1, "dev_lY2AeCr5.": 1}, "mealplan": {"dev_Ja023dMo.": 1, "dev_lY2AeCr5.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:20XVVBL307g9FzRMfrp_ARw2cCpZSKRDMA236NlEFnBqtiqQoQ", "dev_PxFqzV28.", "removed", null], ["s1:ykPxOYsp8P20jL0wPSodjTEoBeKxyHjrRaniJujNS9oEwW7bRlQ", "dev_wfKKtruP.", "on", null], ["s1:irIEVphWWTH9V4KETYF93MUUCo7ZTca98BOhi79dmsNYTgC_k70l0L7KbHcUCebEQmGsmSOI", "dev_4nfrmUI9.", "removed", "dev_4MrU2x5V9yQ6"], ["s1:irIEVphWWTH9V4KETYF93MUUCo7ZTca98BOhi79dmsNYTgC_k70l0L7KbHcUCebEQmGsmSOI", "dev_4MrU2x5V.", "on", null]], "records": {"recipes": {"dev_4MrU2x5V.": 1, "dev_wfKKtruP.": 1}, "mealplan": {"dev_4MrU2x5V.": 1, "dev_wfKKtruP.": 1}}}
 
 ![reinstalled: main screen](shots/038-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -186,7 +186,7 @@ left Plenty Connect
 ![join screen](shots/041-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:VKNRV09pJEbSm-2EgtYf_Eg34IPcqO7ccKZAgFuQtop1nJg76g", "dev_Ja023dMo.", "removed", null], ["s1:l9pL5JYwK9bzfF7czZdub1rJBzHC1wf-5r9kyRkzrtCXyw8qxPw", "dev_lY2AeCr5.", "on", null], ["s1:mri0as0MJUEAn6mCadueL56fEm-3mNUf9xUFUnxq7zdVjmbwfxPZPlZmF4e3f6s3DtKSaft6", "dev_R-PRpj-X.", "removed", "dev_H1aH6DBsAtdK"], ["s1:mri0as0MJUEAn6mCadueL56fEm-3mNUf9xUFUnxq7zdVjmbwfxPZPlZmF4e3f6s3DtKSaft6", "dev_H1aH6DBs.", "on", null], ["s1:mri0as0MJUEAn6mCadueL56fEm-3mNUf9xUFUnxq7zdVjmbwfxPZPlZmF4e3f6s3DtKSaft6", "dev_hLy4-urh.", "on", null]], "records": {"recipes": {"dev_Ja023dMo.": 1, "dev_lY2AeCr5.": 1}, "mealplan": {"dev_Ja023dMo.": 1, "dev_lY2AeCr5.": 1}}}
+- left and joined again: {"devices": [["s1:20XVVBL307g9FzRMfrp_ARw2cCpZSKRDMA236NlEFnBqtiqQoQ", "dev_PxFqzV28.", "removed", null], ["s1:ykPxOYsp8P20jL0wPSodjTEoBeKxyHjrRaniJujNS9oEwW7bRlQ", "dev_wfKKtruP.", "on", null], ["s1:irIEVphWWTH9V4KETYF93MUUCo7ZTca98BOhi79dmsNYTgC_k70l0L7KbHcUCebEQmGsmSOI", "dev_4nfrmUI9.", "removed", "dev_4MrU2x5V9yQ6"], ["s1:irIEVphWWTH9V4KETYF93MUUCo7ZTca98BOhi79dmsNYTgC_k70l0L7KbHcUCebEQmGsmSOI", "dev_4MrU2x5V.", "on", null], ["s1:irIEVphWWTH9V4KETYF93MUUCo7ZTca98BOhi79dmsNYTgC_k70l0L7KbHcUCebEQmGsmSOI", "dev_tlck_PH4.", "on", null]], "records": {"recipes": {"dev_4MrU2x5V.": 1, "dev_tlck_PH4.": 1, "dev_wfKKtruP.": 1}, "mealplan": {"dev_4MrU2x5V.": 1, "dev_tlck_PH4.": 1, "dev_wfKKtruP.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -204,5 +204,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.33.0 on port 8787, data in /tmp/household-sXw0ID
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-i9KSZm
 ```

@@ -1,10 +1,61 @@
 # Plenty Recipes: status
 
-## Alignment round (18 Dec, on `rust`, goes out with 0.22.0)
+## 0.22.0 ready (18 Dec 2026, on `rust`; the main session releases)
 
-- Large text: the empty Recipes screen scrolls, so the bottom bar stays on screen (it was pushed off); while there are no recipes there's no search, sort or chips (Standard §6.2).
-- Settings › Notifications › Show over the lock screen is hidden while it does nothing (Plenty Core's ring always shows over the lock screen; comes back with Core's "not over the lock screen" choice).
-- 612ba04 and a40e570: Build 50075212180, Screens 50075212654 green.
+On **Plenty Core 0.32.0's content** (the submodule at Core `main` 43bf3ad; v0.32.0 is the same code). VERSION_CODE 11 (APKs 111, 112, 113). Release note: `.github/release-note.md`. Runs: **paused 18 Dec (laptop heat) while the code commit's (233bfef) Build, Screens and Household ran on GitHub; not yet seen green. Next: check those runs, fix anything red, fill in the run ids here.** Code, version, release note and this list are done.
+
+**Plenty Core 0.32.0's changes, done:**
+- `Tapped::Move(m)` answered as the moves were before (Save, Share, Nearby, From a file, Scan, What's stored all worked already); `Tapped::Open(url)` opens Help's Plenty Software row.
+- **The restore** (your own recipes and meals back after a reinstall or on a new phone): Recipes keeps its own round, so it hands Plenty Connect's client `connect::Restore` (a `RestoreApp`, tested) before each round: each of yours from an old install, or of this install's name but missing here, is made again under its own id, moved on the server onto this install's name, and its photo fetched after. `AppInfo` already sent `group` and `install`.
+- Slint from `plenty-core/tools/slint.sh` in Build, Release, Screens and `tools/build-rust.sh` (Household); `crates/app/Cargo.toml` names `../../../slint/…`; no `sed`. Licence `GPL-3.0-only` (workspace, app, About, deny.toml's note, the OCR compare tool).
+- Photos (a dish, Scan's Pick photos) through Android's photo picker (`files::Pick::Image`).
+- From older Cores (0.19.0 → 0.32.0): the privacy round's `privacy` in `Ctx` and `export` in `settings::App` (the file has a password and Plenty Connect details); the private keyboard (in `slint.sh`); own screens without a pinned bar (All ingredients while cooking, Add a recipe, Cooking history, a scanned page full size) take the gesture bar's inset outside their scroll; the rest (About's Core version, rows that grow, tap to type, Privacy last) came with Core.
+- **The privacy round's pieces:** Offline mode, a proxy or Tor (Orbot) for the recipe pages and Home Assistant, What this app sent (`sent.json` beside the store, hosts and times only; Clear this list), Is this app genuine? in About. Recipes' own Privacy page (What leaves your phone) gets them as Plenty Core's own page does (a copy of Core's private `with_privacy`: a Core item, below).
+- Screens: `PLENTY_SCREENS_BEFORE=tools/screens-before.sh` (screenshots allowed, plus made-up recipes, a book, this week's plan and cooking history as 0.20.4's files, taken over at the first start), 180 minutes for a whole walk, Gradle with 4 GB. Household also runs on `rust` (plenty-apps' shared check, with its reinstall and leave-and-join-again scenarios).
+
+**Findings fixed** (Phone click-through 1.2.0 §20; alignment findings part 2 §1):
+- UI 2: the empty screen's pot is centred in its own row (it sat at the layout's left).
+- UI 3: Paste fetches a pasted link straight away (one tap, not Paste then Get it), and Enter in the link box fetches it.
+- UI 4: a recipe with only a name no longer shows Effort "Easy" (the effort shows once it has ingredients or a method, or one is picked).
+- UI 5: Serves has its own line in the editor (its label was squeezed beside Prep and Cook); the recipe page's − and + say "Fewer" and "More" (Plenty Core's Stepper reads "Fewer: Serves").
+- Missing 6: search, sort, chips and + come back with the first recipe however the tab is shown again (only `show_main` set them, so after the first Save there was no search).
+- Part 2 §1.1 (large text: bottom bar off screen) and §1.2 (Show over the lock screen did nothing): fixed on 18 Dec (612ba04, a40e570). §1.3 (no Core version in About): the move. §1.6 (walks ending early): Plenty Core 0.32.0's check now reports them; the made-up recipes give the walk more to see.
+- Broken 1 (Join with the camera denied: no paste): **left for Plenty Core 0.33.0's one Join Plenty Connect flow** (the brief, step 5).
+
+**Feature parity (0.22.0)** — 0.20.4's README and screens, the handover, the family review answers and the Standard 3.3.0:
+- [x] From a link (shared or pasted), with photo, ingredients, steps and nutrition; only links you give it, over https, never into your own network
+- [x] Scan a cookbook or a PDF on the phone, split into recipes with their pages, in the background with Stop, kept for later
+- [x] The editor: tidy boxes or plain text, unsure lines highlighted, fractions, °F to °C, cups to grams, headings, split step
+- [x] Find by ingredients (any or all), the time you have, effort
+- [x] Cook step by step: a timer for every time in a step, extra timers, ringing like an alarm through silent and Do Not Disturb, over the lock screen; messy-hands taps, swipes and volume keys; text size; All ingredients
+- [x] Meal plan by week, shared with the household; the week's shopping list added up; Meals on the plan
+- [x] Shopping list with names changed first: Home Assistant (through Plenty Connect or straight from the app) or the Shop tab
+- [x] Cooking history, Last cooked, Not cooked lately (sort and quick pick)
+- [x] Nutrition per serve
+- [x] PDFs: a recipe card, the week with its list, a whole book (A4), Print or Share
+- [x] Today widget (from Make it yours, or the home screen's widget list)
+- [x] Amounts in Format's units (Convert amounts)
+- [x] Tablets and sideways: cards two across, ingredients beside the method
+- [x] Books: scanned, PDF, your own; imports from Mealie, Nextcloud Cookbook, Paprika, Tandoor, schema.org JSON, plain text, a Plenty Recipes backup
+- [x] Household sharing: private, the household, chosen people (edit or view only); a recipe in a shared book is shared with it; Share book
+- [x] Share with someone, once: QR code over Wi-Fi or another app
+- [x] Sync with another device and through a folder (Other ways to sync)
+- [x] Plenty Connect: sync every 15 minutes or as picked, and soon after a change; the settings copy; **your own things back after a reinstall (new in 0.22.0)**
+- [x] Your data: tick-box export and import (settings and Plenty Connect details too), Transfer between devices (all six buttons), What's stored, the settings file as readable JSON
+- [x] Backups to a folder (and a locked copy on Plenty Connect), carrying the recycle bin
+- [x] The recycle bin with Undo, explained once
+- [x] Make it yours, Accessibility, Language and region, Format (the family's)
+- [x] Privacy and security: App lock (fingerprint, PIN or pattern), Hide from screenshots, **Offline mode, a proxy or Tor, What this app sent (new in 0.22.0)**
+- [x] About with App and Core versions, Credits, Privacy last, **Is this app genuine? (new)**; Help, Send feedback (email or GitHub), Plenty Software
+- [x] Three icon shortcuts (Add a recipe, This week's plan, Shopping list); timer notification buttons (Pause or Carry on, +1 min, Stop)
+- [x] Join Plenty Connect from first open (QR) and from Settings (QR or paste)
+- [ ] Join Plenty Connect by pasting a link from first open, or with the Plenty Connect already on the phone — **waits for Plenty Core 0.33.0** (`core-join`, PR #15), as the brief says
+- [ ] Share privately and plain file names when sharing (the privacy round: Recipes shares photos and PDFs) — **belongs in Plenty Core** (the shell's `share_files` is where every app's files go out; a Core item below), not patched in the app
+- [ ] Lock exports with a password in the `age` format (the privacy round) — **belongs in Plenty Core** (Your data's Export is Core's page for every app); Recipes' export already takes Plenty Core's own password
+- [ ] Find from what's in your Restock pantry — **needs Declan** (0.20.4's README said "planned"; nothing was ever agreed for how Restock shares its pantry)
+- [ ] A ring that doesn't show over the lock screen (Show over the lock screen off) — **needs Plenty Core** (the ring always shows; held since 15 Dec, the switch hidden until Core has it)
+
+**Left, and why:** real cookbook pages with the text reader (held for Declan since 15 Dec: no camera shots from here); a phone round (the main session's, after the move); screenshots and the inbox card for 0.22.0 (the main session's, with the phone round).
 
 ## Version
 

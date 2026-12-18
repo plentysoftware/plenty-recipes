@@ -1,133 +1,133 @@
-# household-rust: success
+# household-rust: cancelled
 
-- commit: 56b574721803eb792523968d5d17418cb453ca53
+- commit: 66e881277062934a324ef0d725379458316e4a47
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49920661523
-- time: 2026-12-16T22:51:48Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50244033265
+- time: 2026-12-18T06:59:15Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:28 'static field PROTOCOL_SKYPE: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:28 'static field PROTOCOL_GOOGLE_TALK: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:28 'static field PROTOCOL_QQ: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:28 'static field PROTOCOL_JABBER: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:171:66 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:40 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:64 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:68:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:88:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:242:34 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:261:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/FingerprintTab.kt:22:35 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:20:37 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:232:23 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/RenamePatternTab.kt:135:24 Java type mismatch: inferred type is 'Date?', but 'Date' was expected.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:332:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:221:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:590:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:436:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-
-> Task :plenty-apps:commons:compileDebugJavaWithJavac
-> Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarDebug
-> Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-
-> Task :app:compileFossDebugKotlin
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:114:19 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:116:112 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:124:51 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:127:53 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
-
-> Task :app:compileFossDebugJavaWithJavac
-> Task :app:compressFossDebugJavaRes
-> Task :app:mergeFossDebugJavaResource
-> Task :app:dexBuilderFossDebug
-> Task :app:mergeProjectDexFossDebug
-> Task :app:mergeLibDexFossDebug
-> Task :app:packageFossDebug
-> Task :app:createFossDebugApkListingFileRedirect
-> Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797460481461.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 2m 27s
-62 actionable tasks: 62 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-- screenshots allowed in org.plentysoftware.recipes.debug before its first start (run-as)
-Screen: normal, 1080x2400, text 1x (set up by the workflow)
-
-## Plenty Connect app first
-
-- screenshots allowed in org.plentysoftware.connect.debug before its first start (run-as)
-- the Plenty Connect app joined the test household
-
-## light
-
-- light: main screen: opened From your other phone (recipe), Easy
-- light: main screen: opened From your old phone (recipe), Easy
-- Settings > Plenty Connect: opened a new screen
-- Settings > Plenty Connect > Sync now: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: **nothing happened**
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Recipes: opened a new screen
-
-## Scenarios (checked on the server)
-
-- first install, after the Plenty Connect app: {"devices": [["s1:VKNRV09pJEbSm-2EgtYf_Eg34IPcqO7ccKZAgFuQtop1nJg76g", "dev_Ja023dMo.", "removed", null], ["s1:l9pL5JYwK9bzfF7czZdub1rJBzHC1wf-5r9kyRkzrtCXyw8qxPw", "dev_lY2AeCr5.", "on", null], ["s1:mri0as0MJUEAn6mCadueL56fEm-3mNUf9xUFUnxq7zdVjmbwfxPZPlZmF4e3f6s3DtKSaft6", "dev_R-PRpj-X.", "on", null]], "records": {"recipes": {"dev_Ja023dMo.": 1, "dev_lY2AeCr5.": 1}, "mealplan": {"dev_Ja023dMo.": 1, "dev_lY2AeCr5.": 1}}}
-- screenshots allowed in org.plentysoftware.recipes.debug before its first start (run-as)
-- uninstalled and installed again: {"devices": [["s1:VKNRV09pJEbSm-2EgtYf_Eg34IPcqO7ccKZAgFuQtop1nJg76g", "dev_Ja023dMo.", "removed", null], ["s1:l9pL5JYwK9bzfF7czZdub1rJBzHC1wf-5r9kyRkzrtCXyw8qxPw", "dev_lY2AeCr5.", "on", null], ["s1:mri0as0MJUEAn6mCadueL56fEm-3mNUf9xUFUnxq7zdVjmbwfxPZPlZmF4e3f6s3DtKSaft6", "dev_R-PRpj-X.", "removed", "dev_H1aH6DBsAtdK"], ["s1:mri0as0MJUEAn6mCadueL56fEm-3mNUf9xUFUnxq7zdVjmbwfxPZPlZmF4e3f6s3DtKSaft6", "dev_H1aH6DBs.", "on", null]], "records": {"recipes": {"dev_Ja023dMo.": 1, "dev_lY2AeCr5.": 1}, "mealplan": {"dev_Ja023dMo.": 1, "dev_lY2AeCr5.": 1}}}
-- left and joined again: {"devices": [["s1:VKNRV09pJEbSm-2EgtYf_Eg34IPcqO7ccKZAgFuQtop1nJg76g", "dev_Ja023dMo.", "removed", null], ["s1:l9pL5JYwK9bzfF7czZdub1rJBzHC1wf-5r9kyRkzrtCXyw8qxPw", "dev_lY2AeCr5.", "on", null], ["s1:mri0as0MJUEAn6mCadueL56fEm-3mNUf9xUFUnxq7zdVjmbwfxPZPlZmF4e3f6s3DtKSaft6", "dev_R-PRpj-X.", "removed", "dev_H1aH6DBsAtdK"], ["s1:mri0as0MJUEAn6mCadueL56fEm-3mNUf9xUFUnxq7zdVjmbwfxPZPlZmF4e3f6s3DtKSaft6", "dev_H1aH6DBs.", "on", null], ["s1:mri0as0MJUEAn6mCadueL56fEm-3mNUf9xUFUnxq7zdVjmbwfxPZPlZmF4e3f6s3DtKSaft6", "dev_hLy4-urh.", "on", null]], "records": {"recipes": {"dev_Ja023dMo.": 1, "dev_lY2AeCr5.": 1}, "mealplan": {"dev_Ja023dMo.": 1, "dev_lY2AeCr5.": 1}}}
-3 problems
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling zerotrie v0.2.5
+   Compiling thiserror-impl v1.0.69
+   Compiling memoffset v0.9.1
+   Compiling cpufeatures v0.2.17
+   Compiling indexmap v2.15.0
+   Compiling icu_provider v2.4.0
+   Compiling pem-rfc7468 v0.7.0
+   Compiling base64 v0.23.1
+   Compiling rustc-hash v2.1.4
+   Compiling toml_edit v0.25.21+spec-1.1.0
+   Compiling der v0.7.10
+   Compiling hmac v0.12.1
+   Compiling phf_shared v0.14.0
+   Compiling block-padding v0.4.2
+   Compiling bytes v1.12.2
+   Compiling fastrand v2.5.0
+   Compiling phf_generator v0.14.0
+   Compiling spki v0.7.3
+   Compiling inout v0.2.6
+   Compiling proc-macro-crate v3.5.0
+   Compiling read-fonts v0.46.0
+   Compiling miniz_oxide v0.8.9
+   Compiling fdeflate v0.3.7
+   Compiling slotmap v1.1.1
+   Compiling float-cmp v0.9.0
+   Compiling strict-num v0.1.1
+   Compiling png v0.18.1
+   Compiling num_enum_derive v0.7.6
+   Compiling pkcs8 v0.10.2
+   Compiling polycool v0.4.0
+   Compiling ff v0.13.1
+   Compiling byteorder-lite v0.1.0
+   Compiling color_quant v1.1.0
+   Compiling base16ct v0.2.0
+   Compiling arrayref v0.3.9
+   Compiling quick-error v2.0.1
+   Compiling cpubits v0.1.1
+   Compiling zune-core v0.5.4
+   Compiling weezl v0.1.12
+   Compiling image-webp v0.2.5
+   Compiling zune-jpeg v0.5.15
+   Compiling gif v0.14.2
+   Compiling tiny-skia-path v0.12.0
+   Compiling sec1 v0.7.3
+   Compiling group v0.13.0
+   Compiling kurbo v0.13.1
+   Compiling cipher v0.5.2
+   Compiling hkdf v0.12.4
+   Compiling euclid v0.22.14
+   Compiling unic-langid-impl v0.9.6
+   Compiling yeslogic-fontconfig-sys v6.0.2
+   Compiling crypto-bigint v0.5.5
+   Compiling inout v0.1.4
+   Compiling num-complex v0.4.6
+   Compiling jni-sys-macros v0.4.1
+   Compiling tinyvec v1.13.3
+   Compiling utf_types v1.0.0
+   Compiling glob v0.3.4
+   Compiling lazy_static v1.5.1
+   Compiling symphonia-core v0.6.1
+   Compiling fontdb v0.24.0
+   Compiling utf8_iter v1.1.0
+   Compiling harfrust v0.15.0
+   Compiling skrifa v0.49.0
+   Compiling clang-sys v1.9.1
+   Compiling jni-sys v0.4.1
+   Compiling elliptic-curve v0.13.8
+   Compiling cipher v0.4.4
+   Compiling unic-langid v0.9.6
+   Compiling svgtypes v0.16.2
+   Compiling sha2 v0.10.9
+   Compiling strum_macros v0.28.0
+   Compiling lock_api v0.4.14
+   Compiling dlib v0.5.3
+   Compiling hmac v0.13.0
+   Compiling universal-hash v0.5.1
+   Compiling simplecss v0.2.2
+   Compiling roxmltree v0.21.3
+   Compiling ff v0.14.0
+   Compiling rustix v1.1.6
+   Compiling pico-args v0.5.0
+   Compiling data-url v0.3.2
+   Compiling jni-sys v0.3.1
+   Compiling imagesize v0.15.0
+   Compiling unicode-bidi v0.3.18
+   Compiling slab v0.4.12
+   Compiling unicode-script v0.5.9
+   Compiling unicode-vo v0.1.0
+   Compiling opaque-debug v0.3.1
+   Compiling xmlwriter v0.1.0
+   Compiling prettyplease v0.3.0
+   Compiling polyval v0.6.2
+   Compiling usvg v0.50.0
+   Compiling parking_lot v0.12.5
+   Compiling icu_locale_fallback v2.3.0
+   Compiling icu_collections v2.3.0
+   Compiling tiny-skia v0.12.0
+   Compiling crypto-bigint v0.7.12
+   Compiling rfc6979 v0.4.0
+   Compiling derive_more v2.1.1
+   Compiling fixed_decimal v0.7.3
+   Compiling signature v2.2.0
+   Compiling ring v0.17.14
+   Compiling rgb v0.8.53
+   Compiling aho-corasick v1.1.5
+   Compiling memmap2 v0.9.12
+   Compiling simdutf8 v0.1.5
+   Compiling khronos_api v3.1.0
+   Compiling regex-syntax v0.8.12
+   Compiling parlance v0.1.2
+   Compiling getrandom v0.4.4
+   Compiling cfg_aliases v0.2.2
+   Compiling linebender_resource_handle v0.1.1
+   Compiling minimal-lexical v0.2.1
+   Compiling filetime v0.2.30
+   Compiling linux-raw-sys v0.12.1
+   Compiling regex-automata v0.4.19
+   Compiling nom v7.1.3
 ```

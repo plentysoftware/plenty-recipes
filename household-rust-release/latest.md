@@ -1,133 +1,133 @@
 # household-rust-release: cancelled
 
-- commit: 66e881277062934a324ef0d725379458316e4a47
+- commit: c6ec985fce4b476535bb72cc722511c7bf7b2708
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50244033265
-- time: 2026-12-18T06:59:11Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50244217752
+- time: 2026-12-18T07:07:15Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-   Compiling polycool v0.4.0
-   Compiling ff v0.13.1
-   Compiling zune-core v0.5.4
-   Compiling byteorder-lite v0.1.0
-   Compiling color_quant v1.1.0
-   Compiling cpubits v0.1.1
-   Compiling quick-error v2.0.1
-   Compiling base16ct v0.2.0
-   Compiling arrayref v0.3.9
-   Compiling weezl v0.1.12
-   Compiling sec1 v0.7.3
-   Compiling tiny-skia-path v0.12.0
-   Compiling gif v0.14.2
-   Compiling image-webp v0.2.5
-   Compiling zune-jpeg v0.5.15
-   Compiling group v0.13.0
-   Compiling kurbo v0.13.1
-   Compiling cipher v0.5.2
-   Compiling hkdf v0.12.4
-   Compiling euclid v0.22.14
-   Compiling unic-langid-impl v0.9.6
-   Compiling yeslogic-fontconfig-sys v6.0.2
-   Compiling crypto-bigint v0.5.5
-   Compiling inout v0.1.4
-   Compiling num-complex v0.4.6
-   Compiling jni-sys-macros v0.4.1
-   Compiling utf_types v1.0.0
-   Compiling tinyvec v1.13.3
-   Compiling glob v0.3.4
-   Compiling lazy_static v1.5.1
-   Compiling symphonia-core v0.6.1
-   Compiling skrifa v0.49.0
-   Compiling harfrust v0.15.0
-   Compiling clang-sys v1.9.1
-   Compiling fontdb v0.24.0
-   Compiling utf8_iter v1.1.0
-   Compiling jni-sys v0.4.1
-   Compiling elliptic-curve v0.13.8
-   Compiling cipher v0.4.4
-   Compiling unic-langid v0.9.6
-   Compiling svgtypes v0.16.2
-   Compiling sha2 v0.10.9
-   Compiling strum_macros v0.28.0
-   Compiling lock_api v0.4.14
-   Compiling dlib v0.5.3
-   Compiling hmac v0.13.0
-   Compiling universal-hash v0.5.1
-   Compiling simplecss v0.2.2
-   Compiling roxmltree v0.21.3
-   Compiling ff v0.14.0
-   Compiling unicode-bidi v0.3.18
-   Compiling unicode-script v0.5.9
-   Compiling unicode-vo v0.1.0
-   Compiling jni-sys v0.3.1
-   Compiling xmlwriter v0.1.0
-   Compiling pico-args v0.5.0
-   Compiling opaque-debug v0.3.1
-   Compiling prettyplease v0.3.0
-   Compiling rustix v1.1.6
-   Compiling data-url v0.3.2
-   Compiling slab v0.4.12
-   Compiling imagesize v0.15.0
-   Compiling polyval v0.6.2
-   Compiling usvg v0.50.0
-   Compiling parking_lot v0.12.5
-   Compiling icu_locale_fallback v2.3.0
-   Compiling icu_collections v2.3.0
-   Compiling tiny-skia v0.12.0
-   Compiling crypto-bigint v0.7.12
-   Compiling rfc6979 v0.4.0
-   Compiling derive_more v2.1.1
-   Compiling fixed_decimal v0.7.3
-   Compiling signature v2.2.0
-   Compiling rgb v0.8.53
-   Compiling ring v0.17.14
-   Compiling aho-corasick v1.1.5
-   Compiling memmap2 v0.9.12
-   Compiling cfg_aliases v0.2.2
-   Compiling getrandom v0.4.4
-   Compiling minimal-lexical v0.2.1
-   Compiling simdutf8 v0.1.5
-   Compiling parlance v0.1.2
-   Compiling linux-raw-sys v0.12.1
-   Compiling filetime v0.2.30
-   Compiling linebender_resource_handle v0.1.1
-   Compiling khronos_api v3.1.0
-   Compiling regex-syntax v0.8.12
-   Compiling fontique v0.13.0
-   Compiling regex-automata v0.4.19
-   Compiling nom v7.1.3
-   Compiling resvg v0.50.0
-   Compiling ecdsa v0.16.9
-   Compiling icu_decimal v2.3.0
-   Compiling ghash v0.5.1
-   Compiling group v0.14.0
-   Compiling aes v0.8.4
-   Compiling ctr v0.9.2
-   Compiling primeorder v0.13.6
-   Compiling phf_macros v0.14.0
-   Compiling mime_guess v2.0.5
-   Compiling der v0.8.3
-   Compiling aead v0.5.2
-   Compiling pxfm v0.2.1
-   Compiling icu_segmenter_data v2.3.0
-   Compiling base64 v0.22.1
-   Compiling base16ct v1.0.0
-   Compiling typeid v1.0.3
-   Compiling new_debug_unreachable v1.0.6
-   Compiling bindgen v0.73.2
-   Compiling htmlparser v0.2.1
-   Compiling either v1.19.0
-   Compiling rten-base v0.28.0
-   Compiling regex-lite v0.1.9
-   Compiling rayon v1.12.0
-   Compiling symphonia-metadata v0.6.1
-   Compiling i-slint-common v1.20.0 (/home/runner/work/plenty-recipes/slint/internal/common)
-   Compiling sec1 v0.8.1
-   Compiling moxcms v0.8.2
-   Compiling aes-gcm v0.10.3
-   Compiling phf v0.14.0
+   Compiling pdf-writer v0.16.0
+   Compiling i-slint-core v1.20.0 (/home/runner/work/plenty-recipes/slint/internal/core)
+   Compiling zip v9.9.0
+   Compiling i-slint-backend-android-activity v1.20.0 (/home/runner/work/plenty-recipes/slint/internal/backends/android-activity)
+   Compiling selectors v0.41.0
+   Compiling chacha20poly1305 v0.11.0
+   Compiling plenty-sync v0.31.2 (/home/runner/work/plenty-recipes/plenty-recipes/plenty-core/crates/plenty-sync)
+   Compiling skia-safe v0.157.0
+   Compiling futures v0.3.34
+   Compiling x-wing v0.1.1
+   Compiling html5ever v0.40.1
+   Compiling hashlink v0.10.0
+   Compiling clru v0.6.3
+   Compiling fluent v0.17.0
+   Compiling symphonia-bundle-flac v0.6.1
+   Compiling symphonia-format-isomp4 v0.6.1
+   Compiling symphonia-codec-aac v0.6.1
+   Compiling p384 v0.14.0
+   Compiling p521 v0.14.1
+   Compiling p256 v0.14.0
+   Compiling rust-embed v8.14.0
+   Compiling accesskit_consumer v0.39.3
+   Compiling turboshake v0.7.1
+   Compiling symphonia-bundle-mp3 v0.6.1
+   Compiling symphonia-codec-pcm v0.6.1
+   Compiling encoding_rs v0.8.44
+   Compiling arc-swap v1.9.5
+   Compiling nom v8.0.0
+   Compiling proc-macro-error-attr3 v3.1.1
+   Compiling fallible-iterator v0.3.0
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling ego-tree v0.11.1
+   Compiling glow v0.18.0
+   Compiling alloc-no-stdlib v2.0.4
+   Compiling alloc-stdlib v0.2.4
+   Compiling scraper v0.29.0
+   Compiling rusqlite v0.37.0
+   Compiling proc-macro-error3 v3.1.1
+   Compiling i18n-embed v0.16.0
+   Compiling symphonia v0.6.1
+   Compiling hpke v0.15.3
+   Compiling accesskit_android v0.9.1 (/home/runner/work/plenty-recipes/plenty-recipes/plenty-core/vendor/accesskit_android-0.9.1)
+   Compiling cookie-factory v0.3.3
+   Compiling plenty-pdf v0.31.2 (/home/runner/work/plenty-recipes/plenty-recipes/plenty-core/crates/plenty-pdf)
+   Compiling rten-vecmath v0.28.0
+   Compiling rten-gemm v0.28.0
+   Compiling rand v0.10.5
+   Compiling rten-shape-inference v0.28.0
+   Compiling i-slint-backend-selector v1.20.0 (/home/runner/work/plenty-recipes/slint/internal/backends/selector)
+   Compiling pbkdf2 v0.13.0
+   Compiling unicode-normalization v0.1.26
+   Compiling salsa20 v0.11.0
+   Compiling md-5 v0.10.6
+   Compiling secrecy v0.10.3
+   Compiling num_cpus v1.17.0
+   Compiling io_tee v0.1.1
+   Compiling qrcode v0.15.0
+   Compiling jiff-tzdb v0.1.10
+   Compiling core_detect v1.0.0
+   Compiling jiff-core v0.1.8
+   Compiling bech32 v0.12.0
+   Compiling strsim v0.11.1
+   Compiling multiversion_no_op v1.0.0
+   Compiling unicode-properties v0.1.5
+   Compiling rten-onnx v0.28.0
+   Compiling stringprep v0.1.5
+warning: i-slint-backend-android-activity@1.20.0: ANDROID_BUILD_TOOLS_VERSION environment variable is not set, using '37.0.0'.
+   Compiling i18n-embed-fl v0.10.1
+   Compiling rten v0.28.0
+   Compiling jiff v0.2.46
+   Compiling age-core v0.13.0
+   Compiling plenty-ui v0.31.2 (/home/runner/work/plenty-recipes/plenty-recipes/plenty-core/crates/plenty-ui)
+   Compiling plenty-audio v0.31.2 (/home/runner/work/plenty-recipes/plenty-recipes/plenty-core/crates/plenty-audio)
+   Compiling scrypt v0.12.0
+   Compiling plenty-store v0.31.2 (/home/runner/work/plenty-recipes/plenty-recipes/plenty-core/crates/plenty-store)
+   Compiling plenty-web v0.31.2 (/home/runner/work/plenty-recipes/plenty-recipes/plenty-core/crates/plenty-web)
+   Compiling brotli-decompressor v5.0.3
+   Compiling slint-build v1.20.0 (/home/runner/work/plenty-recipes/slint/api/rs/build)
+   Compiling rten-imageproc v0.28.0
+   Compiling rten-sequence v0.28.0
+   Compiling aes v0.9.4
+   Compiling ecb v0.2.1
+   Compiling cbc v0.2.1
+   Compiling md-5 v0.11.0
+   Compiling weezl v0.2.1
+   Compiling rangemap v1.9.0
+   Compiling plenty-recipes v0.22.0 (/home/runner/work/plenty-recipes/plenty-recipes/crates/app)
+   Compiling lopdf v0.48.0
+   Compiling recipes v0.22.0 (/home/runner/work/plenty-recipes/plenty-recipes/crates/recipes)
+   Compiling plenty-shell v0.31.2 (/home/runner/work/plenty-recipes/plenty-recipes/plenty-core/crates/plenty-shell)
+   Compiling age v0.13.0
+   Compiling slint-macros v1.20.0 (/home/runner/work/plenty-recipes/slint/api/rs/macros)
+   Compiling plenty-backup v0.31.2 (/home/runner/work/plenty-recipes/plenty-recipes/plenty-core/crates/plenty-backup)
+   Compiling plenty-photo v0.31.2 (/home/runner/work/plenty-recipes/plenty-recipes/plenty-core/crates/plenty-photo)
+   Compiling plenty-privacy v0.31.2 (/home/runner/work/plenty-recipes/plenty-recipes/plenty-core/crates/plenty-privacy)
+   Compiling recipes-logic v0.22.0 (/home/runner/work/plenty-recipes/plenty-recipes/crates/logic)
+   Compiling slint v1.20.0 (/home/runner/work/plenty-recipes/slint/api/rs/slint)
+warning: plenty-recipes@0.22.0: The property 'rotation-angle' has been deprecated: Please use 'transform-rotation' instead
+warning: plenty-recipes@0.22.0:     --> /home/runner/work/plenty-recipes/plenty-recipes/plenty-core/crates/plenty-ui/ui/plenty.slint:5898:175
+warning: plenty-recipes@0.22.0:      |
+warning: plenty-recipes@0.22.0: 5898 | ...px; height: 16px; y: (parent.height - self.height) / 2; rotation-angle: 90deg; accessible-role: none; }
+warning: plenty-recipes@0.22.0:      |                                                            ^^^^^^^^^^^^^^
+warning: plenty-recipes@0.22.0:      |
+warning: plenty-recipes@0.22.0: The property 'viewport-height' has been deprecated: Please use 'content-height' instead
+warning: plenty-recipes@0.22.0:     --> /home/runner/work/plenty-recipes/plenty-recipes/plenty-core/crates/plenty-ui/ui/plenty.slint:5971:13
+warning: plenty-recipes@0.22.0:      |
+warning: plenty-recipes@0.22.0: 5971 |             viewport-height: rows.preferred-height;
+warning: plenty-recipes@0.22.0:      |             ^^^^^^^^^^^^^^^
+warning: plenty-recipes@0.22.0: The property 'viewport-height' has been deprecated: Please use 'content-height' instead
+warning: plenty-recipes@0.22.0:     --> /home/runner/work/plenty-recipes/plenty-recipes/crates/app/ui/recipes.slint:794:17
+warning: plenty-recipes@0.22.0:      |
+warning: plenty-recipes@0.22.0:  794 |                 viewport-height: max(self.height, empty-lay.preferred-height);
+warning: plenty-recipes@0.22.0:      |                 ^^^^^^^^^^^^^^^
+warning: plenty-recipes@0.22.0: The property 'viewport-height' has been deprecated: Please use 'content-height' instead
+warning: plenty-recipes@0.22.0:     --> /home/runner/work/plenty-recipes/plenty-recipes/crates/app/ui/recipes.slint:797:37
+warning: plenty-recipes@0.22.0:      |
+warning: plenty-recipes@0.22.0:  797 |                     height: empty-f.viewport-height;
+warning: plenty-recipes@0.22.0:      |                                     ^^^^^^^^^^^^^^^
+   Compiling ocrs v0.14.0
+   Compiling plenty-ocr v0.31.2 (/home/runner/work/plenty-recipes/plenty-recipes/plenty-core/crates/plenty-ocr)
 ```

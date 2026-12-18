@@ -51,6 +51,8 @@ pub fn app() -> App {
             false,
         )],
         bottom_bar: true,
+        // the app's file can carry a password and the Plenty Connect details
+        export: Default::default(),
     }
 }
 

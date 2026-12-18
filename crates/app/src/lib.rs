@@ -88,6 +88,10 @@ pub struct JobProgress {
 pub trait AppPhone: Phone {
     /// Opens a link (the privacy policy, feedback, Help, a recipe's web page).
     fn open_link(&self, _url: &str) {}
+    /// Is this app genuine? (Some(true): signed with the Plenty app key alone; None when the phone didn't say.)
+    fn genuine(&self) -> Option<bool> {
+        None
+    }
     /// One of Android's own settings pages (`notifications`, `app`, `accessibility`, `notification_policy`).
     fn open_system(&self, _page: &str) {}
     /// Hide from screenshots.
@@ -388,6 +392,8 @@ pub(crate) struct Ui {
     pub(crate) importing: Option<Picked>,
     /// The share sheet open, and what it's for (`recipe:<id>`, `book:<name>`).
     pub(crate) sharing: Option<(plenty_ui::share::Sheet, String)>,
+    /// Is this app genuine? (the app's signature against the Plenty app key), asked once at start.
+    pub(crate) genuine: Option<bool>,
 }
 
 impl Ui {
@@ -432,6 +438,26 @@ impl Ui {
         (r.metric(), r.fahrenheit())
     }
 
+    /// The privacy round's pieces Recipes turns on (docs/PRIVACY-ROUND.md): offline mode, a proxy or Tor for the
+    /// web pages it fetches, What this app sent, and Is this app genuine? in About.
+    fn privacy(&self) -> plenty_ui::privacy::Privacy {
+        let now = now_ms();
+        let offset = zone()
+            .to_offset(jiff::Timestamp::from_millisecond(now).unwrap_or_default())
+            .seconds();
+        plenty_ui::privacy::Privacy {
+            pieces: plenty_ui::privacy::Pieces {
+                offline: true,
+                proxy: true,
+                sent: true,
+                ..Default::default()
+            },
+            genuine: self.genuine,
+            sent: kept::sent_lines(),
+            now: (now, i64::from(offset) * 1000),
+        }
+    }
+
     pub(crate) fn joined(phone: &dyn AppPhone) -> bool {
         phone.client().is_some_and(|c| c.is_joined())
     }
@@ -444,13 +470,14 @@ impl Ui {
             accent: ACCENT,
             phone_country: self.country.clone(),
             today: today(),
-            licence: "GPL-3.0".into(),
+            licence: "GPL-3.0-only".into(),
             credits: pages::credits(),
             internet: true,
             your_data: pages::your_data(),
             lock: (t.state.lock.on, t.state.lock.after_ms),
             online: pages::online(),
             phone_first_day: self.first_day.get(),
+            privacy: self.privacy(),
         }
     }
 }
@@ -1069,6 +1096,9 @@ fn set_value(
         c
     };
     if changed {
+        if key == "plenty_offline" || key == "plenty_proxy" {
+            kept::privacy_changed(&st.t());
+        }
         if key == "plenty_secure_screen" {
             phone.secure_screen(st.t().state.shared.hide_screens);
         }
@@ -1435,6 +1465,7 @@ pub fn run(
         first_day: std::cell::Cell::new(None),
         importing: None,
         sharing: None,
+        genuine: phone.genuine(),
     }));
     {
         let mut t = kept::lock(&k);
@@ -2188,6 +2219,10 @@ fn settings_action(win: &RecipesWindow, st: &mut Ui, phone: &dyn AppPhone, id: &
         return;
     }
     match id {
+        plenty_ui::privacy::CLEAR_SENT => {
+            kept::clear_sent();
+            show_settings(win, st, phone);
+        }
         "scan" | "move_scan" | "connect_scan" => {
             let w3 = win.as_weak();
             let scan_move = id == "move_scan";
@@ -2572,6 +2607,9 @@ fn wire_settings(win: &RecipesWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPh
                     settings_action(&win, &mut s, phone.as_ref(), &id)
                 }
             }
+            // Transfer between devices' buttons and What's stored (Plenty Core 0.32.0): answered as they were before
+            Tapped::Move(m) => settings_action(&win, &mut s, phone.as_ref(), m.id()),
+            Tapped::Open(url) => phone.open_link(&url),
             Tapped::Colour => {
                 if let Row::Colour {
                     title,

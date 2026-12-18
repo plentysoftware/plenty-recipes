@@ -58,7 +58,7 @@ pub const APP: &str = "recipes";
 /// The app's ID.
 pub const APP_ID: &str = "org.plentysoftware.recipes";
 /// The version.
-pub const VERSION: &str = "0.21.0";
+pub const VERSION: &str = "0.22.0";
 /// Where 0.20.4 sealed the Home Assistant token: (preferences file, Keystore alias, entry). The shell's `Sealed`
 /// reads the same format, so the token keeps working after the update without being typed again.
 pub const HA_TOKEN: (&str, &str, &str) =

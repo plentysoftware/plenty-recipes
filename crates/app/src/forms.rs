@@ -1595,7 +1595,12 @@ pub(crate) fn wire(win: &RecipesWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn App
     on!(win, st, phone, on_a_paste_tapped, || {
         let text = phone.paste().unwrap_or_default();
         match recipes_logic::web::link_in(&text) {
-            Some(l) => win.set_a_link(l.into()),
+            // a pasted link is fetched straight away: one tap, not Paste then Get it (the click-through)
+            Some(l) => {
+                win.set_a_link(l.into());
+                let mut s = st_mut!(st);
+                get_link(&win, &mut s, phone.as_ref());
+            }
             None => win.set_a_problem(w("rc_paste_no_link").into()),
         }
     });

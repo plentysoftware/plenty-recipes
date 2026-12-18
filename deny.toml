@@ -1,5 +1,5 @@
 # Licences allowed in Plenty Recipes (checked by the Build workflow: `cargo deny check licenses`, for the engine and
-# logic workspace and for the app). Plenty Recipes is GPL-3.0-or-later, so anything compatible with it may come in.
+# logic workspace and for the app). Plenty Recipes is GPL-3.0-only, so anything compatible with it may come in.
 # The text reader's models aren't crates: they're CC BY-SA 4.0 (ocrs-models, trained on Google Research's HierText
 # dataset), compatible one way with GPL-3.0, and credited in About and the README.
 [graph]

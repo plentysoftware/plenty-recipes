@@ -472,6 +472,14 @@ impl crate::AppPhone for Android<'static> {
     fn open_link(&self, url: &str) {
         let _ = plenty_shell::files::open_link(self.0, url);
     }
+    fn genuine(&self) -> Option<bool> {
+        use plenty_privacy::genuine::{verdict, Genuine};
+        match verdict(&plenty_shell::signer::digests(self.0)) {
+            Genuine::Yes => Some(true),
+            Genuine::NotOurs => Some(false),
+            Genuine::Unknown => None,
+        }
+    }
     fn open_system(&self, page: &str) {
         let _ = match page {
             "alarms" => plenty_shell::alarm::open_exact_page(self.0),
@@ -545,11 +553,12 @@ impl crate::AppPhone for Android<'static> {
         );
     }
     fn pick_photos(&self, _many: bool, then: Box<dyn FnOnce(Vec<Vec<u8>>) + Send>) {
-        // one at a time with Android's picker (no permission needed)
+        // one at a time with Android's photo picker (no permission needed; never the file picker, whose Recents
+        // shows the person's own file names: Plenty Core 0.32.0)
         let p = self.0;
         let _ = plenty_shell::files::pick(
             p,
-            &plenty_shell::files::Pick::Open("image/*".into()),
+            &plenty_shell::files::Pick::Image,
             move |got| {
                 then(
                     got.and_then(|address| read_picked(p, &address))

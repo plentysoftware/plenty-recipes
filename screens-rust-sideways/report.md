@@ -2,134 +2,205 @@
 
 ## Problems
 
-None.
+- sideways: Settings › About was never opened
+- sideways: Settings › Privacy and security was never opened
+- sideways: the walk ended before Settings' last row: never reached Language and region, Format, Privacy and security, Help, About and 1 more
+
+The app's language: en-AU.
+Made-up content: tools/screens-before.sh (done).
+
+(sideways: Android didn't turn the screen; it's made 2400 × 1080 instead)
 
 ## sideways
 
-- `001.png` sideways: first open 1
-- `002.png` sideways: main screen
-- `003.png` sideways: Settings
-- `004.png` sideways: Settings › Plenty Connect
+- `001.png` sideways: main screen
+- `002.png` sideways: the Find tab
+  - Find tab: pictured
+- `003.png` sideways: the Plan tab
+  - Plan tab: pictured
+- `004.png` sideways: the Books tab
+  - Books tab: pictured
+- `005.png` sideways: the Shop tab
+  - Shop tab: pictured
+- `006.png` sideways: Settings
+- `007.png` sideways: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `005.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
+- `008.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `006.png` sideways: Settings › Other ways to sync
+- `009.png` sideways: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `007.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+- `010.png` sideways: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `008.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `011.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `009.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
+- `012.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `010.png` sideways: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
-  - Lock the sync files, With the backup password: opened a dialog
-- `011.png` sideways: Settings › Your data
+  - Lock the sync files, With the backup password: did nothing on screen
+- `013.png` sideways: Settings › Your data
   - Your data: opened Your data
-- `012.png` sideways: Settings › Your data › Choose what to export (a list of 9)
-  - Choose what to export: opened a list of 9 choices
+  - Choose what to export: did nothing on screen
   - Choose what to import: opened another app or Android's own screen
-- `013.png` sideways: Settings › Your data › Transfer between devices
+- `014.png` sideways: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-- `014.png` sideways: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+- `015.png` sideways: Settings › Your data › Transfer between devices › Save to a folder (over the page)
   - Save to a folder: opened a dialog
-- `015.png` sideways: Settings › Your data › Transfer between devices › Share (over the page)
+- `016.png` sideways: Settings › Your data › Transfer between devices › Share (over the page)
   - Share: opened a dialog
-- `016.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `017.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
   - Scan another device's code: opened another app or Android's own screen
   - Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.: opened another app or Android's own screen
-- `017.png` sideways: Settings › Your data › What's stored (over the page)
+- `018.png` sideways: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `018.png` sideways: Settings › Backups
+- `019.png` sideways: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `019.png` sideways: Settings › Backups › How often, Off (over the page)
+- `020.png` sideways: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `020.png` sideways: Settings › Backups › Keep, The newest 7 (a list of 9)
-  - Keep, The newest 7: opened a list of 9 choices
-- `021.png` sideways: Settings › Backups › Password for backups (switched)
+- `021.png` sideways: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
+- `022.png` sideways: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `022.png` sideways: Settings › Backups › Cancel (over the page)
+- `023.png` sideways: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `023.png` sideways: Settings › Backups › Back up now, Never (over the page)
-  - Back up now, Never: changed the page
-- `024.png` sideways: Settings › Recycle bin
-  - Recycle bin: opened Recycle bin
-- `025.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
-  - Use the recycle bin: switched on, then back
-- `026.png` sideways: Settings › Recycle bin › Cancel (over the page)
-  - Cancel: changed the page
-- `027.png` sideways: Settings › Recipes and meal plan
+  - Back up now, Never: did nothing on screen
+  - Recycle bin: did nothing on screen
+- `024.png` sideways: Settings › Recipes and meal plan
   - Recipes and meal plan: opened Recipes and meal plan
-- `028.png` sideways: Settings › Recipes and meal plan › Serves, for new recipes, 4 (a list of 9)
-  - Serves, for new recipes, 4: opened a list of 9 choices
-- `029.png` sideways: Settings › Recipes and meal plan › Sort recipes by, Newest first (over the page)
-  - Sort recipes by, Newest first: opened a dialog
-- `030.png` sideways: Settings › Recipes and meal plan › Convert amounts (switched)
+- `025.png` sideways: Settings › Recipes and meal plan › Serves, for new recipes, 4 (over the page)
+  - Serves, for new recipes, 4: opened a dialog
+  - Sort recipes by, Newest first: did nothing on screen
+- `026.png` sideways: Settings › Recipes and meal plan › Convert amounts (switched)
   - Convert amounts: switched on, then back
-- `031.png` sideways: Settings › Recipes and meal plan › Show nutrition (switched)
+- `027.png` sideways: Settings › Recipes and meal plan › Show nutrition (switched)
   - Show nutrition: switched on, then back
-- `032.png` sideways: Settings › Recipes and meal plan › Meals on the plan, Lunch, Dinner, Other (over the page)
+- `028.png` sideways: Settings › Recipes and meal plan › Meals on the plan, Lunch, Dinner, Other (over the page)
   - Meals on the plan, Lunch, Dinner, Other: opened a dialog
-- `033.png` sideways: Settings › Recipes and meal plan › Share the meal plan with the household (switched)
+- `029.png` sideways: Settings › Recipes and meal plan › Share the meal plan with the household (switched)
   - Share the meal plan with the household: switched on, then back
-- `034.png` sideways: Settings › Shopping list
+- `030.png` sideways: Settings › Shopping list
   - Shopping list: opened Shopping list
-- `035.png` sideways: Settings › Shopping list › Where things go, Plenty Recipes' own list (over the page)
+- `031.png` sideways: Settings › Shopping list › Where things go, Plenty Recipes' own list (over the page)
   - Where things go, Plenty Recipes' own list: opened a dialog
-- `036.png` sideways: Settings › Shopping list › Shop tab (switched)
+- `032.png` sideways: Settings › Shopping list › Shop tab (switched)
   - Shop tab: switched on, then back
-- `037.png` sideways: Settings › Shopping list › Home Assistant list, Shopping List (over the page)
-  - Home Assistant list, Shopping List: changed the page
-- `038.png` sideways: Settings › Shopping list › Connect Home Assistant here (over the page)
+  - Home Assistant list, Shopping List: did nothing on screen
+- `033.png` sideways: Settings › Shopping list › Connect Home Assistant here (over the page)
   - Connect Home Assistant here: opened a dialog
-- `039.png` sideways: Settings › Shopping list › About Restock (over the page)
+- `034.png` sideways: Settings › Shopping list › About Restock (over the page)
   - About Restock: opened a dialog
-- `040.png` sideways: Settings › Cooking history
+- `035.png` sideways: Settings › Cooking history
   - Cooking history: opened Cooking history
-- `041.png` sideways: Settings › Notifications
+- `036.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8
+  - Scones. 11/12/2026 · Serves 8: opened Scones
+  - Favourite: did nothing on screen
+- `037.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Share (over the page)
+  - Share: opened a dialog
+- `038.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Edit
+  - Edit: opened Edit recipe
+- `039.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More (over the page)
+  - More: changed the page
+- `040.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Add to shopping list (over the page)
+  - Add to shopping list: opened a dialog
+- `041.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Change photo (over the page)
+  - Change photo: changed the page
+  - Take a photo: opened another app or Android's own screen
+- `042.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start cooking (over the page)
+  - Start cooking: changed the page
+- `043.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Stop cooking (over the page)
+  - Stop cooking: changed the page
+- `044.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Add to plan (over the page)
+  - Add to plan: changed the page
+- `045.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Lunch (over the page)
+  - Lunch: opened a dialog
+- `046.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Fewer: Serves (over the page)
+  - Fewer: Serves: changed the page
+- `047.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More: Serves (over the page)
+  - More: Serves: changed the page
+- `048.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › We cooked this (over the page)
+  - We cooked this: changed the page
+  - 3 cups self-raising flour: did nothing on screen
+  - 1 cup cream: did nothing on screen
+  - 1 cup lemonade: did nothing on screen
+- `049.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start 12 min timer (switched)
+  - Start 12 min timer: switched on, then back
+  - Pinch of salt: did nothing on screen
+- `050.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Baking (switched)
+  - Baking: switched (no change shown), then back
+- `051.png` sideways: Settings › Cooking history › Scones. 18/12/2026 · Serves 8
+  - Scones. 18/12/2026 · Serves 8: opened Scones
+- `052.png` sideways: Settings › Cooking history › Take Scones out of the history (over the page)
+  - Take Scones out of the history: changed the page
+- `053.png` sideways: Settings › Notifications
   - Notifications: opened Notifications
-- `042.png` sideways: Settings › Notifications › Sound, Kitchen timer beep (over the page)
+- `054.png` sideways: Settings › Notifications › Sound, Kitchen timer beep (over the page)
   - Sound, Kitchen timer beep: opened a dialog
-- `043.png` sideways: Settings › Notifications › Hear it (over the page)
-  - Hear it: changed the page
-- `044.png` sideways: Settings › Notifications › Vibrate (switched)
+  - Hear it: did nothing on screen
+- `055.png` sideways: Settings › Notifications › Vibrate (switched)
   - Vibrate: switched on, then back
-- `045.png` sideways: Settings › Notifications › Keep ringing, Until I stop it (over the page)
+- `056.png` sideways: Settings › Notifications › Keep ringing, Until I stop it (over the page)
   - Keep ringing, Until I stop it: opened a dialog
-- `046.png` sideways: Settings › Notifications › Keep the screen on while cooking (switched)
+- `057.png` sideways: Settings › Notifications › Keep the screen on while cooking (switched)
   - Keep the screen on while cooking: switched on, then back
   - Notification settings: opened another app or Android's own screen
-- `047.png` sideways: Settings › Permissions
+- `058.png` sideways: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed. Shows running timers, and rings when one is done.: opened another app or Android's own screen
-  - Full-screen alerts, Allowed. Lets Time's up fill the screen when the phone is locked.: opened another app or Android's own screen
+  - Full-screen alerts, Allowed. Lets Time's up fill the screen when the phone is locked.: did nothing on screen
   - Do Not Disturb access, Not allowed. Timers use the alarm sound, which Do Not Disturb lets through by default. Allow this so they ring through Do Not Disturb even when alarms are turned off there.: opened another app or Android's own screen
   - Camera, Not allowed. Takes a photo of a dish or of cookbook pages to read. Only asked for when you tap Take a photo.: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `048.png` sideways: Settings › Make it yours
+- `059.png` sideways: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Today widget: opened another app or Android's own screen
-- `049.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
-  - Widget style, Match the app: opened a dialog
-- `050.png` sideways: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Widget style, Match the app: did nothing on screen
+- `060.png` sideways: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
-- `051.png` sideways: Settings › Make it yours › App colour (a list of 10)
+- `061.png` sideways: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `052.png` sideways: Settings › Make it yours › Accent (a list of 10)
-  - Accent: opened a list of 10 choices
-- `053.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Accent: did nothing on screen
+- `062.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `054.png` sideways: Settings › Make it yours › Home Assistant colour (over the page)
+- `063.png` sideways: Settings › Make it yours › Home Assistant colour (over the page)
   - Home Assistant colour: opened a dialog
-- `055.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+- `064.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `056.png` sideways: Settings › Make it yours › Corners, Round (over the page)
+- `065.png` sideways: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `057.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
-  - Spacing, Normal: opened a dialog
-- `058.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Spacing, Normal: did nothing on screen
+- `066.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
+- `067.png` sideways: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `068.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `069.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched (no change shown), then back
+- `070.png` sideways: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched (no change shown), then back
+- `071.png` sideways: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `072.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `073.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `074.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `075.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `076.png` sideways: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `077.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `078.png` sideways: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `079.png` sideways: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched (no change shown), then back
+- `080.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `081.png` sideways: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+  - (came back to Accessibility, not Settings)

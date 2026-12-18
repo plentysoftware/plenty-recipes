@@ -556,17 +556,13 @@ impl crate::AppPhone for Android<'static> {
         // one at a time with Android's photo picker (no permission needed; never the file picker, whose Recents
         // shows the person's own file names: Plenty Core 0.32.0)
         let p = self.0;
-        let _ = plenty_shell::files::pick(
-            p,
-            &plenty_shell::files::Pick::Image,
-            move |got| {
-                then(
-                    got.and_then(|address| read_picked(p, &address))
-                        .map(|f| vec![f.bytes])
-                        .unwrap_or_default(),
-                );
-            },
-        );
+        let _ = plenty_shell::files::pick(p, &plenty_shell::files::Pick::Image, move |got| {
+            then(
+                got.and_then(|address| read_picked(p, &address))
+                    .map(|f| vec![f.bytes])
+                    .unwrap_or_default(),
+            );
+        });
     }
     fn take_photo(&self, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
         let _ = plenty_shell::files::pick(self.0, &plenty_shell::files::Pick::Photo, move |got| {

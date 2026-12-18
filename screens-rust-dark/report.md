@@ -4,132 +4,263 @@
 
 None.
 
+The app's language: en-AU.
+Made-up content: tools/screens-before.sh (done).
+
 ## dark
 
-- `001.png` dark: first open 1
-- `002.png` dark: main screen
-- `003.png` dark: Settings
-- `004.png` dark: Settings › Plenty Connect
+- `001.png` dark: main screen
+- `002.png` dark: the Find tab
+  - Find tab: pictured
+- `003.png` dark: the Plan tab
+  - Plan tab: pictured
+- `004.png` dark: the Books tab
+  - Books tab: pictured
+- `005.png` dark: the Shop tab
+  - Shop tab: pictured
+- `006.png` dark: Settings
+- `007.png` dark: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `005.png` dark: Settings › Plenty Connect › Paste a join link (over the page)
+- `008.png` dark: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `006.png` dark: Settings › Other ways to sync
+- `009.png` dark: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `007.png` dark: Settings › Other ways to sync › Sync with another device, Off
+- `010.png` dark: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `008.png` dark: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `011.png` dark: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `009.png` dark: Settings › Other ways to sync › Sync through a folder, Off
+- `012.png` dark: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `010.png` dark: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+- `013.png` dark: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
   - Lock the sync files, With the backup password: opened a dialog
-- `011.png` dark: Settings › Your data
+- `014.png` dark: Settings › Your data
   - Your data: opened Your data
-- `012.png` dark: Settings › Your data › Choose what to export (a list of 9)
+- `015.png` dark: Settings › Your data › Choose what to export (a list of 9)
   - Choose what to export: opened a list of 9 choices
   - Choose what to import: opened another app or Android's own screen
-- `013.png` dark: Settings › Your data › Transfer between devices
+- `016.png` dark: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-- `014.png` dark: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+- `017.png` dark: Settings › Your data › Transfer between devices › Save to a folder (over the page)
   - Save to a folder: opened a dialog
-- `015.png` dark: Settings › Your data › Transfer between devices › Share (over the page)
+- `018.png` dark: Settings › Your data › Transfer between devices › Share (over the page)
   - Share: opened a dialog
-- `016.png` dark: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `019.png` dark: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
-  - From a file: opened another app or Android's own screen
+  - From a file: did nothing on screen
   - Scan another device's code: opened another app or Android's own screen
   - Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.: opened another app or Android's own screen
-- `017.png` dark: Settings › Your data › What's stored (over the page)
+- `020.png` dark: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `018.png` dark: Settings › Backups
+- `021.png` dark: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `019.png` dark: Settings › Backups › How often, Off (over the page)
+- `022.png` dark: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `020.png` dark: Settings › Backups › Keep, The newest 7 (a list of 9)
+- `023.png` dark: Settings › Backups › Keep, The newest 7 (a list of 9)
   - Keep, The newest 7: opened a list of 9 choices
-- `021.png` dark: Settings › Backups › Password for backups (switched)
+- `024.png` dark: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `022.png` dark: Settings › Backups › Cancel (over the page)
+- `025.png` dark: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `023.png` dark: Settings › Backups › Back up now, Never (over the page)
+- `026.png` dark: Settings › Backups › Back up now, Never (over the page)
   - Back up now, Never: changed the page
-- `024.png` dark: Settings › Recycle bin
+- `027.png` dark: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `025.png` dark: Settings › Recycle bin › Use the recycle bin (switched)
+- `028.png` dark: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `026.png` dark: Settings › Recycle bin › Cancel (over the page)
+- `029.png` dark: Settings › Recycle bin › Cancel (over the page)
   - Cancel: changed the page
-- `027.png` dark: Settings › Recipes and meal plan
+- `030.png` dark: Settings › Recipes and meal plan
   - Recipes and meal plan: opened Recipes and meal plan
-- `028.png` dark: Settings › Recipes and meal plan › Serves, for new recipes, 4 (a list of 9)
+- `031.png` dark: Settings › Recipes and meal plan › Serves, for new recipes, 4 (a list of 9)
   - Serves, for new recipes, 4: opened a list of 9 choices
-- `029.png` dark: Settings › Recipes and meal plan › Sort recipes by, Newest first (over the page)
+- `032.png` dark: Settings › Recipes and meal plan › Sort recipes by, Newest first (over the page)
   - Sort recipes by, Newest first: opened a dialog
-- `030.png` dark: Settings › Recipes and meal plan › Convert amounts (switched)
+- `033.png` dark: Settings › Recipes and meal plan › Convert amounts (switched)
   - Convert amounts: switched on, then back
-- `031.png` dark: Settings › Recipes and meal plan › Show nutrition (switched)
+- `034.png` dark: Settings › Recipes and meal plan › Show nutrition (switched)
   - Show nutrition: switched on, then back
-- `032.png` dark: Settings › Recipes and meal plan › Meals on the plan, Lunch, Dinner, Other (over the page)
-  - Meals on the plan, Lunch, Dinner, Other: opened a dialog
-- `033.png` dark: Settings › Recipes and meal plan › Share the meal plan with the household (switched)
+  - Meals on the plan, Lunch, Dinner, Other: did nothing on screen
+- `035.png` dark: Settings › Recipes and meal plan › Share the meal plan with the household (switched)
   - Share the meal plan with the household: switched on, then back
-- `034.png` dark: Settings › Shopping list
+- `036.png` dark: Settings › Shopping list
   - Shopping list: opened Shopping list
-- `035.png` dark: Settings › Shopping list › Where things go, Plenty Recipes' own list (over the page)
+- `037.png` dark: Settings › Shopping list › Where things go, Plenty Recipes' own list (over the page)
   - Where things go, Plenty Recipes' own list: opened a dialog
-- `036.png` dark: Settings › Shopping list › Shop tab (switched)
+- `038.png` dark: Settings › Shopping list › Shop tab (switched)
   - Shop tab: switched on, then back
-- `037.png` dark: Settings › Shopping list › Home Assistant list, Shopping List (over the page)
+- `039.png` dark: Settings › Shopping list › Home Assistant list, Shopping List (over the page)
   - Home Assistant list, Shopping List: changed the page
-- `038.png` dark: Settings › Shopping list › Connect Home Assistant here (over the page)
+- `040.png` dark: Settings › Shopping list › Connect Home Assistant here (over the page)
   - Connect Home Assistant here: opened a dialog
-- `039.png` dark: Settings › Shopping list › About Restock (over the page)
+- `041.png` dark: Settings › Shopping list › About Restock (over the page)
   - About Restock: opened a dialog
-- `040.png` dark: Settings › Cooking history
+- `042.png` dark: Settings › Cooking history
   - Cooking history: opened Cooking history
-- `041.png` dark: Settings › Notifications
+- `043.png` dark: Settings › Cooking history › Scones. 11/12/2026 · Serves 8
+  - Scones. 11/12/2026 · Serves 8: opened Scones
+  - Favourite: did nothing on screen
+- `044.png` dark: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Share (over the page)
+  - Share: opened a dialog
+- `045.png` dark: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Edit
+  - Edit: opened Edit recipe
+- `046.png` dark: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More (over the page)
+  - More: changed the page
+- `047.png` dark: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Add to shopping list (over the page)
+  - Add to shopping list: opened a dialog
+- `048.png` dark: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Change photo (over the page)
+  - Change photo: changed the page
+  - Take a photo: opened another app or Android's own screen
+- `049.png` dark: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Fewer: Serves (over the page)
+  - Fewer: Serves: changed the page
+- `050.png` dark: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More: Serves (over the page)
+  - More: Serves: changed the page
+- `051.png` dark: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › We cooked this (over the page)
+  - We cooked this: changed the page
+- `052.png` dark: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Ingredients · 4 (switched)
+  - Ingredients · 4: switched (no change shown), then back
+- `053.png` dark: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Method · 3 steps (switched)
+  - Method · 3 steps: switched (no change shown), then back
+- `054.png` dark: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start cooking (over the page)
+  - Start cooking: changed the page
+- `055.png` dark: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Stop cooking (a list of 11)
+  - Stop cooking: opened a list of 11 choices
+  - (came back to Cooking history, not Scones)
+- `056.png` dark: Settings › Cooking history › Scones. 18/12/2026 · Serves 8
+  - Scones. 18/12/2026 · Serves 8: opened Scones
+- `057.png` dark: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Add to plan (over the page)
+  - Add to plan: changed the page
+- `058.png` dark: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Lunch (over the page)
+  - Lunch: opened a dialog
+  - 3 cups self-raising flour: did nothing on screen
+  - 1 cup cream: did nothing on screen
+  - 1 cup lemonade: did nothing on screen
+  - Pinch of salt: did nothing on screen
+- `059.png` dark: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Baking (switched)
+  - Baking: switched (no change shown), then back
+- `060.png` dark: Settings › Cooking history › Take Scones out of the history (over the page)
+  - Take Scones out of the history: changed the page
+- `061.png` dark: Settings › Notifications
   - Notifications: opened Notifications
-- `042.png` dark: Settings › Notifications › Sound, Kitchen timer beep (over the page)
+- `062.png` dark: Settings › Notifications › Sound, Kitchen timer beep (over the page)
   - Sound, Kitchen timer beep: opened a dialog
-- `043.png` dark: Settings › Notifications › Hear it (over the page)
+- `063.png` dark: Settings › Notifications › Hear it (over the page)
   - Hear it: changed the page
-- `044.png` dark: Settings › Notifications › Vibrate (switched)
+- `064.png` dark: Settings › Notifications › Vibrate (switched)
   - Vibrate: switched on, then back
-- `045.png` dark: Settings › Notifications › Keep ringing, Until I stop it (over the page)
+- `065.png` dark: Settings › Notifications › Keep ringing, Until I stop it (over the page)
   - Keep ringing, Until I stop it: opened a dialog
-- `046.png` dark: Settings › Notifications › Keep the screen on while cooking (switched)
+- `066.png` dark: Settings › Notifications › Keep the screen on while cooking (switched)
   - Keep the screen on while cooking: switched on, then back
   - Notification settings: opened another app or Android's own screen
-- `047.png` dark: Settings › Permissions
+- `067.png` dark: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed. Shows running timers, and rings when one is done.: opened another app or Android's own screen
   - Full-screen alerts, Allowed. Lets Time's up fill the screen when the phone is locked.: opened another app or Android's own screen
   - Do Not Disturb access, Not allowed. Timers use the alarm sound, which Do Not Disturb lets through by default. Allow this so they ring through Do Not Disturb even when alarms are turned off there.: opened another app or Android's own screen
   - Camera, Not allowed. Takes a photo of a dish or of cookbook pages to read. Only asked for when you tap Take a photo.: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `048.png` dark: Settings › Make it yours
+- `068.png` dark: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Today widget: opened another app or Android's own screen
-- `049.png` dark: Settings › Make it yours › Widget style, Match the app (over the page)
+- `069.png` dark: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `050.png` dark: Settings › Make it yours › Theme, Follow phone (over the page)
+- `070.png` dark: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
-- `051.png` dark: Settings › Make it yours › App colour (a list of 10)
+- `071.png` dark: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `052.png` dark: Settings › Make it yours › Accent (a list of 10)
+- `072.png` dark: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `053.png` dark: Settings › Make it yours › Same colours in every Plenty app (switched)
-  - Same colours in every Plenty app: switched on, then back
-- `054.png` dark: Settings › Make it yours › Home Assistant colour (over the page)
+- `073.png` dark: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched (no change shown), then back
+- `074.png` dark: Settings › Make it yours › Home Assistant colour (over the page)
   - Home Assistant colour: opened a dialog
-- `055.png` dark: Settings › Make it yours › Style, Plenty (over the page)
+- `075.png` dark: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `056.png` dark: Settings › Make it yours › Corners, Round (over the page)
+- `076.png` dark: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `057.png` dark: Settings › Make it yours › Spacing, Normal (over the page)
+- `077.png` dark: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `058.png` dark: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `078.png` dark: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
+- `079.png` dark: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `080.png` dark: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `081.png` dark: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `082.png` dark: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `083.png` dark: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `084.png` dark: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `085.png` dark: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `086.png` dark: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `087.png` dark: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `088.png` dark: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `089.png` dark: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `090.png` dark: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `091.png` dark: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `092.png` dark: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `093.png` dark: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `094.png` dark: Settings › Language and region
+  - Language and region: opened Language and region
+- `095.png` dark: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `096.png` dark: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+  - Region, As the phone: Australia: opened a list of 9 choices
+- `097.png` dark: Settings › Language and region › Format
+  - Format: opened Format
+- `098.png` dark: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `099.png` dark: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `100.png` dark: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
+  - Currency, Region default: AUD: opened a list of 9 choices
+- `101.png` dark: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `102.png` dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `103.png` dark: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
+  - Date format, Region default: 18/12/2026: opened a list of 9 choices
+- `104.png` dark: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `105.png` dark: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `106.png` dark: Settings › Format
+  - Format: opened Format
+- `107.png` dark: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `108.png` dark: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `109.png` dark: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `110.png` dark: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+  - Use a proxy or Tor, Off: did nothing on screen
+- `111.png` dark: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+  - Help: opened another app or Android's own screen
+- `112.png` dark: Settings › About
+  - About: opened About
+- `113.png` dark: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `114.png` dark: Settings › About › Core version, 0.31.2 (over the page)
+  - Core version, 0.31.2: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: did nothing on screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen

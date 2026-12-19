@@ -1,23 +1,15 @@
 # screens-rust-large-text: success
 
-- commit: 0f1d4a0ab00360d2965fea4f439299b40fca2fca
+- commit: 513e9818a26d3de547342f05a983e5bf4eb1f5aa
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50453218866
-- time: 2026-12-19T07:13:52Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50462867625
+- time: 2026-12-19T09:07:37Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: large-text: Settings › Your data
-walk: large-text: Settings › Your data › Choose what to export
-walk: large-text: Settings › Your data › Choose what to import
-walk: large-text: Settings › Your data › Lock exports and backups
-walk: large-text: Settings › Your data › Transfer between devices
-walk: large-text: Settings › Your data › Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.
-walk: large-text: Settings › Your data › What's stored
-walk: large-text: Settings › Backups
 walk: large-text: Settings › Recycle bin
 walk: large-text: Settings › Recycle bin › Use the recycle bin
 walk: large-text: Settings › Recycle bin › Cancel
@@ -103,6 +95,14 @@ walk: large-text: Settings › Language and region › Format › Time format, R
 walk: large-text: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: large-text: Settings › Format
 walk: large-text: Settings › Privacy and security
+walk: large-text: Settings › Privacy and security › App lock, Off
+walk: large-text: Settings › Privacy and security › Hide from screenshots
+walk: large-text: Settings › Privacy and security › Offline mode
+walk: large-text: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: large-text: Settings › Privacy and security › What this app sent. Nothing this month
+walk: large-text: Settings › Privacy and security › Share privately
+walk: large-text: Settings › Privacy and security › Plain file names
+walk: large-text: Settings › Privacy and security › Lock exports and backups
 walk: large-text: Settings › Help
 walk: large-text: Settings › Help › How do I scan a cookbook?
 walk: large-text: Settings › Help › Will timers ring if my phone is on silent?
@@ -129,5 +129,5 @@ walk: large-text: Settings › About › What's new
 walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: large-text: Settings › About › Privacy
 walk: large-text: Settings › Plenty Software
-93 screenshots, 0 problems: out/report.md
+107 screenshots, 0 problems: out/report.md
 ```

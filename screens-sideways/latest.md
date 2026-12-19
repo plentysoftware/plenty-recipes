@@ -1,133 +1,133 @@
 # screens-sideways: success
 
-- commit: b38a3d2da2e79974bcc95237b385a7529f11d0d2
+- commit: 513e9818a26d3de547342f05a983e5bf4eb1f5aa
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/49512236154
-- time: 2026-12-15T12:18:28Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50492142304
+- time: 2026-12-19T14:20:58Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Notifications > Show over the lock screen: changed something on the page
-- Settings > Notifications > About Show over the lock screen: opened a dialog
-- Settings > Notifications > Keep the screen on while cooking: changed something on the page
-- Settings > Notifications > About Keep the screen on while cooking: opened a dialog
-- Settings > Notifications > Notification settings: opened another app (com.android.settings)
-- Settings > Notifications > About Notification settings: opened a dialog
-- Settings > Permissions: opened a new screen
-- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Notifications: opened a dialog
-- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Camera: opened a dialog
-- Settings > Permissions > Full-screen alerts, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Full-screen alerts: opened a dialog
-- Settings > Permissions > Do Not Disturb access, Not allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Do Not Disturb access: opened a dialog
-- Settings > Permissions > App permissions: opened another app (com.android.settings)
-- Settings > Permissions > About App permissions: opened a dialog
-- Settings > Make it yours: opened a new screen
-- Settings > Make it yours > Light or dark, Follow phone: opened a dialog
-- Settings > Make it yours > About Light or dark: opened a dialog
-- Settings > Make it yours > Style, Plenty: opened a dialog
-- Settings > Make it yours > About Style: opened a dialog
-- Settings > Make it yours > True black in dark mode: changed something on the page
-- Settings > Make it yours > About True black in dark mode: opened a dialog
-- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
-- Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
-- Settings > Make it yours > Accent colour, Red #C2401F: opened a dialog
-- Settings > Make it yours > About Accent colour: opened a dialog
-- Settings > Make it yours > Theme colour, Dark green #2E4A2A: opened a dialog
-- Settings > Make it yours > About Theme colour: opened a dialog
-- Settings > Make it yours > Corners, Round: opened a dialog
-- Settings > Make it yours > About Corners: opened a dialog
-- Settings > Make it yours > Spacing, Normal: opened a dialog
-- Settings > Make it yours > About Spacing: opened a dialog
-- Settings > Make it yours > Names under the tabs, Always: opened a dialog
-- Settings > Make it yours > About Names under the tabs: opened a dialog
-- Settings > Make it yours > Add the Today widget: **nothing happened**
-- Settings > Make it yours > About Add the Today widget: opened a dialog
-- Settings > Accessibility: opened a new screen
-- Settings > Accessibility > Bold text: changed something on the page
-- Settings > Accessibility > About Bold text: opened a dialog
-- Settings > Accessibility > High contrast: changed something on the page
-- Settings > Accessibility > About High contrast: opened a dialog
-- Settings > Accessibility > Easier reading spacing: changed something on the page
-- Settings > Accessibility > About Easier reading spacing: opened a dialog
-- Settings > Accessibility > Show ticks on switches: changed something on the page
-- Settings > Accessibility > About Show ticks on switches: opened a dialog
-- Settings > Accessibility > Bigger buttons: changed something on the page
-- Settings > Accessibility > About Bigger buttons: opened a dialog
-- Settings > Accessibility > No swiping: changed something on the page
-- Settings > Accessibility > About No swiping: opened a dialog
-- Settings > Accessibility > Less motion: changed something on the page
-- Settings > Accessibility > About Less motion: opened a dialog
-- Settings > Accessibility > Messages stay longer: changed something on the page
-- Settings > Accessibility > About Messages stay longer: opened a dialog
-- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
-- Settings > Language and region: opened a new screen
-- Settings > Language and region > Language, English: opened a dialog
-- Settings > Language and region > About Language: opened a dialog
-- Settings > Language and region > Region, As the phone: United States: opened a dialog
-- Settings > Language and region > About Region: opened a dialog
-- Settings > Language and region > Format: opened a new screen
-- Settings > Format: opened a new screen
-- Settings > Format > Units, Region default: Imperial: opened a dialog
-- Settings > Format > About Units: opened a dialog
-- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
-- Settings > Format > About Temperature: opened a dialog
-- Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
-- Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
-- Settings > Format > About Date format: opened a dialog
-- Settings > Format > Time format, Region default: 12-hour: opened a dialog
-- Settings > Format > About Time format: opened a dialog
-- Settings > Format > First day of the week, Region default: Sunday: opened a dialog
-- Settings > Format > About First day of the week: opened a dialog
-- Settings > Privacy and security: opened a new screen
-- Settings > Privacy and security > App lock, Off: opened a dialog
-- Settings > Privacy and security > About App lock: opened a dialog
-- Settings > Privacy and security > Hide from screenshots: changed something on the page
-- Settings > Privacy and security > About Hide from screenshots: opened a dialog
-- Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen
-- Settings > About > Version, 0.21.0 (10): changed something on the page
-- Settings > About > About Version: opened a dialog
-- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
-- Settings > About > Privacy: opened another app (com.android.chrome)
-- Settings > About > About Privacy: opened a dialog
-- Settings > About > What's new: opened another app (com.android.chrome)
-- Settings > About > Fossify: opened another app (com.android.chrome)
-- Settings > About > About Fossify: opened a dialog
-- Settings > About > Tesseract OCR (Apache-2.0): opened a web page in the browser
-- Settings > About > Tesseract4Android (Apache-2.0): opened another app (com.android.chrome)
-- Settings > About > tessdata_fast, English (Apache-2.0): opened another app (com.android.chrome)
-- Settings > About > schema.org Recipe (CC BY-SA 3.0): opened another app (com.android.chrome)
-- Settings > About > Mealie (ideas): opened another app (com.android.chrome)
-- Settings > About > Nextcloud Cookbook (ideas): opened another app (com.android.chrome)
-
-## dark (true black)
-
-- Settings > Plenty Connect: opened a new screen
-- Settings > Other ways to sync: opened a new screen
-- Settings > Your data: opened a new screen
-- Settings > Backups: opened a new screen
-- Settings > Recycle bin: opened a new screen
-- Settings > Recipes and meal plan: opened a new screen
-- Settings > Shopping list: opened a new screen
-- Settings > Cooking history: opened a new screen
-- Settings > Notifications: opened a new screen
-- Settings > Permissions: opened a new screen
-- Settings > Make it yours: opened a new screen
-- Settings > Accessibility: opened a new screen
-- Settings > Language and region: opened a new screen
-- Settings > Format: opened a new screen
-- Settings > Privacy and security: opened a new screen
-- Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen
-
-## The icon on the home screen
-
-1 problems
+walk: sideways: Settings › Recipes and meal plan › Sort recipes by, Newest first
+walk: sideways: Settings › Recipes and meal plan › Convert amounts
+walk: sideways: Settings › Recipes and meal plan › Show nutrition
+walk: sideways: Settings › Recipes and meal plan › Meals on the plan, Lunch, Dinner, Other
+walk: sideways: Settings › Recipes and meal plan › Share the meal plan with the household
+walk: sideways: Settings › Shopping list
+walk: sideways: Settings › Cooking history
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Favourite
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Share
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Edit
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Change photo
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Take a photo
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start cooking
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Stop cooking
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Add to plan
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Lunch
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Fewer: Serves
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More: Serves
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › We cooked this
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › 3 cups self-raising flour
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › 1 cup cream
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start 10 hr timer
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › 1 cup lemonade
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Pinch of salt
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Add to shopping list
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Baking
+walk: sideways: Settings › Cooking history › Scones. 19/12/2026 · Serves 8
+walk: sideways: Settings › Cooking history › Take Scones out of the history
+walk: sideways: Settings › Notifications
+walk: sideways: Settings › Notifications › Sound, Kitchen timer beep
+walk: sideways: Settings › Notifications › Hear it
+walk: sideways: Settings › Notifications › Vibrate
+walk: sideways: Settings › Notifications › Keep ringing, Until I stop it
+walk: sideways: Settings › Notifications › Keep the screen on while cooking
+walk: sideways: Settings › Notifications › Notification settings
+walk: sideways: Settings › Permissions
+walk: sideways: Settings › Permissions › Notifications, Allowed. Shows running timers, and rings when one is done.
+walk: sideways: Settings › Permissions › Full-screen alerts, Allowed. Lets Time's up fill the screen when the phone is locked.
+walk: sideways: Settings › Permissions › Do Not Disturb access, Not allowed. Timers use the alarm sound, which Do Not Disturb lets through by default. Allow this so they ring through Do Not Disturb even when alarms are turned off there.
+walk: sideways: Settings › Permissions › Camera, Not allowed. Takes a photo of a dish or of cookbook pages to read. Only asked for when you tap Take a photo.
+walk: sideways: Settings › Permissions › App permissions
+walk: sideways: Settings › Make it yours
+walk: sideways: Settings › Make it yours › Add the Today widget
+walk: sideways: Settings › Make it yours › Widget style, Match the app
+walk: sideways: Settings › Make it yours › Theme, Follow phone
+walk: sideways: Settings › Make it yours › App colour
+walk: sideways: Settings › Make it yours › Accent
+walk: sideways: Settings › Make it yours › Same colours in every Plenty app
+walk: sideways: Settings › Make it yours › Home Assistant colour
+walk: sideways: Settings › Make it yours › Style, Plenty
+walk: sideways: Settings › Make it yours › Corners, Round
+walk: sideways: Settings › Make it yours › Spacing, Normal
+walk: sideways: Settings › Make it yours › Names under the tabs, Always
+walk: sideways: Settings › Accessibility
+walk: sideways: Settings › Accessibility › Text size, Normal
+walk: sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: sideways: Settings › Accessibility › Bold text
+walk: sideways: Settings › Accessibility › High contrast
+walk: sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: sideways: Settings › Accessibility › Easier reading spacing
+walk: sideways: Settings › Accessibility › Show ticks on switches
+walk: sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: sideways: Settings › Accessibility › Bigger buttons
+walk: sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: sideways: Settings › Accessibility › No swiping
+walk: sideways: Settings › Accessibility › Less motion
+walk: sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: sideways: Settings › Accessibility › Messages stay longer
+walk: sideways: Settings › Accessibility › Phone's accessibility settings
+walk: sideways: Settings › Language and region
+walk: sideways: Settings › Language and region › Language, English
+walk: sideways: Settings › Language and region › Region, As the phone: Australia
+walk: sideways: Settings › Language and region › Format
+walk: sideways: Settings › Language and region › Format › Units, Region default: Metric
+walk: sideways: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: sideways: Settings › Language and region › Format › Currency, Region default: AUD
+walk: sideways: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: sideways: Settings › Language and region › Format › Date format, Region default: 19/12/2026
+walk: sideways: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: sideways: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: sideways: Settings › Format
+walk: sideways: Settings › Privacy and security
+walk: sideways: Settings › Privacy and security › App lock, Off
+walk: sideways: Settings › Privacy and security › Hide from screenshots
+walk: sideways: Settings › Privacy and security › Offline mode
+walk: sideways: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: sideways: Settings › Privacy and security › What this app sent. Nothing this month
+walk: sideways: Settings › Privacy and security › Share privately
+walk: sideways: Settings › Privacy and security › Plain file names
+walk: sideways: Settings › Privacy and security › Lock exports and backups
+walk: sideways: Settings › Help
+walk: sideways: Settings › Help › How do I scan a cookbook?
+walk: sideways: Settings › Help › Will timers ring if my phone is on silent?
+walk: sideways: Settings › Help › How do I share recipes and the meal plan with my family?
+walk: sideways: Settings › Help › How do I share a whole book?
+walk: sideways: Settings › Help › How does the shopping list work?
+walk: sideways: Settings › Help › Does it send the shopping list to Restock?
+walk: sideways: Settings › Help › How do I keep track of what we've cooked?
+walk: sideways: Settings › Help › How do I print a recipe or the week's plan?
+walk: sideways: Settings › Help › How do I add the Today widget?
+walk: sideways: Settings › Help › Can I bring my recipes from another app?
+walk: sideways: Settings › Help › Can it convert cups and °F?
+walk: sideways: Settings › Help › What permissions does it need?
+walk: sideways: Settings › Help › Is it really free? What's the catch?
+walk: sideways: Settings › Help › Do I need a server or an account?
+walk: sideways: Settings › Help › How do I keep my things safe?
+walk: sideways: Settings › Help › How do I get updates?
+walk: sideways: Settings › Help › More help on the web
+walk: sideways: Settings › About
+walk: sideways: Settings › About › App version, 0.22.0
+walk: sideways: Settings › About › Core version, 0.33.0
+walk: sideways: Settings › About › Made by, Plenty Software
+walk: sideways: Settings › About › What's new
+walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: sideways: Settings › About › Privacy
+walk: sideways: Settings › Plenty Software
+104 screenshots, 0 problems: out/report.md
 ```

@@ -1,15 +1,20 @@
-# screens-rust-tablet: failure
+# screens-rust-tablet: success
 
-- commit: 0f1d4a0ab00360d2965fea4f439299b40fca2fca
+- commit: 513e9818a26d3de547342f05a983e5bf4eb1f5aa
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50453218866
-- time: 2026-12-19T07:11:24Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50462867625
+- time: 2026-12-19T08:55:55Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: tablet: Settings › Shopping list
+walk: tablet: Settings › Shopping list › Where things go, Plenty Recipes' own list
+walk: tablet: Settings › Shopping list › Shop tab
+walk: tablet: Settings › Shopping list › Home Assistant list, Shopping List
+walk: tablet: Settings › Shopping list › Connect Home Assistant here
 walk: tablet: Settings › Shopping list › About Restock
 walk: tablet: Settings › Cooking history
 walk: tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8
@@ -24,8 +29,8 @@ walk: tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 �
 walk: tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › We cooked this
 walk: tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › 3 cups self-raising flour
 walk: tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › 1 cup cream
+walk: tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start 10 hr timer
 walk: tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › 1 cup lemonade
-walk: tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start 12 min timer
 walk: tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Pinch of salt
 walk: tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Add to shopping list
 walk: tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start cooking
@@ -100,9 +105,6 @@ walk: tablet: Settings › Privacy and security › Plain file names
 walk: tablet: Settings › Privacy and security › Lock exports and backups
 walk: tablet: Settings › Help
 walk: tablet: Settings › Help › How do I scan a cookbook?
-walk: tablet: Settings › Help › How do I scan a cookbook? › +1 min
-walk: tablet: Settings › Help › How do I scan a cookbook? › Stop
-PROBLEM: tablet: Settings › Help › How do I scan a cookbook? › Stop: closed Step 3, and it couldn't be opened again from Help to walk the rest of it (picture 123.png)
 walk: tablet: Settings › Help › Will timers ring if my phone is on silent?
 walk: tablet: Settings › Help › How do I share recipes and the meal plan with my family?
 walk: tablet: Settings › Help › How do I share a whole book?
@@ -127,7 +129,5 @@ walk: tablet: Settings › About › What's new
 walk: tablet: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: tablet: Settings › About › Privacy
 walk: tablet: Settings › Plenty Software
-126 screenshots, 1 problems: out/report.md
-Every problem found (1, each printed as PROBLEM when found):
-  1. tablet: Settings › Help › How do I scan a cookbook? › Stop: closed Step 3, and it couldn't be opened again from Help to walk the rest of it (picture 123.png)
+123 screenshots, 0 problems: out/report.md
 ```

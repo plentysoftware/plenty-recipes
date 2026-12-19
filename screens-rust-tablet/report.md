@@ -2,7 +2,7 @@
 
 ## Problems
 
-- tablet: Settings › Help › How do I scan a cookbook? › Stop: closed Step 3, and it couldn't be opened again from Help to walk the rest of it (picture 123.png)
+None.
 
 The app's language: en-AU.
 Made-up content: tools/screens-before.sh (done).
@@ -127,9 +127,9 @@ Made-up content: tools/screens-before.sh (done).
   - We cooked this: changed the page
   - 3 cups self-raising flour: did nothing on screen
   - 1 cup cream: did nothing on screen
+- `056.png` tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start 10 hr timer (switched)
+  - Start 10 hr timer: switched on, then back
   - 1 cup lemonade: did nothing on screen
-- `056.png` tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start 12 min timer (switched)
-  - Start 12 min timer: switched on, then back
   - Pinch of salt: did nothing on screen
 - `057.png` tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Add to shopping list (over the page)
   - Add to shopping list: opened a dialog
@@ -189,95 +189,86 @@ Made-up content: tools/screens-before.sh (done).
   - Corners, Round: opened a dialog
 - `081.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-  - Names under the tabs, Always: did nothing on screen
-- `082.png` tablet: Settings › Accessibility
+- `082.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `083.png` tablet: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `083.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+- `084.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `084.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `085.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `085.png` tablet: Settings › Accessibility › Bold text (switched)
+- `086.png` tablet: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `086.png` tablet: Settings › Accessibility › High contrast (switched)
+- `087.png` tablet: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `087.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `088.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `088.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+- `089.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `089.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+- `090.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `090.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `091.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `091.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+- `092.png` tablet: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `092.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `093.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `093.png` tablet: Settings › Accessibility › No swiping (switched)
+- `094.png` tablet: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `094.png` tablet: Settings › Accessibility › Less motion (switched)
+- `095.png` tablet: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `095.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `096.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `096.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+- `097.png` tablet: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `097.png` tablet: Settings › Language and region
+- `098.png` tablet: Settings › Language and region
   - Language and region: opened Language and region
-- `098.png` tablet: Settings › Language and region › Language, English (over the page)
+- `099.png` tablet: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `099.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 13)
+- `100.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 13)
   - Region, As the phone: Australia: opened a list of 13 choices
-- `100.png` tablet: Settings › Language and region › Format
+- `101.png` tablet: Settings › Language and region › Format
   - Format: opened Format
-- `101.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `102.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `102.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `103.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `103.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 13)
+- `104.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 13)
   - Currency, Region default: AUD: opened a list of 13 choices
-- `104.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `105.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `105.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `106.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `106.png` tablet: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (a list of 9)
+- `107.png` tablet: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (a list of 9)
   - Date format, Region default: 19/12/2026: opened a list of 9 choices
-- `107.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `108.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `108.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `109.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `109.png` tablet: Settings › Format
+- `110.png` tablet: Settings › Format
   - Format: opened Format
-- `110.png` tablet: Settings › Privacy and security
+- `111.png` tablet: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `111.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+- `112.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `112.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+- `113.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `113.png` tablet: Settings › Privacy and security › Offline mode (switched)
+- `114.png` tablet: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `114.png` tablet: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `115.png` tablet: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `115.png` tablet: Settings › Privacy and security › What this app sent. Nothing this month
+- `116.png` tablet: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `116.png` tablet: Settings › Privacy and security › Share privately (switched)
+- `117.png` tablet: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `117.png` tablet: Settings › Privacy and security › Plain file names (switched)
+- `118.png` tablet: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `118.png` tablet: Settings › Privacy and security › Lock exports and backups (switched)
+- `119.png` tablet: Settings › Privacy and security › Lock exports and backups (switched)
   - Lock exports and backups: switched on, then back
-- `119.png` tablet: Settings › Help
+- `120.png` tablet: Settings › Help
   - Help: opened Help
-- `120.png` tablet: Settings › Help › How do I scan a cookbook?
-  - How do I scan a cookbook?: opened Step 3
-- `121.png` tablet: Settings › Help › How do I scan a cookbook? › +1 min (back to Help)
-  - +1 min: closed Step 3, back to Help
-  - (finding How do I scan a cookbook? again: not on Help from its top to its end)
-  - (opened Step 3 again to carry on)
-- `122.png` tablet: Settings › Help › How do I scan a cookbook? › Stop (back to Help)
-  - Stop: closed Step 3, back to Help
-  - (finding How do I scan a cookbook? again: not on Help from its top to its end)
-  - (finding How do I scan a cookbook? again: not on Help from its top to its end)
-  - PROBLEM: tablet: Settings › Help › How do I scan a cookbook? › Stop: closed Step 3, and it couldn't be opened again from Help to walk the rest of it (picture 123.png)
+  - How do I scan a cookbook?: did nothing on screen
   - Will timers ring if my phone is on silent?: did nothing on screen
   - How do I share recipes and the meal plan with my family?: did nothing on screen
   - How do I share a whole book?: did nothing on screen
@@ -293,15 +284,15 @@ Made-up content: tools/screens-before.sh (done).
   - Do I need a server or an account?: did nothing on screen
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
-  - More help on the web: opened another app or Android's own screen
-- `124.png` tablet: Settings › About
+  - More help on the web: did nothing on screen
+- `121.png` tablet: Settings › About
   - About: opened About
-- `125.png` tablet: Settings › About › App version, 0.22.0 (over the page)
+- `122.png` tablet: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `126.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
+- `123.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
-  - Privacy: opened another app or Android's own screen
+  - Privacy: did nothing on screen
   - Plenty Software: opened another app or Android's own screen

@@ -161,7 +161,7 @@ Made-up content: tools/screens-before.sh (done).
   - Keep ringing, Until I stop it: opened a dialog
 - `070.png` small-phone: Settings › Notifications › Keep the screen on while cooking (switched)
   - Keep the screen on while cooking: switched on, then back
-  - Notification settings: opened another app or Android's own screen
+  - Notification settings: did nothing on screen
 - `071.png` small-phone: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed. Shows running timers, and rings when one is done.: opened another app or Android's own screen
@@ -180,7 +180,7 @@ Made-up content: tools/screens-before.sh (done).
 - `075.png` small-phone: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
 - `076.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
-  - Same colours in every Plenty app: switched (no change shown), then back
+  - Same colours in every Plenty app: switched on, then back
 - `077.png` small-phone: Settings › Make it yours › Home Assistant colour (over the page)
   - Home Assistant colour: opened a dialog
 - `078.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)

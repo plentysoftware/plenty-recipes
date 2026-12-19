@@ -1,9 +1,9 @@
 # screens-rust-small-phone: success
 
-- commit: 0f1d4a0ab00360d2965fea4f439299b40fca2fca
+- commit: 513e9818a26d3de547342f05a983e5bf4eb1f5aa
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50453218866
-- time: 2026-12-19T07:13:54Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50462867625
+- time: 2026-12-19T09:02:22Z
 
 ## Errors
 ```

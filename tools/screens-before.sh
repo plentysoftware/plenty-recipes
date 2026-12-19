@@ -25,7 +25,9 @@ adb shell rm -f /data/local/tmp/plenty-prefs.xml
 rm -f "$tmp"
 [ "$(adb shell "run-as $pkg cat shared_prefs/Prefs.xml" | grep -c 'plenty_secure_screen" value="false"')" = 1 ] || { echo "screenshots: not allowed"; exit 1; }
 echo "screenshots allowed"
-# made-up recipes (0.20.4's files: one per recipe, books, the plan and the history), taken over at the first start
+# made-up recipes (0.20.4's files: one per recipe, books, the plan and the history), taken over at the first start.
+# Every step's time is hours long, so a timer the walk starts never rings during it and puts its ringing screen in
+# front of a later page (the tablet's walk met "Step 3" ringing over Help).
 d="$(mktemp -d)"
 mkdir -p "$d/Recipes/recipes"
 recipe() { # id name description prep cook serves effort tags ingredients(;) steps(;)
@@ -40,13 +42,13 @@ PY
 }
 recipe seed-soup "Pumpkin soup" "Thick, for winter" 15 30 6 easy "Winter;Soup" \
   "## Soup;1 kg pumpkin, chopped;1 brown onion, diced;1 L vegetable stock;## To serve;Cream;Crusty bread" \
-  "Soften the onion in a little oil for 5 minutes.;Add the pumpkin and stock and simmer for 20-25 minutes.;Blend until smooth and serve with cream."
+  "Soften the onion in a little oil, then add the pumpkin and stock.;Slow-cook on low for 8 hours.;Blend until smooth and serve with cream."
 recipe seed-pasta "Tomato pasta" "Quick and cheap" 5 15 4 easy "Quick;Vegetarian" \
   "400 g spaghetti;2 tbsp olive oil;2 cloves garlic, sliced;800 g tinned tomatoes;Basil leaves" \
-  "Cook the spaghetti for 10 minutes.;Warm the garlic in the oil, add the tomatoes and simmer for 10 minutes.;Toss with the pasta and basil."
+  "Cook the spaghetti until tender.;Warm the garlic in the oil, add the tomatoes and leave to simmer for 9 hours.;Toss with the pasta and basil."
 recipe seed-scones "Scones" "Light, with jam and cream" 10 12 8 medium "Baking" \
   "3 cups self-raising flour;1 cup cream;1 cup lemonade;Pinch of salt" \
-  "Heat the oven to 220 °C.;Mix everything into a soft dough and pat it out 3 cm thick.;Cut rounds and bake for 12 minutes."
+  "Heat the oven to 220 °C.;Mix everything into a soft dough, cover and rest for 10 hours.;Cut rounds and bake until golden."
 today="$(date +%F)"; tomorrow="$(date -d tomorrow +%F)"
 printf '%s' '[{"name":"Weeknights","kind":"mine","pages":0}]' > "$d/Recipes/books.json"
 printf '%s' "[{\"id\":\"seed-m1\",\"day\":\"$today\",\"slot\":\"dinner\",\"recipe\":\"seed-soup\",\"text\":\"\",\"serves\":6,\"from\":\"\",\"remote\":\"\"},{\"id\":\"seed-m2\",\"day\":\"$tomorrow\",\"slot\":\"dinner\",\"recipe\":\"seed-pasta\",\"text\":\"\",\"serves\":4,\"from\":\"\",\"remote\":\"\"}]" > "$d/Recipes/plan.json"

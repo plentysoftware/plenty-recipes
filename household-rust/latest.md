@@ -1,9 +1,9 @@
 # household-rust: success
 
-- commit: 0f1d4a0ab00360d2965fea4f439299b40fca2fca
+- commit: 513e9818a26d3de547342f05a983e5bf4eb1f5aa
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50453219081
-- time: 2026-12-19T06:41:40Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50462868038
+- time: 2026-12-19T08:23:34Z
 
 ## Errors
 ```
@@ -60,7 +60,7 @@ w: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-conn
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797661423587.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797667650398.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -70,7 +70,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 28s
+BUILD SUCCESSFUL in 1m 32s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.recipes.debug before its first start (run-as)
@@ -128,6 +128,6 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:7ufF07-7IyE6fmDi4m8MPl9k7Bg4KGTR2b2o9FdzbdInyKbibA", "dev__wKMkUur.", "removed", null], ["s1:EWbkf3f7SFKF29iM6B9NXvyccViLDLffys1jxmQEKI9sZ9_Davc", "dev_9i3Rvs7q.", "on", null]], "records": {"recipes": {"dev_9i3Rvs7q.": 1, "dev__wKMkUur.": 1}, "mealplan": {"dev_9i3Rvs7q.": 1, "dev__wKMkUur.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:btGXIPFLV1jUPV4XrYavTOWRSEgdJJ9fniRGMraC6GuCM7y-DQ", "dev_-xhySLXV.", "removed", null], ["s1:aSwjeUmnh3V51eC3FZHMS0R4fbeSuBBaUwfvY7Vg1r75fl4BFRk", "dev_JPWjkHnP.", "on", null]], "records": {"recipes": {"dev_-xhySLXV.": 1, "dev_JPWjkHnP.": 1}, "mealplan": {"dev_-xhySLXV.": 1, "dev_JPWjkHnP.": 1}}}
 11 problems
 ```

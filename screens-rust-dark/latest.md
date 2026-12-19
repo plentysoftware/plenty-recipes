@@ -1,15 +1,35 @@
 # screens-rust-dark: success
 
-- commit: cf7c1ae277ab8e0aa8fed851da5cb4fc25b38e11
+- commit: 0f1d4a0ab00360d2965fea4f439299b40fca2fca
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50372945347
-- time: 2026-12-18T20:37:46Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50453218866
+- time: 2026-12-19T07:10:42Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: dark: Settings › Your data › Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.
+walk: dark: Settings › Your data › What's stored
+walk: dark: Settings › Backups
+walk: dark: Settings › Backups › Backup folder, Not chosen
+walk: dark: Settings › Backups › How often, Off
+walk: dark: Settings › Backups › Keep, The newest 7
+walk: dark: Settings › Backups › Password for backups
+walk: dark: Settings › Backups › Cancel
+walk: dark: Settings › Backups › Back up now, Never
+walk: dark: Settings › Recycle bin
+walk: dark: Settings › Recycle bin › Use the recycle bin
+walk: dark: Settings › Recycle bin › Cancel
+walk: dark: Settings › Recipes and meal plan
+walk: dark: Settings › Recipes and meal plan › Serves, for new recipes, 4
+walk: dark: Settings › Recipes and meal plan › Sort recipes by, Newest first
+walk: dark: Settings › Recipes and meal plan › Convert amounts
+walk: dark: Settings › Recipes and meal plan › Show nutrition
+walk: dark: Settings › Recipes and meal plan › Meals on the plan, Lunch, Dinner, Other
+walk: dark: Settings › Recipes and meal plan › Share the meal plan with the household
+walk: dark: Settings › Shopping list
 walk: dark: Settings › Shopping list › Where things go, Plenty Recipes' own list
 walk: dark: Settings › Shopping list › Shop tab
 walk: dark: Settings › Shopping list › Home Assistant list, Shopping List
@@ -30,15 +50,15 @@ walk: dark: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › 
 walk: dark: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Method · 3 steps
 walk: dark: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start cooking
 walk: dark: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Stop cooking
-walk: dark: Settings › Cooking history › Scones. 18/12/2026 · Serves 8
-walk: dark: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Add to plan
-walk: dark: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Lunch
-walk: dark: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › 3 cups self-raising flour
-walk: dark: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › 1 cup cream
-walk: dark: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › 1 cup lemonade
-walk: dark: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Pinch of salt
-walk: dark: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Add to shopping list
-walk: dark: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Baking
+walk: dark: Settings › Cooking history › Scones. 19/12/2026 · Serves 8
+walk: dark: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › Add to plan
+walk: dark: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › Lunch
+walk: dark: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › 3 cups self-raising flour
+walk: dark: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › 1 cup cream
+walk: dark: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › 1 cup lemonade
+walk: dark: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › Pinch of salt
+walk: dark: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › Add to shopping list
+walk: dark: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › Baking
 walk: dark: Settings › Cooking history › Take Scones out of the history
 walk: dark: Settings › Notifications
 walk: dark: Settings › Notifications › Sound, Kitchen timer beep
@@ -82,18 +102,15 @@ walk: dark: Settings › Accessibility › Messages stay longer. Short messages 
 walk: dark: Settings › Accessibility › Messages stay longer
 walk: dark: Settings › Accessibility › Phone's accessibility settings
 walk: dark: Settings › Language and region
-walk: dark: Settings › Language and region › Language, English
-walk: dark: Settings › Language and region › Region, As the phone: Australia
-walk: dark: Settings › Language and region › Format
-walk: dark: Settings › Language and region › Format › Units, Region default: Metric
-walk: dark: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
-walk: dark: Settings › Language and region › Format › Currency, Region default: AUD
-walk: dark: Settings › Language and region › Format › Thousands marks, $1,234.00
-walk: dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: dark: Settings › Language and region › Format › Date format, Region default: 18/12/2026
-walk: dark: Settings › Language and region › Format › Time format, Region default: 12-hour
-walk: dark: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: dark: Settings › Format
+walk: dark: Settings › Format › Units, Region default: Metric
+walk: dark: Settings › Format › Temperature, Region default: Celsius (°C)
+walk: dark: Settings › Format › Currency, Region default: AUD
+walk: dark: Settings › Format › Thousands marks, $1,234.00
+walk: dark: Settings › Format › Energy, Region default: Kilojoules (kJ)
+walk: dark: Settings › Format › Date format, Region default: 19/12/2026
+walk: dark: Settings › Format › Time format, Region default: 12-hour
+walk: dark: Settings › Format › First day of the week, Region default: Monday
 walk: dark: Settings › Privacy and security
 walk: dark: Settings › Privacy and security › App lock, Off
 walk: dark: Settings › Privacy and security › Hide from screenshots
@@ -104,23 +121,6 @@ walk: dark: Settings › Privacy and security › Share privately
 walk: dark: Settings › Privacy and security › Plain file names
 walk: dark: Settings › Privacy and security › Lock exports and backups
 walk: dark: Settings › Help
-walk: dark: Settings › Help › How do I scan a cookbook?
-walk: dark: Settings › Help › Will timers ring if my phone is on silent?
-walk: dark: Settings › Help › How do I share recipes and the meal plan with my family?
-walk: dark: Settings › Help › How do I share a whole book?
-walk: dark: Settings › Help › How does the shopping list work?
-walk: dark: Settings › Help › Does it send the shopping list to Restock?
-walk: dark: Settings › Help › How do I keep track of what we've cooked?
-walk: dark: Settings › Help › How do I print a recipe or the week's plan?
-walk: dark: Settings › Help › How do I add the Today widget?
-walk: dark: Settings › Help › Can I bring my recipes from another app?
-walk: dark: Settings › Help › Can it convert cups and °F?
-walk: dark: Settings › Help › What permissions does it need?
-walk: dark: Settings › Help › Is it really free? What's the catch?
-walk: dark: Settings › Help › Do I need a server or an account?
-walk: dark: Settings › Help › How do I keep my things safe?
-walk: dark: Settings › Help › How do I get updates?
-walk: dark: Settings › Help › More help on the web
 walk: dark: Settings › About
 walk: dark: Settings › About › App version, 0.22.0
 walk: dark: Settings › About › Core version, 0.33.0
@@ -129,5 +129,5 @@ walk: dark: Settings › About › What's new
 walk: dark: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: dark: Settings › About › Privacy
 walk: dark: Settings › Plenty Software
-121 screenshots, 0 problems: out/report.md
+116 screenshots, 0 problems: out/report.md
 ```

@@ -1,18 +1,24 @@
-# screens-rust-sideways: failure
+# screens-rust-sideways: success
 
-- commit: cf7c1ae277ab8e0aa8fed851da5cb4fc25b38e11
+- commit: 0f1d4a0ab00360d2965fea4f439299b40fca2fca
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50372945347
-- time: 2026-12-18T20:41:22Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50453218866
+- time: 2026-12-19T07:10:04Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: sideways: Settings › Backups
+walk: sideways: Settings › Backups › Backup folder, Not chosen
+walk: sideways: Settings › Backups › How often, Off
+walk: sideways: Settings › Backups › Keep, The newest 7
+walk: sideways: Settings › Backups › Password for backups
+walk: sideways: Settings › Backups › Cancel
+walk: sideways: Settings › Backups › OK
+walk: sideways: Settings › Backups › Back up now, Never
 walk: sideways: Settings › Recycle bin
-walk: sideways: Settings › Recycle bin › Use the recycle bin
-walk: sideways: Settings › Recycle bin › Cancel
 walk: sideways: Settings › Recipes and meal plan
 walk: sideways: Settings › Recipes and meal plan › Serves, for new recipes, 4
 walk: sideways: Settings › Recipes and meal plan › Sort recipes by, Newest first
@@ -23,39 +29,35 @@ walk: sideways: Settings › Recipes and meal plan › Share the meal plan with 
 walk: sideways: Settings › Shopping list
 walk: sideways: Settings › Cooking history
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Sort
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Settings
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Favourite
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Share
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Edit
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › All
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Mine
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Family
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Favourites
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Change photo
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Take a photo
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Add a recipe
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Pumpkin soup, 45 min · Easy, Dinner · Today
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start cooking
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Stop cooking
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Add to plan
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Lunch
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Fewer: Serves
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More: Serves
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › We cooked this
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › 1 kg pumpkin, chopped
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start 5 min timer
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › 1 brown onion, diced
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › 1 L vegetable stock
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start 20 min timer
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Cream
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Crusty bread
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › 3 cups self-raising flour
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › 1 cup cream
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › 1 cup lemonade
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start 12 min timer
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Pinch of salt
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Add to shopping list
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Winter
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Soup
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Weeknights
-PROBLEM: sideways: Settings › Cooking history: the walk lost its place: the app went away (closed, or another app came in front) (picture 063.png)
-RECOVERED: sideways: back on Settings, Cooking history skipped, carrying on
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Baking
+walk: sideways: Settings › Cooking history › Scones. 19/12/2026 · Serves 8
+walk: sideways: Settings › Cooking history › Take Scones out of the history
 walk: sideways: Settings › Notifications
+walk: sideways: Settings › Notifications › Sound, Kitchen timer beep
+walk: sideways: Settings › Notifications › Hear it
+walk: sideways: Settings › Notifications › Vibrate
+walk: sideways: Settings › Notifications › Keep ringing, Until I stop it
+walk: sideways: Settings › Notifications › Keep the screen on while cooking
+walk: sideways: Settings › Notifications › Notification settings
 walk: sideways: Settings › Permissions
 walk: sideways: Settings › Permissions › Notifications, Allowed. Shows running timers, and rings when one is done.
 walk: sideways: Settings › Permissions › Full-screen alerts, Allowed. Lets Time's up fill the screen when the phone is locked.
@@ -88,7 +90,7 @@ walk: sideways: Settings › Language and region › Format › Temperature, Reg
 walk: sideways: Settings › Language and region › Format › Currency, Region default: AUD
 walk: sideways: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: sideways: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: sideways: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: sideways: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: sideways: Settings › Format
@@ -127,7 +129,5 @@ walk: sideways: Settings › About › What's new
 walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: sideways: Settings › About › Privacy
 walk: sideways: Settings › Plenty Software
-103 screenshots, 1 problems: out/report.md
-Every problem found (1, each printed as PROBLEM when found):
-  1. sideways: Settings › Cooking history: the walk lost its place: the app went away (closed, or another app came in front) (picture 063.png)
+97 screenshots, 0 problems: out/report.md
 ```

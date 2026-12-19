@@ -2,7 +2,7 @@
 
 ## Problems
 
-- sideways: Settings › Cooking history: the walk lost its place: the app went away (closed, or another app came in front) (picture 063.png)
+None.
 
 The app's language: en-AU.
 Made-up content: tools/screens-before.sh (done).
@@ -55,7 +55,7 @@ Made-up content: tools/screens-before.sh (done).
 - `021.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.: did nothing on screen
+  - Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.: opened another app or Android's own screen
 - `022.png` sideways: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
 - `023.png` sideways: Settings › Backups
@@ -74,89 +74,75 @@ Made-up content: tools/screens-before.sh (done).
   - Back up now, Never: did nothing on screen
   - (came back to Backups, not Settings)
   - (Back brought the walk to Settings again: carrying on)
-- `029.png` sideways: Settings › Recycle bin
-  - Recycle bin: opened Recycle bin
-- `030.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
-  - Use the recycle bin: switched on, then back
-- `031.png` sideways: Settings › Recycle bin › Cancel (over the page)
-  - Cancel: changed the page
-- `032.png` sideways: Settings › Recipes and meal plan
+  - Recycle bin: did nothing on screen
+- `029.png` sideways: Settings › Recipes and meal plan
   - Recipes and meal plan: opened Recipes and meal plan
-- `033.png` sideways: Settings › Recipes and meal plan › Serves, for new recipes, 4 (over the page)
+- `030.png` sideways: Settings › Recipes and meal plan › Serves, for new recipes, 4 (over the page)
   - Serves, for new recipes, 4: opened a dialog
   - Sort recipes by, Newest first: did nothing on screen
-- `034.png` sideways: Settings › Recipes and meal plan › Convert amounts (switched)
+- `031.png` sideways: Settings › Recipes and meal plan › Convert amounts (switched)
   - Convert amounts: switched on, then back
-- `035.png` sideways: Settings › Recipes and meal plan › Show nutrition (switched)
+- `032.png` sideways: Settings › Recipes and meal plan › Show nutrition (switched)
   - Show nutrition: switched on, then back
-- `036.png` sideways: Settings › Recipes and meal plan › Meals on the plan, Lunch, Dinner, Other (over the page)
+- `033.png` sideways: Settings › Recipes and meal plan › Meals on the plan, Lunch, Dinner, Other (over the page)
   - Meals on the plan, Lunch, Dinner, Other: opened a dialog
-- `037.png` sideways: Settings › Recipes and meal plan › Share the meal plan with the household (switched)
+- `034.png` sideways: Settings › Recipes and meal plan › Share the meal plan with the household (switched)
   - Share the meal plan with the household: switched on, then back
   - Shopping list: did nothing on screen
-- `038.png` sideways: Settings › Cooking history
+- `035.png` sideways: Settings › Cooking history
   - Cooking history: opened Cooking history
-- `039.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8
-  - Scones. 11/12/2026 · Serves 8: opened Recipes
-- `040.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Sort (over the page)
-  - Sort: changed the page
-- `041.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Settings (over the page)
-  - Settings: changed the page
+- `036.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8
+  - Scones. 11/12/2026 · Serves 8: opened Scones
   - Favourite: did nothing on screen
-- `042.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Share (over the page)
+- `037.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Share (over the page)
   - Share: opened a dialog
-- `043.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Edit
+- `038.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Edit
   - Edit: opened Edit recipe
-- `044.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More (over the page)
+- `039.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More (over the page)
   - More: opened a dialog
-- `045.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › All (switched)
-  - All: switched (no change shown), then back
-- `046.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Mine (switched)
-  - Mine: switched on, then back
-- `047.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Family (switched)
-  - Family: switched on, then back
-- `048.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Favourites (switched)
-  - Favourites: switched on, then back
-- `049.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Change photo (over the page)
+- `040.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Change photo (over the page)
   - Change photo: changed the page
   - Take a photo: opened another app or Android's own screen
-- `050.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Add a recipe
-  - Add a recipe: opened Add a recipe
-- `051.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Pumpkin soup, 45 min · Easy, Dinner · Today (over the page)
-  - Pumpkin soup, 45 min · Easy, Dinner · Today: changed the page
-- `052.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start cooking
-  - Start cooking: opened Pumpkin soup
-- `053.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Add to plan (over the page)
-  - Add to plan: opened a dialog
-- `054.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Fewer: Serves (over the page)
+- `041.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start cooking (over the page)
+  - Start cooking: changed the page
+- `042.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Stop cooking (over the page)
+  - Stop cooking: changed the page
+- `043.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Add to plan (over the page)
+  - Add to plan: changed the page
+- `044.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Lunch (over the page)
+  - Lunch: opened a dialog
+- `045.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Fewer: Serves (over the page)
   - Fewer: Serves: changed the page
-- `055.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More: Serves (over the page)
+- `046.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More: Serves (over the page)
   - More: Serves: changed the page
-- `056.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › We cooked this (over the page)
+- `047.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › We cooked this (over the page)
   - We cooked this: changed the page
-  - 1 kg pumpkin, chopped: did nothing on screen
-- `057.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start 5 min timer (switched)
-  - Start 5 min timer: switched on, then back
-  - 1 brown onion, diced: did nothing on screen
-  - 1 L vegetable stock: did nothing on screen
-- `058.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start 20 min timer (switched)
-  - Start 20 min timer: switched on, then back
-  - Cream: did nothing on screen
-  - Crusty bread: did nothing on screen
-- `059.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Add to shopping list (over the page)
-  - Add to shopping list: opened a dialog
-- `060.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Winter (switched)
-  - Winter: switched (no change shown), then back
-- `061.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Soup (switched)
-  - Soup: switched (no change shown), then back
-- `062.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Weeknights (switched)
-  - Weeknights: switched (no change shown), then back
-  - (came back to Recipes, not Cooking history)
-  - (came back to another app, not Settings)
-  - PROBLEM: sideways: Settings › Cooking history: the walk lost its place: the app went away (closed, or another app came in front) (picture 063.png)
-  - (brought the app back to Settings, Cooking history skipped: carrying on)
-  - Notifications: did nothing on screen
-- `064.png` sideways: Settings › Permissions
+  - 3 cups self-raising flour: did nothing on screen
+  - 1 cup cream: did nothing on screen
+  - 1 cup lemonade: did nothing on screen
+- `048.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start 12 min timer (switched)
+  - Start 12 min timer: switched on, then back
+  - Pinch of salt: did nothing on screen
+  - Add to shopping list: did nothing on screen
+- `049.png` sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Baking (switched)
+  - Baking: switched (no change shown), then back
+- `050.png` sideways: Settings › Cooking history › Scones. 19/12/2026 · Serves 8
+  - Scones. 19/12/2026 · Serves 8: opened Scones
+- `051.png` sideways: Settings › Cooking history › Take Scones out of the history (over the page)
+  - Take Scones out of the history: changed the page
+- `052.png` sideways: Settings › Notifications
+  - Notifications: opened Notifications
+- `053.png` sideways: Settings › Notifications › Sound, Kitchen timer beep (over the page)
+  - Sound, Kitchen timer beep: opened a dialog
+  - Hear it: did nothing on screen
+- `054.png` sideways: Settings › Notifications › Vibrate (switched)
+  - Vibrate: switched on, then back
+- `055.png` sideways: Settings › Notifications › Keep ringing, Until I stop it (over the page)
+  - Keep ringing, Until I stop it: opened a dialog
+- `056.png` sideways: Settings › Notifications › Keep the screen on while cooking (switched)
+  - Keep the screen on while cooking: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `057.png` sideways: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed. Shows running timers, and rings when one is done.: opened another app or Android's own screen
   - Full-screen alerts, Allowed. Lets Time's up fill the screen when the phone is locked.: did nothing on screen
@@ -164,80 +150,84 @@ Made-up content: tools/screens-before.sh (done).
   - Camera, Not allowed. Takes a photo of a dish or of cookbook pages to read. Only asked for when you tap Take a photo.: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
   - Make it yours: did nothing on screen
-- `065.png` sideways: Settings › Accessibility
+- `058.png` sideways: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `066.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
+- `059.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `067.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `060.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched (no change shown), then back
-- `068.png` sideways: Settings › Accessibility › Bold text (switched)
+- `061.png` sideways: Settings › Accessibility › Bold text (switched)
   - Bold text: switched (no change shown), then back
-- `069.png` sideways: Settings › Accessibility › High contrast (switched)
+- `062.png` sideways: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `070.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `063.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `071.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
+- `064.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `072.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
+- `065.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `073.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
-  - Bigger buttons. Every button, tab and row at least finger-sized.: switched (no change shown), then back
-- `074.png` sideways: Settings › Accessibility › Bigger buttons (switched)
-  - Bigger buttons: switched (no change shown), then back
-- `075.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `066.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `067.png` sideways: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `068.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `076.png` sideways: Settings › Accessibility › No swiping (switched)
+- `069.png` sideways: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `077.png` sideways: Settings › Accessibility › Less motion (switched)
-  - Less motion: switched on, then back
-- `078.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `070.png` sideways: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched (no change shown), then back
+- `071.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `079.png` sideways: Settings › Accessibility › Messages stay longer (switched)
+- `072.png` sideways: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `080.png` sideways: Settings › Language and region
+- `073.png` sideways: Settings › Language and region
   - Language and region: opened Language and region
-- `081.png` sideways: Settings › Language and region › Language, English (over the page)
+- `074.png` sideways: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `082.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+- `075.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
   - Region, As the phone: Australia: opened a dialog
-- `083.png` sideways: Settings › Language and region › Format
+- `076.png` sideways: Settings › Language and region › Format
   - Format: opened Format
-- `084.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `077.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
   - Temperature, Region default: Celsius (°C): did nothing on screen
-- `085.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+- `078.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `086.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `079.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `087.png` sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `080.png` sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `088.png` sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
-  - Date format, Region default: 18/12/2026: opened a dialog
-  - Time format, Region default: 12-hour: did nothing on screen
-- `089.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `081.png` sideways: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
+- `082.png` sideways: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `083.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `090.png` sideways: Settings › Format
+  - (came back to Format, not Language and region)
+  - (came back to Language and region, not Settings)
+  - (Back brought the walk to Settings again: carrying on)
+- `084.png` sideways: Settings › Format
   - Format: opened Format
-- `091.png` sideways: Settings › Privacy and security
+- `085.png` sideways: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `092.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+- `086.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
   - App lock, Off: opened a list of 12 choices
-- `093.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
+- `087.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `094.png` sideways: Settings › Privacy and security › Offline mode (switched)
-  - Offline mode: switched on, then back
-- `095.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `088.png` sideways: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched (no change shown), then back
+- `089.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `096.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
+- `090.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `097.png` sideways: Settings › Privacy and security › Share privately (switched)
+- `091.png` sideways: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `098.png` sideways: Settings › Privacy and security › Plain file names (switched)
-  - Plain file names: switched (no change shown), then back
-- `099.png` sideways: Settings › Privacy and security › Lock exports and backups (switched)
+- `092.png` sideways: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `093.png` sideways: Settings › Privacy and security › Lock exports and backups (switched)
   - Lock exports and backups: switched on, then back
-- `100.png` sideways: Settings › Help
+- `094.png` sideways: Settings › Help
   - Help: opened Help
   - How do I scan a cookbook?: did nothing on screen
   - Will timers ring if my phone is on silent?: did nothing on screen
@@ -256,13 +246,11 @@ Made-up content: tools/screens-before.sh (done).
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-  - (came back to , not Settings)
-  - (Back brought the walk to Settings again: carrying on)
-- `101.png` sideways: Settings › About
+- `095.png` sideways: Settings › About
   - About: opened About
-- `102.png` sideways: Settings › About › App version, 0.22.0 (over the page)
+- `096.png` sideways: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `103.png` sideways: Settings › About › Core version, 0.33.0 (over the page)
+- `097.png` sideways: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen

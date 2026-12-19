@@ -43,6 +43,8 @@
 Plenty Recipes keeps the family's recipes together: saved from a link, scanned from a cookbook, pasted from a message or written yourself. Find something by what's in the fridge, the time you have or how much effort you feel like, plan the week's meals, and cook with timers that ring like an alarm. It can share everything with your household through your own Plenty Connect server. Rebuilt in Rust from 0.21.0.
 
 > **Beta.** Plenty Recipes is in beta (versions 0.x; the badge above shows the newest). It works and people use it every day, but expect the odd rough edge, and back up anything important. Releases are marked "(beta)".
+>
+> **0.22.0 (beta), released 19 Dec 2026:** on Plenty Core 0.33.0, the same shared code as every other Plenty app.
 
 ## What it does
 

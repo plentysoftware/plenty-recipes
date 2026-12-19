@@ -2,9 +2,17 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes**
-- Leave and join again: the app got a new device instead of its own back (its things aren't its own any more)
-- Leave and join again: Declan's things went from {'recipes': 2, 'mealplan': 2} to {'recipes': 3, 'mealplan': 3} (lost or doubled)
+- Nothing happened after tapping **Settings > Your data > Choose what to export > Recipes and photos**
+- Nothing happened after tapping **Settings > Your data > Choose what to export > Books**
+- Nothing happened after tapping **Settings > Your data > Choose what to export > Meal plan**
+- Nothing happened after tapping **Settings > Your data > Choose what to export > Cooking history**
+- Nothing happened after tapping **Settings > Your data > Choose what to export > Choose what to import**
+- Nothing happened after tapping **Settings > Your data > Choose what to export > Shopping list (this app's own)**
+- Nothing happened after tapping **Settings > Your data > Choose what to export > Lock exports and backups**
+- Nothing happened after tapping **Settings > Your data > Choose what to export > Settings**
+- Nothing happened after tapping **Settings > Your data > Choose what to export > Plenty Connect details**
+- Nothing happened after tapping **Settings > Your data > Choose what to export > Transfer between devices**
+- Fresh install after Plenty Connect was joined: the app didn't join through Use Plenty Connect?
 - screenshots allowed in org.plentysoftware.recipes.debug before its first start (run-as)
 
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -30,163 +38,197 @@ light: first open 1
 ![light: main screen](shots/003-light-main-screen.png)  
 light: main screen
 
-![light: main screen: From your other phone (recipe), Easy](shots/004-light-main-screen-from-your-other-phone-recipe-easy.png)  
-light: main screen: From your other phone (recipe), Easy
+![light: tab Recipes](shots/004-light-tab-recipes.png)  
+light: tab Recipes
 
-- light: main screen: opened From your other phone (recipe), Easy
+![light: tab Find](shots/005-light-tab-find.png)  
+light: tab Find
 
-![light: main screen: From your other phone (recipe), Easy > Share (changed)](shots/005-light-main-screen-from-your-other-phone-recipe-easy-share-ch.png)  
-light: main screen: From your other phone (recipe), Easy > Share (changed)
+![light: tab Plan](shots/006-light-tab-plan.png)  
+light: tab Plan
 
-![light: main screen: From your other phone (recipe), Easy > Edit (changed)](shots/006-light-main-screen-from-your-other-phone-recipe-easy-edit-cha.png)  
-light: main screen: From your other phone (recipe), Easy > Edit (changed)
+![light: tab Books](shots/007-light-tab-books.png)  
+light: tab Books
 
-![light: main screen: From your other phone (recipe), Easy > More (changed)](shots/007-light-main-screen-from-your-other-phone-recipe-easy-more-cha.png)  
-light: main screen: From your other phone (recipe), Easy > More (changed)
+![light: tab Shop](shots/008-light-tab-shop.png)  
+light: tab Shop
 
-![light: main screen: From your other phone (recipe), Easy > Change photo (changed)](shots/008-light-main-screen-from-your-other-phone-recipe-easy-change-p.png)  
-light: main screen: From your other phone (recipe), Easy > Change photo (changed)
+![light: top bar More](shots/009-light-top-bar-more.png)  
+light: top bar More
 
-![light: main screen: From your old phone (recipe), Easy](shots/009-light-main-screen-from-your-old-phone-recipe-easy.png)  
-light: main screen: From your old phone (recipe), Easy
-
-- light: main screen: opened From your old phone (recipe), Easy
-
-![light: main screen: From your old phone (recipe), Easy > Share (changed)](shots/010-light-main-screen-from-your-old-phone-recipe-easy-share-chan.png)  
-light: main screen: From your old phone (recipe), Easy > Share (changed)
-
-![light: main screen: From your old phone (recipe), Easy > Edit (changed)](shots/011-light-main-screen-from-your-old-phone-recipe-easy-edit-chang.png)  
-light: main screen: From your old phone (recipe), Easy > Edit (changed)
-
-![light: main screen: From your old phone (recipe), Easy > More (changed)](shots/012-light-main-screen-from-your-old-phone-recipe-easy-more-chang.png)  
-light: main screen: From your old phone (recipe), Easy > More (changed)
-
-![light: main screen: From your old phone (recipe), Easy > Change photo (changed)](shots/013-light-main-screen-from-your-old-phone-recipe-easy-change-pho.png)  
-light: main screen: From your old phone (recipe), Easy > Change photo (changed)
-
-![light: top bar Sort](shots/014-light-top-bar-sort.png)  
-light: top bar Sort
-
-![light: top bar Mine](shots/015-light-top-bar-mine.png)  
-light: top bar Mine
-
-![light: top bar Family](shots/016-light-top-bar-family.png)  
-light: top bar Family
-
-![light: top bar Favourites](shots/017-light-top-bar-favourites.png)  
-light: top bar Favourites
-
-![light: top bar Under 30 min](shots/018-light-top-bar-under-30-min.png)  
-light: top bar Under 30 min
-
-![light: top bar Easy](shots/019-light-top-bar-easy.png)  
-light: top bar Easy
-
-![light: top bar Not cooked lately](shots/020-light-top-bar-not-cooked-lately.png)  
-light: top bar Not cooked lately
-
-![light: settings](shots/021-light-settings.png)  
+![light: settings](shots/010-light-settings.png)  
 light: settings
 
-![Settings > Plenty Connect](shots/022-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/011-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-- Settings > Plenty Connect > Sync now: changed something on the page
+![Settings > Plenty Connect > Join Plenty Connect](shots/012-settings-plenty-connect-join-plenty-connect.png)  
+Settings > Plenty Connect > Join Plenty Connect
 
-![Settings > Plenty Connect > Sync now (changed)](shots/023-settings-plenty-connect-sync-now-changed.png)  
-Settings > Plenty Connect > Sync now (changed)
+- Settings > Plenty Connect > Join Plenty Connect: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/024-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes
+![Settings > Plenty Connect > Join Plenty Connect > Scan the QR code](shots/013-settings-plenty-connect-join-plenty-connect-scan-the-qr-code.png)  
+Settings > Plenty Connect > Join Plenty Connect > Scan the QR code
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
+- Settings > Plenty Connect > Join Plenty Connect > Scan the QR code: opened a dialog
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: **nothing happened**
+- Settings > Plenty Connect > Join Plenty Connect > Paste: changed something on the page
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
+![Settings > Plenty Connect > Join Plenty Connect > Paste (changed)](shots/014-settings-plenty-connect-join-plenty-connect-paste-changed.png)  
+Settings > Plenty Connect > Join Plenty Connect > Paste (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)](shots/025-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)
+- Settings > Plenty Connect > Join Plenty Connect > Join: changed something on the page
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
+![Settings > Plenty Connect > Join Plenty Connect > Join (changed)](shots/015-settings-plenty-connect-join-plenty-connect-join-changed.png)  
+Settings > Plenty Connect > Join Plenty Connect > Join (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)](shots/026-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)
+![Settings > Other ways to sync](shots/016-settings-other-ways-to-sync.png)  
+Settings > Other ways to sync
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
+- Settings > Other ways to sync: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)](shots/027-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)
+![Settings > Other ways to sync > Sync with another device, Off](shots/017-settings-other-ways-to-sync-sync-with-another-device-off.png)  
+Settings > Other ways to sync > Sync with another device, Off
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
+- Settings > Other ways to sync > Sync with another device, Off: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)](shots/028-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)
+![Settings > Other ways to sync > Sync with another device, Off > Pair a device](shots/018-settings-other-ways-to-sync-sync-with-another-device-off-pai.png)  
+Settings > Other ways to sync > Sync with another device, Off > Pair a device
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
+- Settings > Other ways to sync > Sync with another device, Off > Pair a device: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)](shots/029-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)
+![Settings > Other ways to sync > Sync through a folder, Off](shots/019-settings-other-ways-to-sync-sync-through-a-folder-off.png)  
+Settings > Other ways to sync > Sync through a folder, Off
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)](shots/030-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)
+- Settings > Other ways to sync > Sync through a folder, Off > Choose folder, None: opened another app (com.google.android.documentsui)
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On: changed something on the page
+- Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)](shots/031-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)
+![Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password (changed)](shots/020-settings-other-ways-to-sync-sync-through-a-folder-off-lock-t.png)  
+Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password (changed)
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: changed something on the page
+![Settings > Your data](shots/021-settings-your-data.png)  
+Settings > Your data
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)](shots/032-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)
+- Settings > Your data: opened a new screen
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use: changed something on the page
+![Settings > Your data > Choose what to export](shots/022-settings-your-data-choose-what-to-export.png)  
+Settings > Your data > Choose what to export
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)](shots/033-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)
+- Settings > Your data > Choose what to export: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Recipes](shots/034-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Recipes
+- Settings > Your data > Choose what to export > Recipes and photos: **nothing happened**
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Recipes: opened a new screen
+- Settings > Your data > Choose what to export > Books: **nothing happened**
+
+- Settings > Your data > Choose what to export > Meal plan: **nothing happened**
+
+- Settings > Your data > Choose what to export > Cooking history: **nothing happened**
+
+- Settings > Your data > Choose what to export > Choose what to import: **nothing happened**
+
+- Settings > Your data > Choose what to export > Shopping list (this app's own): **nothing happened**
+
+- Settings > Your data > Choose what to export > Lock exports and backups: **nothing happened**
+
+- Settings > Your data > Choose what to export > Settings: **nothing happened**
+
+- Settings > Your data > Choose what to export > Plenty Connect details: **nothing happened**
+
+- Settings > Your data > Choose what to export > Transfer between devices: **nothing happened**
+
+- Settings > Your data > Choose what to export > Cancel: changed something on the page
+
+![Settings > Your data > Choose what to export > Cancel (changed)](shots/023-settings-your-data-choose-what-to-export-cancel-changed.png)  
+Settings > Your data > Choose what to export > Cancel (changed)
+
+![Settings > Your data > Choose what to export > Export](shots/024-settings-your-data-choose-what-to-export-export.png)  
+Settings > Your data > Choose what to export > Export
+
+- Settings > Your data > Choose what to export > Export: opened a new screen
+
+- Settings > Your data > Choose what to export > Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.: opened another app (com.google.android.documentsui)
+
+- Settings > Your data > Choose what to export > What's stored: changed something on the page
+
+![Settings > Your data > Choose what to export > What's stored (changed)](shots/025-settings-your-data-choose-what-to-export-what-s-stored-chang.png)  
+Settings > Your data > Choose what to export > What's stored (changed)
+
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+
+- Settings > Your data > Lock exports and backups: changed something on the page
+
+![Settings > Your data > Lock exports and backups (changed)](shots/026-settings-your-data-lock-exports-and-backups-changed.png)  
+Settings > Your data > Lock exports and backups (changed)
+
+![Settings > Your data > Transfer between devices](shots/027-settings-your-data-transfer-between-devices.png)  
+Settings > Your data > Transfer between devices
+
+- Settings > Your data > Transfer between devices: opened a new screen
+
+- Settings > Your data > Transfer between devices > Save to a folder: changed something on the page
+
+![Settings > Your data > Transfer between devices > Save to a folder (changed)](shots/028-settings-your-data-transfer-between-devices-save-to-a-folder.png)  
+Settings > Your data > Transfer between devices > Save to a folder (changed)
+
+- Settings > Your data > Transfer between devices > Share: changed something on the page
+
+![Settings > Your data > Transfer between devices > Share (changed)](shots/029-settings-your-data-transfer-between-devices-share-changed.png)  
+Settings > Your data > Transfer between devices > Share (changed)
+
+- Settings > Your data > Transfer between devices > Send to a device nearby: changed something on the page
+
+![Settings > Your data > Transfer between devices > Send to a device nearby (changed)](shots/030-settings-your-data-transfer-between-devices-send-to-a-device.png)  
+Settings > Your data > Transfer between devices > Send to a device nearby (changed)
+
+- Settings > Your data > Transfer between devices > From a file: changed something on the page
+
+![Settings > Your data > Transfer between devices > From a file (changed)](shots/031-settings-your-data-transfer-between-devices-from-a-file-chan.png)  
+Settings > Your data > Transfer between devices > From a file (changed)
+
+- Settings > Your data > Transfer between devices > Scan another device's code: changed something on the page
+
+![Settings > Your data > Transfer between devices > Scan another device's code (changed)](shots/032-settings-your-data-transfer-between-devices-scan-another-dev.png)  
+Settings > Your data > Transfer between devices > Scan another device's code (changed)
+
+- Settings > Your data > Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.: opened another app (com.google.android.documentsui)
+
+- Settings > Your data > What's stored: changed something on the page
+
+![Settings > Your data > What's stored (changed)](shots/033-settings-your-data-what-s-stored-changed.png)  
+Settings > Your data > What's stored (changed)
+
+![Settings > Backups](shots/034-settings-backups.png)  
+Settings > Backups
+
+- Settings > Backups: opened a new screen
+
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+
+- Settings > Backups > How often, Off: changed something on the page
+
+![Settings > Backups > How often, Off (changed)](shots/035-settings-backups-how-often-off-changed.png)  
+Settings > Backups > How often, Off (changed)
+
+![Settings > Backups > Keep, The newest 7](shots/036-settings-backups-keep-the-newest-7.png)  
+Settings > Backups > Keep, The newest 7
+
+- Settings > Backups > Keep, The newest 7: opened a new screen
+
+![Settings > Backups > Keep, The newest 7 > The newest 2](shots/037-settings-backups-keep-the-newest-7-the-newest-2.png)  
+Settings > Backups > Keep, The newest 7 > The newest 2
+
+- Settings > Backups > Keep, The newest 7 > The newest 2: opened a new screen
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:20XVVBL307g9FzRMfrp_ARw2cCpZSKRDMA236NlEFnBqtiqQoQ", "dev_PxFqzV28.", "removed", null], ["s1:ykPxOYsp8P20jL0wPSodjTEoBeKxyHjrRaniJujNS9oEwW7bRlQ", "dev_wfKKtruP.", "on", null], ["s1:irIEVphWWTH9V4KETYF93MUUCo7ZTca98BOhi79dmsNYTgC_k70l0L7KbHcUCebEQmGsmSOI", "dev_4nfrmUI9.", "on", null]], "records": {"recipes": {"dev_4nfrmUI9.": 1, "dev_wfKKtruP.": 1}, "mealplan": {"dev_4nfrmUI9.": 1, "dev_wfKKtruP.": 1}}}
-
-- screenshots allowed in org.plentysoftware.recipes.debug before its first start (run-as)
-
-![reinstalled: first open 1](shots/035-reinstalled-first-open-1.png)  
-reinstalled: first open 1
-
-![reinstalled: after Use Plenty Connect](shots/036-reinstalled-after-use-plenty-connect.png)  
-reinstalled: after Use Plenty Connect
-
-![reinstalled: first open 2](shots/037-reinstalled-first-open-2.png)  
-reinstalled: first open 2
-
-- uninstalled and installed again: {"devices": [["s1:20XVVBL307g9FzRMfrp_ARw2cCpZSKRDMA236NlEFnBqtiqQoQ", "dev_PxFqzV28.", "removed", null], ["s1:ykPxOYsp8P20jL0wPSodjTEoBeKxyHjrRaniJujNS9oEwW7bRlQ", "dev_wfKKtruP.", "on", null], ["s1:irIEVphWWTH9V4KETYF93MUUCo7ZTca98BOhi79dmsNYTgC_k70l0L7KbHcUCebEQmGsmSOI", "dev_4nfrmUI9.", "removed", "dev_4MrU2x5V9yQ6"], ["s1:irIEVphWWTH9V4KETYF93MUUCo7ZTca98BOhi79dmsNYTgC_k70l0L7KbHcUCebEQmGsmSOI", "dev_4MrU2x5V.", "on", null]], "records": {"recipes": {"dev_4MrU2x5V.": 1, "dev_wfKKtruP.": 1}, "mealplan": {"dev_4MrU2x5V.": 1, "dev_wfKKtruP.": 1}}}
-
-![reinstalled: main screen](shots/038-reinstalled-main-screen.png)  
-reinstalled: main screen
-
-![Plenty Connect page](shots/039-plenty-connect-page.png)  
-Plenty Connect page
-
-![left Plenty Connect](shots/040-left-plenty-connect.png)  
-left Plenty Connect
-
-![join screen](shots/041-join-screen.png)  
-join screen
-
-- left and joined again: {"devices": [["s1:20XVVBL307g9FzRMfrp_ARw2cCpZSKRDMA236NlEFnBqtiqQoQ", "dev_PxFqzV28.", "removed", null], ["s1:ykPxOYsp8P20jL0wPSodjTEoBeKxyHjrRaniJujNS9oEwW7bRlQ", "dev_wfKKtruP.", "on", null], ["s1:irIEVphWWTH9V4KETYF93MUUCo7ZTca98BOhi79dmsNYTgC_k70l0L7KbHcUCebEQmGsmSOI", "dev_4nfrmUI9.", "removed", "dev_4MrU2x5V9yQ6"], ["s1:irIEVphWWTH9V4KETYF93MUUCo7ZTca98BOhi79dmsNYTgC_k70l0L7KbHcUCebEQmGsmSOI", "dev_4MrU2x5V.", "on", null], ["s1:irIEVphWWTH9V4KETYF93MUUCo7ZTca98BOhi79dmsNYTgC_k70l0L7KbHcUCebEQmGsmSOI", "dev_tlck_PH4.", "on", null]], "records": {"recipes": {"dev_4MrU2x5V.": 1, "dev_tlck_PH4.": 1, "dev_wfKKtruP.": 1}, "mealplan": {"dev_4MrU2x5V.": 1, "dev_tlck_PH4.": 1, "dev_wfKKtruP.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:7ufF07-7IyE6fmDi4m8MPl9k7Bg4KGTR2b2o9FdzbdInyKbibA", "dev__wKMkUur.", "removed", null], ["s1:EWbkf3f7SFKF29iM6B9NXvyccViLDLffys1jxmQEKI9sZ9_Davc", "dev_9i3Rvs7q.", "on", null]], "records": {"recipes": {"dev_9i3Rvs7q.": 1, "dev__wKMkUur.": 1}, "mealplan": {"dev_9i3Rvs7q.": 1, "dev__wKMkUur.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -204,5 +246,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-i9KSZm
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-ayC9bH
 ```

@@ -222,50 +222,43 @@ Made-up content: tools/screens-before.sh (done).
 - `096.png` normal: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `097.png` normal: Settings › Language and region
-  - Language and region: opened Language and region
-- `098.png` normal: Settings › Language and region › Language, English (over the page)
-  - Language, English: opened a dialog
-- `099.png` normal: Settings › Language and region › Region, As the phone: Australia (over the page)
-  - Region, As the phone: Australia: opened a dialog
-- `100.png` normal: Settings › Language and region › Format
+  - Language and region: did nothing on screen
+- `097.png` normal: Settings › Format
   - Format: opened Format
-- `101.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `098.png` normal: Settings › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `102.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `099.png` normal: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `103.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+- `100.png` normal: Settings › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `104.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `101.png` normal: Settings › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `105.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `102.png` normal: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `106.png` normal: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+- `103.png` normal: Settings › Format › Date format, Region default: 19/12/2026 (over the page)
   - Date format, Region default: 19/12/2026: opened a dialog
-- `107.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `104.png` normal: Settings › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `108.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `105.png` normal: Settings › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `109.png` normal: Settings › Format
-  - Format: opened Format
-- `110.png` normal: Settings › Privacy and security
+- `106.png` normal: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `111.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
+- `107.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `112.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
+- `108.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `113.png` normal: Settings › Privacy and security › Offline mode (switched)
+- `109.png` normal: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
   - Use a proxy or Tor, Off: did nothing on screen
-- `114.png` normal: Settings › Privacy and security › What this app sent. Nothing this month
+- `110.png` normal: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `115.png` normal: Settings › Privacy and security › Share privately (switched)
+- `111.png` normal: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `116.png` normal: Settings › Privacy and security › Plain file names (switched)
+- `112.png` normal: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `117.png` normal: Settings › Privacy and security › Lock exports and backups (switched)
+- `113.png` normal: Settings › Privacy and security › Lock exports and backups (switched)
   - Lock exports and backups: switched on, then back
-- `118.png` normal: Settings › Help
+- `114.png` normal: Settings › Help
   - Help: opened Help
   - How do I scan a cookbook?: did nothing on screen
   - Will timers ring if my phone is on silent?: did nothing on screen
@@ -284,11 +277,11 @@ Made-up content: tools/screens-before.sh (done).
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `119.png` normal: Settings › About
+- `115.png` normal: Settings › About
   - About: opened About
-- `120.png` normal: Settings › About › App version, 0.22.0 (over the page)
+- `116.png` normal: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `121.png` normal: Settings › About › Core version, 0.33.0 (over the page)
+- `117.png` normal: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen

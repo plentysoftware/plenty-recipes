@@ -1,15 +1,18 @@
 # screens-rust: success
 
-- commit: 0f1d4a0ab00360d2965fea4f439299b40fca2fca
+- commit: 513e9818a26d3de547342f05a983e5bf4eb1f5aa
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50453218866
-- time: 2026-12-19T07:15:36Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50462867625
+- time: 2026-12-19T09:01:03Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: normal: Settings › Recipes and meal plan › Meals on the plan, Lunch, Dinner, Other
+walk: normal: Settings › Recipes and meal plan › Share the meal plan with the household
+walk: normal: Settings › Shopping list
 walk: normal: Settings › Shopping list › Where things go, Plenty Recipes' own list
 walk: normal: Settings › Shopping list › Shop tab
 walk: normal: Settings › Shopping list › Home Assistant list, Shopping List
@@ -82,18 +85,15 @@ walk: normal: Settings › Accessibility › Messages stay longer. Short message
 walk: normal: Settings › Accessibility › Messages stay longer
 walk: normal: Settings › Accessibility › Phone's accessibility settings
 walk: normal: Settings › Language and region
-walk: normal: Settings › Language and region › Language, English
-walk: normal: Settings › Language and region › Region, As the phone: Australia
-walk: normal: Settings › Language and region › Format
-walk: normal: Settings › Language and region › Format › Units, Region default: Metric
-walk: normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
-walk: normal: Settings › Language and region › Format › Currency, Region default: AUD
-walk: normal: Settings › Language and region › Format › Thousands marks, $1,234.00
-walk: normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: normal: Settings › Language and region › Format › Date format, Region default: 19/12/2026
-walk: normal: Settings › Language and region › Format › Time format, Region default: 12-hour
-walk: normal: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: normal: Settings › Format
+walk: normal: Settings › Format › Units, Region default: Metric
+walk: normal: Settings › Format › Temperature, Region default: Celsius (°C)
+walk: normal: Settings › Format › Currency, Region default: AUD
+walk: normal: Settings › Format › Thousands marks, $1,234.00
+walk: normal: Settings › Format › Energy, Region default: Kilojoules (kJ)
+walk: normal: Settings › Format › Date format, Region default: 19/12/2026
+walk: normal: Settings › Format › Time format, Region default: 12-hour
+walk: normal: Settings › Format › First day of the week, Region default: Monday
 walk: normal: Settings › Privacy and security
 walk: normal: Settings › Privacy and security › App lock, Off
 walk: normal: Settings › Privacy and security › Hide from screenshots
@@ -129,5 +129,5 @@ walk: normal: Settings › About › What's new
 walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: normal: Settings › About › Privacy
 walk: normal: Settings › Plenty Software
-121 screenshots, 0 problems: out/report.md
+117 screenshots, 0 problems: out/report.md
 ```

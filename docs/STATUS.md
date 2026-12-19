@@ -2,7 +2,7 @@
 
 ## 0.22.0 ready (18 Dec 2026, on `rust`; the main session releases)
 
-On **Plenty Core 0.32.0's content** (the submodule at Core `main` 43bf3ad; v0.32.0 is the same code). VERSION_CODE 11 (APKs 111, 112, 113). Release note: `.github/release-note.md`. Runs: **paused 18 Dec (laptop heat) while the code commit's (233bfef) Build, Screens and Household ran on GitHub; not yet seen green. Next: check those runs, fix anything red, fill in the run ids here.** Code, version, release note and this list are done.
+On **Plenty Core v0.33.0** (the submodule at the tag, b75dbcd; before it Core `main` 43bf3ad; v0.32.0 is the same code). VERSION_CODE 11 (APKs 111, 112, 113). Release note: `.github/release-note.md`. Runs: **paused 19 Dec (laptop heat) while the Core v0.33.0 commit's (cf7c1ae) Build, Screens and Household ran on GitHub; not yet seen. Next: read every PROBLEM line of any red run, fix them in one push, then release (Recipes, Voice Recorder and Budget by this helper; Calculator by its own helper).** Code on v0.33.0, version, release note and this list are done.
 
 **Plenty Core 0.32.0's changes, done:**
 - `Tapped::Move(m)` answered as the moves were before (Save, Share, Nearby, From a file, Scan, What's stored all worked already); `Tapped::Open(url)` opens Help's Plenty Software row.
@@ -48,12 +48,15 @@ On **Plenty Core 0.32.0's content** (the submodule at Core `main` 43bf3ad; v0.32
 - [x] Privacy and security: App lock (fingerprint, PIN or pattern), Hide from screenshots, **Offline mode, a proxy or Tor, What this app sent (new in 0.22.0)**
 - [x] About with App and Core versions, Credits, Privacy last, **Is this app genuine? (new)**; Help, Send feedback (email or GitHub), Plenty Software
 - [x] Three icon shortcuts (Add a recipe, This week's plan, Shopping list); timer notification buttons (Pause or Carry on, +1 min, Stop)
-- [x] Join Plenty Connect from first open (QR) and from Settings (QR or paste)
-- [ ] Join Plenty Connect by pasting a link from first open, or with the Plenty Connect already on the phone — **waits for Plenty Core 0.33.0** (`core-join`, PR #15), as the brief says
-- [ ] Share privately and plain file names when sharing (the privacy round: Recipes shares photos and PDFs) — **belongs in Plenty Core** (the shell's `share_files` is where every app's files go out; a Core item below), not patched in the app
-- [ ] Lock exports with a password in the `age` format (the privacy round) — **belongs in Plenty Core** (Your data's Export is Core's page for every app); Recipes' export already takes Plenty Core's own password
+- [x] Join Plenty Connect, one way (Plenty Core 0.33.0): Use Plenty Connect? when another Plenty app here is joined, else Scan the QR code and Paste a join link on one page, from first open and Settings; the camera asked for only on Scan
+- [x] Share privately and plain file names when sharing (Plenty Core 0.33.0's `privacy_round`; `share_files` does it)
+- [x] Lock exports and backups in the `age` format (Plenty Core 0.33.0): with the switch on, the copy and exports ask for a password and go out as `.age`
 - [ ] Find from what's in your Restock pantry — **needs Declan** (0.20.4's README said "planned"; nothing was ever agreed for how Restock shares its pantry)
 - [ ] A ring that doesn't show over the lock screen (Show over the lock screen off) — **needs Plenty Core** (the ring always shows; held since 15 Dec, the switch hidden until Core has it)
+
+- [x] Help and Send feedback as the app's own pages (Plenty Core 0.33.0's HelpScreen and FeedbackScreen): the app's questions from its README, then the family's; More help on the web on plentysoftware.org
+- [x] Choice dialogs act on one tap (ChoiceDialog); a dialog's only text box takes the focus
+- [x] Debug builds signed with one key kept in the repo (`android/app/debug.keystore`), so each installs over the last on the test phone
 
 **Left, and why:** real cookbook pages with the text reader (held for Declan since 15 Dec: no camera shots from here); a phone round (the main session's, after the move); screenshots and the inbox card for 0.22.0 (the main session's, with the phone round).
 

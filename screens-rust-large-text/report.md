@@ -46,192 +46,190 @@ Made-up content: tools/screens-before.sh (done).
   - Choose what to import: opened another app or Android's own screen
 - `019.png` large-text: Settings › Your data › Lock exports and backups (switched)
   - Lock exports and backups: switched on, then back
-- `020.png` large-text: Settings › Your data › Transfer between devices
-  - Transfer between devices: opened Move your data
-- `021.png` large-text: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog asking for a password: No password
-  - No password: opened another app or Android's own screen
-- `022.png` large-text: Settings › Your data › Transfer between devices › Share (over the page)
-  - Share: opened a dialog asking for a password: No password
-  - No password: opened another app or Android's own screen
-- `023.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
-  - Send to a device nearby: opened a dialog
-  - From a file: opened another app or Android's own screen
+  - Transfer between devices: did nothing on screen
   - Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.: opened another app or Android's own screen
-- `024.png` large-text: Settings › Your data › What's stored (over the page)
+- `020.png` large-text: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
   - Backups: did nothing on screen
-- `025.png` large-text: Settings › Recycle bin
+- `021.png` large-text: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `026.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
+- `022.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `027.png` large-text: Settings › Recycle bin › Cancel (over the page)
+- `023.png` large-text: Settings › Recycle bin › Cancel (over the page)
   - Cancel: changed the page
-- `028.png` large-text: Settings › Recipes and meal plan
+- `024.png` large-text: Settings › Recipes and meal plan
   - Recipes and meal plan: opened Recipes and meal plan
-- `029.png` large-text: Settings › Recipes and meal plan › Serves, for new recipes, 4 (over the page)
+- `025.png` large-text: Settings › Recipes and meal plan › Serves, for new recipes, 4 (over the page)
   - Serves, for new recipes, 4: opened a dialog
-- `030.png` large-text: Settings › Recipes and meal plan › Sort recipes by, Newest first (over the page)
+- `026.png` large-text: Settings › Recipes and meal plan › Sort recipes by, Newest first (over the page)
   - Sort recipes by, Newest first: opened a dialog
-- `031.png` large-text: Settings › Recipes and meal plan › Convert amounts (switched)
+- `027.png` large-text: Settings › Recipes and meal plan › Convert amounts (switched)
   - Convert amounts: switched (no change shown), then back
-- `032.png` large-text: Settings › Recipes and meal plan › Show nutrition (switched)
+- `028.png` large-text: Settings › Recipes and meal plan › Show nutrition (switched)
   - Show nutrition: switched on, then back
-- `033.png` large-text: Settings › Recipes and meal plan › Meals on the plan, Lunch, Dinner, Other (over the page)
+- `029.png` large-text: Settings › Recipes and meal plan › Meals on the plan, Lunch, Dinner, Other (over the page)
   - Meals on the plan, Lunch, Dinner, Other: opened a dialog
-- `034.png` large-text: Settings › Recipes and meal plan › Share the meal plan with the household (switched)
+- `030.png` large-text: Settings › Recipes and meal plan › Share the meal plan with the household (switched)
   - Share the meal plan with the household: switched on, then back
-- `035.png` large-text: Settings › Shopping list
+- `031.png` large-text: Settings › Shopping list
   - Shopping list: opened Shopping list
-- `036.png` large-text: Settings › Shopping list › Where things go, Plenty Recipes' own list (over the page)
+- `032.png` large-text: Settings › Shopping list › Where things go, Plenty Recipes' own list (over the page)
   - Where things go, Plenty Recipes' own list: opened a dialog
-- `037.png` large-text: Settings › Shopping list › Shop tab (switched)
+- `033.png` large-text: Settings › Shopping list › Shop tab (switched)
   - Shop tab: switched on, then back
   - Home Assistant list, Shopping List: did nothing on screen
-- `038.png` large-text: Settings › Shopping list › Connect Home Assistant here (over the page)
+- `034.png` large-text: Settings › Shopping list › Connect Home Assistant here (over the page)
   - Connect Home Assistant here: opened a dialog
-- `039.png` large-text: Settings › Shopping list › About Restock (over the page)
+- `035.png` large-text: Settings › Shopping list › About Restock (over the page)
   - About Restock: opened a dialog
-- `040.png` large-text: Settings › Cooking history
+- `036.png` large-text: Settings › Cooking history
   - Cooking history: opened Cooking history
-- `041.png` large-text: Settings › Cooking history › Scones. 11/12/2026 · Serves 8
+- `037.png` large-text: Settings › Cooking history › Scones. 11/12/2026 · Serves 8
   - Scones. 11/12/2026 · Serves 8: opened Scones
   - Favourite: did nothing on screen
-- `042.png` large-text: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Share (over the page)
+- `038.png` large-text: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Share (over the page)
   - Share: opened a dialog
-- `043.png` large-text: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Edit
+- `039.png` large-text: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Edit
   - Edit: opened Edit recipe
-- `044.png` large-text: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More (over the page)
+- `040.png` large-text: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More (over the page)
   - More: opened a dialog
-- `045.png` large-text: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Change photo (over the page)
+- `041.png` large-text: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Change photo (over the page)
   - Change photo: changed the page
   - Take a photo: opened another app or Android's own screen
-- `046.png` large-text: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Fewer: Serves (over the page)
+- `042.png` large-text: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Fewer: Serves (over the page)
   - Fewer: Serves: changed the page
-- `047.png` large-text: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More: Serves (over the page)
+- `043.png` large-text: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More: Serves (over the page)
   - More: Serves: changed the page
   - We cooked this: did nothing on screen
-- `048.png` large-text: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start cooking (over the page)
+- `044.png` large-text: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start cooking (over the page)
   - Start cooking: changed the page
-- `049.png` large-text: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Stop cooking (a list of 10)
+- `045.png` large-text: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Stop cooking (a list of 10)
   - Stop cooking: opened a list of 10 choices
   - (came back to Cooking history, not Scones)
-- `050.png` large-text: Settings › Cooking history › Take Scones out of the history (over the page)
+- `046.png` large-text: Settings › Cooking history › Take Scones out of the history (over the page)
   - Take Scones out of the history: changed the page
-- `051.png` large-text: Settings › Notifications
+- `047.png` large-text: Settings › Notifications
   - Notifications: opened Notifications
-- `052.png` large-text: Settings › Notifications › Sound, Kitchen timer beep (over the page)
+- `048.png` large-text: Settings › Notifications › Sound, Kitchen timer beep (over the page)
   - Sound, Kitchen timer beep: opened a dialog
-- `053.png` large-text: Settings › Notifications › Hear it (over the page)
+- `049.png` large-text: Settings › Notifications › Hear it (over the page)
   - Hear it: changed the page
-- `054.png` large-text: Settings › Notifications › Vibrate (switched)
+- `050.png` large-text: Settings › Notifications › Vibrate (switched)
   - Vibrate: switched on, then back
-- `055.png` large-text: Settings › Notifications › Keep ringing, Until I stop it (over the page)
+- `051.png` large-text: Settings › Notifications › Keep ringing, Until I stop it (over the page)
   - Keep ringing, Until I stop it: opened a dialog
-- `056.png` large-text: Settings › Notifications › Keep the screen on while cooking (switched)
+- `052.png` large-text: Settings › Notifications › Keep the screen on while cooking (switched)
   - Keep the screen on while cooking: switched on, then back
   - Notification settings: opened another app or Android's own screen
-- `057.png` large-text: Settings › Permissions
+- `053.png` large-text: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed. Shows running timers, and rings when one is done.: opened another app or Android's own screen
   - Full-screen alerts, Allowed. Lets Time's up fill the screen when the phone is locked.: opened another app or Android's own screen
   - Do Not Disturb access, Not allowed. Timers use the alarm sound, which Do Not Disturb lets through by default. Allow this so they ring through Do Not Disturb even when alarms are turned off there.: opened another app or Android's own screen
   - Camera, Not allowed. Takes a photo of a dish or of cookbook pages to read. Only asked for when you tap Take a photo.: opened another app or Android's own screen
-  - App permissions: opened another app or Android's own screen
-- `058.png` large-text: Settings › Make it yours
+  - App permissions: did nothing on screen
+- `054.png` large-text: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Today widget: opened another app or Android's own screen
-- `059.png` large-text: Settings › Make it yours › Widget style, Match the app (over the page)
+- `055.png` large-text: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `060.png` large-text: Settings › Make it yours › Theme, Follow phone (over the page)
+- `056.png` large-text: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
   - App colour: did nothing on screen
-- `061.png` large-text: Settings › Make it yours › Accent (a list of 10)
+- `057.png` large-text: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `062.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `058.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
   - Home Assistant colour: did nothing on screen
-- `063.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
+- `059.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `064.png` large-text: Settings › Make it yours › Corners, Round (over the page)
+- `060.png` large-text: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
   - Spacing, Normal: did nothing on screen
-- `065.png` large-text: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `061.png` large-text: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `066.png` large-text: Settings › Accessibility
+- `062.png` large-text: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `067.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
+- `063.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `068.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `064.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `069.png` large-text: Settings › Accessibility › Bold text (switched)
+- `065.png` large-text: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `070.png` large-text: Settings › Accessibility › High contrast (switched)
+- `066.png` large-text: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `071.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `067.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `072.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
+- `068.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `073.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
+- `069.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `074.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `070.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `075.png` large-text: Settings › Accessibility › Bigger buttons (switched)
+- `071.png` large-text: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `076.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `072.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `077.png` large-text: Settings › Accessibility › No swiping (switched)
+- `073.png` large-text: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `078.png` large-text: Settings › Accessibility › Less motion (switched)
+- `074.png` large-text: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `079.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `075.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `080.png` large-text: Settings › Accessibility › Messages stay longer (switched)
+- `076.png` large-text: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-  - Language and region: did nothing on screen
-- `081.png` large-text: Settings › Format
+- `077.png` large-text: Settings › Language and region
+  - Language and region: opened Language and region
+- `078.png` large-text: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `079.png` large-text: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `080.png` large-text: Settings › Language and region › Format
   - Format: opened Format
-- `082.png` large-text: Settings › Format › Units, Region default: Metric (over the page)
+- `081.png` large-text: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `083.png` large-text: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `082.png` large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `084.png` large-text: Settings › Format › Currency, Region default: AUD (over the page)
+- `083.png` large-text: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `085.png` large-text: Settings › Format › Thousands marks, $1,234.00 (over the page)
+- `084.png` large-text: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `086.png` large-text: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `085.png` large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `087.png` large-text: Settings › Format › Date format, Region default: 18/12/2026 (over the page)
-  - Date format, Region default: 18/12/2026: opened a dialog
-- `088.png` large-text: Settings › Format › Time format, Region default: 12-hour (over the page)
+- `086.png` large-text: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
+- `087.png` large-text: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `089.png` large-text: Settings › Format › First day of the week, Region default: Monday (over the page)
+- `088.png` large-text: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `090.png` large-text: Settings › Privacy and security
-  - Privacy and security: opened Privacy and security
-- `091.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
-  - App lock, Off: opened a list of 16 choices
-- `092.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
-  - Hide from screenshots: switched on, then back
-- `093.png` large-text: Settings › Privacy and security › Offline mode (switched)
-  - Offline mode: switched on, then back
-- `094.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
-  - Use a proxy or Tor, Off: opened a dialog
-- `095.png` large-text: Settings › Privacy and security › What this app sent. Nothing this month
-  - What this app sent. Nothing this month: opened What this app sent
-- `096.png` large-text: Settings › Privacy and security › Share privately (switched)
-  - Share privately: switched on, then back
-- `097.png` large-text: Settings › Privacy and security › Plain file names (switched)
-  - Plain file names: switched on, then back
-- `098.png` large-text: Settings › Privacy and security › Lock exports and backups (switched)
-  - Lock exports and backups: switched on, then back
-  - Help: did nothing on screen
-- `099.png` large-text: Settings › About
+- `089.png` large-text: Settings › Format
+  - Format: opened Format
+  - Privacy and security: did nothing on screen
+- `090.png` large-text: Settings › Help
+  - Help: opened Help
+  - How do I scan a cookbook?: did nothing on screen
+  - Will timers ring if my phone is on silent?: did nothing on screen
+  - How do I share recipes and the meal plan with my family?: did nothing on screen
+  - How do I share a whole book?: did nothing on screen
+  - How does the shopping list work?: did nothing on screen
+  - Does it send the shopping list to Restock?: did nothing on screen
+  - How do I keep track of what we've cooked?: did nothing on screen
+  - How do I print a recipe or the week's plan?: did nothing on screen
+  - How do I add the Today widget?: did nothing on screen
+  - Can I bring my recipes from another app?: did nothing on screen
+  - Can it convert cups and °F?: did nothing on screen
+  - What permissions does it need?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `091.png` large-text: Settings › About
   - About: opened About
-- `100.png` large-text: Settings › About › App version, 0.22.0 (over the page)
+- `092.png` large-text: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `101.png` large-text: Settings › About › Core version, 0.33.0 (over the page)
+- `093.png` large-text: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen

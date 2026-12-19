@@ -1,32 +1,20 @@
 # screens-rust-large-text: success
 
-- commit: cf7c1ae277ab8e0aa8fed851da5cb4fc25b38e11
+- commit: 0f1d4a0ab00360d2965fea4f439299b40fca2fca
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50372945347
-- time: 2026-12-18T20:56:55Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50453218866
+- time: 2026-12-19T07:13:52Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: large-text: Settings › Plenty Connect
-walk: large-text: Settings › Plenty Connect › Join Plenty Connect
-walk: large-text: Settings › Other ways to sync
-walk: large-text: Settings › Other ways to sync › Sync with another device, Off
-walk: large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
-walk: large-text: Settings › Other ways to sync › Sync through a folder, Off
-walk: large-text: Settings › Other ways to sync › Sync through a folder, Off › Choose folder, None
-walk: large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password
 walk: large-text: Settings › Your data
 walk: large-text: Settings › Your data › Choose what to export
 walk: large-text: Settings › Your data › Choose what to import
 walk: large-text: Settings › Your data › Lock exports and backups
 walk: large-text: Settings › Your data › Transfer between devices
-walk: large-text: Settings › Your data › Transfer between devices › Save to a folder
-walk: large-text: Settings › Your data › Transfer between devices › Share
-walk: large-text: Settings › Your data › Transfer between devices › Send to a device nearby
-walk: large-text: Settings › Your data › Transfer between devices › From a file
 walk: large-text: Settings › Your data › Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.
 walk: large-text: Settings › Your data › What's stored
 walk: large-text: Settings › Backups
@@ -102,25 +90,37 @@ walk: large-text: Settings › Accessibility › Messages stay longer. Short mes
 walk: large-text: Settings › Accessibility › Messages stay longer
 walk: large-text: Settings › Accessibility › Phone's accessibility settings
 walk: large-text: Settings › Language and region
+walk: large-text: Settings › Language and region › Language, English
+walk: large-text: Settings › Language and region › Region, As the phone: Australia
+walk: large-text: Settings › Language and region › Format
+walk: large-text: Settings › Language and region › Format › Units, Region default: Metric
+walk: large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: large-text: Settings › Language and region › Format › Currency, Region default: AUD
+walk: large-text: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: large-text: Settings › Language and region › Format › Date format, Region default: 19/12/2026
+walk: large-text: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: large-text: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: large-text: Settings › Format
-walk: large-text: Settings › Format › Units, Region default: Metric
-walk: large-text: Settings › Format › Temperature, Region default: Celsius (°C)
-walk: large-text: Settings › Format › Currency, Region default: AUD
-walk: large-text: Settings › Format › Thousands marks, $1,234.00
-walk: large-text: Settings › Format › Energy, Region default: Kilojoules (kJ)
-walk: large-text: Settings › Format › Date format, Region default: 18/12/2026
-walk: large-text: Settings › Format › Time format, Region default: 12-hour
-walk: large-text: Settings › Format › First day of the week, Region default: Monday
 walk: large-text: Settings › Privacy and security
-walk: large-text: Settings › Privacy and security › App lock, Off
-walk: large-text: Settings › Privacy and security › Hide from screenshots
-walk: large-text: Settings › Privacy and security › Offline mode
-walk: large-text: Settings › Privacy and security › Use a proxy or Tor, Off
-walk: large-text: Settings › Privacy and security › What this app sent. Nothing this month
-walk: large-text: Settings › Privacy and security › Share privately
-walk: large-text: Settings › Privacy and security › Plain file names
-walk: large-text: Settings › Privacy and security › Lock exports and backups
 walk: large-text: Settings › Help
+walk: large-text: Settings › Help › How do I scan a cookbook?
+walk: large-text: Settings › Help › Will timers ring if my phone is on silent?
+walk: large-text: Settings › Help › How do I share recipes and the meal plan with my family?
+walk: large-text: Settings › Help › How do I share a whole book?
+walk: large-text: Settings › Help › How does the shopping list work?
+walk: large-text: Settings › Help › Does it send the shopping list to Restock?
+walk: large-text: Settings › Help › How do I keep track of what we've cooked?
+walk: large-text: Settings › Help › How do I print a recipe or the week's plan?
+walk: large-text: Settings › Help › How do I add the Today widget?
+walk: large-text: Settings › Help › Can I bring my recipes from another app?
+walk: large-text: Settings › Help › Can it convert cups and °F?
+walk: large-text: Settings › Help › What permissions does it need?
+walk: large-text: Settings › Help › Is it really free? What's the catch?
+walk: large-text: Settings › Help › Do I need a server or an account?
+walk: large-text: Settings › Help › How do I keep my things safe?
+walk: large-text: Settings › Help › How do I get updates?
+walk: large-text: Settings › Help › More help on the web
 walk: large-text: Settings › About
 walk: large-text: Settings › About › App version, 0.22.0
 walk: large-text: Settings › About › Core version, 0.33.0
@@ -129,5 +129,5 @@ walk: large-text: Settings › About › What's new
 walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: large-text: Settings › About › Privacy
 walk: large-text: Settings › Plenty Software
-101 screenshots, 0 problems: out/report.md
+93 screenshots, 0 problems: out/report.md
 ```

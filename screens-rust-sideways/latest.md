@@ -1,15 +1,22 @@
 # screens-rust-sideways: success
 
-- commit: 0f1d4a0ab00360d2965fea4f439299b40fca2fca
+- commit: 513e9818a26d3de547342f05a983e5bf4eb1f5aa
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50453218866
-- time: 2026-12-19T07:10:04Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50462867625
+- time: 2026-12-19T08:53:23Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: sideways: Settings › Your data › Transfer between devices
+walk: sideways: Settings › Your data › Transfer between devices › Save to a folder
+walk: sideways: Settings › Your data › Transfer between devices › Share
+walk: sideways: Settings › Your data › Transfer between devices › Send to a device nearby
+walk: sideways: Settings › Your data › Transfer between devices › From a file
+walk: sideways: Settings › Your data › Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.
+walk: sideways: Settings › Your data › What's stored
 walk: sideways: Settings › Backups
 walk: sideways: Settings › Backups › Backup folder, Not chosen
 walk: sideways: Settings › Backups › How often, Off
@@ -44,12 +51,11 @@ walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › We cooked this
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › 3 cups self-raising flour
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › 1 cup cream
+walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start 10 hr timer
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › 1 cup lemonade
-walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start 12 min timer
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Pinch of salt
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Add to shopping list
 walk: sideways: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Baking
-walk: sideways: Settings › Cooking history › Scones. 19/12/2026 · Serves 8
 walk: sideways: Settings › Cooking history › Take Scones out of the history
 walk: sideways: Settings › Notifications
 walk: sideways: Settings › Notifications › Sound, Kitchen timer beep
@@ -122,12 +128,6 @@ walk: sideways: Settings › Help › How do I keep my things safe?
 walk: sideways: Settings › Help › How do I get updates?
 walk: sideways: Settings › Help › More help on the web
 walk: sideways: Settings › About
-walk: sideways: Settings › About › App version, 0.22.0
-walk: sideways: Settings › About › Core version, 0.33.0
-walk: sideways: Settings › About › Made by, Plenty Software
-walk: sideways: Settings › About › What's new
-walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
-walk: sideways: Settings › About › Privacy
 walk: sideways: Settings › Plenty Software
-97 screenshots, 0 problems: out/report.md
+92 screenshots, 0 problems: out/report.md
 ```

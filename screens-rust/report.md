@@ -132,19 +132,19 @@ Made-up content: tools/screens-before.sh (done).
 - `057.png` normal: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Stop cooking (a list of 11)
   - Stop cooking: opened a list of 11 choices
   - (came back to Cooking history, not Scones)
-- `058.png` normal: Settings › Cooking history › Scones. 18/12/2026 · Serves 8
-  - Scones. 18/12/2026 · Serves 8: opened Scones
-- `059.png` normal: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Add to plan (over the page)
+- `058.png` normal: Settings › Cooking history › Scones. 19/12/2026 · Serves 8
+  - Scones. 19/12/2026 · Serves 8: opened Scones
+- `059.png` normal: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › Add to plan (over the page)
   - Add to plan: changed the page
-- `060.png` normal: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Lunch (over the page)
+- `060.png` normal: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › Lunch (over the page)
   - Lunch: opened a dialog
   - 3 cups self-raising flour: did nothing on screen
   - 1 cup cream: did nothing on screen
   - 1 cup lemonade: did nothing on screen
   - Pinch of salt: did nothing on screen
-- `061.png` normal: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Add to shopping list (over the page)
+- `061.png` normal: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › Add to shopping list (over the page)
   - Add to shopping list: opened a dialog
-- `062.png` normal: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Baking (switched)
+- `062.png` normal: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › Baking (switched)
   - Baking: switched (no change shown), then back
 - `063.png` normal: Settings › Cooking history › Take Scones out of the history (over the page)
   - Take Scones out of the history: changed the page
@@ -222,43 +222,50 @@ Made-up content: tools/screens-before.sh (done).
 - `096.png` normal: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-  - Language and region: did nothing on screen
-- `097.png` normal: Settings › Format
+- `097.png` normal: Settings › Language and region
+  - Language and region: opened Language and region
+- `098.png` normal: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `099.png` normal: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `100.png` normal: Settings › Language and region › Format
   - Format: opened Format
-- `098.png` normal: Settings › Format › Units, Region default: Metric (over the page)
+- `101.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `099.png` normal: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `102.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `100.png` normal: Settings › Format › Currency, Region default: AUD (over the page)
+- `103.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `101.png` normal: Settings › Format › Thousands marks, $1,234.00 (over the page)
+- `104.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `102.png` normal: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `105.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `103.png` normal: Settings › Format › Date format, Region default: 18/12/2026 (over the page)
-  - Date format, Region default: 18/12/2026: opened a dialog
-- `104.png` normal: Settings › Format › Time format, Region default: 12-hour (over the page)
+- `106.png` normal: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
+- `107.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `105.png` normal: Settings › Format › First day of the week, Region default: Monday (over the page)
+- `108.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `106.png` normal: Settings › Privacy and security
+- `109.png` normal: Settings › Format
+  - Format: opened Format
+- `110.png` normal: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `107.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
+- `111.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `108.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
+- `112.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `109.png` normal: Settings › Privacy and security › Offline mode (switched)
+- `113.png` normal: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
   - Use a proxy or Tor, Off: did nothing on screen
-- `110.png` normal: Settings › Privacy and security › What this app sent. Nothing this month
+- `114.png` normal: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `111.png` normal: Settings › Privacy and security › Share privately (switched)
+- `115.png` normal: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `112.png` normal: Settings › Privacy and security › Plain file names (switched)
+- `116.png` normal: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `113.png` normal: Settings › Privacy and security › Lock exports and backups (switched)
+- `117.png` normal: Settings › Privacy and security › Lock exports and backups (switched)
   - Lock exports and backups: switched on, then back
-- `114.png` normal: Settings › Help
+- `118.png` normal: Settings › Help
   - Help: opened Help
   - How do I scan a cookbook?: did nothing on screen
   - Will timers ring if my phone is on silent?: did nothing on screen
@@ -277,11 +284,11 @@ Made-up content: tools/screens-before.sh (done).
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `115.png` normal: Settings › About
+- `119.png` normal: Settings › About
   - About: opened About
-- `116.png` normal: Settings › About › App version, 0.22.0 (over the page)
+- `120.png` normal: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `117.png` normal: Settings › About › Core version, 0.33.0 (over the page)
+- `121.png` normal: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen

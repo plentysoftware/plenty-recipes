@@ -1,18 +1,15 @@
 # screens-rust: success
 
-- commit: cf7c1ae277ab8e0aa8fed851da5cb4fc25b38e11
+- commit: 0f1d4a0ab00360d2965fea4f439299b40fca2fca
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50372945347
-- time: 2026-12-18T20:47:18Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/50453218866
+- time: 2026-12-19T07:15:36Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: normal: Settings › Recipes and meal plan › Meals on the plan, Lunch, Dinner, Other
-walk: normal: Settings › Recipes and meal plan › Share the meal plan with the household
-walk: normal: Settings › Shopping list
 walk: normal: Settings › Shopping list › Where things go, Plenty Recipes' own list
 walk: normal: Settings › Shopping list › Shop tab
 walk: normal: Settings › Shopping list › Home Assistant list, Shopping List
@@ -33,15 +30,15 @@ walk: normal: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 �
 walk: normal: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Method · 3 steps
 walk: normal: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start cooking
 walk: normal: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Stop cooking
-walk: normal: Settings › Cooking history › Scones. 18/12/2026 · Serves 8
-walk: normal: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Add to plan
-walk: normal: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Lunch
-walk: normal: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › 3 cups self-raising flour
-walk: normal: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › 1 cup cream
-walk: normal: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › 1 cup lemonade
-walk: normal: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Pinch of salt
-walk: normal: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Add to shopping list
-walk: normal: Settings › Cooking history › Scones. 18/12/2026 · Serves 8 › Baking
+walk: normal: Settings › Cooking history › Scones. 19/12/2026 · Serves 8
+walk: normal: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › Add to plan
+walk: normal: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › Lunch
+walk: normal: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › 3 cups self-raising flour
+walk: normal: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › 1 cup cream
+walk: normal: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › 1 cup lemonade
+walk: normal: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › Pinch of salt
+walk: normal: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › Add to shopping list
+walk: normal: Settings › Cooking history › Scones. 19/12/2026 · Serves 8 › Baking
 walk: normal: Settings › Cooking history › Take Scones out of the history
 walk: normal: Settings › Notifications
 walk: normal: Settings › Notifications › Sound, Kitchen timer beep
@@ -85,15 +82,18 @@ walk: normal: Settings › Accessibility › Messages stay longer. Short message
 walk: normal: Settings › Accessibility › Messages stay longer
 walk: normal: Settings › Accessibility › Phone's accessibility settings
 walk: normal: Settings › Language and region
+walk: normal: Settings › Language and region › Language, English
+walk: normal: Settings › Language and region › Region, As the phone: Australia
+walk: normal: Settings › Language and region › Format
+walk: normal: Settings › Language and region › Format › Units, Region default: Metric
+walk: normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: normal: Settings › Language and region › Format › Currency, Region default: AUD
+walk: normal: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: normal: Settings › Language and region › Format › Date format, Region default: 19/12/2026
+walk: normal: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: normal: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: normal: Settings › Format
-walk: normal: Settings › Format › Units, Region default: Metric
-walk: normal: Settings › Format › Temperature, Region default: Celsius (°C)
-walk: normal: Settings › Format › Currency, Region default: AUD
-walk: normal: Settings › Format › Thousands marks, $1,234.00
-walk: normal: Settings › Format › Energy, Region default: Kilojoules (kJ)
-walk: normal: Settings › Format › Date format, Region default: 18/12/2026
-walk: normal: Settings › Format › Time format, Region default: 12-hour
-walk: normal: Settings › Format › First day of the week, Region default: Monday
 walk: normal: Settings › Privacy and security
 walk: normal: Settings › Privacy and security › App lock, Off
 walk: normal: Settings › Privacy and security › Hide from screenshots
@@ -129,5 +129,5 @@ walk: normal: Settings › About › What's new
 walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: normal: Settings › About › Privacy
 walk: normal: Settings › Plenty Software
-117 screenshots, 0 problems: out/report.md
+121 screenshots, 0 problems: out/report.md
 ```

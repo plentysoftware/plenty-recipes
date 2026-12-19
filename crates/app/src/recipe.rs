@@ -103,6 +103,7 @@ pub(crate) fn open_recipe(win: &RecipesWindow, st: &mut Ui, phone: &dyn AppPhone
     st.open.id = id.to_string();
     st.open.serves = serves;
     st.open.back_to = if win.get_screen() == 16 { 16 } else { 0 };
+    win.set_v_beside(st.open.back_to == 0);
     win.set_v_part(0);
     show_recipe(win, st, phone);
     // two columns: another recipe chosen from the list beside it opens at the same depth (Plenty Core 0.33.0)

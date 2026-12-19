@@ -164,7 +164,9 @@ export component RecipesWindow inherits PlentyWindow {
     out property <bool> wide: root.width >= 600px;
     // two columns on a tablet or sideways (Plenty Core 0.33.0's rule, as ListDetail's): an open recipe sits beside the
     // tabs, which stay on the left to choose another
-    property <bool> two-col: root.screen == 10 && (root.width >= 840px || (root.width >= 600px && root.width > root.height));
+    // only for a recipe opened from the tabs: one from Cooking history goes back there, so it fills the screen
+    in property <bool> v-beside;
+    property <bool> two-col: root.screen == 10 && root.v-beside && (root.width >= 840px || (root.width >= 600px && root.width > root.height));
     property <length> list-w: clamp(root.width * 0.38, 300px, 420px);
     callback undo();
     callback tick();

@@ -1,0 +1,280 @@
+# Screens check: org.plentysoftware.recipes.debug
+
+## Problems
+
+None.
+
+The app's language: en-AU.
+Made-up content: tools/screens-before.sh (done).
+
+## tablet
+
+- `001.png` tablet: Join Plenty Connect
+- `002.png` tablet: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` tablet: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` tablet: main screen
+- `005.png` tablet: the Find tab
+  - Find tab: pictured
+- `006.png` tablet: the Plan tab
+  - Plan tab: pictured
+- `007.png` tablet: the Books tab
+  - Books tab: pictured
+- `008.png` tablet: the Shop tab
+  - Shop tab: pictured
+- `009.png` tablet: Settings
+- `010.png` tablet: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `011.png` tablet: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `012.png` tablet: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `013.png` tablet: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `014.png` tablet: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `015.png` tablet: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `016.png` tablet: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `017.png` tablet: Settings › Your data
+  - Your data: opened Your data
+- `018.png` tablet: Settings › Your data › Choose what to export (a list of 9)
+  - Choose what to export: opened a list of 9 choices
+  - Choose what to import: opened another app or Android's own screen
+- `019.png` tablet: Settings › Your data › Lock exports and backups (switched)
+  - Lock exports and backups: switched on, then back
+- `020.png` tablet: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `021.png` tablet: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `022.png` tablet: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `023.png` tablet: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.: opened another app or Android's own screen
+- `024.png` tablet: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `025.png` tablet: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `026.png` tablet: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `027.png` tablet: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
+- `028.png` tablet: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `029.png` tablet: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `030.png` tablet: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `031.png` tablet: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `032.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `033.png` tablet: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `034.png` tablet: Settings › Recipes and meal plan
+  - Recipes and meal plan: opened Recipes and meal plan
+- `035.png` tablet: Settings › Recipes and meal plan › Serves, for new recipes, 4 (a list of 13)
+  - Serves, for new recipes, 4: opened a list of 13 choices
+- `036.png` tablet: Settings › Recipes and meal plan › Sort recipes by, Newest first (over the page)
+  - Sort recipes by, Newest first: opened a dialog
+- `037.png` tablet: Settings › Recipes and meal plan › Convert amounts (switched)
+  - Convert amounts: switched on, then back
+- `038.png` tablet: Settings › Recipes and meal plan › Show nutrition (switched)
+  - Show nutrition: switched on, then back
+- `039.png` tablet: Settings › Recipes and meal plan › Meals on the plan, Lunch, Dinner, Other (over the page)
+  - Meals on the plan, Lunch, Dinner, Other: opened a dialog
+- `040.png` tablet: Settings › Recipes and meal plan › Share the meal plan with the household (switched)
+  - Share the meal plan with the household: switched on, then back
+- `041.png` tablet: Settings › Shopping list
+  - Shopping list: opened Shopping list
+- `042.png` tablet: Settings › Shopping list › Where things go, Plenty Recipes' own list (over the page)
+  - Where things go, Plenty Recipes' own list: opened a dialog
+- `043.png` tablet: Settings › Shopping list › Shop tab (switched)
+  - Shop tab: switched on, then back
+- `044.png` tablet: Settings › Shopping list › Home Assistant list, Shopping List (over the page)
+  - Home Assistant list, Shopping List: changed the page
+- `045.png` tablet: Settings › Shopping list › Connect Home Assistant here (over the page)
+  - Connect Home Assistant here: opened a dialog
+- `046.png` tablet: Settings › Shopping list › About Restock (over the page)
+  - About Restock: opened a dialog
+- `047.png` tablet: Settings › Cooking history
+  - Cooking history: opened Cooking history
+- `048.png` tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8
+  - Scones. 11/12/2026 · Serves 8: opened Scones
+  - Favourite: did nothing on screen
+- `049.png` tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Share (over the page)
+  - Share: opened a dialog
+- `050.png` tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Edit
+  - Edit: opened Edit recipe
+- `051.png` tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More (over the page)
+  - More: opened a dialog
+- `052.png` tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Change photo (over the page)
+  - Change photo: changed the page
+  - Take a photo: opened another app or Android's own screen
+- `053.png` tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Fewer: Serves (over the page)
+  - Fewer: Serves: changed the page
+- `054.png` tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › More: Serves (over the page)
+  - More: Serves: changed the page
+- `055.png` tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › We cooked this (over the page)
+  - We cooked this: changed the page
+  - 3 cups self-raising flour: did nothing on screen
+  - 1 cup cream: did nothing on screen
+- `056.png` tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start 10 hr timer (switched)
+  - Start 10 hr timer: switched on, then back
+  - 1 cup lemonade: did nothing on screen
+  - Pinch of salt: did nothing on screen
+- `057.png` tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Add to shopping list (over the page)
+  - Add to shopping list: opened a dialog
+- `058.png` tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Start cooking (over the page)
+  - Start cooking: changed the page
+- `059.png` tablet: Settings › Cooking history › Scones. 11/12/2026 · Serves 8 › Stop cooking (a list of 15)
+  - Stop cooking: opened a list of 15 choices
+  - (came back to Cooking history, not Scones)
+- `060.png` tablet: Settings › Cooking history › Scones. 28/12/2026 · Serves 8
+  - Scones. 28/12/2026 · Serves 8: opened Scones
+- `061.png` tablet: Settings › Cooking history › Scones. 28/12/2026 · Serves 8 › Add to plan (over the page)
+  - Add to plan: changed the page
+- `062.png` tablet: Settings › Cooking history › Scones. 28/12/2026 · Serves 8 › Lunch (over the page)
+  - Lunch: opened a dialog
+- `063.png` tablet: Settings › Cooking history › Scones. 28/12/2026 · Serves 8 › Baking (switched)
+  - Baking: switched (no change shown), then back
+- `064.png` tablet: Settings › Cooking history › Take Scones out of the history (over the page)
+  - Take Scones out of the history: changed the page
+- `065.png` tablet: Settings › Notifications
+  - Notifications: opened Notifications
+- `066.png` tablet: Settings › Notifications › Sound, Kitchen timer beep (over the page)
+  - Sound, Kitchen timer beep: opened a dialog
+- `067.png` tablet: Settings › Notifications › Hear it (over the page)
+  - Hear it: changed the page
+- `068.png` tablet: Settings › Notifications › Vibrate (switched)
+  - Vibrate: switched on, then back
+- `069.png` tablet: Settings › Notifications › Keep ringing, Until I stop it (over the page)
+  - Keep ringing, Until I stop it: opened a dialog
+- `070.png` tablet: Settings › Notifications › Keep the screen on while cooking (switched)
+  - Keep the screen on while cooking: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `071.png` tablet: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. Shows running timers, and rings when one is done.: opened another app or Android's own screen
+  - Full-screen alerts, Allowed. Lets Time's up fill the screen when the phone is locked.: opened another app or Android's own screen
+  - Do Not Disturb access, Not allowed. Timers use the alarm sound, which Do Not Disturb lets through by default. Allow this so they ring through Do Not Disturb even when alarms are turned off there.: opened another app or Android's own screen
+  - Camera, Not allowed. Takes a photo of a dish or of cookbook pages to read. Only asked for when you tap Take a photo.: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `072.png` tablet: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the Today widget: opened another app or Android's own screen
+- `073.png` tablet: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `074.png` tablet: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+- `075.png` tablet: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `076.png` tablet: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `077.png` tablet: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `078.png` tablet: Settings › Make it yours › Home Assistant colour (over the page)
+  - Home Assistant colour: opened a dialog
+- `079.png` tablet: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `080.png` tablet: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `081.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `082.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `083.png` tablet: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `084.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `085.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `086.png` tablet: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `087.png` tablet: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `088.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `089.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `090.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `091.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `092.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `093.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `094.png` tablet: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `095.png` tablet: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `096.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `097.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `098.png` tablet: Settings › Language and region
+  - Language and region: opened Language and region
+- `099.png` tablet: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `100.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 13)
+  - Region, As the phone: Australia: opened a list of 13 choices
+- `101.png` tablet: Settings › Language and region › Format
+  - Format: opened Format
+- `102.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `103.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `104.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 13)
+  - Currency, Region default: AUD: opened a list of 13 choices
+- `105.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `106.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `107.png` tablet: Settings › Language and region › Format › Date format, Region default: 28/12/2026 (a list of 9)
+  - Date format, Region default: 28/12/2026: opened a list of 9 choices
+- `108.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `109.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `110.png` tablet: Settings › Format
+  - Format: opened Format
+- `111.png` tablet: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `112.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `113.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `114.png` tablet: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `115.png` tablet: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `116.png` tablet: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `117.png` tablet: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `118.png` tablet: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `119.png` tablet: Settings › Privacy and security › Lock exports and backups (switched)
+  - Lock exports and backups: switched on, then back
+  - Help: did nothing on screen
+- `120.png` tablet: Settings › About
+  - About: opened About
+- `121.png` tablet: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `122.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen

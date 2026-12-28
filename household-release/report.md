@@ -68,14 +68,14 @@ Settings > Plenty Connect > Join Plenty Connect > Yes, use Plenty Connect
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:HAp9kvTGRqhHd5Qfr-5sKYg9YlS2qa1FofDnO8tax_CO-q5Ucg", "dev_gDTdpSUG.", "removed", null], ["s1:R8p3DszVbbUJkObg0j0oQ9_8FXsRkYaM8H8SJvrNOWu-Hlv2Ylg", "dev_oztCYPaL.", "on", null], ["s1:T2EDI9RFG4cR0hZzHnHxGZ1vuo2TjFs3BPx84gL4OlOVPfws3WqQffagfaBzlJVPsND2fQuk", "dev_5xGQ4ljH.", "on", null]], "records": {"recipes": {"dev_5xGQ4ljH.": 1, "dev_oztCYPaL.": 1}, "mealplan": {"dev_5xGQ4ljH.": 1, "dev_oztCYPaL.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:-MEf5cXEX3Rp1cnCMCbplrg91Nb2dNDu0Oplp88NztRRyrCjLA", "dev_kirODeBi.", "removed", null], ["s1:7PefaGosla3a_XXaEhbZwAsVsMm7_U4WDcohGloekUot3b5OkWo", "dev_rOM8Xkjc.", "on", null], ["s1:i35rUnYjnP8NtSk1IbztZGU3UADI4kn3DjITGDbT46OttGaA9OIhw_YZtb6rKltKqMoHNG4H", "dev_dkol6qSD.", "on", null]], "records": {"recipes": {"dev_dkol6qSD.": 1, "dev_rOM8Xkjc.": 1}, "mealplan": {"dev_dkol6qSD.": 1, "dev_rOM8Xkjc.": 1}}}
 
 - screenshots allowed in org.plentysoftware.recipes before its first start (su)
 
 ![reinstalled: first open 1](shots/014-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-- uninstalled and installed again: {"devices": [["s1:HAp9kvTGRqhHd5Qfr-5sKYg9YlS2qa1FofDnO8tax_CO-q5Ucg", "dev_gDTdpSUG.", "removed", null], ["s1:R8p3DszVbbUJkObg0j0oQ9_8FXsRkYaM8H8SJvrNOWu-Hlv2Ylg", "dev_oztCYPaL.", "on", null], ["s1:T2EDI9RFG4cR0hZzHnHxGZ1vuo2TjFs3BPx84gL4OlOVPfws3WqQffagfaBzlJVPsND2fQuk", "dev_5xGQ4ljH.", "on", null]], "records": {"recipes": {"dev_5xGQ4ljH.": 1, "dev_oztCYPaL.": 1}, "mealplan": {"dev_5xGQ4ljH.": 1, "dev_oztCYPaL.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:-MEf5cXEX3Rp1cnCMCbplrg91Nb2dNDu0Oplp88NztRRyrCjLA", "dev_kirODeBi.", "removed", null], ["s1:7PefaGosla3a_XXaEhbZwAsVsMm7_U4WDcohGloekUot3b5OkWo", "dev_rOM8Xkjc.", "on", null], ["s1:i35rUnYjnP8NtSk1IbztZGU3UADI4kn3DjITGDbT46OttGaA9OIhw_YZtb6rKltKqMoHNG4H", "dev_dkol6qSD.", "on", null]], "records": {"recipes": {"dev_dkol6qSD.": 1, "dev_rOM8Xkjc.": 1}, "mealplan": {"dev_dkol6qSD.": 1, "dev_rOM8Xkjc.": 1}}}
 
 ![reinstalled: main screen](shots/015-reinstalled-main-screen.png)  
 reinstalled: main screen

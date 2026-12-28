@@ -186,11 +186,11 @@ pub fn number(raw: &str) -> Option<f64> {
     if let [w, f] = parts.as_slice() {
         let (n, d) = f.split_once('/')?;
         let (w, n, d) = (digits(w)?, digits(n)?, digits(d)?);
-        return (d != 0.0).then(|| w + n / d);
+        return (d != 0.0).then_some(w + n / d);
     }
     if let Some((n, d)) = s.split_once('/') {
         let (n, d) = (digits(n)?, digits(d)?);
-        return (d != 0.0).then(|| n / d);
+        return (d != 0.0).then_some(n / d);
     }
     plain_number(&s)
 }

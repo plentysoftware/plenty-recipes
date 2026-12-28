@@ -1,47 +1,15 @@
-# screens-small-phone: cancelled
+# screens-small-phone: success
 
-- commit: 5dcebddae528e97004e2553eac611feba30d30c3
+- commit: 2e8118418b0d41d7b9cbbfd24b97ebe3fff53aaf
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/52193738106
-- time: 2026-12-28T01:08:28Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/52210601216
+- time: 2026-12-28T03:35:48Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: small-phone: Settings › Plenty Connect
-walk: small-phone: Settings › Plenty Connect › Join Plenty Connect
-walk: small-phone: Settings › Other ways to sync
-walk: small-phone: Settings › Other ways to sync › Sync with another device, Off
-walk: small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
-walk: small-phone: Settings › Other ways to sync › Sync through a folder, Off
-walk: small-phone: Settings › Other ways to sync › Sync through a folder, Off › Choose folder, None
-walk: small-phone: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password
-walk: small-phone: Settings › Your data
-walk: small-phone: Settings › Your data › Choose what to export
-walk: small-phone: Settings › Your data › Choose what to import
-walk: small-phone: Settings › Your data › Lock exports and backups
-walk: small-phone: Settings › Your data › Transfer between devices
-walk: small-phone: Settings › Your data › Transfer between devices › Save to a folder
-walk: small-phone: Settings › Your data › Transfer between devices › Share
-walk: small-phone: Settings › Your data › Transfer between devices › Send to a device nearby
-walk: small-phone: Settings › Your data › Transfer between devices › From a file
-walk: small-phone: Settings › Your data › Import a file. Mealie, Nextcloud Cookbook, Paprika, Tandoor, a PDF, or a Plenty Recipes backup.
-walk: small-phone: Settings › Your data › What's stored
-walk: small-phone: Settings › Backups
-walk: small-phone: Settings › Backups › Backup folder, Not chosen
-walk: small-phone: Settings › Backups › How often, Off
-walk: small-phone: Settings › Backups › Keep, The newest 7
-walk: small-phone: Settings › Backups › Password for backups
-walk: small-phone: Settings › Backups › Cancel
-walk: small-phone: Settings › Backups › Back up now, Never
-walk: small-phone: Settings › Recycle bin
-walk: small-phone: Settings › Recycle bin › Use the recycle bin
-walk: small-phone: Settings › Recycle bin › Cancel
-walk: small-phone: Settings › Recipes and meal plan
-walk: small-phone: Settings › Recipes and meal plan › Serves, for new recipes, 4
-walk: small-phone: Settings › Recipes and meal plan › Sort recipes by, Newest first
 walk: small-phone: Settings › Recipes and meal plan › Convert amounts
 walk: small-phone: Settings › Recipes and meal plan › Show nutrition
 walk: small-phone: Settings › Recipes and meal plan › Meals on the plan, Lunch, Dinner, Other
@@ -85,11 +53,6 @@ walk: small-phone: Settings › Notifications › Keep ringing, Until I stop it
 walk: small-phone: Settings › Notifications › Keep the screen on while cooking
 walk: small-phone: Settings › Notifications › Notification settings
 walk: small-phone: Settings › Permissions
-walk: small-phone: Settings › Permissions › Notifications, Allowed. Shows running timers, and rings when one is done.
-walk: small-phone: Settings › Permissions › Full-screen alerts, Allowed. Lets Time's up fill the screen when the phone is locked.
-walk: small-phone: Settings › Permissions › Do Not Disturb access, Not allowed. Timers use the alarm sound, which Do Not Disturb lets through by default. Allow this so they ring through Do Not Disturb even when alarms are turned off there.
-walk: small-phone: Settings › Permissions › Camera, Not allowed. Takes a photo of a dish or of cookbook pages to read. Only asked for when you tap Take a photo.
-walk: small-phone: Settings › Permissions › App permissions
 walk: small-phone: Settings › Make it yours
 walk: small-phone: Settings › Make it yours › Add the Today widget
 walk: small-phone: Settings › Make it yours › Widget style, Match the app
@@ -130,4 +93,41 @@ walk: small-phone: Settings › Language and region › Format › Energy, Regio
 walk: small-phone: Settings › Language and region › Format › Date format, Region default: 28/12/2026
 walk: small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: small-phone: Settings › Format
+walk: small-phone: Settings › Privacy and security
+walk: small-phone: Settings › Privacy and security › App lock, Off
+walk: small-phone: Settings › Privacy and security › Hide from screenshots
+walk: small-phone: Settings › Privacy and security › Offline mode
+walk: small-phone: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: small-phone: Settings › Privacy and security › What this app sent. Nothing this month
+walk: small-phone: Settings › Privacy and security › Share privately
+walk: small-phone: Settings › Privacy and security › Plain file names
+walk: small-phone: Settings › Privacy and security › Lock exports and backups
+walk: small-phone: Settings › Help
+walk: small-phone: Settings › Help › How do I scan a cookbook?
+walk: small-phone: Settings › Help › Will timers ring if my phone is on silent?
+walk: small-phone: Settings › Help › How do I share recipes and the meal plan with my family?
+walk: small-phone: Settings › Help › How do I share a whole book?
+walk: small-phone: Settings › Help › How does the shopping list work?
+walk: small-phone: Settings › Help › Does it send the shopping list to Restock?
+walk: small-phone: Settings › Help › How do I keep track of what we've cooked?
+walk: small-phone: Settings › Help › How do I print a recipe or the week's plan?
+walk: small-phone: Settings › Help › How do I add the Today widget?
+walk: small-phone: Settings › Help › Can I bring my recipes from another app?
+walk: small-phone: Settings › Help › Can it convert cups and °F?
+walk: small-phone: Settings › Help › What permissions does it need?
+walk: small-phone: Settings › Help › Is it really free? What's the catch?
+walk: small-phone: Settings › Help › Do I need a server or an account?
+walk: small-phone: Settings › Help › How do I keep my things safe?
+walk: small-phone: Settings › Help › How do I get updates?
+walk: small-phone: Settings › Help › More help on the web
+walk: small-phone: Settings › About
+walk: small-phone: Settings › About › App version, 0.22.0
+walk: small-phone: Settings › About › Core version, 0.33.0
+walk: small-phone: Settings › About › Made by, Plenty Software
+walk: small-phone: Settings › About › What's new
+walk: small-phone: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: small-phone: Settings › About › Privacy
+walk: small-phone: Settings › Plenty Software
+120 screenshots, 0 problems: out/report.md
 ```

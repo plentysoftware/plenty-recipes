@@ -1,45 +1,15 @@
-# screens-sideways: cancelled
+# screens-sideways: success
 
-- commit: 5dcebddae528e97004e2553eac611feba30d30c3
+- commit: 2e8118418b0d41d7b9cbbfd24b97ebe3fff53aaf
 - ref: main
-- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/52193738106
-- time: 2026-12-28T01:08:29Z
+- run: https://github.com/plentysoftware/plenty-recipes/actions/runs/52210601216
+- time: 2026-12-28T03:29:26Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-There are no .so files available to package in the APK for armeabi-v7a.
-
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798417681356.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-recipes/plenty-recipes/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 32s
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-walk: sideways: Settings › Plenty Connect
-walk: sideways: Settings › Plenty Connect › Join Plenty Connect
-walk: sideways: Settings › Other ways to sync
-walk: sideways: Settings › Other ways to sync › Sync with another device, Off
-walk: sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
-walk: sideways: Settings › Other ways to sync › Sync through a folder, Off
-walk: sideways: Settings › Other ways to sync › Sync through a folder, Off › Choose folder, None
-walk: sideways: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password
-walk: sideways: Settings › Your data
-walk: sideways: Settings › Your data › Choose what to export
-walk: sideways: Settings › Your data › Choose what to import
-walk: sideways: Settings › Your data › Lock exports and backups
-walk: sideways: Settings › Your data › Transfer between devices
 walk: sideways: Settings › Your data › Transfer between devices › Save to a folder
 walk: sideways: Settings › Your data › Transfer between devices › Share
 walk: sideways: Settings › Your data › Transfer between devices › Send to a device nearby
@@ -130,4 +100,34 @@ walk: sideways: Settings › Language and region › Format › Date format, Reg
 walk: sideways: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: sideways: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: sideways: Settings › Format
+walk: sideways: Settings › Privacy and security
+walk: sideways: Settings › Privacy and security › App lock, Off
+walk: sideways: Settings › Privacy and security › Hide from screenshots
+walk: sideways: Settings › Privacy and security › Offline mode
+walk: sideways: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: sideways: Settings › Privacy and security › What this app sent. Nothing this month
+walk: sideways: Settings › Privacy and security › Share privately
+walk: sideways: Settings › Privacy and security › Plain file names
+walk: sideways: Settings › Privacy and security › Lock exports and backups
+walk: sideways: Settings › Help
+walk: sideways: Settings › Help › How do I scan a cookbook?
+walk: sideways: Settings › Help › Will timers ring if my phone is on silent?
+walk: sideways: Settings › Help › How do I share recipes and the meal plan with my family?
+walk: sideways: Settings › Help › How do I share a whole book?
+walk: sideways: Settings › Help › How does the shopping list work?
+walk: sideways: Settings › Help › Does it send the shopping list to Restock?
+walk: sideways: Settings › Help › How do I keep track of what we've cooked?
+walk: sideways: Settings › Help › How do I print a recipe or the week's plan?
+walk: sideways: Settings › Help › How do I add the Today widget?
+walk: sideways: Settings › Help › Can I bring my recipes from another app?
+walk: sideways: Settings › Help › Can it convert cups and °F?
+walk: sideways: Settings › Help › What permissions does it need?
+walk: sideways: Settings › Help › Is it really free? What's the catch?
+walk: sideways: Settings › Help › Do I need a server or an account?
+walk: sideways: Settings › Help › How do I keep my things safe?
+walk: sideways: Settings › Help › How do I get updates?
+walk: sideways: Settings › Help › More help on the web
+walk: sideways: Settings › About
+walk: sideways: Settings › Plenty Software
+93 screenshots, 0 problems: out/report.md
 ```
